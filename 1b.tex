@@ -12,7 +12,7 @@
     AA^{-1}=A^{-1}A = I  \label{eq:AinvA_is_I}
 \end{equation}
 が成り立つ行列である.
-また,そのような行列$A^{-1}$が存在するとき,行列$A$は\textbf{加逆である}.
+また,そのような行列$A^{-1}$が存在するとき,行列$A$は\textbf{可逆である}.
 \end{tcolorbox}
 \underline{上記の性質を満たす行列を「逆行列」というので,逆行列の性質自体が逆行列の定義である}.
 今の状態では「可逆」という言葉は単なる用語に過ぎないが,以降の内容では度々登場する.すべての行列が逆行列を持つわけではない.
@@ -220,8 +220,8 @@ A^{-1} = \begin{bmatrix}
         1 & -1 \\ 1 & -2
     \end{bmatrix}$ & 
     (2)$\begin{bmatrix}
-        -5 & -6 \\ -1 & -1
-    \end{bmatrix}$ & 
+        -1 & 0 & -2 \\ 0 & 1 & 0 \\ -1 & 0 & -1
+    \end{bmatrix}$ &
     (3)$\dfrac{1}{3}\begin{bmatrix}
         -1 & 1 & 1 \\ 1 & 2 & -1 \\ -2 & 5 & -1
     \end{bmatrix}$ & 
@@ -286,7 +286,7 @@ A^{-1} = \begin{bmatrix}
 の行列式は, 
 \[ \det(A), \qquad |A|\]
 私個人としては左派である. 右側は絶対値のようにみえるからだ. 大文字を$a=2$みたいな変数の変わりに使うことがそもそも少ないが, 
-$\det$を用いたほうが明示的に行列式であることを示してくれる. ちなみにこの$\det$はdeterminate(行列式)を意味する. 
+$\det$を用いたほうが明示的に行列式であることを示してくれる. ちなみにこの$\det$はdeterminant(行列式)を意味する.
 また, 要素付きで表現するなら, 
 \[\det\begin{bmatrix}
     a & b \\ c & d
@@ -330,7 +330,7 @@ $n$次単位行列の行列式は必ず1である.
 となる.
 
 先程, 転置しても行列式は変わらないと述べた. 行を入れ替えた行列を転置した場合, これは列を交換したことになる. 
-つまり, 「2つの列を交換すると, 行列式の符号が変わる」という事実に気づく. 列を交換した次正方行列で確認してみると, 
+つまり, 「2つの列を交換すると, 行列式の符号が変わる」という事実に気づく. 列を交換した2次正方行列で確認してみると,
 \begin{align*}
 \begin{vmatrix}
     b & a \\ d & c
@@ -369,7 +369,7 @@ $n$次単位行列の行列式は必ず1である.
 
 再三となるが, 行列式は転置しても一致する. つまり, 列で共通の因数をもっていても括れる. 
 
-第1行型されるとき, 行列式持たされる. これは\uline{他の行が変化しないときに成り立つ}
+第1行が2つの行の和に分解されるとき, 行列式も2つの行列式の和に分解される. これは\uline{他の行が変化しないときに成り立つ}
 \begin{equation}
 \begin{vmatrix}
     a+a' & b+b' \\ c & d
@@ -470,14 +470,14 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
 なぜそうなるかはSection.\ref{subsub:dai_and_pivot}で紹介している. 
 
 \paragraph{三角行列・対角行列の行列式}
-上三角行列もしくは舌三角行列いずれにおいても行列式は対角成分の積になる. 
+上三角行列もしくは下三角行列いずれにおいても行列式は対角成分の積になる.
 \[
 \begin{vmatrix}
-    a & b \\ 0 & d 
+    a & b \\ 0 & d
 \end{vmatrix}= ad,\qquad
 \begin{vmatrix}
     a & 0 \\ c & d
-\end{vmatrix}= ac\]
+\end{vmatrix}= ad\]
 これはなんも新しい知識ではない. 
 \[\begin{vmatrix}
     a & b & c & d \\ 0 & e & f & g \\ 0 & 0 & h & i \\ 0 & 0 & 0 & j
@@ -556,6 +556,19 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
         0 & a_{22} & 0 \\
         0 & 0 & a_{33}
     \end{vmatrix} + \begin{vmatrix}
+        0 & a_{12} & 0 \\
+        0 & 0 & a_{23} \\
+        a_{31} & 0 & 0
+    \end{vmatrix} + \begin{vmatrix}
+        0 & 0 & a_{13} \\
+        a_{21} & 0 & 0 \\
+        0 & a_{32} & 0
+    \end{vmatrix} \notag\\[1mm]
+    &\qquad+ \begin{vmatrix}
+        0 & 0 & a_{13} \\
+        0 & a_{22} & 0 \\
+        a_{31} & 0 & 0
+    \end{vmatrix} + \begin{vmatrix}
         a_{11} & 0 & 0 \\
         0 & 0 & a_{23} \\
         0 & a_{32} & 0
@@ -563,19 +576,6 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
         0 & a_{12} & 0 \\
         a_{21} & 0 & 0 \\
         0 & 0 & a_{33}
-    \end{vmatrix} \notag\\[1mm]
-    &\qquad+ \begin{vmatrix}
-        0 & a_{12} & 0 \\
-        a_{21} & 0 & 0 \\
-        0 & 0 & a_{23}
-    \end{vmatrix} + \begin{vmatrix}
-        a_{11} & 0 & 0 \\
-        0 & 0 & a_{23} \\
-        0 & a_{32} & 0
-    \end{vmatrix} + \begin{vmatrix}
-        0 & a_{12} & 0 \\
-        0 & 0 & a_{23} \\
-        a_{31} & 0 & 0
     \end{vmatrix} \notag\\[2mm]
     &= a_{11}a_{22}a_{33}\begin{vmatrix}
         1 & 0 & 0 \\
@@ -650,12 +650,12 @@ $n\times n$の場合, 行の並べ方は$n!$通りある. 行($1,2,...,n$)が$m$
 
 $3\times3$の場合, 行列式の6つの項を3つに分ける. 
 \begin{equation}
-    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) + a_{12}(a_{21}a_{33}-a_{23}a_{31}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion}
+    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) + a_{12}(a_{23}a_{31}-a_{21}a_{33}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion}
 \end{equation}
 このカッコ内の3つの量は「\textbf{余因子}$_{\textbf{cofactor}}$」と呼ばれる. 
 第2項の余因子の順番を変えて、
 \begin{equation}
-    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) - a_{12}(a_{23}a_{31}-a_{21}a_{33}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion2}
+    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) - a_{12}(a_{21}a_{33}-a_{23}a_{31}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion2}
 \end{equation}
 これを行列式に戻すと、
 \begin{equation}
@@ -677,8 +677,8 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \begin{vmatrix}
      &  & a_{13} \\
     a_{21} & a_{22} &  \\
-    a_{31} & a_{32} & 
-\end{vmatrix} \label{eq:cofactor_expansion2}
+    a_{31} & a_{32} &
+\end{vmatrix} \label{eq:cofactor_expansion2_mat}
 \end{equation}
 そこから列の入れ替えを行う。式\eqref{eq:row_exchange}より負の符号が出る。
 \begin{equation}
@@ -758,7 +758,7 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \end{vmatrix}
 \end{align*}
 隣接する行同士の交換を考える。行の交換は2つの行に対して1回行うことで交換できる。
-1行目から3行目へ移動するなら2回、1行から4行目まで移動するなら3回、1行から5行目まで移動するなら4回、...、1行から$n$行目まで移動するなら$n-1$回の交換が必要である。つまり、$i$行目の要素を$j$列目に移動させるには$i-1$回の交換が必要である。
+1行目から3行目へ移動するなら2回、1行から4行目まで移動するなら3回、1行から5行目まで移動するなら4回、...、1行から$n$行目まで移動するなら$n-1$回の交換が必要である。つまり、$i$行目の要素を1行目に移動させるには$i-1$回の交換が必要である。
 これは列の交換でもいえる。したがって、
 \begin{align*}
 \begin{vmatrix}
@@ -905,15 +905,9 @@ $\begin{bmatrix}
     0 & 1 & 0 & & \frac{2}{3}(Jの第2行) & \\
     0 & 0 & 1 & &  \frac{3}{4}(Jの第3行)&  
 \end{bmatrix}
-\rightarrow
-\begin{bmatrix}
-    1 & 0 & 0 & & & \\
-    0 & 1 & 0 & & \frac{1}{\det(A)}J & \\
-    0 & 0 & 1 & & &  
-\end{bmatrix}
 \quad \therefore
-\frac{1}{\det(A)}J = A^{-1}$\\\\
-となる.\underline{(分母)$\neq 0$であるから$\det(A) \neq 0$でないと逆行列が存在しない}ことがわかる.
+A^{-1} = (Jの各行を対応するpivotで割った行列)$\\\\
+となる.\underline{各行をpivotで割るため,pivotに0があってはならない.つまり「pivot積」$=\det(A) \neq 0$}\\\underline{でないと逆行列が存在しない}ことがわかる.
 
 例えば,二次正方行列の行列を見てみよう.
 \[A = \begin{bmatrix}
@@ -937,9 +931,9 @@ A^{-1} = \dfrac{1}{ad-bc}
 \end{bmatrix}
 \]
 \begin{align}
-  \symbfit{a}\cdot \symbfit{b}&=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=0\label{eq:inner1}\\
+  \symbfit{a}\cdot \symbfit{b}&=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=-10\label{eq:inner1}\\
   \symbfit{a}^T\symbfit{b}&=\begin{bmatrix}1 & 2 & 3\end{bmatrix}
-\begin{bmatrix}-3 \\ -2 \\ -1\end{bmatrix}=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=0\label{eq:inner2}
+\begin{bmatrix}-3 \\ -2 \\ -1\end{bmatrix}=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=-10\label{eq:inner2}
 \end{align}
 
 高校数学において,内積は式(\ref{eq:inner1})のように$\vec{a}\cdot\vec{b}$と表現していた.しかし,私たちは\textbf{転置}を学んだので,\underline{転置を用いた内積表現が可能となる.}
@@ -965,9 +959,9 @@ $\symbfit{a}^T_i$を行列$A$における第$i$行目の行ベクトルとする
     AB =
     \begin{bmatrix}
         \symbfit{a}^T_1 \\
-        \symbfit{a}^T_1 \\
+        \symbfit{a}^T_2 \\
         \vdots \\
-        \symbfit{a}^T_1 \\
+        \symbfit{a}^T_n \\
     \end{bmatrix}
     \begin{bmatrix}
         \symbfit{b}_1 & \symbfit{b}_2 & \cdots &\symbfit{b}_n
@@ -995,7 +989,7 @@ $c_3$を削除するために,式(1)の両辺を$b_3$倍,式(2)の両辺を$a_3$
 \[
     (a_1b_3-a_3b_1)c_1+(a_2b_3-a_3b_2)c_2=0
 \]
-となる.この式は$pc_1+qc_2=0$の形をしているから,$c_1=q,c_2-p$が解になることがわかる.
+となる.この式は$pc_1+qc_2=0$の形をしているから,$c_1=q,\;c_2=-p$が解になることがわかる.
 これによって,$c_1,c_2$が求まる.そして,式(1)などに代入すれば$c_3$が求まる.
 答えを示すと,
 \[
@@ -1013,7 +1007,7 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \begin{align*}
     \symbfit{a}\times \symbfit{b}&=(a_2b_3-a_3b_2)\symbfit{i}+(a_3b_1-a_1b_3)\symbfit{j}+(a_1b_2-a_2b_1)\symbfit{k}\\
                                 &=\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
-                                +\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
+                                -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
                                 +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\\
                                 &=\begin{vmatrix}\symbfit{i} & \symbfit{j} & \symbfit{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3\end{vmatrix}\qquad(\text{余因子展開より})
 \end{align*}

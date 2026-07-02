@@ -81,7 +81,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \end{tcolorbox}
 
 例えば, 
-\[A\symbfit{x} = \begin{bmatrix}1 & 0 \\ 4 & 3 \\ 2 & 3\end{bmatrix} = x_1\begin{bmatrix}1 \\ 4 \\ 2\end{bmatrix}+x_2\begin{bmatrix}0 \\ 3 \\ 3\end{bmatrix}\]
+\[A\symbfit{x} = \begin{bmatrix}1 & 0 \\ 4 & 3 \\ 2 & 3\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} = x_1\begin{bmatrix}1 \\ 4 \\ 2\end{bmatrix}+x_2\begin{bmatrix}0 \\ 3 \\ 3\end{bmatrix}\]
 である. つまり, 2つの列ベクトルの線形結合すべてからなる列空間は, $\mathbb{R}^3$内で平面を張ることを意味していることがわかる. 
 \begin{figure}[H]\centering
     \includegraphics[width=0.7\linewidth]{colspace.png}
@@ -96,7 +96,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \subsubsection{代数的な見方}
 \paragraph{解空間}
 前期で解いてきた$A\symbfit{x}=\symbfit{b}$についてさらに新しい見方を与える. $A\symbfit{x}$は部分空間であることはすでに述べたが, その解の集まりが空間を張っていることに気づいただろうか？
-この式において行列$A$が正則でないとき、解は無数に存在し、プラメータ付きの解となる。
+この式において行列$A$が正則でないとき、解は無数に存在し、パラメータ付きの解となる。
 
 例えば、
 \[\begin{bmatrix}
@@ -118,7 +118,7 @@ A\symbfit{x}=\symbfit{b}\]
 これを単なるパラメータ付きの解と考えず、高校数学で学んだ「ベクトル方程式」だと捉えると、\uline{直線となる}ことがわかり、確かに空間を張っていることがわかる。
 
 また、行列$A$が正則であるとき$\symbfit{x}=A^{-1}\symbfit{b}$という一意な解が存在する。この解空間は1点からなる空間となる。
-つまり、解空間とは「$A\symbfit{x}=\symbfit{b}$の解を満たす入力べくとる集合」である。
+つまり、解空間とは「$A\symbfit{x}=\symbfit{b}$の解を満たす入力ベクトル集合」である。
 \paragraph{零空間}
 解空間において特に$A\symbfit{x}=\mathbf{0}$を満たす入力ベクトル集合を「\textbf{零空間}」という。
 \subsubsection{(発展)幾何学的な見方}
@@ -130,7 +130,7 @@ A\symbfit{x}=\symbfit{b}\]
 \[
 f\colon \mathbb{R}^n \to \mathbb{R}^m, \quad \symbfit{x} \mapsto A\symbfit{x}
 \]
-を行う関数ともいえる。入力$\symbfit{x}$はかけるときのサイズを考慮すると,$n$次元になるが、行列$A$をかけた$A\symbfit{x}$は$m$次元となっている。たしかに次元が$m$から$n$へ変わっている。
+を行う関数ともいえる。入力$\symbfit{x}$はかけるときのサイズを考慮すると,$n$次元になるが、行列$A$をかけた$A\symbfit{x}$は$m$次元となっている。たしかに次元が$n$から$m$へ変わっている。
 
 ここではシンプルに正方行列かつ、入力値が単位ベクトルにして考えてみよう。
 例えば、行列を次が示すようにすると出力の第2要素は必ず0になる。
@@ -280,7 +280,7 @@ $\det(A) \neq 0$\;であるとき,Aは逆行列を持つ.\\
                             I\symbfit{x}&=\mathbf{0} \qquad \therefore \;\symbfit{x}=\mathbf{0}
 \end{align*}
 \end{tcolorbox}
-つまり,単に線形独立かどうか判断したければ逆行列を持つか調べれ良い
+つまり,単に線形独立かどうか判断したければ逆行列を持つか調べれば良い
 問題においては
 \[
 A = \begin{bmatrix}\symbfit{a} & \symbfit{b} & \symbfit{c}\end{bmatrix}
@@ -505,7 +505,7 @@ $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmat
 \[\symbfit{a}\text{ の単位ベクトル} = \frac{\symbfit{a}}{\|\symbfit{a}\|}\]
 つまり,単位ベクトルである.\\
 \hspace{1em}この正規化されたすべての列ベクトルが互いに直交している.$x$軸$y$軸$z$軸のようなものである.
-互いに直交でないベクトルつまり, 線形独立なベクトル集合を直交にさせる. つまり, 線形独立にさせることを「正規直交化」という. 
+互いに直交でないベクトルつまり, 線形独立なベクトル集合を直交にさせる. つまり, 直交させた上で正規化することを「正規直交化」という.
 また, これらが基底となっているベクトルを「正規直交基底」という.では正規直交行列の行は3次が最大？それは違う.無限にある.人間が想像できるのが
 3次元座標の直交までだから,$n$次元ですべてのベクトルが直交しているのが想像できないだけである.
 \end{quote}
@@ -549,7 +549,7 @@ $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形
 \end{center}
 2次元平面上のベクトルで3つベクトルが存在すれば, これは必ず線形従属になるのは明らかである. ここから線形従属となる条件が見えてくる. 
 \begin{tcolorbox}[colback=white,colframe=black!80,title=線形従属となるベクトルの個数]
-    \begin{center}「$n+1$個以上の$n$次元のベクトル集合は, 線形独立である」\end{center}
+    \begin{center}「$n+1$個以上の$n$次元のベクトル集合は, 線形従属である」\end{center}
 \end{tcolorbox}
 これまで私たちは線形独立の条件や判別方法を数学的に見てきたが, ここまで読んできた読者には「確かに, 言われてみればそうだわ」と思えるかもしれない. 
 実はこれで従属かの判定ができてしまう. しかし, 注意したいのは$n+1$個より少ない個数であるから線形独立だと思わないことである. $n$次元では$n$個より個数を多く持つと, どれかのベクトルの線型結合で表現できてしまう. 
@@ -650,8 +650,8 @@ $\symbfit{a}$と$\symbfit{e}$は直交するので,内積が 0 を満たす.(Sec
                             &= \symbfit{a}^T\symbfit{b} - \symbfit{a}^T\symbfit{p} \\
                             &= \symbfit{a}^T\symbfit{b} - \hat{x}\symbfit{a}^T\symbfit{a} \\
                             & = 0
-        \hspace{2cm}\Leftrightarrow\symbfit{a}^T\symbfit{b} - \hat{x}\symbfit{a}^T\symbfit{a} = 0 
-        \qquad \therefore \displaystyle \frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}\;\left(=\frac{\symbfit{a}^T\symbfit{b}}{\|\symbfit{a}\|^2}\right)
+        \hspace{2cm}\Leftrightarrow\symbfit{a}^T\symbfit{b} - \hat{x}\symbfit{a}^T\symbfit{a} = 0
+        \qquad \therefore \displaystyle \hat{x}=\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}\;\left(=\frac{\symbfit{a}^T\symbfit{b}}{\|\symbfit{a}\|^2}\right)
 \end{align*}
 よって,射影$\displaystyle \symbfit{p}=\hat{x}\symbfit{a}=\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}\symbfit{a}$と求めることができた.
 
@@ -662,10 +662,10 @@ $\symbfit{a}^T\symbfit{a}=\|\symbfit{a}\|^2,\;\symbfit{a}^T\symbfit{b}=\|\symbfi
 \begin{framed}
 これにより直線への射影行列が求まる.
 \[\displaystyle
-    \symbfit{p}=\symbfit{a}\hat{x}=\symbfit{a}\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}=P\symbfit{b}=\text{より行列は}P=\frac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}
+    \symbfit{p}=\symbfit{a}\hat{x}=\symbfit{a}\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}=P\symbfit{b}\;\text{より行列は}P=\frac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}
 \]
 \textbf{例題}:
-$\symbfit{p}=
+$\symbfit{a}=
 \begin{bmatrix}1 & 2 & 2\end{bmatrix}^T$を通る直線において,$\symbfit{b}=\begin{bmatrix}1 & 1 & 1\end{bmatrix}^T$への射影を求めてみよう.\\
 射影行列$\displaystyle
     P=\frac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}
@@ -718,7 +718,7 @@ $\symbfit{b}$について,$a_i$によって張られた空間へ射影し,$\symb
 ことを意味するので,内積0より,
 \begin{align*}\displaystyle
     A^T\symbfit{e} &= A^T(\symbfit{b}-A\hat{\symbfit{x}})\\
-                   &= 0 \qquad \therefore\;\hat{\symbfit{x}}=\frac{A^T\symbfit{b}}{A^TA}
+                   &= 0 \qquad \therefore\;\hat{\symbfit{x}}=(A^TA)^{-1}A^T\symbfit{b}
 \end{align*}
 以上より,私たちは射影の対象がどんな次元のものでも射影することが可能となった.準備はほぼほぼ整って
 いる.おそらく,これがグラム--シュミットとなんの関係があるのか見えていないかもしれない.グラム--シュミットの正規
@@ -730,7 +730,7 @@ b を a に対して,平行な方向を垂直な方向に分解する.平行な�
 \begin{tcolorbox}[colframe=black!80,colback=white,title=$A$に対して$\symbfit{b}$を垂直に分解する]
 $A$に対して,$\symbfit{b}$を垂直に分解したとき,$A$に対する垂直ベクトルは
 \[\displaystyle
-    \symbfit{b}-\symbfit{p}=\symbfit{b}-\frac{A^T\symbfit{b}}{A^TA}A
+    \symbfit{b}-\symbfit{p}=\symbfit{b}-A(A^TA)^{-1}A^T\symbfit{b}
 \]
 となる.
 \end{tcolorbox}
@@ -749,19 +749,19 @@ $A$に対して,$\symbfit{b}$を垂直に分解したとき,$A$に対する垂�
     \paragraph{\;$\symbfit{c}$の直交化：}$\\$
     直交化は全てのベクトルが互いに直交する必要があるので,$\symbfit{c}$を$\symbfit{a}$と$\symbfit{b}$の両方に直交させる必要がある.
     \begin{itemize}
-        \item $\symbfit{c}$を$\symbfit{b}$に直交させる場合,
-        \[
-        \symbfit{C} = \symbfit{b} - \symbfit{p}_A = \symbfit{c}-\frac{A^T\symbfit{c}}{A^TA}A
-        \]
         \item $\symbfit{c}$を$\symbfit{a}$に直交させる場合,
+        \[
+        \symbfit{C} = \symbfit{c} - \symbfit{p}_A = \symbfit{c}-\frac{A^T\symbfit{c}}{A^TA}A
+        \]
+        \item $\symbfit{c}$を$\symbfit{b}$に直交させる場合,
                 \[
-        \symbfit{C} = \symbfit{b} - \symbfit{p}_B = \symbfit{c}-\frac{B^T\symbfit{c}}{B^TB}B
+        \symbfit{C} = \symbfit{c} - \symbfit{p}_B = \symbfit{c}-\frac{B^T\symbfit{c}}{B^TB}B
         \]
     \end{itemize}
     この射影を同時におこなうとなると,$\symbfit{C} = \symbfit{c} - (\symbfit{p}_A + \symbfit{p}_B)$とはならないだろうか？\\
     よって,($\symbfit{p} = \symbfit{p}_A + \symbfit{p}_B$ とすると)
     \[
-    \symbfit{C} = \symbfit{b} - (\symbfit{p}_A +\symbfit{p}_B) = \symbfit{c}-\frac{B^T\symbfit{c}}{B^TB}B -\frac{A^T\symbfit{c}}{A^TA}A
+    \symbfit{C} = \symbfit{c} - (\symbfit{p}_A +\symbfit{p}_B) = \symbfit{c}-\frac{B^T\symbfit{c}}{B^TB}B -\frac{A^T\symbfit{c}}{A^TA}A
     \]
 \end{framed}
 \hypertarget{Gram}{}
@@ -781,9 +781,9 @@ $A$に対して,$\symbfit{b}$を垂直に分解したとき,$A$に対する垂�
     \symbfit{q}_1 = \frac{\symbfit{A}}{\|\symbfit{A}\|}
 \]
 \paragraph{\;$\symbfit{B}$の式変形：}$\\$
-変わってくるのは$\displaystyle \symbfit{q}_2$である.$\symbfit{B}=\symbfit{b}-\frac{\symbfit{A}^T\symbfit{b}}{\symbfit{A}^T\symbfit{A}}$を変形する.\\[10pt]
-$\displaystyle \symbfit{B}=\symbfit{b}-\displaystyle\frac{\symbfit{A}^T\symbfit{b}}{\|\symbfit{A}\|^2}\symbfit{A}=
-\frac{\left(\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\right)^T\symbfit{b}}{\|\symbfit{A}\|}=\frac{\symbfit{q}_1^T\symbfit{b}}{\|\symbfit{A}\|}$となる.また,$\symbfit{A}=\|\symbfit{A}\|\symbfit{q}_1$変形できる.\\[10pt]
+変わってくるのは$\displaystyle \symbfit{q}_2$である.$\symbfit{B}=\symbfit{b}-\frac{\symbfit{A}^T\symbfit{b}}{\symbfit{A}^T\symbfit{A}}\symbfit{A}$を変形する.\\[10pt]
+係数部分に注目すると,$\displaystyle \frac{\symbfit{A}^T\symbfit{b}}{\|\symbfit{A}\|^2}=
+\frac{\left(\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\right)^T\symbfit{b}}{\|\symbfit{A}\|}=\frac{\symbfit{q}_1^T\symbfit{b}}{\|\symbfit{A}\|}$となる.また,$\symbfit{A}=\|\symbfit{A}\|\symbfit{q}_1$と変形できる.\\[10pt]
 元の式に代入すると,
 $\displaystyle
 \symbfit{B}=\symbfit{b}-\displaystyle\frac{\symbfit{A}^T\symbfit{b}}{\symbfit{A}^T\symbfit{A}}\symbfit{A}=
@@ -907,7 +907,7 @@ $\symbfit{C}$も同様に考えると,$\symbfit{C}=\symbfit{c}-\left(\symbfit{q}
 \]
 となる.まさしく,内積の定義である.
 \begin{tcolorbox}[colframe=black!80,colback=white,title=モーメントにおける内積0]
-    正負の座標を$\symbfit{x}=[x_1\;x_2\;\dots\;x_n]^T$とし,質量を$\symbfit{x}=[m_1\;m_2\;\dots\;m_n]^T$格納すると,
+    正負の座標を$\symbfit{x}=[x_1\;x_2\;\dots\;x_n]^T$とし,質量を$\symbfit{m}=[m_1\;m_2\;\dots\;m_n]^T$と格納すると,
     モーメント0は
     \[
     \symbfit{x}^T\symbfit{m}=0
@@ -1099,7 +1099,7 @@ $A\symbfit{x}=\symbfit{b}$は解を持たない.$\to$最小二乗近似を用い
 放物線になっても解き方は変わらない.ここでは,係数が行列に変わるところだけ示してお終いにする.
 \[
 \begin{aligned}
-    C+Dt_1+Et^2_2=b_1 \\
+    C+Dt_1+Et^2_1=b_1 \\
     \vdots \hspace{2cm} \\
     C+Dt_n+Et^2_n=b_n \\
 \end{aligned}
@@ -1132,13 +1132,13 @@ $A\symbfit{x}=\symbfit{b}$は解を持たない.$\to$最小二乗近似を用い
     \label{fig:graph}
 \end{figure}
 「数値解析」で\textbf{ラグランジュの補間多項式}は習っただろうか？ここでは補間多項式と最小二乗法を比較して,最小二乗法のメリットについて触れていこうと思う.
-\subsubsection{補間多項式とランゲ現象}
-ここでは図\ref{fig:graph}の緑色の点を用いる.この点を全て通る関数を求めるのが補間多項式である.ラグランジュ補間多項式では$n$点に対して$f(x_i)=x_i\;(1\leq i \leq n)$を満たす(つまり,全ての点を通る関数$f(x)$を推定する)場合,関数$f(x)$の最高次数は$n-1$となる.アルゴリズムに則り,係数を求めていった結果が
+\subsubsection{補間多項式とルンゲ現象}
+ここでは図\ref{fig:graph}の緑色の点を用いる.この点を全て通る関数を求めるのが補間多項式である.ラグランジュ補間多項式では$n$点$(x_i,y_i)$に対して$f(x_i)=y_i\;(1\leq i \leq n)$を満たす(つまり,全ての点を通る関数$f(x)$を推定する)場合,関数$f(x)$の最高次数は$n-1$となる.アルゴリズムに則り,係数を求めていった結果が
 図\ref{fig:graph}におけるオレンジ色の曲線が実際に求めた関数$f(x)$である.
 \[
     f(x) = -220.94174\,x^{10}+ 494.90950\,x^{8}- 381.43382\,x^{6}+ 123.35973\,x^{4}- 16.85520\,x^{2}+ 1.00000
 \]
-11点であるから,10次元多項式である.目的の点に対して,確実に通る関数であるから,精度は良いように聞こえる.しかし,実際見ると,$[-1.00,-0.6]$の範囲のように無駄な動きをしていることがわかる.
+11点であるから,10次多項式である.目的の点に対して,確実に通る関数であるから,精度は良いように聞こえる.しかし,実際見ると,$[-1.00,-0.6]$の範囲のように無駄な動きをしていることがわかる.
 人間が「全ての点を通るように線を引いてください」と言われたら,このようなことは起こらない.原因はデータに対して,敏感すぎるということである.特に等間隔に関数を通らせる対象のデータ点(補間点)があると,定義域の端で誤差が大きくなり,このように振動してしまう.これは補間多項式特有の現象であり,\textbf{ルンゲ現象}$_{\textbf{Runge's phenomenon}}$と呼ばれる.
 補間多項式の振動を抑える方法として,不均一な補間点($[-1,1]$の範囲におけるChebyshev pointsのような)を用いる方法があるが,毎回思い通りに補間点を選べるとは限らない.データ点が元々少ない場合は特にそうだ.
 \subsubsection{最小二乗法とアルゴリズム}

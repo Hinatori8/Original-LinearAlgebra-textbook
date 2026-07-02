@@ -105,7 +105,7 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
 
 
 実際に例を挙げよう. \vspace{2mm}\\
-$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と固有ベクトルはそれぞれ$\displaystyle \lambda_1=1,\;\symbfit{x}_1=\begin{bmatrix}0.6\\0.4\end{bmatrix}\quad\lambda_1=\frac{1}{2},\;\symbfit{x}_1=\begin{bmatrix}1\\-1\end{bmatrix}$である.
+$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と固有ベクトルはそれぞれ$\displaystyle \lambda_1=1,\;\symbfit{x}_1=\begin{bmatrix}0.6\\0.4\end{bmatrix}\quad\lambda_2=\frac{1}{2},\;\symbfit{x}_2=\begin{bmatrix}1\\-1\end{bmatrix}$である.
 式\eqref{eq:def_eig}が成り立つか確認する.
 \begin{align*}
     \displaystyle
@@ -152,7 +152,7 @@ $\lambda$を$\symbfit{x}$の各行に掛けるので, 対角行列を使うと�
 \]
 
 $(A-\lambda I)\symbfit{x}=\mathbf{0}$より, 行列$(A-\lambda I)$の固有値は0となる.
-$(A-\lambda I)=A'$とすれば, 私たちは$A'\symbfit{x}=\mathbf{0}$の解を求めることが固有値を求めることとなることがわかる.
+$(A-\lambda I)=A'$とすれば, 私たちは$A'\symbfit{x}=\mathbf{0}$の解を求めることが固有ベクトルを求めることとなることがわかる.
 これは先ほどの説明の繰り返しと言える.$\symbfit{x}=\mathbf{0}$はどうでも良いので, 非零の解を求めたい.
 そうなると, 行列$(A-\lambda I)$は\textbf{逆行列を持ってはいけない}.
 これは復習となるが, 
@@ -269,6 +269,7 @@ $\begin{bmatrix}
 \subsubsection{対角可能条件}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
 ここでは必ず対角可能となる条件を述べる.下記の条件を満たさなくてもまぐれでできてしまうこともある.
+\hypertarget{parametric}{}
 \begin{tcolorbox}[colframe=black!80,colback=white,title=対角可能条件]
 \begin{itemize}
     \item 固有値がすべて異なる場合,固有ベクトルは線形独立である.\\
@@ -296,7 +297,7 @@ $\begin{bmatrix}
 実対称行列は対角可能条件を満たすこともさることながら, 行列$S$を直交行列に\underline{することができる}(ここは厳密に言っておく)ことが恐ろしい. 
 直交行列にする方法はこの後説明すが, まず直交行列がなんなのかわからないといけない. 直交行列は端的に言うと, 
 \[Q^{-1} = Q^T\]
-が成り立つ. これは凄まじい. $S\Lambda S^{-1}$には逆行列が存在しているた. 「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない. 
+が成り立つ. これは凄まじい. $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない. 
 しかし, ガウス-ジョルダン法は一切不要である. 転置するだけで良い. 
 以下の法則が成り立つ.
 \begin{tcolorbox}[colframe=black!80,colback=white,title=直交行列Qと対角化]
@@ -546,9 +547,9 @@ Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$�
     \end{bmatrix}
 \]
 もちろん対称行列であることが確認できる.では対角化を行なっていこう.そのためにはまず固有値と固有ベクトルが必要である.
-固有値は$g_{\lambda}(A)$を使えば良い. 
+固有値は$g_{A}(\lambda)$を使えば良い.
 \begin{align*}
-    g_{\lambda}(A) &=\det(A-\lambda I) \\
+    g_{A}(\lambda) &=\det(A-\lambda I) \\
                 &=\det\begin{bmatrix}
                     6-\lambda & 3 \\ 3 & -2-\lambda
                 \end{bmatrix} \\
@@ -610,13 +611,13 @@ Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$�
 \begin{align*}
 \begin{bmatrix}
     1 \\ -3
-\end{bmatrix} &= \frac{1}{\sqrt{10}}
+\end{bmatrix} &\;\to\; \frac{1}{\sqrt{10}}
 \begin{bmatrix}
     1 \\ -3
 \end{bmatrix} \\
 \begin{bmatrix}
     3 \\1
-\end{bmatrix} &= \frac{1}{\sqrt{10}}
+\end{bmatrix} &\;\to\; \frac{1}{\sqrt{10}}
 \begin{bmatrix}
     3 \\1
 \end{bmatrix}
@@ -711,15 +712,15 @@ Section.\ref{subsub:matome}における4.について,さらに進んだ説明�
 \begin{align*}
     \symbfit{x}^TS\symbfit{x} &= (c_1\symbfit{x}^T_1+\cdots+c_n\symbfit{x}^T_n)S(c_1\symbfit{x}_1+\cdots+c_n\symbfit{x}_n)\\
                             &=(c_1\symbfit{x}^T_1+\cdots+c_n\symbfit{x}^T_n)(c_1\lambda_1\symbfit{x}^T_1+\cdots+c_n\lambda_n\symbfit{x}^T_n)\quad(S\symbfit{x}=\lambda\symbfit{x})\\
-                            &=c^2_1\lambda_1\symbfit{x}_1^T\symbfit{x}_1+\cdots+c^2_1\lambda_1\symbfit{x}_n^T\symbfit{x}_n\\
-                            &=c^2_1\lambda_1\|\symbfit{x}_1\|^2 +\cdots+c^2_1\lambda_1\|\symbfit{x}_n\|^2 > 0
+                            &=c^2_1\lambda_1\symbfit{x}_1^T\symbfit{x}_1+\cdots+c^2_n\lambda_n\symbfit{x}_n^T\symbfit{x}_n\\
+                            &=c^2_1\lambda_1\|\symbfit{x}_1\|^2 +\cdots+c^2_n\lambda_n\|\symbfit{x}_n\|^2 > 0
 \end{align*}
 つまり,\underline{すべての非零ベクトルで式\eqref{eq:def_energy}が成り立つ.}
 
 つぎに,Section.\ref{subsub:matome}における5.についてである.正定値行列は\hyperlink{cholesky}{コレスキー分解}$chol(A)=R^TR$が可能である.
 仮に,$A=R^TR$と分解が可能であったとき,
 \[
-    \symbfit{x}^TA\symbfit{x} = \symbfit{x}^TR^TR\symbfit{x} = (R\symbfit{x})^T(R\symbfit{x}) = \|A\symbfit{x}\|^2 > 0
+    \symbfit{x}^TA\symbfit{x} = \symbfit{x}^TR^TR\symbfit{x} = (R\symbfit{x})^T(R\symbfit{x}) = \|R\symbfit{x}\|^2 > 0
 \]
 となり,やはり\textbf{エネルギーが正となる}.任意の行列$A$が$R^TR$と分解できれば正定値行列であることがわかる.
 
@@ -740,12 +741,12 @@ R=\sqrt{D}L^T=
 \begin{bmatrix}\sqrt{2} & \\ & \sqrt{\frac{3}{2}}\end{bmatrix}
 \begin{bmatrix}1 & -\frac{1}{2} \\ & 1\end{bmatrix}
 =
-\begin{bmatrix}\sqrt{2} & \frac{1}{\sqrt{2}} \\ 0 & \sqrt{\frac{3}{2}}\end{bmatrix}
+\begin{bmatrix}\sqrt{2} & -\frac{1}{\sqrt{2}} \\ 0 & \sqrt{\frac{3}{2}}\end{bmatrix}
 \]
 \[
 chol(A)=
-\begin{bmatrix}1.4142 &  \\ 0.7071 & 1.225\end{bmatrix}
-\begin{bmatrix}1.4142 & 0.7071 \\ & 1.225\end{bmatrix}
+\begin{bmatrix}1.4142 &  \\ -0.7071 & 1.225\end{bmatrix}
+\begin{bmatrix}1.4142 & -0.7071 \\ & 1.225\end{bmatrix}
 \]
 最後にエネルギーの観点で見るメリットの一例を挙げる.
 \[
@@ -813,7 +814,7 @@ $\symbfit{q}_1=(1,1)/\sqrt{2}$と$\symbfit{q}_2=(1,-1)/\sqrt{2}$が出現する.
 図\ref{fig:elipse_2dim}(左)は楕円に対して,固有ベクトルの方向を示したものである.図からわかるように\textbf{傾いた楕円の軸は,Sの固有ベクトルの方向を向いている}.これが$S=Q\Lambda Q^T$が「\textbf{主軸定理}」
 とよばれている理由である.\underline{その式が楕円の軸を表している.}さらに,\textbf{軸の長さは固有値によって示される.}
 \[
-    X = \dfrac{x+Y}{\sqrt{2}}, Y = \dfrac{x-Y}{\sqrt{2}}\:\text{とすると,}\;9X^2+Y^2=1
+    X = \dfrac{x+y}{\sqrt{2}}, Y = \dfrac{x-y}{\sqrt{2}}\:\text{とすると,}\;9X^2+Y^2=1
 \]
 $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は最大値$1$となる.これは図\ref{fig:elipse_2dim}(右)が示す楕円のx,y軸上の座標と原点の距離を示していることに等しい.すなわち,固有値の内大きい方の$\lambda_1=9$が\textbf{短軸}を表し,短半径は$1/\sqrt{\lambda_1}=\dfrac{1}{3}$となり,
 小さい方の固有値$\lambda_2=1$から長半径は$1/\sqrt{\lambda_2}=1$となる.
@@ -824,7 +825,7 @@ $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は�
 \begin{table}[H]
 \begin{tabular}{lll}
     (1)$\begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}$ &
-    (2)$\begin{bmatrix}5 & -2 \\ 2 & 1\end{bmatrix}$ &
+    (2)$\begin{bmatrix}4 & -2 \\ 1 & 1\end{bmatrix}$ &
     (3)$\begin{bmatrix}2 & 4 \\ 1 & 5 \end{bmatrix}$ \\[6mm]
     (4)$\begin{bmatrix}2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 3\end{bmatrix}$ &
     (5)$\begin{bmatrix}1 & 2 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 4\end{bmatrix}$ & 
@@ -863,7 +864,7 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 と表現できる. では, この行列の対角化を行い, 冪乗を調べよう. 
 これを数式の形に戻したら, 1回の代入で求められる爆速フィボナッチ数列が作れる気がする. 
 実際にやってみよう. 
-この行列は対称行列ではないため, 逆行列を求める必要があることに注意. 
+この行列は対称行列であるが, ここでは固有ベクトルを正規化せずに用いるため$S$は直交行列とはならず, 逆行列を求める必要があることに注意.
 \begin{enumerate}[label=(\arabic*)]
     \item 固有値$\phi,\psi$を求めよ.($\phi > \psi$,固有値はルートを含む)
     \item それぞれの固有ベクトルを$\phi,\psi$を用いて示せ. この時, 
@@ -903,10 +904,10 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 とある多変数関数$f(x)$と関数上の点$u$について議論する.(x,uは列ベクトル)\\
 $f(x)$を$u$についてのテイラー展開で2次まで近似すると,
 \[
-f(x)=f(u)+(u-x)^T \frac{\partial f}{\partial x}\;u+\frac{1}{2}(u-x)^T\;H(u)(u-x)\]
+f(x)=f(u)+(x-u)^T \frac{\partial f}{\partial x}\;u+\frac{1}{2}(x-u)^T\;H(u)(x-u)\]
 と表現できる.このとき,$H(u)$は2回微分が含まれる.\\
 2回微分は曲率を意味し,「どれくらい曲がっているか」を表す.そのため,Hの要素は各方向の曲率が入る.\\
-つまり,点$u$が変曲点の場合を考えている.では$\displaystyle\frac{\partial}{\partial x}\;f(u)=0$であるとき,$\displaystyle(u-x)^T \frac{\partial f}{\partial x}\;u$はゼロとなるため,$\displaystyle\frac{1}{2}(u-x)^T\;H(u)(u-x)$が決定項となる.\\
+つまり,点$u$が停留点(傾きが0の点)の場合を考えている.では$\displaystyle\frac{\partial}{\partial x}\;f(u)=0$であるとき,$\displaystyle(x-u)^T \frac{\partial f}{\partial x}\;u$はゼロとなるため,$\displaystyle\frac{1}{2}(x-u)^T\;H(u)(x-u)$が決定項となる.\\
 H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にとってどんな意味を持つか.\\
 ※正の曲がりを凸,負の曲がりを凹という.
 \begin{flushright}
@@ -914,9 +915,9 @@ H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にと�
 \end{flushright}
 \paragraph{解答13.1}
 \begin{enumerate}[label=(\arabic*)]
-    \item $\lambda=1,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ 1 \end{bmatrix},\begin{bmatrix}1 \\ -1\end{bmatrix}$
+    \item $\lambda=1,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ -1 \end{bmatrix},\begin{bmatrix}1 \\ 1\end{bmatrix}$
     \item $\lambda=2,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ 1 \end{bmatrix},\begin{bmatrix}2 \\ 1\end{bmatrix}$
-    \item $\lambda=1,6,\qquad\symbfit{x} = \begin{bmatrix}-4 \\ 1 \end{bmatrix},\begin{bmatrix}1 \\ -1\end{bmatrix}$
+    \item $\lambda=1,6,\qquad\symbfit{x} = \begin{bmatrix}-4 \\ 1 \end{bmatrix},\begin{bmatrix}1 \\ 1\end{bmatrix}$
 
     上記の3問はSection.\ref{subsub:eig_trace}を用いても解ける. 
     例えば(3)では行列式は6,対角要素の和は7である. 
@@ -986,7 +987,7 @@ $\lambda=-1$のとき
 \[
 \begin{bmatrix}\frac{1}{2} & 1 \\ \frac{1}{2} & 1\end{bmatrix}
 \quad \rightarrow \quad
-\begin{bmatrix}-\frac{1}{2} & 1 \\ 0 & 0\end{bmatrix} \qquad
+\begin{bmatrix}\frac{1}{2} & 1 \\ 0 & 0\end{bmatrix} \qquad
 \text{固有ベクトルは}\begin{bmatrix}
     -2 \\ 1
 \end{bmatrix}
@@ -1092,7 +1093,7 @@ $\lambda=\frac{1}{2}$のとき
 である. そのため, $v_3$を$v_2$に対して直交化するベクトルに変形しなければいけないというわけである. $v_1$に対しては2つのベクトルは直交しているので, $v_2,v_3$間が直交すれば, 3つのベクトル全てが互いに直交することとなる. 
 \paragraph{解答13.6}
 単刀直入にいうと,\textbf{極小点}となる.$\frac{\partial f}{\partial x}\;u$は1回微分なので関数の傾きを表す.これがゼロなので,極値もしくは鞍点である.
-この2択を判別するのに使うのが行列Hである.Hが正定値であるとき,全方向に対して凸を意味し,$f(x)\approx f(u)+\frac{1}{2}(x-u)^T\;H(u)(x-u)$より$x$が$u$に近づくほど$f(x)$は最小になる.つまり,点$u$のとき極小点になるということである.\\
+この2択を判別するのに使うのが行列Hである.Hが正定値であるとき,全方向に対して凸を意味し,$f(x)\approx f(u)+\frac{1}{2}(x-u)^T\;H(u)(x-u)$より$u$の近くでは$f(x)\geq f(u)$となる.つまり,点$u$のとき極小点になるということである.\\
 鞍点は方向によっては極小的にも極大的にもなる点であり,方向によっては凸ではない.つまり,Hが不定値(一部方向が凸かつ別の方向が凹)のときはその点は鞍点となる.また,Hが半正定値(一部方向が凸もしくはゼロ)のときはこの情報だけでは判別できない.このとき,$\frac{1}{2}(x-u)^T\;H(u)(x-u)$の正負判定が十分ではない.
 
 ちなみにこの行列を\textbf{ヘッシアン}$_{\text{Hessian}}$という.
@@ -1145,7 +1146,7 @@ $である.Section.\ref{sec:gram}で紹介したアルゴリズムでは$A,B,C,a
 \]
 となる. 
 同様に
-\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{a}_2 = \symbfit{q}_2^T(\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{b\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)}\]
+\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{b}\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
 これを繰り返していくと, 
 \begin{tcolorbox}[colframe=black!80,colback=white,title=グラムシュミットからQR分解]
 \[
@@ -1207,7 +1208,7 @@ QR分解について, 後に触れる. ここでは引き続き, 安定したグ
 これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
 しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
 \subsubsection{MGS法の実装}
-MGS法までには,式(\ref{eeq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
+MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
 \begin{align}
     \symbfit{v}_j &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \notag\\
         &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i\symbfit{q}_i^T)\symbfit{a}_j \notag\\

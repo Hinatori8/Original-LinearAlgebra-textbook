@@ -146,7 +146,7 @@ $j$行目から$k$行目と$l_{jk}$の積を引くことを考えると,
 \]
 \subsection{QR分解$_{\text{QR Factorization}}$}
 \subsubsection{なぜQR分解を行うのか}
-QR分解は直交行列$Q$と上三角行列(Rectangular)$R$からなる行列の積に分解することを意味している.この2つの行列を出現することで,行列を単純に計算するより,数値誤差を小さく,かつ安定して速い演算が可能となる.QR分解をすることで,どのように変わっていくのかについて見ていこうと思う.
+QR分解は直交行列$Q$と上三角行列(right triangular)$R$からなる行列の積に分解することを意味している.この2つの行列を出現することで,行列を単純に計算するより,数値誤差を小さく,かつ安定して速い演算が可能となる.QR分解をすることで,どのように変わっていくのかについて見ていこうと思う.
 \subsubsection{行列Qと行列Rを作る}
 行列$A$に対し直交化した結果を格納した2つの行列をQとRで表す.既出の公式を行列化している.
 
@@ -165,7 +165,7 @@ Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法�
     \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{c|cc}
     & 反復式 & 問題点 \\ \hline
-    CGS法 & $\symbfit{v} \leftarrow \symbfit{v} - \sum_{}^{}(\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & まとめて減算,桁落ちが一気に起こるキチガイ \\
+    CGS法 & $\symbfit{v} \leftarrow \symbfit{v} - \sum_{}^{}(\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & まとめて減算するため,桁落ちが一気に起こる \\
     MGS法 & $\symbfit{v}  \leftarrow \symbfit{v} - (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & $\symbfit{v} \approx (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i$時点で桁落ち発生
 \end{tabular}
 \end{table}
@@ -222,7 +222,7 @@ Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue dec
 \end{framed}
 また,対角化によって,
 \[
-    A = A\Lambda S^{-1}
+    A = S\Lambda S^{-1}
 \]
 とすることも学習した.しかし,行列$S$に含まれる固有ベクトルには\textbf{大きな問題が3つある}.
 \begin{enumerate}
@@ -249,7 +249,7 @@ Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue dec
         \end{bmatrix}
         &=
                 \begin{bmatrix}
-            && \\ \:\sigma_1\symbfit{u}_1 & \sigma_n\symbfit{v}_2\: & \dots   \\ &&
+            && \\ \:\sigma_1\symbfit{u}_1 & \sigma_2\symbfit{u}_2\: & \dots   \\ &&
         \end{bmatrix} \\
         &=\begin{bmatrix}
             && \\ \:\symbfit{u}_1 &  \symbfit{u}_2\: & \dots \\ &&
@@ -260,7 +260,7 @@ Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue dec
         \text{ただし,$\sigma_1\geq \sigma_2,\cdots$}
     \end{align*}
 このとき,行列$U$と行列$V$は直交行列である.「直交行列になるようにする.」
-一旦,これは認めて欲しい.これを認めると,直交行列より$V=V^{-1}$より,
+一旦,これは認めて欲しい.これを認めると,直交行列より$V^{-1}=V^T$であるから,
 \[
     A = U\Sigma V^T
 \]
@@ -320,7 +320,7 @@ a_{31}a_{11} + a_{32}a_{12} + a_{33}a_{13}
 \end{itemize}
 ということも同時にわかる.ではどうやって固有値分解を求めるか？$A^TA$とすれば対称行列となるので,固有値分解をする行列と同じ条件になる.加えて,$ A\symbfit{v}_k = \sigma_k\symbfit{u}_k$は固有値のときと似ている.
 \medskip\\
-※右特異ベクトル$v_k$と左特異ベクトル$v_k$は工学では\textbf{カルーネン--レーベ基底$_{\textbf{Karhunen-Loève basis}}$}と呼ばれる.「レーベ」とも「ローブ」とも.
+※右特異ベクトル$v_k$と左特異ベクトル$u_k$は工学では\textbf{カルーネン--レーベ基底$_{\textbf{Karhunen-Loève basis}}$}と呼ばれる.「レーベ」とも「ローブ」とも.
 \subsubsection{特異値分解の求め方}
 ここでは,実際に特異値分解してみよう.例として,
 \[
@@ -345,7 +345,7 @@ A =
 \]
 このとき,
 \[
-    A^TA = U\Sigma^2 V
+    A^TA = V\Sigma^2 V^T
 \]
 となっている.固有値分解での行列$\Lambda$も今回の行列$\Sigma$もいずれも対角行列である.つまり,\textbf{特異値は行列$A^TA$における固有値の平方根ということとなる.}
 \begin{align*}
@@ -370,9 +370,9 @@ A =
 固有値を求める要領で特異値を求めることができた.次カルーネン--レーベ基底を求める.右特異ベクトル$v$は$A^TA$の固有ベクトルであるから,これを活用しよう.
 \paragraph{$\lambda=8$のとき}
 \begin{align*}
-    A^TA = \begin{bmatrix}
+    (A^TA-8I)\symbfit{x} = \begin{bmatrix}
         -3 & 3 \\ 3 & -3
-    \end{bmatrix} \symbfit{x} \to  
+    \end{bmatrix} \symbfit{x} = \mathbf{0} \to
     \begin{bmatrix}
         -1 & 1 \\ 0 & 0
     \end{bmatrix} \symbfit{x} \to 
@@ -394,7 +394,7 @@ A =
         -1 \\ 1
     \end{bmatrix}
 \]
-と求めることができた.残りは非ファリ特異ベクトル$u$であるが,$Av=\sigma u$を用いれば良い.
+と求めることができた.残りは左特異ベクトル$u$であるが,$Av=\sigma u$を用いれば良い.
 \begin{align*}
     Av_1 &= 
     \begin{bmatrix}
@@ -427,7 +427,7 @@ A =
     =\sqrt{2}
     \begin{bmatrix}
         0 \\ 1
-    \end{bmatrix}\qquad u_1 = \begin{bmatrix}
+    \end{bmatrix}\qquad u_2 = \begin{bmatrix}
         0 \\ 1
     \end{bmatrix}
 \end{align*}
@@ -568,7 +568,7 @@ V^T &=
 テンソルは扱わないため,RGB値の値を平均化して1つの値にすることで,2次元行列で表現可能としている.
 
 行列$\Sigma$の対角要素をみると,右端は$0$となっているが,Numpyの出力では0と表記されるほど限りなく0に近い値である.
-実際に式(\ref{eq:SVD_ex1})で検証してみると,
+実際に式(\ref{eq:cat_SVD})で検証してみると,
 式(\ref{eq:rank1})を用いて表現すると,
 \begin{align}
     U\Sigma V^T &= \notag\\ 
@@ -763,10 +763,10 @@ JPEGの最初のステップはRBGからYCbCrへ変換することだが, やは
 行列$A$が対称行列である場合,その特異値分解は固有値の絶対値となる固有値分解から構成される形と等しくなる.
 \begin{align*}    
     A = Q\Lambda Q^T &= Q|\Lambda|sign(\Lambda)Q^T \\
-                     &=U\Sigma V^T \quad(|\Lambda|=\Sigma,\;sign(A)Q^T=V^T)
+                     &=U\Sigma V^T \quad(|\Lambda|=\Sigma,\;sign(\Lambda)Q^T=V^T)
 \end{align*}
 対称行列はスペクトル定理より直交行列をもつ.
-$sign(\lambda_i)$は$\lambda_i$の符号である.プラスなら変わらないが,マイナスなら対応する$Q^T$の要素の符号が変わる.依然として$\;sign(A)Q^T$は直交行列である.
+$sign(\lambda_i)$は$\lambda_i$の符号である.プラスなら変わらないが,マイナスなら対応する$Q^T$の要素の符号が変わる.依然として$\;sign(\Lambda)Q^T$は直交行列である.
 \subsubsection{行列式の絶対値とrank}
 直交行列は行列式においても特徴をもつ.
 直交行列$Q$において,$\det(Q)=\pm1$となる.
@@ -775,7 +775,7 @@ $sign(\lambda_i)$は$\lambda_i$の符号である.プラスなら変わらない
 \]
 また,
 \[
-    \det(Q^TQ) = \det(Q^2) = (\det(Q))^2 = 1 \quad\therefore\;\det(Q) = \pm 1
+    \det(Q^TQ) = \det(Q^T)\det(Q) = (\det(Q))^2 = 1 \quad\therefore\;\det(Q) = \pm 1
 \]
 任意の行列$A$における行列式は特異値分解をしてから考えると,おもしろい事実を知ることができる.
 \[
