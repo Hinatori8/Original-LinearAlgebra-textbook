@@ -1,0 +1,233 @@
+%Q\LambdaQを利用してAの逆行列の固有値がAの逆数になることを出題する
+\section{演習問題}\label{sec:practice}
+ここではテキストの内容を活かした効率的な解法を実際に行ってみよう.目的は読んだ内容が本当に成り立つかを
+確認するためなので問題数は多く用意していない.読書は”\textcolor{red}{絶対に}”発展内容まで読んでいるので,
+前提とした解説を行う.
+\subsection{行列式}
+行列式の計算は知っていると優位になれるような行列や初見問題が出題されるようだ...
+\subsubsection{問題}
+\noindent
+\fbox{1}\\
+行操作を用いて,3\times 3の「ヴァンデルモンド(ヴァンデルモンデ)行列式」が\\
+\[\det
+\begin{bmatrix}
+    1 & a & a^2 \\
+    1 & b & b^2 \\
+    1 & c & c^2
+\end{bmatrix}=(b-a)(c-a)(c-b)\]
+であることを示せ.
+\begin{flushright}
+    (ストラング：線形代数イントロダクションp268)
+\end{flushright}
+\fbox{2}\\
+正定値対称行列Pは$P=LDL^T$と対角化することが可能である.また$A=BC$のとき$\det(A)=\det(B)\cdot\det(C)$が成り立つ.
+次の正定値対称行列Pを定義する.\\
+\[
+P=
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    1 & 2 & 3 \\
+    1 & 3 & 6
+\end{bmatrix}\rightarrow
+L=
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    1 & 1 & 0 \\
+    1 & 2 & 1
+\end{bmatrix}\quad D=
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 2
+\end{bmatrix}からなる行列で対角化できる.\]
+$\det(P)$を求めよ.
+\begin{flushright}
+    (自作)
+\end{flushright}
+\fbox{3}\\
+AをUに簡約化して,$\det A$を求めよ.\\
+\[A_1=
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    1 & 2 & 2 \\
+    1 & 2 & 3
+\end{bmatrix}\hspace{1cm}A_2=
+\begin{bmatrix}
+    1 & 2 & 3 \\
+    2 & 2 & 3 \\
+    3 & 3 & 3
+\end{bmatrix}\]
+\begin{flushright}
+    (ストラング：線形代数イントロダクションp268より改題)
+\end{flushright}
+\subsubsection{解答}
+\noindent
+\fbox{1}\\
+一般式は見づらい.ヴァンデルモンド行列は特徴的な形をしている.構成する要素の総積が答えである.\\
+また総積とはとりうる組み合わせの差同士の積である.\\
+一般式を付す.\\
+\[V \coloneq
+\begin{bmatrix}
+    1 & x_1 & x_1^2 & \cdots & x_1^{n-1} \\
+    1 & x_2 & x_2^2 & \cdots & x_2^{n-1} \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    1 & x_n & x_n^2 & \cdots & x_n^{n-1} \\
+\end{bmatrix}のとき,\det(V)=\det(V^T)=\prod_{i \leq i < j \leq n}^{}(x_j-x_i)\]
+常に「下の行の要素ー上の要素」であることに注意.\\
+\fbox{2}\\
+サラスの公式より三角行列は0を通らない対角要素のみが積算される.また対角行列Dは対角要素のみが積算になる.\\
+\[
+P=LDL^T \Leftrightarrow 
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    1 & 2 & 3 \\
+    1 & 3 & 6
+\end{bmatrix} =
+\begin{bmatrix}1 & 0 & 0 \\1 & 1 & 0 \\ 1 & 2 & 1\end{bmatrix} 
+\begin{bmatrix}1 & 0 & 0 \\0 & 1 & 0 \\0 & 0 & 2\end{bmatrix}
+\begin{bmatrix}1 & 1 & 1 \\0 & 1 & 2 \\0 & 0 & 1\end{bmatrix}
+\]
+よって$\det(L)=\det(L^T)=1$, $\det(D)=2$であるから,
+\[\det(P)=\det(L)\cdot\det(D)\cdot\det(L^T)=1\cdot2\cdot1=2.\]
+線形代数学2bでは「対角化」について学ぶ.対角化がいかに計算に対して嬉しい前処理かがわかる一端が見える.\\
+\fbox{3}\\
+(発展)で紹介したpivot積の話である.行の変換や因数を外に出すときの計算に注視してほしい.\\
+\[\det(A_1) = \det
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    0 & 1 & 1 \\
+    0 & 1 & 2
+\end{bmatrix}= \det
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 1 \\
+    0 & 0 & 1
+\end{bmatrix}= \det
+(I_3) \qquad\therefore \det(A_1) = 1\]\\
+\hspace{2cm}$\det(A_2) = \det
+\begin{bmatrix}
+    1 & 2 & 3 \\
+    0 & -2 & -3 \\
+    0 & -3 & -6
+\end{bmatrix}= (-1) \cdot (-3)\det
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 2 & 3 \\
+    0 & 1 & 2
+\end{bmatrix}= 3 \cdot \det
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 0 & -1 \\
+    0 & 1 & 2
+\end{bmatrix}$\\\\
+ここで行の交換を行う.\\
+\hspace{3.5cm}$=-3\cdot \det
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 2 \\
+    0 & 0 & -1 
+\end{bmatrix}=-3\cdot \det
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & -1
+\end{bmatrix} \qquad \therefore \det(A_2)= 3.$\\
+サラスの公式を用いて良いが,シンプルな行列は簡約化をやって解くというのも1つである.\\
+融合問題でrankと解と行列式が1つ行列に対して聞かれた場合の優位性は高い.簡約化する.この時に行列式ように,約分した数や
+行の交換による-1などを$\rightarrow$の上とかにメモしておく.こうすればrankを求めた後に,素早く行列式を求めることが可能である.\\
+またこの手法はコレスキー分解やLU分解でも使える.(コレスキー分解は「数値解析」で知れる)\\
+※関係ないがコレスキー分解は正定値対称行列でのみ可能である.「数値解析」の課題で出される行列に注目.\\
+※さらに正定値対称行列の条件も詳しく書いとこうかなと思ったけど踏みとどまる.\\
+\subsection{線形独立と線形従属}
+\noindent
+\textbf{問題}\\
+\fbox{1}
+
+$\symbfit{v}_1,\;\symbfit{v}_2,\,\symbfit{v}_3$は線形独立であり,$\symbfit{v}_1,\,\symbfit{v}_2,\,\symbfit{v}_3,\,\symbfit{v}_4$は戦形従属であること示せ：
+    \[
+    \symbfit{v}_1 = \begin{bmatrix}1\\0\\1\end{bmatrix}, \qquad
+    \symbfit{v}_2 = \begin{bmatrix}1\\1\\0\end{bmatrix}, \qquad
+    \symbfit{v}_3 = \begin{bmatrix}1\\1\\1\end{bmatrix}, \qquad
+    \symbfit{v}_4 = \begin{bmatrix}2\\3\\4\end{bmatrix}
+    \]
+\begin{flushright}
+    (ストラング：線形代数イントロダクション p.189)
+\end{flushright}
+\noindent
+\fbox{2}
+
+以下のうち,線形独立なベクトルの個数の最大値を求めよ.
+\[
+    \symbfit{v}_1 = \begin{bmatrix}1\\-1\\0\\0 \end{bmatrix}, \quad 
+    \symbfit{v}_2 = \begin{bmatrix}1\\0\\-1\\0 \end{bmatrix}, \quad 
+    \symbfit{v}_3 = \begin{bmatrix}1\\0\\0\\1 \end{bmatrix}, \quad 
+    \symbfit{v}_4 = \begin{bmatrix}0\\1\\-1\\0 \end{bmatrix}, \quad 
+    \symbfit{v}_5 = \begin{bmatrix}0\\1\\0\\-1 \end{bmatrix}, \quad 
+    \symbfit{v}_6 = \begin{bmatrix}0\\0\\1\\-1 \end{bmatrix} 
+\]
+\begin{flushright}
+    (ストラング：線形代数イントロダクション p.189)
+\end{flushright}
+\fbox{3}
+
+$
+    \symbfit{a}_1 = \begin{bmatrix}1\\-1\\2 \end{bmatrix}, \quad 
+    \symbfit{a}_2 = \begin{bmatrix}-1\\4\\1 \end{bmatrix}, \quad 
+    \symbfit{a}_3 = \begin{bmatrix}3\\-4\\5 \end{bmatrix}
+$
+が線形従属であることを示し,$\symbfit{a}_2$を$\symbfit{a}_1$と$\symbfit{a}_3$の線形結合で示せ.
+\begin{flushright}
+    (マセマ：線形代数キャンパス・ゼミ p.139)
+\end{flushright}
+\fbox{4}
+
+$
+    \symbfit{u}_1 = \begin{bmatrix}1\\1\\0\\1 \end{bmatrix}, \quad 
+    \symbfit{u}_2 = \begin{bmatrix}0\\1\\2\\1 \end{bmatrix}, \quad 
+    \symbfit{u}_3 = \begin{bmatrix}1\\-1\\1\\0 \end{bmatrix}, \quad
+    \symbfit{u}_4 = \begin{bmatrix}2\\0\\-1\\1 \end{bmatrix}
+$が,$\mathbf{R}^4$(4次元空間)において,1組の基底となることを示せ.
+\begin{flushright}
+    (マセマ：線形代数キャンパス・ゼミ p.140)
+\end{flushright}
+
+\noindent
+\textbf{解答}\\
+\fbox{1}
+
+$A=\begin{bmatrix}
+    && \\
+    \;\symbfit{v}_1 & \symbfit{v}_2 & \symbfit{v}_3 \\
+    && 
+\end{bmatrix}$において$\det(A)\neq 0$より示せた.また,$B=\begin{bmatrix}
+    &&& \\
+    \;\symbfit{v}_1 & \symbfit{v}_2 & \symbfit{v}_3 & \symbfit{v}_4 \\
+    &&& 
+\end{bmatrix}$において行列Bのサイズは$3\times 4$より線形従属となる.\\
+\fbox{2}
+
+4行なので線形独立の列ベクトルは理論上4つは超えない.-1の位置から考えて$\symbfit{v}_1,\;\symbfit{v}_2,\,\symbfit{v}_3$が上がる.
+他のベクトルは今あげた3つの列ベクトルで表現できることが容易な計算でわかるので,簡約化せずに3つとなる.\\
+\fbox{3}
+
+\[
+A=\begin{bmatrix}1 & -1 & 3 \\ -1 & 4 & -4 \\2 & 1 & 5\end{bmatrix}
+\quad \rightarrow \quad
+U=\begin{bmatrix}1 & -1 & 3 \\ 0 & 3 & -1 \\ 0 & 0 & 0\end{bmatrix}\]
+行列$A$は3列に対して$rank(A)=2$より線形従属となる.また,
+$U\symbfit{c}=\mathbf{0}$より
+\[
+\begin{cases*}
+    c_1 -c_2+3c_3 = 0 \\
+    3c_2-c_3=0
+\end{cases*} \qquad \therefore \;a_2=8a_1-3a_3.\]
+\fbox{4}
+
+\[
+A=\begin{bmatrix}
+    1 & 0 & 1 & 2 \\ 1 & 1 & =1 & 0 \\ 0 & 2 & 1 & -1 \\ 1 & 1 & 0 & 1\end{bmatrix}
+    \quad \rightarrow \quad    
+B=\begin{bmatrix}
+    1 & 0 & 1 & 2 \\ 0 & 1 & -2 & -2 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & -2
+\end{bmatrix}\]
+つまり非退化より線形独立であるため,基底となる.

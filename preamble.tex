@@ -1,0 +1,111 @@
+\usepackage{fontspec}
+\usepackage[deluxe]{luatexja-preset}
+\usepackage{mathtools,unicode-math,graphicx,xcolor,siunitx}
+\usepackage{ulem}
+\setmathfont{Latin Modern Math}
+\setmathfont{TeX Gyre Pagella Math}[range={bb,bbit}, Scale=MatchUppercase]
+\usepackage{geometry}
+\geometry{left=17.5mm,right=17.5mm,top=21mm,bottom=21mm}
+\usepackage{fancyhdr,float,multirow,booktabs,caption,subcaption,framed,enumitem,tabularx}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.6em}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\usepackage[newfloat]{minted}
+%\usemintedstyle{xcode} %colorful
+\urlstyle{same}
+\usepackage{indentfirst}
+\setlength{\parindent}{1em}
+\usepackage{chngcntr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{cancel}
+\usepackage{appendix}
+% --- セクション群 ---
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+% --- 図・表・式・Listingの表示設定 ---
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thelisting}{\thesection.\arabic{listing}}
+% --- セクションごとに番号をリセット ---
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\counterwithin{listing}{section}
+% --- 見出しの周辺設定 ---
+\titleformat{\section}
+  {\needspace{6\baselineskip}% 
+   \bfseries\fontsize{14.5pt}{17.5pt}\selectfont}
+  {\thesection.}{0.8em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\section}
+  {0pt}{4.0ex plus .6ex minus .3ex}{1.8ex plus .3ex}
+
+% \subsection：5行分
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}%
+   \bfseries\fontsize{13pt}{15.5pt}\selectfont}
+  {\thesubsection}{0.6em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\subsection}
+  {0pt}{3.2ex plus .5ex minus .2ex}{1.2ex plus .2ex}
+
+% \subsubsection：4行分
+\titleformat{\subsubsection}
+  {\needspace{4\baselineskip}%
+   \bfseries\fontsize{12pt}{14.5pt}\selectfont}
+  {\thesubsubsection}{0.5em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\subsubsection}
+  {0pt}{2.5ex plus .4ex minus .2ex}{0.8ex plus .2ex}
+
+% \paragraph
+\titleformat{\paragraph}[runin]
+  {\needspace{3\baselineskip}%
+   \normalfont\normalsize\bfseries}
+  {\makebox[1em][c]{\rule{0.7em}{0.7em}}}
+  {0.3em}{}
+\titlespacing*{\paragraph}
+  {0pt}{1.8ex plus .3ex}{1em}
+%--- キャプション出力 ---
+\makeatletter
+\AtBeginDocument{\renewcommand{\numberline}[1]{#1.\hskip0.5em}}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+\renewcommand{\thesubtable}{(\alph{subtable})}
+\renewcommand{\p@subfigure}{\thefigure}
+\renewcommand{\p@subtable}{\thetable}
+\renewcommand{\theHlisting}{\thesection.\arabic{listing}}
+\captionsetup[subfigure]{labelformat=simple}
+\captionsetup[subtable]{labelformat=simple}
+\makeatother
+\hypersetup{
+  colorlinks=true,
+  linkcolor=red,
+  filecolor=magenta,
+  urlcolor=blue,
+  citecolor=green
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[C]{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage{tocloft}
+\cftpagenumbersoff{subsubsection}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+\newcommand{\ca}{\centering\arraybackslash}
+\title{\Large タイトル}
+\author{2431050 関口陽太}
+\date{\today}

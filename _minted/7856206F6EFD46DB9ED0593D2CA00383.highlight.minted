@@ -1,0 +1,44 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{skimage}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{io}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.pyplot}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{plt}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{numpy}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{np}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{os}
+
+\PYG{c+c1}{\PYGZsh{} ===== 画像読み込み =====}
+\PYG{n}{img} \PYG{o}{=} \PYG{n}{io}\PYG{o}{.}\PYG{n}{imread}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}neko.jpg\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{img\PYGZus{}array} \PYG{o}{=} \PYG{n}{img} \PYG{o}{/} \PYG{l+m+mi}{255}
+
+\PYG{c+c1}{\PYGZsh{} ===== グレースケール =====}
+\PYG{n}{grayscale} \PYG{o}{=} \PYG{n}{img\PYGZus{}array} \PYG{o}{@} \PYG{p}{[}\PYG{l+m+mf}{0.2126}\PYG{p}{,} \PYG{l+m+mf}{0.7152}\PYG{p}{,} \PYG{l+m+mf}{0.0722}\PYG{p}{]}
+
+\PYG{c+c1}{\PYGZsh{} ===== 元画像保存 =====}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{imshow}\PYG{p}{(}\PYG{n}{grayscale}\PYG{p}{,} \PYG{n}{cmap}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}gray\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{axis}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}off\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}original.png\PYGZdq{}}\PYG{p}{,} \PYG{n}{bbox\PYGZus{}inches}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tight\PYGZdq{}}\PYG{p}{,} \PYG{n}{pad\PYGZus{}inches}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{clf}\PYG{p}{()}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}original.png size =\PYGZdq{}}\PYG{p}{,} \PYG{n}{os}\PYG{o}{.}\PYG{n}{path}\PYG{o}{.}\PYG{n}{getsize}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}original.png\PYGZdq{}}\PYG{p}{)} \PYG{o}{/} \PYG{l+m+mi}{1024}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}KB\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} ===== SVD =====}
+\PYG{n}{U}\PYG{p}{,} \PYG{n}{s}\PYG{p}{,} \PYG{n}{Vt} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{linalg}\PYG{o}{.}\PYG{n}{svd}\PYG{p}{(}\PYG{n}{grayscale}\PYG{p}{,} \PYG{n}{full\PYGZus{}matrices}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}shape:\PYGZdq{}}\PYG{p}{,} \PYG{n}{U}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{,} \PYG{n}{s}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{,} \PYG{n}{Vt}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} ===== k次元削減 =====}
+\PYG{n}{k\PYGZus{}list} \PYG{o}{=} \PYG{p}{[}\PYG{l+m+mi}{5}\PYG{p}{,} \PYG{l+m+mi}{10}\PYG{p}{,} \PYG{l+m+mi}{20}\PYG{p}{,} \PYG{l+m+mi}{100}\PYG{p}{]}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{SVD compressed images:\PYGZdq{}}\PYG{p}{)}
+\PYG{k}{for} \PYG{n}{k} \PYG{o+ow}{in} \PYG{n}{k\PYGZus{}list}\PYG{p}{:}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}shape:\PYGZdq{}}\PYG{p}{,} \PYG{n}{U}\PYG{p}{[:,} \PYG{p}{:}\PYG{n}{k}\PYG{p}{]}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{,} \PYG{n}{s}\PYG{p}{[:}\PYG{n}{k}\PYG{p}{]}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{,} \PYG{n}{Vt}\PYG{p}{[:}\PYG{n}{k}\PYG{p}{,} \PYG{p}{:]}\PYG{o}{.}\PYG{n}{shape}\PYG{p}{)}
+    \PYG{n}{A\PYGZus{}k} \PYG{o}{=} \PYG{p}{(}\PYG{n}{U}\PYG{p}{[:,} \PYG{p}{:}\PYG{n}{k}\PYG{p}{]} \PYG{o}{*} \PYG{n}{s}\PYG{p}{[:}\PYG{n}{k}\PYG{p}{])} \PYG{o}{@} \PYG{n}{Vt}\PYG{p}{[:}\PYG{n}{k}\PYG{p}{,} \PYG{p}{:]}
+
+    \PYG{c+c1}{\PYGZsh{} ===== 保存 =====}
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{imshow}\PYG{p}{(}\PYG{n}{A\PYGZus{}k}\PYG{p}{,} \PYG{n}{cmap}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}gray\PYGZdq{}}\PYG{p}{)}
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{axis}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}off\PYGZdq{}}\PYG{p}{)}
+    \PYG{n}{filename} \PYG{o}{=} \PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}svd\PYGZus{}k}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{k}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{.png\PYGZdq{}}
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{n}{filename}\PYG{p}{,} \PYG{n}{bbox\PYGZus{}inches}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tight\PYGZdq{}}\PYG{p}{,} \PYG{n}{pad\PYGZus{}inches}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{clf}\PYG{p}{()}
+
+    \PYG{c+c1}{\PYGZsh{} ===== 容量表示 =====}
+    \PYG{n}{size} \PYG{o}{=} \PYG{n}{os}\PYG{o}{.}\PYG{n}{path}\PYG{o}{.}\PYG{n}{getsize}\PYG{p}{(}\PYG{n}{filename}\PYG{p}{)} \PYG{o}{/} \PYG{l+m+mi}{1024}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}k=}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{k}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{filename}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ size = }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{size}\PYG{l+s+si}{:}\PYG{l+s+s2}{.2f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ KB\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

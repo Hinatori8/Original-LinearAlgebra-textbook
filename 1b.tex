@@ -1,0 +1,978 @@
+\section{逆行列}
+\subsection{逆行列とは}\label{seubsec:what_is_Ainv}
+\paragraph{逆行列の定義}
+逆行列は求めることがテストに出題されるが,求めて何になるのだろうか？と感じる人も一定数いるかもしれない.
+そもそも逆行列がなんなのかわからない人が現時点では多いだろう.
+計算手法は次のSection.\ref{sub:Gauss_jordan}で行っているが,ここでは逆行列とはそもそもなんなのか見てみよう.
+
+行列$A$の逆行列は$A^{-1}$と書き,「Aの逆行列」と読んでもいいが,私は「エーインバース」と読んでいる.
+\begin{tcolorbox}[colframe=black!80,colback=white,title=逆行列の重要性質]
+行列$A$に対する逆行列$A^{-1}$とは,
+\begin{equation}
+    AA^{-1}=A^{-1}A = I  \label{eq:AinvA_is_I}
+\end{equation}
+が成り立つ行列である.
+また,そのような行列$A^{-1}$が存在するとき,行列$A$は\textbf{加逆である}.
+\end{tcolorbox}
+\underline{上記の性質を満たす行列を「逆行列」というので,逆行列の性質自体が逆行列の定義である}.
+今の状態では「可逆」という言葉は単なる用語に過ぎないが,以降の内容では度々登場する.すべての行列が逆行列を持つわけではない.
+逆行列を持つ行列$A$における$A\symbfit{x}=\symbfit{b}$においては,逆行列を掛けることで,解が求まる.
+\begin{equation}
+    A^{-1}A\symbfit{x}=A^{-1}\symbfit{b} \quad \Longleftrightarrow \quad \symbfit{x}=A^{-1}\symbfit{b} \label{eq:Ainv_b}
+\end{equation}
+式(\ref{eq:ex_gaussian_A})における行列$A$は逆行列をもつ.逆行列$A^{-1}$と$\symbfit{b}$の積は式(\ref{eq:Ainv_b})に従い,解$\symbfit{x}$と一致するはずである.
+\[
+\symbfit{x} = A^{-1}\symbfit{b} \quad \Longleftrightarrow \quad 
+\symbfit{x} =
+\dfrac{1}{8}\begin{bmatrix}
+    54 & -22 & 6 \\ -22 & 10 & -2 \\ 6 & -2 & 2
+\end{bmatrix}
+\begin{bmatrix}
+    2 \\ 8 \\ 10
+\end{bmatrix}=\begin{bmatrix}
+    -1 \\ 2 \\ 2
+\end{bmatrix}
+\]
+では逆行列を持たなければ解を持てないのか？そうではない.続きはSection.\ref{subsec:Inv_and_able}で考えよう.
+積をとったら単位行列になるという性質は逆行列の形や逆行列を何かの行列にかけるとき面白い性質を見せる.Section.\ref{sub:I_inv}(発展)で紹介する.
+
+求めた逆行列が計算ミスを起こしていないかの確認の手段に使える.正しく逆行列が求められていれば単位行列になるはずである.
+\paragraph{逆行列は一意}
+行列に対する逆行列は\underline{一意に定まる}.
+一意に定まる証明は典型的な一意に定まらない仮定で示せる.
+\begin{framed}
+    逆行列が2つあると過程する.その行列はそれぞれ$B,C$とする.
+\begin{align*}
+    AB=BA = I \\
+    AC=CA = I 
+\end{align*}
+ここで,
+\[
+    B=BI = B(AC) = (BA)C = IC = C\qquad \therefore\;B=C
+\]
+よって示せた.
+\end{framed}
+\subsection{(重要)ガウス-ジョルダンの消去法(Gauss-Jordan Method)}\label{sub:Gauss_jordan}
+それでは重要な\textbf{逆行列の求め方}を紹介しよう.
+Aは3次正方行列として解説する.求める$A^{-1}$の列ベクトルを$x_1,x_2,x_3$とし,単位行列の列ベクトルを$e_1,e_2,e_3$とする.
+\[
+AA^{-1}=A\begin{bmatrix}\symbfit{x}_1 & \symbfit{x}_2 & \symbfit{x}_3\end{bmatrix} = \begin{bmatrix} \symbfit{e}_1 & \symbfit{e}_2 & \symbfit{e}_3\end{bmatrix} = I
+\]
+となる.$3\times 3$の行列$A$の逆行列を求めるには,3つの方程式を解く必要がある.それらは,
+\begin{align*}
+    A\symbfit{x}_1 = \symbfit{e}_1 = [1,\;0,\;0]^T \\
+    A\symbfit{x}_2 = \symbfit{e}_2 = [0,\;1,\;0]^T \\
+    A\symbfit{x}_3 = \symbfit{e}_3 = [0,\;0,\;1]^T
+\end{align*}
+である.ガウス--ジョルダン法では,この方法により$A^{-1}$を求める.
+
+これより拡大係数行列$\begin{bmatrix} A & I\end{bmatrix}$を用意する,この行列に$A^{-1}$をかけたとしたら,
+$\begin{bmatrix} I & A^{-1}\end{bmatrix}$になることは何となく上の性質からわかるだろう.
+    つまり3次正方行列の逆行列を求めたい場合は,\underline{$A$と$I$を横並びにした$3\times 6$}\\\underline{の拡大係数行列を用意して,左半分が単位行列になるように,
+簡約化と同じ手法を取れば右半分は$A$の逆行列}\\\underline{となる}.\\
+試しに,$A=\begin{bmatrix}
+    2 & -1 & 0 \\
+    -1 & 2 & -1 \\
+    0 & -1 & 2
+\end{bmatrix}$の逆行列を求めてみる.\\
+※簡約化のやり方は説明しているので,ちょっと違ったプロセスを辿って書いてみる.
+\[
+\begin{bmatrix}A & \symbfit{e}_1 & \symbfit{e}_2 & \symbfit{e}_3 \end{bmatrix}=
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+-1 & 2 & -1 & 0 & 1 & 0 \\
+0 & -1 & 2  & 0 & 0 & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & -1 & 2  & 0 &0 & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\]
+\[
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & 0 & 0 & \frac{3}{2} & 1 & \frac{1}{2} \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\
+0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\
+0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4}
+\end{bmatrix}=
+\begin{bmatrix}
+    I & A^{-1}
+\end{bmatrix}
+\]
+このやり方は手計算では辛いだろうから,簡約化の方法に従った方がいい.手を動かして,結果が同じなることを確認せよ.ただ,この過程を辿ったの理由は「\textbf{行列式}」を習う時に使いたいからだ.
+\subsection{(発展)ガウス--ジョルダン法不要}
+\subsubsection{単位行列から見る逆行列の性質}\label{sub:I_inv}
+Section.\ref{subsub:I_and_P}では単位行列のスカラー倍から対角行列が掛けられる行列に対してどのように作用するかを見た.
+ここではその行列の逆行列を見ることでさらなる面白さに気づけたら良いと考えている.
+単位行列の性質として以下のものがある.
+\[
+I^nA=A
+\]
+つまり,単位行列をいくらかけても行列に変化が起きないのである.
+ここから面白いものが見える.それは\textbf{行列$A$によっては逆行列$A^{-1}$はガウス-ジョルダンの消去法で計算しなくても求められる}ということである.
+例えば,こんな行列
+\[
+ A=4I = \begin{bmatrix}
+    4 & 0 & 0 \\
+    0 & 4 & 0 \\
+    0 & 0 & 4
+\end{bmatrix}
+\]
+この行列をとある行列Bにかけると,Bのすべての要素は4倍になる.
+\[
+A\begin{bmatrix}
+    2 & 3 \\ 5 & 1
+\end{bmatrix}
+=4I\begin{bmatrix}
+    2 & 3 \\ 5 & 1
+\end{bmatrix}
+=4\begin{bmatrix}
+    2 & 3 \\ 5 & 1
+\end{bmatrix}
+=
+\begin{bmatrix}
+    8 & 12 \\ 20 & 4
+\end{bmatrix}\qquad
+\left(
+    B=\begin{bmatrix}
+    2 & 3 \\ 5 & 1
+\end{bmatrix}
+\right)
+\]
+ではこのAの逆行列を考えてみよう.
+逆行列の性質的に,
+\[
+A^{-1}AB = IB = B
+\]
+すなはちAによってBが4倍されたとしても,$A^{-1}$によって元の行列$B$に戻るのが逆行列となりそうである.
+元に戻すにはBのすべての要素を$\frac{1}{4}$すればいいので,
+\[
+A^{-1} = \begin{bmatrix}
+    \frac{1}{4} & 0 & 0 \\
+    0 & \frac{1}{4} & 0 \\
+    0 & 0 & \frac{1}{4}
+\end{bmatrix}
+\]
+
+このようにガウス-ジョルダンの消去法をしなくても求められる行列が存在する.
+個人的には逆行列を求める煩わしい工程を除き,要素に着目して逆行列が\underline{さも当たり前}のように決まるのは面白いと感じる.
+他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いらずに求めることができる.演習問題で確認せよ.
+\subsection{演習問題}
+\subsubsection*{問題}
+\paragraph{問題4.1}
+次の逆行列を求めよ.\\
+\begin{tabular}{llll}
+    (1)$\begin{bmatrix}
+        2 & -1 \\ 1 & -1
+    \end{bmatrix}$ &
+    (2)$\begin{bmatrix}
+        1 & 0 & -2 \\ 0 & 1 & 0 \\ -1 & 0 & 1
+    \end{bmatrix}$ &
+    (3)$\begin{bmatrix}
+        1 & 2 & -1 \\ 1 & 1 & 0 \\ 3 & 1 & -1
+    \end{bmatrix}$ & 
+    (4)$\begin{bmatrix}
+        2 & 0 & 1 & 0 \\ 0 & -1 & 1 & -2 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & -1 & 3
+    \end{bmatrix}$
+\end{tabular}
+\begin{flushright}
+    （三宅敏恒「線形代数概論」p69）
+\end{flushright}
+\paragraph{問題4.2}
+次の逆行列を求めよ.\\(発展まで読んだ人向け.ガウス-ジョルダン法を使わずに解けるとなお良い.)\\
+\begin{tabular}{lll}
+    (1)2次回転行列$R(\pi)$ &
+    (2)$\begin{bmatrix}
+        &1& \\ 1 && \\ &&1    
+    \end{bmatrix}$ &
+    (3)$\begin{bmatrix}
+        &&3  \\ &2& \\ -1&&
+    \end{bmatrix}$
+\end{tabular}
+\begin{flushright}
+    (自作)
+\end{flushright}
+\subsubsection*{解答}
+\paragraph{問題4.1}
+いずれもガウス-ジョルダン法を用いることで逆行列を求めることが可能である.\\
+\begin{tabular}{llll}
+    (1)$\begin{bmatrix}
+        1 & -1 \\ 1 & -2
+    \end{bmatrix}$ & 
+    (2)$\begin{bmatrix}
+        -5 & -6 \\ -1 & -1
+    \end{bmatrix}$ & 
+    (3)$\dfrac{1}{3}\begin{bmatrix}
+        -1 & 1 & 1 \\ 1 & 2 & -1 \\ -2 & 5 & -1
+    \end{bmatrix}$ & 
+    (4)$\begin{bmatrix}
+        1 & 0 & -1 & 0 \\ -1 & -3 & 2 & -2 \\ -1 & 0 & 2 & 0 \\ 0 & 1 & 0 & 1
+    \end{bmatrix}$
+\end{tabular}
+\paragraph{問題4.2}
+ガウス-ジョルダン法を用いずとも工夫して計算しましょう.
+\begin{enumerate}[label=(\arabic*)]
+    \item 問題3.2(3)より,回転行列の積は要素単位では角度を足していく.積が単位行列となることは,回転を行っていないことを意味する.
+    $R(\pi)$は$\pi$[rad]回転させるのなら,さらに$-\pi$[rad]回転させれば元に戻る.よって逆行列は$R(-\pi)$となる.
+    \[R(\theta)R(-\theta)=I\]
+    \item 1,2行を交換する置換行列である.再び1,2行を交換すれば元に戻る.つまり交換していないことになるので逆行列は,
+    \[\begin{bmatrix}
+        &1& \\ 1 && \\ &&1    
+    \end{bmatrix}
+    \]
+    ただし,すべての置換行列ではない.なぜなら行の交換によっては1回で達成できない場合がある.行列$P_1P_2$の逆行列は$P_1P_2$ではない.(何だと思う？)
+    \item Section.\ref{subsub:I_and_P}の集大成となるような問題を考えてみた
+    \[\begin{bmatrix}
+        &&3 \\ &2& \\ -1&&
+    \end{bmatrix}=
+    \begin{bmatrix}
+        3 && \\ &2& \\ &&-1
+    \end{bmatrix}
+    \begin{bmatrix}
+        &&1 \\ &1& \\ 1&&
+    \end{bmatrix} = DP
+    \]
+    \[(P^{-1}D^{-1})(DP)=P^{-1}P = I\]
+    よって今回の行列における逆行列は,
+    \[P^{-1}D^{-1} = \begin{bmatrix}
+        1/3 && \\ &1/2& \\ &&-1
+    \end{bmatrix}
+        \begin{bmatrix}
+        &&1 \\ &1& \\ 1&&
+    \end{bmatrix}=
+    \begin{bmatrix}
+        && -1 \\ &1/2& \\ 1/3&&
+    \end{bmatrix}
+    \]
+    理論が実際に活きるときが一番楽しい.
+\end{enumerate}
+\section{行列式}\label{sec:det}
+行列式は(1b)に出題される重要単元である.私現在では行列式を使用する頻度は少ないが,テスト範囲であるならしっかり勉強しなければならない.
+行列式は例に漏れず,線形代数学においてはこれまで習ってきた内容が関係するため決してつまらない単元ではない.
+
+\begin{itemize}
+    \item 行列式の大公式(Big Formula)
+    \item 余因子と余因子展開
+    \item 余因子行列
+\end{itemize}
+\subsection{(重要)基本性質}
+\subsubsection{必須}
+ここでは必須の知識をまとめた. 例に挙げやすいため2次正方行列ばかりだが, 任意のサイズで成り立つので注意したい. 
+\paragraph{行列式の書き方}
+行列式の表現方法について. 例えば, 
+\[A = \begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}\]
+の行列式は, 
+\[ \det(A), \qquad |A|\]
+私個人としては左派である. 右側は絶対値のようにみえるからだ. 大文字を$a=2$みたいな変数の変わりに使うことがそもそも少ないが, 
+$\det$を用いたほうが明示的に行列式であることを示してくれる. ちなみにこの$\det$はdeterminate(行列式)を意味する. 
+また, 要素付きで表現するなら, 
+\[\det\begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix},\qquad
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}\]
+と表現できる. 
+\paragraph{2次正方行列の行列式}
+もっとも基本的な行列式は2次正方行列に対する行列式だろう. その結果は, 
+\[\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix} = ad-bc\]
+となる. 左上から右下へ, 右上から左下へという様にクロスで積をとったものを引き算する. 
+3次正方行列までが公式として存在し, 覚えなければいけない. しかし, 「余因子」というものにも触れる必要があるので, 
+その「サラスの公式」は後ほど紹介する. いづれも(重要)である. 
+\paragraph{$n$次単位行列の行列式}
+$n$次単位行列の行列式は必ず1である. 
+\[\begin{vmatrix}
+    1 & 0 \\ 0 & 1
+\end{vmatrix},\qquad \begin{vmatrix}
+    1 &&\\
+    & \ddots & \\
+    && 1
+\end{vmatrix}=1\]
+\paragraph{転置の行列式}
+行列式は転置しても値は変わらない. 
+\[\det(A^T) = \det(A) \]
+\paragraph{行列積の行列式}
+行列積の行列式と各行列の行列式の積は等しくなる. 例では2つの行列の積だが, 任意の個数で成り立つ. 
+\[\det(AB) = (\det A)(\det B)\]
+\paragraph{行交換,列交換}
+2つの行を交換すると, 行列式の符号が反転する. 行を交換した2次正方行列で確認してみると, 
+\begin{equation}
+\begin{vmatrix}
+    c & d \\ a & b 
+\end{vmatrix}= -\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix} = bc - ad \label{eq:row_exchange}
+\end{equation}
+となる.
+
+先程, 転置しても行列式は変わらないと述べた. 行を入れ替えた行列を転置した場合, これは列を交換したことになる. 
+つまり, 「2つの列を交換すると, 行列式の符号が変わる」という事実に気づく. 列を交換した次正方行列で確認してみると, 
+\begin{align*}
+\begin{vmatrix}
+    b & a \\ d & c
+\end{vmatrix} = \begin{vmatrix}
+    c & d \\ a & b
+\end{vmatrix}\quad(\text{転置})
+\end{align*}
+これで上の行列式と繋がる. 
+\paragraph{行,列ごとに独立}
+\uline{他のすべての行を固定して考える}. 第1行が$t$倍されたとき, 行列式も$t$倍される. 
+\[\begin{vmatrix}
+    ta & tb \\ c & d
+\end{vmatrix} = t \begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}\]
+これが\uline{ほんとに間違えやすい}性質だと考えている. 行列では, \textbf{すべての要素で共通の因数があれば外に出せる}. 
+しかし, 行列式では行単位で共通の因数があれば括れるのである. 
+\[\begin{bmatrix}
+    ta & tb \\ tc & td
+\end{bmatrix}=t\begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}\]
+これは\textbf{行列}の性質である. では, 
+\[\begin{vmatrix}
+    ta & tb \\ tc & td
+\end{vmatrix}=? \begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}\]
+はどうなる？各行で$t$を因数をもつので外に出せるので, 
+\[\begin{vmatrix}
+    ta & tb \\ tc & td
+\end{vmatrix}=t^2 \begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}\]
+となる. 
+
+再三となるが, 行列式は転置しても一致する. つまり, 列で共通の因数をもっていても括れる. 
+
+第1行型されるとき, 行列式持たされる. これは\uline{他の行が変化しないときに成り立つ}
+\begin{equation}
+\begin{vmatrix}
+    a+a' & b+b' \\ c & d
+\end{vmatrix}=
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}+
+\begin{vmatrix}
+    a' & b' \\ c & d
+\end{vmatrix}\label{eq:row_addition}
+\end{equation}
+\paragraph{基本変形的な動き}
+\uline{ある行の倍数を別の行から引いても, $\det(A)$は変わらない}. 
+例えば, 第1行の$l$倍を第2行から引く. 
+\[\begin{vmatrix}
+    a & b \\ c-la & d-lb
+\end{vmatrix}= 
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}-l\begin{vmatrix}
+    a & b \\ a & b
+\end{vmatrix} = 
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}-0=
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix}
+\]
+
+\paragraph{行列式のサイズを小さく}
+一番左上の要素を除き, それ以下の要素が0のとき, 以下のようにできる. 
+\begin{equation}
+\begin{vmatrix}
+    a & b & c \\ 0 & d & e \\ 0 & f & g
+\end{vmatrix} = a\begin{vmatrix}
+    d & e \\ f & g
+\end{vmatrix}\label{eq:det_reduce}
+\end{equation}
+このように行列式のサイズを小さくすることができ, 計算量を減らすことができる. (まだ3次以上の行列式の計算方法を教えていないが...)
+$b,c$の要素は消えるので, 要素に依存しないのもポイントである. 同様に転置のしても行列式が一致するので, 
+\begin{align*}
+\begin{vmatrix}
+    a & 0 & 0 \\ b & c & d \\ e & f & g
+\end{vmatrix} &= \begin{vmatrix}
+    a & b & e \\ 0 & c & f \\ 0 & d & g
+\end{vmatrix}\quad(\text{転置})\\
+&= a\begin{vmatrix}
+    c & d \\ f & g
+\end{vmatrix}
+\end{align*}
+
+便利だがこのような\uwave{都合の良い行列式に出会えるのは滅多に無いだろうと思うのは自然な発想}である. 行列式は
+式変形によりこの形に帰着させ, サイズを小さくして解いていくのが正攻法である. 例えば, 
+\[\begin{vmatrix}
+    0 & 2 & 1 \\ 4 & 10 & -5 \\ 0 & 3 & 2 
+\end{vmatrix}\]
+はどう処理する？3次正方行列における行列式を求める公式(サラスの公式)は存在はするが, それを用いなくてもよい. 
+\[\begin{vmatrix}
+    0 & 2 & 1 \\ 4 & 10 & -5 \\ 0 & 3 & 2 
+\end{vmatrix}
+=-
+\begin{vmatrix}
+    4 & 10 & -5 \\ 
+    0 & 2 & 1 \\ 
+    0 & 3 & 2 
+\end{vmatrix} = 4
+\begin{vmatrix}
+    2 & 1 \\ 3 & 2
+\end{vmatrix} = 4(4-3) = 4
+\]
+このように行の交換をしてあげれば良い. 符号が反転することには注意. 
+
+では, 行変換のみでは$0$がきれいに揃わない行列に対しては？1行の定数倍を加減算しても行列式が変わらないことを用いれば良い. 
+\paragraph{2つの行,列が同じな行列式}
+2つの行が同じである行列における行列式は$0$となる. 言われれば当たり前と感じる. 
+行を交換すると符号が反転することを使うと, 
+\begin{align*}
+    \begin{vmatrix}
+        a & b \\
+        a & b 
+    \end{vmatrix} = - 
+      \begin{vmatrix}
+        a & b \\
+        a & b 
+    \end{vmatrix} \\
+    2  \begin{vmatrix}
+        a & b \\
+        a & b 
+    \end{vmatrix} = 0
+\end{align*}
+こちらも転置すれば一致することを考えれば, 列においても成り立つ. 
+\subsubsection{覚えていると有利}
+\paragraph{サラスの公式}
+サラスの公式は行列式の定義に従って計算しているだけなのに何故か名前がついている不思議な公式である. \\
+\url{https://www.akita-pu.ac.jp/system/elect/ins/kusakari/japanese/teaching/Old/LinearAlgebra/2005/note/6/Slide11.html}\\
+が示すように矢印に従って積をとると求まるという公式である. 
+なぜそうなるかはSection.\ref{subsub:dai_and_pivot}で紹介している. 
+
+\paragraph{三角行列・対角行列の行列式}
+上三角行列もしくは舌三角行列いずれにおいても行列式は対角成分の積になる. 
+\[
+\begin{vmatrix}
+    a & b \\ 0 & d 
+\end{vmatrix}= ad,\qquad
+\begin{vmatrix}
+    a & 0 \\ c & d
+\end{vmatrix}= ac\]
+これはなんも新しい知識ではない. 
+\[\begin{vmatrix}
+    a & b & c & d \\ 0 & e & f & g \\ 0 & 0 & h & i \\ 0 & 0 & 0 & j
+\end{vmatrix} = a\begin{vmatrix}
+     e & f & g \\ 0 & h & i \\  0 & 0 & j
+\end{vmatrix} = ae \begin{vmatrix}
+    h & i \\ 0 & j
+\end{vmatrix} = aeh\begin{vmatrix}
+    j
+\end{vmatrix} = aehj\]
+と順番に適用しているにすぎない. 例では上三角行列であるが, 転置しても一致を用いれば, 下三角行列
+に対しても説明がつく. さらに対角行列は対角要素以外が$0$であるから, 対角行列に対する行列式も対角要素の積となる. 
+これで前述した$n$次の単位行列の行列式が$1$であることも説明できる. 
+\paragraph{逆行列の行列式}
+逆行列の行列式は逆行列を求めてから行列式を求めれば一応は求まるが面倒くさい. 
+\[\det(A^{-1}) = \dfrac{1}{\det(A)}\]
+を用いれば秒殺である. これは
+\[
+    \det(AA^{-1}) = \det(A)\det(A^{-1}) = \det(I) = 1\qquad\therefore\;\det(A^{-1}) = \dfrac{1}{\det(A)}
+\]
+で証明ができる. 
+\subsubsection{(発展)大公式とピボット公式}\label{subsub:dai_and_pivot}
+行列式は正方行列に対して行われ, $n$次正方行列の場合は, $n!$個の項から構成される. 例えば, サラスの公式では, 
+\[\begin{vmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+\end{vmatrix} = +a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]
+ここから$n$次正方行列の行列式はどのようになるかと一般式を求めていく. 
+
+この式の形を導くために$n=2$から式の変形を追っていこう. 
+\[\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix} = ad - bc\]
+がゴールとなる. 各行を単純な2つの行に分解する. 式\eqref{eq:row_addition}を用いて, 
+\begin{align}
+\begin{vmatrix}
+    a & b \\ c & d
+\end{vmatrix} &=
+\begin{vmatrix}
+    a & 0 \\ c & d
+    \end{vmatrix} +
+\begin{vmatrix}
+    0 & b \\ c & d
+\end{vmatrix} \notag \\
+&= \begin{vmatrix}
+    a & 0 \\ c & 0
+\end{vmatrix} +
+\begin{vmatrix}
+    a & 0 \\ 0 & d
+\end{vmatrix} +
+\begin{vmatrix}
+    0 & b \\ c & 0
+\end{vmatrix} +
+\begin{vmatrix}
+    0 & b \\ 0 & d
+\end{vmatrix} \notag \\
+&=  0 + ad\begin{vmatrix}
+    1 & 0 \\ 0 & 1
+\end{vmatrix} + bc\begin{vmatrix} 0 & 1 \\ 1 & 0
+\end{vmatrix} + 0 \notag \\
+&= ad - bc \notag
+\end{align}
+
+サラスの公式はSection.\ref{subsub:I_and_P}で紹介した置換行列を学ぶと, 説明できる。さらに、次節ではより大きいサイズに対しても解くことができることを紹介する。
+
+2次の行列式と同じ様に分解すると以下のようになる。
+\begin{align}
+    \begin{vmatrix}
+        a_{11} & a_{12} & a_{13} \\
+        a_{21} & a_{22} & a_{23} \\
+        a_{31} & a_{32} & a_{33}
+    \end{vmatrix} &=
+    \begin{vmatrix}
+        a_{11} & 0 & 0 \\
+        0 & a_{22} & 0 \\
+        0 & 0 & a_{33}
+    \end{vmatrix} + \begin{vmatrix}
+        a_{11} & 0 & 0 \\
+        0 & 0 & a_{23} \\
+        0 & a_{32} & 0
+    \end{vmatrix} + \begin{vmatrix}
+        0 & a_{12} & 0 \\
+        a_{21} & 0 & 0 \\
+        0 & 0 & a_{33}
+    \end{vmatrix} \notag\\[1mm]
+    &\qquad+ \begin{vmatrix}
+        0 & a_{12} & 0 \\
+        a_{21} & 0 & 0 \\
+        0 & 0 & a_{23}
+    \end{vmatrix} + \begin{vmatrix}
+        a_{11} & 0 & 0 \\
+        0 & 0 & a_{23} \\
+        0 & a_{32} & 0
+    \end{vmatrix} + \begin{vmatrix}
+        0 & a_{12} & 0 \\
+        0 & 0 & a_{23} \\
+        a_{31} & 0 & 0
+    \end{vmatrix} \notag\\[2mm]
+    &= a_{11}a_{22}a_{33}\begin{vmatrix}
+        1 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+    \end{vmatrix} + a_{12}a_{23}a_{31}\begin{vmatrix}
+        0 & 1 & 0 \\
+        0 & 0 & 1 \\
+        1 & 0 & 0
+    \end{vmatrix} + a_{13}a_{21}a_{32}\begin{vmatrix}
+        0 & 0 & 1 \\
+        1 & 0 & 0 \\
+        0 & 1 & 0
+    \end{vmatrix} \label{eq:3det}\\[1mm]
+&\qquad+ a_{13}a_{22}a_{31}\begin{vmatrix}
+        0 & 0 & 1 \\
+        0 & 1 & 0 \\
+        1 & 0 & 0
+    \end{vmatrix} + a_{11}a_{23}a_{32}\begin{vmatrix}
+        1 & 0 & 0 \\
+        0 & 0 & 1 \\
+        0 & 1 & 0
+    \end{vmatrix} + a_{12}a_{21}a_{33}\begin{vmatrix}
+        0 & 1 & 0 \\
+        1 & 0 & 0 \\
+        0 & 0 & 1
+    \end{vmatrix} \notag
+\end{align}
+ここで説明しなければいけないのは, 置換行列における行列式の値である. 式\eqref{eq:row_exchange}で行交換をしたとき, 行列式の符号が反転することを説明した. 加えて単位行列の行列式は$1$である. 
+置換行列に対して行の交換を行い単位行列を作ることを考えると, 置換行列における行列式は$\pm 1$となることがわかる. 例えば, 
+2回の行変換で単位行列になる置換行列の場合, マイナスが2回外に出て, プラスになる. 
+1回の行変換で単位行列になる置換行列の場合, マイナスが1回外に出て, マイナスになる. 
+つまり, 偶数回数の行変換(\textbf{偶置換})ならば行列式は$+1$, 奇数回数の行変換(\textbf{奇置換})ならば行列式は$-1$となる. 
+\[\det(P) = \begin{cases*}
+    +1 \qquad(\text{偶置換}) \\
+    -1 \qquad(\text{奇置換})
+\end{cases*}\]
+$i$行と$j$行を交換した置換行列を$P_{ij}$と表すと、式\eqref{eq:3det}は、
+\begin{align*}\det(A)=
+     a_{11}a_{22}a_{33}\det(P_{00})
+     + a_{12}a_{23}a_{31}
+     \det(P_{13}P_{12})
+    + a_{13}a_{21}a_{32}
+    \det(P_{13}P_{23})\\
+    \hspace{2cm}
+    + a_{13}a_{22}a_{31}
+    \det(P_{23})
+    + a_{11}a_{23}a_{32}
+    \det(P_{23})
+     + a_{12}a_{21}a_{33}
+     \det(P_{12})
+\end{align*}
+行の交換で単位行列$\det(I)=1$にしている。たとえば、$P_{13}P_{23}$であれば、2行目と3行目を交換した後に1行目と3行目を交換すれば単位行列となる。置換行列の個数がそのまま置換の個数となるため、置換行列1個なら奇置換であり、2個なら偶置換となる。これより、
+\[\det(A)=+a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]
+で一致すると確認できた。
+
+ちなみに
+$n\times n$の場合, 行の並べ方は$n!$通りある. 行($1,2,...,n$)が$m$取りうるすべての順列($\alpha,\beta,...,\omega$)となる. 
+第1行から$a_{1\alpha}$, 第2行から$a_{2\beta}$, ..., 第$n$行から$a_{n\omega}$を取ると, 積$a_{1\alpha}a_{2\beta}\cdots a_{n\omega}$に$-1$か$+1$をかけたものが行列式に含まれる. 列の並べ方の半数の符号は$-1$となる. 
+\begin{tcolorbox}[colframe=black!75,colback=white,title=大公式(Big Formula)]
+    $\det(A) = n!$個の行の置換$P = (\alpha,\beta,...,\omega)$のすべての和
+    \begin{equation}
+        \det(A) = \sum (\det P)a_{1\alpha}a_{2\beta}\cdots a_{n\omega} \label{eq:big_formula}
+    \end{equation}
+\end{tcolorbox}
+\subsection{(重要)余因子展開と余因子行列}
+式\eqref{eq:big_formula}を用いれば$n\leq4$以上の行列式も求めることができるが, 計算が大変である. 我々が行うべき正しい計算ステップは「\textbf{余因子展開}」をして$3$次の行列式まで小さくすることである. 
+行列式を小さくすること自体は, 式\eqref{eq:det_reduce}で説明したが, 「一番左以外の要素を除き, ...」など制約があり使いづらい. これを使いやすくして活用する方法を説明する. 
+\subsubsection{余因子と余因子展開}
+\paragraph{余因子と新たな発見}
+2,3次の正方行列の行列式を求めるときは、公式を用いれば良いが,私達は一般化し$n$次の正方行列の行列式を求められなければならない. そこで用いるのが「\textbf{余因子展開}$_{\textbf{cofactor expansion}}$」である。ここでは3次から始まり、一般化していく.
+
+$3\times3$の場合, 行列式の6つの項を3つに分ける. 
+\begin{equation}
+    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) + a_{12}(a_{21}a_{33}-a_{23}a_{31}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion}
+\end{equation}
+このカッコ内の3つの量は「\textbf{余因子}$_{\textbf{cofactor}}$」と呼ばれる. 
+第2項の余因子の順番を変えて、
+\begin{equation}
+    \det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) - a_{12}(a_{23}a_{31}-a_{21}a_{33}) + a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:cofactor_expansion2}
+\end{equation}
+これを行列式に戻すと、
+\begin{equation}
+\begin{vmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+\end{vmatrix} =
+\begin{vmatrix}
+    a_{11} &  &  \\
+     & a_{22} & a_{23} \\
+     & a_{32} & a_{33}
+\end{vmatrix} -
+\begin{vmatrix}
+      a_{12} &&  \\
+    & a_{21}   & a_{23} \\
+     & a_{31} & a_{33}
+\end{vmatrix} +
+\begin{vmatrix}
+     &  & a_{13} \\
+    a_{21} & a_{22} &  \\
+    a_{31} & a_{32} & 
+\end{vmatrix} \label{eq:cofactor_expansion2}
+\end{equation}
+そこから列の入れ替えを行う。式\eqref{eq:row_exchange}より負の符号が出る。
+\begin{equation}
+\begin{vmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+\end{vmatrix} =
+\begin{vmatrix}
+    a_{11} &  &  \\
+     & a_{22} & a_{23} \\
+     & a_{32} & a_{33}
+\end{vmatrix} +
+\begin{vmatrix}
+    & a_{12} &  \\
+    a_{21} &  & a_{23} \\
+    a_{31}& & a_{33}
+\end{vmatrix} +
+\begin{vmatrix}
+     &  & a_{13} \\
+    a_{21} & a_{22} &  \\
+    a_{31} & a_{32} & 
+\end{vmatrix} \label{eq:cofactor_expansion3}
+\end{equation}
+手順を追って式変形すると、第1行の要素を順番に十字に要素を0にした行列式の和と等しくなることがわかった. これをヒントに$n$次の正方行列における余因子展開を見ていこう。実は式\eqref{eq:cofactor_expansion3}から式\eqref{eq:cofactor_expansion}と逆をたどれば良いだけである。
+\paragraph{余因子展開}
+読者には柔軟なアプローチで行列式を求めてほしいため、式で説明する前に事実を整理してより一般化した導出を示したい。
+\begin{enumerate}
+    \item \textbf{転置しても行列式は変わらない：}\par
+    式\eqref{eq:cofactor_expansion3}では第1行から分解しているが、転置しても結果が変わらないのであれば、第1列から分解しても良いはずである。つまり、
+    \[
+\begin{vmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+\end{vmatrix} =
+\begin{vmatrix}
+    a_{11} &  &  \\
+     & a_{22} & a_{23} \\
+     & a_{32} & a_{33}
+\end{vmatrix} +
+\begin{vmatrix}
+    & a_{12} & a_{13} \\
+    a_{21} &  &  \\
+    & a_{32}& a_{33}
+\end{vmatrix} +
+\begin{vmatrix}
+     & a_{12} & a_{13} \\
+     & a_{22} & a_{23} \\
+    a_{31} &  & 
+\end{vmatrix} 
+    \]
+    が成り立つ(実際に計算してみると良い！).
+    \item 
+\end{enumerate}
+\subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
+\paragraph{逆行列の存在は解を一意にする}
+Section.\ref{seubsec:what_is_Ainv}では「可逆」について説明してなかった.
+逆行列と行列式は一定の関係が存在する.私的には可逆と行列式をからめた方が理解しやすいと考えたのでここで説明する.
+線形代数学では「正則」と「可逆」は同じ意味である.理解しやすい「可逆」を使う.
+再び$A\symbfit{x}=\symbfit{b}$で説明する.$A$の逆行列を用いると,$\symbfit{x}=A^{-1}\symbfit{b}$と解を表現することができる.
+これまでの内容で解は一意に定まるときもあれば,パラメータ付きの解になることがあることがわかった.
+逆行列は一意に定まることは紹介した.これより,\underline{$\symbfit{x}=A^{-1}\symbfit{b}$が成り立つ時,解が1つでなるに決まっている}.
+これを転じて言えることは,
+\begin{center}
+    「\textbf{行列$A$が逆行列を持つ時,$A\symbfit{x}=\symbfit{b}$を満たす解は一意でなけらばならない.}」    
+\end{center}
+このような行列を「可逆な行列」という.逆を「非可逆な行列」と言う.
+
+逆行列を持たない行列に対する解は「無数解」もしくは「解なし」となるのか？答えは\underline{Yes}である.
+この2択は簡約化もしくはガウスの消去法で判断することになる.逆行列が存在しない行列に対してガウス-ジョルダン法をすると,
+途中で0除算などになってできなくなる.これによって逆行列が存在しないことがわかる.
+ただ,解が一意かどうかの判断はガウス-ジョルダン法による逆行列の有無に限らない.実は行列式からでも判断することができる.
+\paragraph{行列式と逆行列の可否}
+解が一意かどうか知りたいだけなのに簡約化して解を求めたり,ガウス-ジョルダン法で逆行列を調べるのは遠回りな気がしないだろうか?
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列式からみる解の一意性]
+\begin{center}
+    \underline{$\det(A) \neq 0$である時,行列$A$は可逆である.それはつまり,逆行列$A^{-1}$をもつ}.
+\end{center}
+逆行列を持つためこの行列$A$における解は一意となる.
+\end{tcolorbox}
+なぜそのようになるのかについては(発展)で説明するが,この行列式が逆行列をもつか？や可逆か？
+と問われたら行列式を計算する.
+また,次のことが言える.
+「\textbf{逆行列を持つ時,必ず解を持つ.}」なぜなら確実に$\symbfit{x}=A^{-1}\symbfit{b}$とできるので,$\symbfit{x}$の存在を約束することができるからだ.
+\subsection{(発展)前進消去から見る可逆と非可逆と逆行列と}
+ここでは先ほどの説明の「なぜ」に注目していこう.この説明に向けて伏線があったので予言通り回収しておく.
+\[
+\begin{bmatrix}A & \symbfit{e}_1 & \symbfit{e}_2 & \symbfit{e}_3 \end{bmatrix}=
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+-1 & 2 & -1 & 0 & 1 & 0 \\
+0 & -1 & 2  & 0 & 0 & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & -1 & 2  & 0 &0 & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\]
+\[
+\rightarrow
+\begin{bmatrix}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+2 & 0 & 0 & \frac{3}{2} & 1 & \frac{1}{2} \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\
+0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\
+0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4}
+\end{bmatrix}=
+\begin{bmatrix}
+    I & A^{-1}
+\end{bmatrix}
+\]
+これは逆行列の求める方法で紹介された内容をコピペしてきたものである.前ページの説明より,逆行列と行列式には関係があることがわかるので,この変形にも行列式の一端が見れる.\\
+注目するのは変形過程の最後から2番目の行列である.対角に$2,\frac{3}{2},\frac{4}{3}$と並んでいる.これはpivotですよね.\\
+この積を「pivot積」というが,
+\begin{center}
+  \bf  「pivot積」=$\: \det(A)$
+\end{center}
+である.つまり,$\det(A)= 2 \cdot \frac{3}{2} \cdot \frac{4}{3}=4$と求めることが可能である.\\
+ここから急速に点と点が結ばれていく.まず行や列の加減算をしても行列式の結果が変わらないことは, 式\eqref{eq:row_exchange}からわかる. では階段化(簡約化)してから行列式を求めてもする前の行列式の値と一致すると言える. 
+このとき, サラスの公式からわかるが, 対角要素に0を含むとその行列式の値は0となる. 対角要素に0があることは, 解が一意に定まらないことを意味しているのは言うまでもない.
+
+では行列式ではなく$A\symbfit{x}=\symbfit{b}$を解いていると仮定してよう.\\
+可逆の場合$\symbfit{b}$の値によらず,下記のようになっていくと思う.
+\[A\symbfit{x}=\symbfit{b} \rightarrow
+\begin{bmatrix}
+    2 & 0 & 0 \\
+0 & \frac{3}{2} & 0 \\
+0 & 0 & \frac{4}{3}
+\end{bmatrix}
+\begin{bmatrix}
+    x \\ y \\ z
+\end{bmatrix}=
+\symbfit{b'}\]
+この時,$x=\frac{1}{2}b'_1,...$と解が求まっていく.ではこの対角の数字のうち1つが0の場合を考えてほしい.そうなるとrank(A)=2となり,解がパラメータ付きの「無数解」になるか$0x=b'_1(\neq 0)$で「解なし」になる.
+この時の「pivot積」は0となる.それはすなわち$\det(A)=0$である.これが$\det(A) \neq 0$の時,解が1つであり,=0の時「解なし」「無数解」となる理由である.\\
+
+次に逆行列である.\\\\
+$\begin{bmatrix}
+    2 & 0 & 0 & & & \\
+    0 & \frac{3}{2} & 0 & & J & \\
+    0 & 0 & \frac{4}{3} & & &  
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+    1 & 0 & 0 & & \frac{1}{2}(Jの第1行) & \\
+    0 & 1 & 0 & & \frac{2}{3}(Jの第2行) & \\
+    0 & 0 & 1 & &  \frac{3}{4}(Jの第3行)&  
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+    1 & 0 & 0 & & & \\
+    0 & 1 & 0 & & \frac{1}{\det(A)}J & \\
+    0 & 0 & 1 & & &  
+\end{bmatrix}
+\quad \therefore
+\frac{1}{\det(A)}J = A^{-1}$\\\\
+となる.\underline{(分母)$\neq 0$であるから$\det(A) \neq 0$でないと逆行列が存在しない}ことがわかる.
+
+例えば,二次正方行列の行列を見てみよう.
+\[A = \begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}
+\quad \longrightarrow \quad
+A^{-1} = \dfrac{1}{ad-bc}
+    \begin{bmatrix}
+        d & -b \\ -c & a
+    \end{bmatrix}=
+    \dfrac{1}{\det(A)}
+    \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
+\section{外積と内積}\label{sec:inner_outer}
+\subsection{転置と内積の表現}\label{sub:inner_outer_i}
+\paragraph{内積表現}
+\[
+\symbfit{a}=\begin{bmatrix}
+    1 \\ 2 \\ 3
+\end{bmatrix},\qquad \symbfit{b}=\begin{bmatrix}
+    -3 \\ -2 \\ -1
+\end{bmatrix}
+\]
+\begin{align}
+  \symbfit{a}\cdot \symbfit{b}&=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=0\label{eq:inner1}\\
+  \symbfit{a}^T\symbfit{b}&=\begin{bmatrix}1 & 2 & 3\end{bmatrix}
+\begin{bmatrix}-3 \\ -2 \\ -1\end{bmatrix}=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=0\label{eq:inner2}
+\end{align}
+
+高校数学において,内積は式(\ref{eq:inner1})のように$\vec{a}\cdot\vec{b}$と表現していた.しかし,私たちは\textbf{転置}を学んだので,\underline{転置を用いた内積表現が可能となる.}
+私のこだわりだが,行列の演算をしているなら,内積も行列の演算で表現したい.
+行列の計算では,AB なら A の第 1 行と B の第 1 列というように十字に計算する.行列の計算法則で内積の計算をするにはどうしたらいいだろうか？それは転置である.列ベクトル AB の内
+積を計算したい場合,A を転置させることで,縦に長い行列から横に長い行列に変わる.これが式(\ref{eq:inner2})である.このまま行列の積を取れ
+ば,実質今までの内積同様計算方法に帰着することができる.
+\begin{tcolorbox}[colframe=black!80,colback=white,title=転置表現での内積$_{\text{inner product}}$]
+\[
+\symbfit{a}\cdot\symbfit{b} = \symbfit{a}^T \symbfit{b}
+\]
+\end{tcolorbox}
+転置表現のいいところは多数のデータで一気に内積を取れるところである.
+今までの書き方では行列(列ベクトルではない)のような平面的な数字の羅列に対する内積表現ができなかった.
+他にもメリットがある.\\式(\ref{eq:inner1})からわかるように,内積を表すドットは掛け算と似ている上,小さくて見えずらい.読者は積極的に転置表現を使って欲しい.
+
+特に内積 0 は重要な意味を果たす.
+これは工学や経済学など幅広い分野でつかわれている.Section.\ref{sec:ad_inner}で特集している.
+\paragraph{行列積の内積表現}
+大学の受業で説明を受けたであろう行列積の計算方法は内積表現から来たものであると考えている.
+$\symbfit{a}^T_i$を行列$A$における第$i$行目の行ベクトルとすると,
+\[
+    AB =
+    \begin{bmatrix}
+        \symbfit{a}^T_1 \\
+        \symbfit{a}^T_1 \\
+        \vdots \\
+        \symbfit{a}^T_1 \\
+    \end{bmatrix}
+    \begin{bmatrix}
+        \symbfit{b}_1 & \symbfit{b}_2 & \cdots &\symbfit{b}_n
+    \end{bmatrix}
+    =
+     \begin{bmatrix}
+        \symbfit{a}_1^T\symbfit{b}_1 & \symbfit{a}_1^T\symbfit{b}_2 & \cdots & \symbfit{a}_1^T\symbfit{b}_n \\
+        \symbfit{a}_2^T\symbfit{b}_1 & \symbfit{a}_2^T\symbfit{b}_2 & \cdots & \symbfit{a}_2^T\symbfit{b}_n \\
+        \vdots & \vdots & \ddots & \vdots \\
+        \symbfit{a}_n^T\symbfit{b}_1 & \symbfit{a}_n^T\symbfit{b}_2 & \cdots & \symbfit{a}_n^T\symbfit{b}_n \\
+    \end{bmatrix}
+\]
+となる.各要素における計算方法がまさしく内積の計算である.
+\subsection{外積}
+外積は一部の高校生は計算を簡単にするためのテクニックとして学ぶも方もいるが,習わない人が多い.この外積は内積と似た形をいているのに習わないのはおかしい.さらに言えば,
+この外積は非常に便利である.高校数学で使われたように,特に高校数学で輝く.
+ここでは外積とは何なのか説明していく.\bigskip\\
+
+2つの零でないベクトル$\symbfit{a}=\begin{bmatrix}a_1 & a_2 & a_3\end{bmatrix}^T,\symbfit{b}=\begin{bmatrix}b_1 & b_2 & b_3\end{bmatrix}^T$が与えられるとき,$\symbfit{a}$と$\symbfit{b}$の両方に直交するベクトル$\symbfit{c}=\begin{bmatrix}c_1 & c_2 & c_3\end{bmatrix}^T$を求めるとする.
+\begin{align}
+   \symbfit{a}^T\symbfit{c}=a_1c_1+a_2c_2+a_3c_3=0\\
+   \symbfit{b}^T\symbfit{c}=b_1c_1+b_2c_2+b_3c_3=0
+\end{align}
+$c_3$を削除するために,式(1)の両辺を$b_3$倍,式(2)の両辺を$a_3$倍して,引き算すると,
+\[
+    (a_1b_3-a_3b_1)c_1+(a_2b_3-a_3b_2)c_2=0
+\]
+となる.この式は$pc_1+qc_2=0$の形をしているから,$c_1=q,c_2-p$が解になることがわかる.
+これによって,$c_1,c_2$が求まる.そして,式(1)などに代入すれば$c_3$が求まる.
+答えを示すと,
+\[
+    \symbfit{c}=\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
+\]
+\begin{tcolorbox}[colframe=black!80,colback=white,title=外積の定義]
+    $\symbfit{a}=\begin{bmatrix}a_1 & a_2 & a_3\end{bmatrix}^T,\symbfit{b}=\begin{bmatrix}b_1 & b_2 & b_3\end{bmatrix}^T$の\textbf{外積}は,ベクトル
+    \[
+        \symbfit{a}\times \symbfit{b}=\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
+    \]
+\end{tcolorbox}
+「これ覚えるの？」と思ったかもしれない.実はこの要素の並び方は不思議なことに\textbf{行列式}になっている!
+\\
+$\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatrix}0 & 1 & 0\end{bmatrix}^T,\;\symbfit{k}=\begin{bmatrix}0 & 0 & 1\end{bmatrix}^T$を用いると,
+\begin{align*}
+    \symbfit{a}\times \symbfit{b}&=(a_2b_3-a_3b_2)\symbfit{i}+(a_3b_1-a_1b_3)\symbfit{j}+(a_1b_2-a_2b_1)\symbfit{k}\\
+                                &=\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
+                                +\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\\
+                                &=\begin{vmatrix}\symbfit{i} & \symbfit{j} & \symbfit{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3\end{vmatrix}\qquad(\text{余因子展開より})
+\end{align*}
+つまり,この行列式を計算したら,$a\symbfit{i}+b\symbfit{j}+c\symbfit{k}$と値がでる.このときの$a,b,c$が$ \symbfit{a},\symbfit{b}$の共に直交するベクトルの要素となる.
+\subsection{演習問題}
+\paragraph{問題6.1}
+3つのプロセッサを搭載する電子機器の温度$T$は,各プロセッサで消費される電力$p_1,p_2,p_3$を用いて
+\[ T = a_1p_1 + a_2p_2 + a_3p_3 + b\]
+と表現できる.
+\begin{enumerate}[label=(\arabic*)]
+    \item $\symbfit{a}=\begin{bmatrix}
+        a_1 & a_2 & a_3
+    \end{bmatrix}^T,\;\symbfit{p}=\begin{bmatrix}
+        p_1 & p_2 & p_3
+    \end{bmatrix}^T$として,これらと$b$で温度$T$を表現せよ.
+\end{enumerate}
+このとき,
+\begin{flushright}
+    (最適化数学$^{\cite{optimizer}}$)改
+\end{flushright}
+\newpage
