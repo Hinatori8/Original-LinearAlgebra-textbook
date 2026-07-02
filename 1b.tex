@@ -732,8 +732,47 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \end{vmatrix} 
     \]
     が成り立つ(実際に計算してみると良い！).
-    \item 
+    \item \textbf{行の入れ替えが可能なので、どの行・列からでも分解してよい！：}\par ただし式\eqref{eq:row_exchange}が成り立つ位置まで要素を移動させた回数分だけ符号の反転が起こるので注意.
 \end{enumerate}
+
+さて、これらの事実を踏まえて$n$次の正方行列における余因子展開していこう。
+ここれで$j$列で余因子展開を行っている。
+\begin{align*}
+\det(A) &= \begin{vmatrix}
+    a_{11} & \cdots & a_{1j} & \cdots & a_{1n} \\
+    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{n1} & \cdots & 0 & \cdots & a_{nn}
+\end{vmatrix} +
+\begin{vmatrix}
+    a_{11} & \cdots & 0 & \cdots & a_{1n} \\
+    a_{21} & \cdots & a_{2j} & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{n1} & \cdots & 0 & \cdots & a_{nn}
+\end{vmatrix} + \cdots +
+\begin{vmatrix}
+    a_{11} & \cdots & 0 & \cdots & a_{1n} \\
+    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{n1} & \cdots & a_{nj} & \cdots & a_{nn}
+\end{vmatrix}
+\end{align*}
+隣接する行同士の交換を考える。行の交換は2つの行に対して1回行うことで交換できる。
+1行目から3行目へ移動するなら2回、1行から4行目まで移動するなら3回、1行から5行目まで移動するなら4回、...、1行から$n$行目まで移動するなら$n-1$回の交換が必要である。つまり、$i$行目の要素を$j$列目に移動させるには$i-1$回の交換が必要である。
+これは列の交換でもいえる。したがって、
+\begin{align*}
+\begin{vmatrix}
+    a_{11} & \cdots & a_{1j} & \cdots & a_{1n} \\
+    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{n1} & \cdots & 0 & \cdots & a_{nn}
+\end{vmatrix} = (-1)^{(i-1)+(j-1)}a_{ij}\begin{vmatrix}
+    a_{11} & \cdots & 0 & \cdots & a_{1n} \\
+    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{n1} & \cdots & 0 & \cdots & a_{nn}
+\end{vmatrix}
+\end{align*}
 \subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
 \paragraph{逆行列の存在は解を一意にする}
 Section.\ref{seubsec:what_is_Ainv}では「可逆」について説明してなかった.

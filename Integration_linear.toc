@@ -98,13 +98,13 @@
 \contentsline {paragraph}{\numberline {5.2.1.2}余因子展開}{45}{paragraph.5.2.1.2}%
 \contentsline {subsection}{\numberline {5.3}逆行列と可逆性の関係}{45}{subsection.5.3}%
 \contentsline {paragraph}{\numberline {5.3.0.1}逆行列の存在は解を一意にする}{45}{paragraph.5.3.0.1}%
-\contentsline {paragraph}{\numberline {5.3.0.2}行列式と逆行列の可否}{45}{paragraph.5.3.0.2}%
+\contentsline {paragraph}{\numberline {5.3.0.2}行列式と逆行列の可否}{46}{paragraph.5.3.0.2}%
 \contentsline {subsection}{\numberline {5.4}(発展)前進消去から見る可逆と非可逆と逆行列と}{46}{subsection.5.4}%
 \contentsline {section}{\numberline {6}外積と内積}{47}{section.6}%
 \contentsline {subsection}{\numberline {6.1}転置と内積の表現}{47}{subsection.6.1}%
 \contentsline {paragraph}{\numberline {6.1.0.1}内積表現}{47}{paragraph.6.1.0.1}%
-\contentsline {paragraph}{\numberline {6.1.0.2}行列積の内積表現}{47}{paragraph.6.1.0.2}%
+\contentsline {paragraph}{\numberline {6.1.0.2}行列積の内積表現}{48}{paragraph.6.1.0.2}%
 \contentsline {subsection}{\numberline {6.2}外積}{48}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}演習問題}{48}{subsection.6.3}%
-\contentsline {paragraph}{\numberline {6.3.0.1}問題6.1}{48}{paragraph.6.3.0.1}%
+\contentsline {subsection}{\numberline {6.3}演習問題}{49}{subsection.6.3}%
+\contentsline {paragraph}{\numberline {6.3.0.1}問題6.1}{49}{paragraph.6.3.0.1}%
 \contentsline {section}{\numberline {7}参考文献}{50}{section.7}%

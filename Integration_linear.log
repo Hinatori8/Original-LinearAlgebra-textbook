@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  2 JUL 2026 02:50
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  2 JUL 2026 13:28
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear
@@ -1030,7 +1030,7 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 Package: ulem 2019/11/18
 \ULdepth=\dimen263
 )
-LaTeX Font Info:    Calculating math sizes for size <10.95001> on input line 6.
+LaTeX Font Info:    Calculating math sizes for size <10.95001> on input line 7.
 luaotfload | cache : Lookup cache loaded from /home/g2431050/.texlive2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc.(load cache: extra_latinmodernmath-regular.luc)
 
 Package fontspec Info: 
@@ -1076,17 +1076,17 @@ Package fontspec Info:
 (fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
 
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 8.44485pt on input line 6.
+(Font)              scaled to size 8.44485pt on input line 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 8.44485pt on input line 6.
+(Font)              scaled to size 8.44485pt on input line 7.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 6.
+(Font)              `operators' in the math version `normal' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line 6.
+(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line 7.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 6.
+(Font)              `operators' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input line 6.
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input line 7.
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Latin Modern Math/B" (it
@@ -1114,13 +1114,13 @@ Package fontspec Info:
 (fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;+ssty=1;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 6.
+(Font)              `symbols' in the math version `normal' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
-(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input line 6.
+(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input line 7.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 6.
+(Font)              `symbols' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
-(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input line 6.
+(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input line 7.
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Latin Modern Math/B" (it
@@ -1148,17 +1148,17 @@ Package fontspec Info:
 (fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;+ssty=1;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `normal' on input line 6.
+(Font)              `largesymbols' in the math version `normal' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
-(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input line 6.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input line 7.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 6.
+(Font)              `largesymbols' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
-(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input line 6.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input line 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 6.47299pt on input line 6.
+(Font)              scaled to size 6.47299pt on input line 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 4.62357pt on input line 6.
+(Font)              scaled to size 4.62357pt on input line 7.
 (load cache: extra_texgyrepagellamath-regular.luc)
 
 Package fontspec Info: 
@@ -1203,18 +1203,18 @@ Package fontspec Info:
 (fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
-(Font)              scaled to size 8.91057pt on input line 6.
+(Font)              scaled to size 8.91057pt on input line 7.
 \sym__um_fam1=\mathgroup5
 LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `normal'
-(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/m/n on input line 6.
+(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/m/n on input line 7.
 LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `bold'
-(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/b/n on input line 6.
+(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/b/n on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
-(Font)              scaled to size 9.75708pt on input line 6.
+(Font)              scaled to size 9.75708pt on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
-(Font)              scaled to size 6.82996pt on input line 6.
+(Font)              scaled to size 6.82996pt on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
-(Font)              scaled to size 4.87854pt on input line 6.
+(Font)              scaled to size 4.87854pt on input line 7.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
  (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
@@ -1917,7 +1917,7 @@ Package: appendix 2020/02/08 v1.2c extra appendix facilities
 \c@@ppsavesec=\count450
 \c@@ppsaveapp=\count451
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 97.
+Package hyperref Info: Option `colorlinks' set `true' on input line 98.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/tocloft/tocloft.sty
 Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
 Package tocloft Info: The document has section divisions on input line 51.
@@ -2106,10 +2106,10 @@ LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 (Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 (Font)              scaled to size 11.09656pt on input line 3.
-<Welcome.png, id=43, 234.20833pt x 291.75667pt>
-File: Welcome.png Graphic file (type png)
-<use Welcome.png>
-Package luatex.def Info: Welcome.png  used on input line 6.
+<use_pic/Welcome.png, id=43, 234.20833pt x 291.75667pt>
+File: use_pic/Welcome.png Graphic file (type png)
+<use use_pic/Welcome.png>
+Package luatex.def Info: use_pic/Welcome.png  used on input line 6.
 (luatex.def)             Requested size: 298.75697pt x 372.19629pt.
 LaTeX Font Info:    Calculating math sizes for size <13.14001> on input line 8.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
@@ -2124,28 +2124,28 @@ LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 5.85425pt on input line 8.
  [1
 
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./Welcome.png>]
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./use_pic/Welcome.png>]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 (Font)              scaled to size 9.24713pt on input line 15.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
 (Font)              scaled to size 9.24713pt on input line 15.
  [2]
-<strang.pdf, id=58, 845.04689pt x 597.50789pt>
-File: strang.pdf Graphic file (type pdf)
-<use strang.pdf>
-Package luatex.def Info: strang.pdf  used on input line 53.
+<title_picture/strang.pdf, id=58, 845.04689pt x 597.50789pt>
+File: title_picture/strang.pdf Graphic file (type pdf)
+<use title_picture/strang.pdf>
+Package luatex.def Info: title_picture/strang.pdf  used on input line 53.
 (luatex.def)             Requested size: 248.96162pt x 176.03537pt.
-<guitar.jpg, id=63, 252.945pt x 191.38167pt>
-File: guitar.jpg Graphic file (type jpg)
-<use guitar.jpg>
-Package luatex.def Info: guitar.jpg  used on input line 66.
+<title_picture/guitar.jpg, id=63, 252.945pt x 191.38167pt>
+File: title_picture/guitar.jpg Graphic file (type jpg)
+<use title_picture/guitar.jpg>
+Package luatex.def Info: title_picture/guitar.jpg  used on input line 66.
 (luatex.def)             Requested size: 170.78883pt x 129.22377pt.
-<scene .pdf, id=64, 3035.34pt x 4047.12pt>
-File: scene .pdf Graphic file (type pdf)
-<use scene .pdf>
-Package luatex.def Info: scene .pdf  used on input line 74.
+<title_picture/scene .pdf, id=64, 3035.34pt x 4047.12pt>
+File: title_picture/scene .pdf Graphic file (type pdf)
+<use title_picture/scene .pdf>
+Package luatex.def Info: title_picture/scene .pdf  used on input line 74.
 (luatex.def)             Requested size: 121.99255pt x 162.59828pt.
- [3<./strang.pdf><./guitar.jpg><./scene .pdf>]
+ [3<./title_picture/strang.pdf><./title_picture/guitar.jpg><./title_picture/scene .pdf>]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
 (Font)              scaled to size 13.31584pt on input line 81.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
@@ -2174,12 +2174,12 @@ LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
 (Font)              scaled to size 4.62357pt on input line 45.
  [6]
-<cal_vec.png, id=167, 576.1525pt x 256.96pt>
-File: cal_vec.png Graphic file (type png)
-<use cal_vec.png>
-Package luatex.def Info: cal_vec.png  used on input line 108.
+<use_pic/cal_vec.png, id=167, 576.1525pt x 256.96pt>
+File: use_pic/cal_vec.png Graphic file (type png)
+<use use_pic/cal_vec.png>
+Package luatex.def Info: use_pic/cal_vec.png  used on input line 108.
 (luatex.def)             Requested size: 298.75697pt x 133.24748pt.
- [7<./cal_vec.png>]
+ [7<./use_pic/cal_vec.png>]
 
 LaTeX Warning: Reference `sec:diagonalization' on page 8 undefined on input line 188.
 
@@ -2237,7 +2237,7 @@ Overfull \hbox (1.49164pt too wide) detected at line 98
  []
 
 [37] [38] [39] [40] [41] [42] [43] [44] [45]
-Overfull \hbox (1.49164pt too wide) detected at line 788
+Overfull \hbox (1.49164pt too wide) detected at line 827
 [] \TU/LatinModernMath(1)/m/n/10.95001 = [] → [] → []
  []
 
@@ -2247,14 +2247,14 @@ Class ltjsarticle Warning: deprecated old font command `\bf' used.
 (ltjsarticle)              new font selection scheme called NFSS2 with several
 (ltjsarticle)              new, combinable font commands. This ltjsarticle
 (ltjsarticle)              class has defined the old font commands like
-(ltjsarticle)              `\bf' only for compatibility on input line 816.
+(ltjsarticle)              `\bf' only for compatibility on input line 855.
 
 [46]
 
-LaTeX Warning: Reference `sec:ad_inner' on page 47 undefined on input line 901.
+LaTeX Warning: Reference `sec:ad_inner' on page 47 undefined on input line 940.
 
 [47] [48] [49]) (./out_bib.tex) [50]
-runsystem(latexminted cleantemp  --timestamp 20260702025027 53910A8569EDC37C16AC93B2604C1F76)...executed.
+runsystem(latexminted cleantemp  --timestamp 20260702132815 53910A8569EDC37C16AC93B2604C1F76)...executed.
  (./Integration_linear.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2270,19 +2270,19 @@ LaTeX Warning: There were multiply-defined labels.
 )
 
 Here is how much of LuaTeX's memory you used:
- 49114 strings out of 475900
+ 49129 strings out of 475900
  244642,1977958 words of node,token memory allocated
  9470 words of node memory still in use:
    36 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 3643 attribute, 100 glue_spec, 364 attribute_list, 2 write, 39 user_defined, 24 pdf_literal, 4 pdf_action, 24 pdf_colorstack nodes
-   avail lists: 1:21,2:57055,3:887,4:889,5:356,6:155,7:7610,8:113,9:3107,10:47,11:46
- 70413 multiletter control sequences out of 65536+600000
- 118 fonts using 179436807 bytes
+   avail lists: 1:21,2:64950,3:887,4:889,5:356,6:155,7:8116,8:113,9:3200,10:47,11:46
+ 70423 multiletter control sequences out of 65536+600000
+ 118 fonts using 179437063 bytes
  119i,14n,130p,2102b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
-Output written on Integration_linear.pdf (50 pages, 10321951 bytes).
+Output written on Integration_linear.pdf (50 pages, 10325597 bytes).
 
-PDF statistics: 793 PDF objects out of 1000 (max. 8388607)
- 660 compressed objects within 7 object streams
+PDF statistics: 794 PDF objects out of 1000 (max. 8388607)
+ 661 compressed objects within 7 object streams
  255 named destinations out of 1000 (max. 1048576)
  504 words of extra memory for PDF output out of 10000 (max. 100000000)
 
