@@ -424,9 +424,11 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
 
 便利だがこのような\uwave{都合の良い行列式に出会えるのは滅多に無いだろうと思うのは自然な発想}である. 行列式は
 式変形によりこの形に帰着させ, サイズを小さくして解いていくのが正攻法である. 例えば, 
-\[\begin{vmatrix}
+\begin{equation}
+\begin{vmatrix}
     0 & 2 & 1 \\ 4 & 10 & -5 \\ 0 & 3 & 2 
-\end{vmatrix}\]
+\end{vmatrix}\label{eq:det_ex_3}
+\end{equation}
 はどう処理する？3次正方行列における行列式を求める公式(サラスの公式)は存在はするが, それを用いなくてもよい. 
 \[\begin{vmatrix}
     0 & 2 & 1 \\ 4 & 10 & -5 \\ 0 & 3 & 2 
@@ -789,9 +791,44 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \end{vmatrix}
 \end{align*}
 これを$j$列の全ての行で行えば良い。
+\paragraph{具体例}
+実際に具体例を挙げる。第1列で余因子展開を実行する. 
+\[\begin{vmatrix}
+    0 & 2 & 1 \\ 4 & 10 & -5 \\ 0 & 3 & 2
+\end{vmatrix}= (-1)^{2+1}4\begin{vmatrix}
+    2 & 1 \\ 3 & 2
+\end{vmatrix}= 4
+\]
+式\eqref{eq:det_ex_3}は行の交換で解いていたが、余因子展開を用いても解くことができる。途中式を見るとほとんど変わらない。なぜなら余因子展開は行・列の交換による符号の反転の回数の法則を定式化したにすぎない。全く別のものに見えるのならば、もう一度読み返しても良いかもしれない。
 
-実際に具体例を挙げる。
+次の場合は第2行で余因子展開を実行すると良さそうだ。
+\[\begin{vmatrix} 
+    4 & 3 & 2 \\ 0 & 0 & 2 \\ 2 & 1 & 3
+\end{vmatrix}=(-1)^{2+3}2\begin{vmatrix}
+    4 & 3 \\ 2 & 1
+\end{vmatrix}=4\]
+
 \subsubsection{余因子行列}
+余因子行列の自然な出現を目指すために、まずは「\textbf{クラメルの定理}」から学んでいこう. 
+クラメルの定理は$A\symbfit{x}=\symbfit{b}$の解を行列式を用いて求める方法であるが, 理論的には綺麗なだけで実用的にはない. 行列式を陽に計算することは計算量においても数値安定性においても壊滅的である. 
+\paragraph{クラメルの定理}
+$A\symbfit{x}=\symbfit{b}$を、消去(ガウスの消去法)によってではなく代数的に解く. また, $A$の逆行列を求める. 実は$A^{-1}$の各要素の分母に$\det(A)$が現れるのでお楽しみに.
+
+クラメルの定理は、$A\symbfit{x}=\symbfit{b}$を解く. 巧みな考え方によって解の第一要素$x_1$を求めることができる. 単位行列の第1列を$\symbfit{x}$で置き換えると、その行列式は$x_1$となる。
+\[\begin{vmatrix}
+    | &&\\
+    \:\symbfit{x} & 1 & \\
+    | && 1
+\end{vmatrix} = \begin{vmatrix}
+    x_1 &&\\
+    x_2 & 1 & \\
+    x_3 && 1
+\end{vmatrix} = x_1\]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=クラメルの定理$_{\text{Cramer's rule}}$]
+    $\det(A)$が非零のとき, $A\symbfit{x}=\symbfit{b}$を行列式によって解くことができる.
+    \[x_1 = \dfrac{\det(B_1)}{\det(A)},\qquad x_2 = \dfrac{\det(B_2)}{\det(A)},\qquad \cdots,\qquad x_n = \dfrac{\det(B_n)}{\det(A)}\]
+    行列$B_i$は行列$A$の$i$列目を$\symbfit{b}$に置き換えた行列である.
+\end{tcolorbox}
 \subsection{面積・体積}
 \subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
 \paragraph{逆行列の存在は解を一意にする}
@@ -975,6 +1012,29 @@ $\symbfit{a}^T_i$を行列$A$における第$i$行目の行ベクトルとする
     \end{bmatrix}
 \]
 となる.各要素における計算方法がまさしく内積の計算である.
+\paragraph{グラム行列とその活用方法}
+これは余談なので読み飛ばして良い. 「パターン認識」でお世話になるかもしれないため紹介する. 行列積$G = A^T A$はグラム行列(Gram matrix)と呼ばれる.
+\[G = A^TA = \begin{bmatrix}
+    \symbfit{a}_1^T\symbfit{a}_1 & \symbfit{a}_1^T\symbfit{a}_2 & \cdots & \symbfit{a}_1^T\symbfit{a}_n \\
+    \symbfit{a}_2^T\symbfit{a}_1 & \symbfit{a}_2^T\symbfit{a}_2 & \cdots & \symbfit{a}_2^T\symbfit{a}_n \\
+    \vdots & \vdots & \ddots & \vdots \\
+    \symbfit{a}_n^T\symbfit{a}_1 & \symbfit{a}_n^T\symbfit{a}_2 & \cdots & \symbfit{a}_n^T\symbfit{a}_n
+\end{bmatrix}\]
+グラム行列$G$の要素は、$A$の列同士の内積である。$\symbfit{a}_i^T\symbfit{a}_j = \symbfit{a}_j^T\symbfit{a}_i$が成り立つので、グラム行列は対称行列である。
+\[
+G^T = (A^TA)^T = (A^T)(A^T)^T = A^TA = G
+\]
+
+さてこの行列は非常に便利である。例えば$m\times n$行列$A$が$n$個のグループに属する$m$人の学生を表すとする。これで行列$A$の要素は以下のように定義するとしよう。
+\[
+A_{ij} = \begin{cases}
+    1, \qquad\text{学生$i$がグループ$j$に所属する}\\
+    0, \qquad\text{学生$i$がグループ$j$に所属しない}
+\end{cases}
+\]
+$A$の$j$列目は$j$番目のグループに属する学生を表し、$i$行目は学生$i$が所属するグループを表す。
+\[G_{ij} = \sum_k A_{ik}^T A_{kj} = \sum_k A_{ki} A_{kj}\]
+より「グループ$i$とグループ$j$に両方に所属する学生数」となることがわかる。そして、グラム行列$G$の対角要素$G_{ii}$は「グループ$i$に所属する学生数」となる。
 \subsection{外積}
 外積は一部の高校生は計算を簡単にするためのテクニックとして学ぶも方もいるが,習わない人が多い.この外積は内積と似た形をいているのに習わないのはおかしい.さらに言えば,
 この外積は非常に便利である.高校数学で使われたように,特に高校数学で輝く.
