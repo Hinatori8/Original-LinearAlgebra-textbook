@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  2 JUL 2026 13:28
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  2 JUL 2026 17:18
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear
@@ -2237,24 +2237,25 @@ Overfull \hbox (1.49164pt too wide) detected at line 98
  []
 
 [37] [38] [39] [40] [41] [42] [43] [44] [45]
-Overfull \hbox (1.49164pt too wide) detected at line 827
+Overfull \hbox (1.49164pt too wide) detected at line 847
 [] \TU/LatinModernMath(1)/m/n/10.95001 = [] → [] → []
  []
 
+[46]
 
 Class ltjsarticle Warning: deprecated old font command `\bf' used.
 (ltjsarticle)              You should note, that since 1994 LaTeX2e provides a
 (ltjsarticle)              new font selection scheme called NFSS2 with several
 (ltjsarticle)              new, combinable font commands. This ltjsarticle
 (ltjsarticle)              class has defined the old font commands like
-(ltjsarticle)              `\bf' only for compatibility on input line 855.
+(ltjsarticle)              `\bf' only for compatibility on input line 875.
 
-[46]
+[47]
 
-LaTeX Warning: Reference `sec:ad_inner' on page 47 undefined on input line 940.
+LaTeX Warning: Reference `sec:ad_inner' on page 48 undefined on input line 960.
 
-[47] [48] [49]) (./out_bib.tex) [50]
-runsystem(latexminted cleantemp  --timestamp 20260702132815 53910A8569EDC37C16AC93B2604C1F76)...executed.
+[48] [49]) (./out_bib.tex) [50]
+runsystem(latexminted cleantemp  --timestamp 20260702171802 53910A8569EDC37C16AC93B2604C1F76)...executed.
  (./Integration_linear.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2270,19 +2271,19 @@ LaTeX Warning: There were multiply-defined labels.
 )
 
 Here is how much of LuaTeX's memory you used:
- 49129 strings out of 475900
+ 49132 strings out of 475900
  244642,1977958 words of node,token memory allocated
  9470 words of node memory still in use:
    36 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 3643 attribute, 100 glue_spec, 364 attribute_list, 2 write, 39 user_defined, 24 pdf_literal, 4 pdf_action, 24 pdf_colorstack nodes
-   avail lists: 1:21,2:64950,3:887,4:889,5:356,6:155,7:8116,8:113,9:3200,10:47,11:46
- 70423 multiletter control sequences out of 65536+600000
- 118 fonts using 179437063 bytes
+   avail lists: 1:21,2:59756,3:887,4:889,5:356,6:155,7:7235,8:113,9:3203,10:47,11:46
+ 70424 multiletter control sequences out of 65536+600000
+ 118 fonts using 179436935 bytes
  119i,14n,130p,2102b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
-Output written on Integration_linear.pdf (50 pages, 10325597 bytes).
+Output written on Integration_linear.pdf (50 pages, 10326777 bytes).
 
-PDF statistics: 794 PDF objects out of 1000 (max. 8388607)
- 661 compressed objects within 7 object streams
- 255 named destinations out of 1000 (max. 1048576)
- 504 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 801 PDF objects out of 1000 (max. 8388607)
+ 668 compressed objects within 7 object streams
+ 257 named destinations out of 1000 (max. 1048576)
+ 512 words of extra memory for PDF output out of 10000 (max. 100000000)
 

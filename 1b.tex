@@ -707,7 +707,7 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \paragraph{余因子展開}
 読者には柔軟なアプローチで行列式を求めてほしいため、式で説明する前に事実を整理してより一般化した導出を示したい。
 \begin{enumerate}
-    \item \textbf{転置しても行列式は変わらない：}\par
+    \item \textbf{転置しても行列式の値は変わらない：}\par
     式\eqref{eq:cofactor_expansion3}では第1行から分解しているが、転置しても結果が変わらないのであれば、第1列から分解しても良いはずである。つまり、
     \[
 \begin{vmatrix}
@@ -762,17 +762,37 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 これは列の交換でもいえる。したがって、
 \begin{align*}
 \begin{vmatrix}
-    a_{11} & \cdots & a_{1j} & \cdots & a_{1n} \\
-    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
-    \vdots &  & \vdots & & \vdots \\
-    a_{n1} & \cdots & 0 & \cdots & a_{nn}
-\end{vmatrix} = (-1)^{(i-1)+(j-1)}a_{ij}\begin{vmatrix}
     a_{11} & \cdots & 0 & \cdots & a_{1n} \\
-    a_{21} & \cdots & 0 & \cdots & a_{2n} \\
+    \vdots &  & \vdots & & \vdots \\
+    a_{i1} & \cdots & a_{ij} & \cdots & a_{in} \\
     \vdots &  & \vdots & & \vdots \\
     a_{n1} & \cdots & 0 & \cdots & a_{nn}
+\end{vmatrix} &= (-1)^{\{(i-1)+(j-1)\}}\begin{vmatrix}
+    a_{ij} & a_{i1} &  \cdots & a_{1n} \\
+    0 & a_{11} &  \cdots & a_{1n} \\
+    \vdots &   \vdots &  &\vdots \\
+    \vdots &   \vdots &  &\vdots \\
+    0 & a_{n1}  & \cdots & a_{nn}
+\end{vmatrix}\\
+ &=(-1)^{i+j}\begin{vmatrix}
+    a_{ij} & a_{i1} &  \cdots & a_{1n} \\
+    0 & a_{11} &  \cdots & a_{1n} \\
+    \vdots &   \vdots &  &\vdots \\
+    \vdots &   \vdots &  &\vdots \\
+    0 & a_{n1}  & \cdots & a_{nn}
+\end{vmatrix}\\
+&= (-1)^{i+j}a_{ij}\begin{vmatrix}
+    a_{11} &  \cdots & a_{1n} \\
+    \vdots &    & \vdots \\
+    \vdots &    & \vdots \\
+    a_{n1} &  \cdots & a_{nn} 
 \end{vmatrix}
 \end{align*}
+これを$j$列の全ての行で行えば良い。
+
+実際に具体例を挙げる。
+\subsubsection{余因子行列}
+\subsection{面積・体積}
 \subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
 \paragraph{逆行列の存在は解を一意にする}
 Section.\ref{seubsec:what_is_Ainv}では「可逆」について説明してなかった.
