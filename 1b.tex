@@ -828,16 +828,181 @@ $A\symbfit{x}=\symbfit{b}$を, 消去(ガウスの消去法)によってでは�
     x_2 & 1 & \\
     x_3 && 1
 \end{vmatrix} = x_1\]
-ここでは$\symbfit{x} \in \mathbb{R}^3$としている. 
+ここでは$\symbfit{x} \in \mathbb{R}^3$としている. それに$A$をかけることを考えると, 式\eqref{eq:Ab_k}より第1列の要素は$A\symbfit{x}$となる.
+\[A\begin{bmatrix}
+    | &&\\
+    \:\symbfit{x} & 1 & \\
+    | && 1
+\end{bmatrix} = \begin{bmatrix}
+    | & a_{12} & a_{13} \\
+    A\symbfit{x} & a_{22} & a_{23} \\
+    | & a_{32} & a_{33} 
+\end{bmatrix} = \begin{bmatrix}
+    | & a_{12} & a_{13} \\
+    \symbfit{b} & a_{22} & a_{23} \\
+    | & a_{32} & a_{33} 
+\end{bmatrix} = B_1\]
+これを行列式にすると,
+\[\det\left(A\begin{bmatrix}
+    | &&\\
+    \:\symbfit{x} & 1 & \\
+    | && 1
+\end{bmatrix}\right) = \det(A)\det \begin{bmatrix}
+    | &&\\
+    \:\symbfit{x} & 1 & \\
+    | && 1
+\end{bmatrix} = \det(A)x_1 = \det(B_1)\qquad \therefore\; x_1 = \dfrac{\det(B_1)}{\det(A)}\]
+これにより$\symbfit{x}$の第1要素を求めることができた.同様にして第2要素も計算できる.
+\[A\begin{bmatrix}
+    1 & | &\\
+     & \symbfit{x} & \\
+     & |& 1
+\end{bmatrix} = \begin{bmatrix}
+    a_{11} & | & a_{13} \\
+    a_{21} & A\symbfit{x} & a_{23} \\
+    a_{31} & | & a_{33} 
+\end{bmatrix} = \begin{bmatrix}
+    a_{11} & | & a_{13} \\
+    a_{21} & \symbfit{b} & a_{23} \\
+    a_{31} & | & a_{33} 
+\end{bmatrix} = B_2\qquad \therefore\; x_2 = \dfrac{\det(B_2)}{\det(A)}\]
 \begin{tcolorbox}[colframe=black!75,colback=white,title=クラメルの定理$_{\text{Cramer's rule}}$]
     $\det(A)$が非零のとき, $A\symbfit{x}=\symbfit{b}$を行列式によって解くことができる.
-    \[x_1 = \dfrac{\det(B_1)}{\det(A)},\qquad x_2 = \dfrac{\det(B_2)}{\det(A)},\qquad \cdots,\qquad x_n = \dfrac{\det(B_n)}{\det(A)}\]
+    \[x_1 = \dfrac{\det(B_1)}{\det(A)},\qquad x_2 = \dfrac{\det(B_2)}{\det(A)},\qquad \cdots \qquad x_n = \dfrac{\det(B_n)}{\det(A)}\]
     行列$B_i$は行列$A$の$i$列目を$\symbfit{b}$に置き換えた行列である.
 \end{tcolorbox}
+
+クラメルの定理は, 数の計算には効率が悪いが文字の計算には適している. 2次正方行列における$AA^{-1}=I$を解くことで$A^{-1}$のそれぞれの列を求めてみる.
+\[A = \begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix},\quad A^{-1} = \begin{bmatrix}
+    x_1 & y_1 \\ 
+    x_2 & y_2
+\end{bmatrix}\]
+とすると,
+\[\begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}\begin{bmatrix}
+    x_1 \\ x_2 \\
+\end{bmatrix} = \begin{bmatrix}
+    1 \\ 0
+\end{bmatrix},\qquad \begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}\begin{bmatrix}
+    y_1 \\ y_2
+\end{bmatrix} = \begin{bmatrix}
+    0 \\ 1
+\end{bmatrix}\]
+となる. $x_1,x_2,y_1,y_2$の値が求められれば逆行列が求まることとなる. この2本はいずれも$A\symbfit{x}=\symbfit{b}$の形をしているので, クラメルの定理がそのまま使える.
+\[
+x_1 = \dfrac{\begin{vmatrix} 1 & b \\ 0 & d\end{vmatrix}}{\det(A)} = \dfrac{d}{ad-bc},\quad
+x_2 = \dfrac{\begin{vmatrix} a & 1 \\ c & 0\end{vmatrix}}{\det(A)} = \dfrac{-c}{ad-bc},\quad
+y_1 = \dfrac{\begin{vmatrix} 0 & b \\ 1 & d\end{vmatrix}}{\det(A)} = \dfrac{-b}{ad-bc},\quad
+y_2 = \dfrac{\begin{vmatrix} a & 0 \\ c & 1\end{vmatrix}}{\det(A)} = \dfrac{a}{ad-bc}
+\]
+よって,
+\[
+A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}
+    d & -b \\ -c & a
+\end{bmatrix}
+\]
+と, 数字を1つも使わずに\underline{文字のまま逆行列の公式が完成してしまった}. 2次の逆行列の公式として暗記していた人も多いだろうが, その正体はクラメルの定理だったのである.
+ここで分子に注目してほしい. いずれも$A$の\underline{要素1つに符号がついただけ}の形をしている. 実はこれが「余因子」であり, ここから「\textbf{余因子行列}」が姿を現す.
+\paragraph{一般化と余因子行列}
+この流れを一般化していく. 見やすさのため3次で示すが, $n$次でも全く同じことができる. $A^{-1}$の列ベクトルを$\symbfit{x}_1,\symbfit{x}_2,\symbfit{x}_3$とすると, Section.\ref{sub:Gauss_jordan}でやったように$AA^{-1}=I$は列ごとに,
+\[
+    A\symbfit{x}_1 = \symbfit{e}_1,\qquad A\symbfit{x}_2 = \symbfit{e}_2,\qquad A\symbfit{x}_3 = \symbfit{e}_3,\qquad A^{-1} = \begin{bmatrix}
+        |&|&|\\
+        \symbfit{x}_1 & \symbfit{x}_2 & \symbfit{x}_3\\
+        |&|&|
+    \end{bmatrix}
+\]
+と分けることができる. $A\symbfit{x}=\symbfit{b}$の形にすることで, 2次のときと同様にクラメルの定理で解けるようになる.
+例として2本目の$A\symbfit{x}_2=\symbfit{e}_2$を解いてみよう. $\symbfit{x}_2$の第1要素は, $A$の第1列を$\symbfit{e}_2$に置き換えた行列$B_1$を作って,
+\[
+(\symbfit{x}_2\text{の第1要素}) = \dfrac{\det(B_1)}{\det(A)} = \dfrac{1}{\det(A)}
+\begin{vmatrix}
+    0 & a_{12} & a_{13} \\
+    1 & a_{22} & a_{23} \\
+    0 & a_{32} & a_{33}
+\end{vmatrix}
+\]
+となる. この行列式は第1列がほとんど0である. 第1列で余因子展開をすると, \textbf{1が立っている1項しか生き残らない}.
+\[
+\begin{vmatrix}
+    0 & a_{12} & a_{13} \\
+    1 & a_{22} & a_{23} \\
+    0 & a_{32} & a_{33}
+\end{vmatrix} = (-1)^{2+1}\cdot 1\cdot
+\begin{vmatrix}
+    a_{12} & a_{13} \\
+    a_{32} & a_{33}
+\end{vmatrix}
+\]
+残った小さい行列式を見てほしい. $A$から\underline{1の位置(2行1列)の行と列を取り除いた}形をしている. これを「\textbf{小行列式}」といい, $M_{21}$と書く. 符号を含めた$C_{21}=(-1)^{2+1}M_{21}$は, 余因子展開のたびに毎回作っていた$A$の2行1列に対する「\textbf{余因子}」そのものである.
+同じことを$\symbfit{x}_2$の第3要素でもやってみる. 今度は$A$の第3列を$\symbfit{e}_2$に置き換えて, 第3列で余因子展開をする.
+\[
+(\symbfit{x}_2\text{の第3要素}) = \dfrac{1}{\det(A)}
+\begin{vmatrix}
+    a_{11} & a_{12} & 0 \\
+    a_{21} & a_{22} & 1 \\
+    a_{31} & a_{32} & 0
+\end{vmatrix} = \dfrac{(-1)^{2+3}}{\det(A)}
+\begin{vmatrix}
+    a_{11} & a_{12} \\
+    a_{31} & a_{32}
+\end{vmatrix} = \dfrac{C_{23}}{\det(A)}
+\]
+法則が見えてきた. $\symbfit{e}_2$を使っている間, つまり\underline{$A^{-1}$の第2列を求めている間は, 1は必ず第2行に立ち続ける}. そのため$A^{-1}$の$i$行$2$列を計算すると, 出てくる余因子は$C_{i2}$ではなく$C_{2i}$と添え字が\textbf{ひっくり返る}. これは他の列でも同じである. 全ての要素で実行して並べると,
+\[
+A^{-1} = \dfrac{1}{\det(A)}
+\begin{bmatrix}
+    C_{11} & C_{21} & C_{31} \\
+    C_{12} & C_{22} & C_{32} \\
+    C_{13} & C_{23} & C_{33}
+\end{bmatrix} = \dfrac{C^T}{\det(A)}
+\]
+となる. つまり, 余因子$C_{ij}$を$i$行$j$列に並べた行列$C$を\textbf{転置}したものが$A^{-1}$の正体である.
+3次で示したが, どのサイズでも「第$i$列を$\symbfit{e}_j$に置き換えて, 第$i$列で余因子展開すると1項だけ残る」という構図は変わらない. よって$n$次でも同じ公式が成り立つ.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=余因子行列$_{\text{adjugate matrix}}$と逆行列の公式]
+    余因子$C_{ij}=(-1)^{i+j}M_{ij}$を$i$行$j$列に並べた行列$C$の転置$C^T$を「\textbf{余因子行列}」といい, $\mathrm{adj}(A)$と書く. $\det(A)$が非零のとき,
+    \[
+        A^{-1} = \dfrac{\mathrm{adj}(A)}{\det(A)} = \dfrac{C^T}{\det(A)}
+    \]
+\end{tcolorbox}
+予告通り, $A^{-1}$の\underline{全ての要素の分母に$\det(A)$が現れた}. 分母が0では困るので, $\det(A)\neq0$でないと逆行列が作れないこともこの公式から見えてくる. この話はSection.\ref{subsec:Inv_and_able}へ繋がっていく.
+
+2次正方行列で公式を確かめてみよう. 余因子は$C_{11}=d,\;C_{12}=-c,\;C_{21}=-b,\;C_{22}=a$なので,
+\[
+    A^{-1} = \dfrac{C^T}{\det(A)} = \dfrac{1}{ad-bc}
+    \begin{bmatrix}
+        d & -b \\ -c & a
+    \end{bmatrix}
+\]
+となり, 先ほどクラメルの定理で1列ずつ求めた$A^{-1}$と完全に一致する.
+
+3次でも確認する. Section.\ref{sub:Gauss_jordan}でガウス-ジョルダン法を実行した行列を使う.
+\[
+    A = \begin{bmatrix}
+        2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2
+    \end{bmatrix},\qquad
+    C = \begin{bmatrix}
+        3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3
+    \end{bmatrix},\qquad \det(A)=4
+\]
+より,
+\[
+    A^{-1} = \dfrac{C^T}{\det(A)} = \dfrac{1}{4}\begin{bmatrix}
+        3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3
+    \end{bmatrix}
+\]
+となり, ガウス-ジョルダン法で求めた結果と\underline{完全に一致する}. ※今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
+
+注意点だが, 余因子行列で逆行列を求めるには,$n^2$個の余因子($n-1$次の行列式)と$\det(A)$の計算が必要である. 行列式の計算コストを考えると, サイズが大きくなった時点で手計算でもコンピュータでもガウス-ジョルダン法に軍配が上がる. そして, これまでバラバラに見えていた「連立方程式」「逆行列」「行列式」「余因子展開」が1つの公式の中で合流したことを感じてほしい.
 \subsection{面積・体積}
 \subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
 \paragraph{逆行列の存在は解を一意にする}
-Section.\ref{seubsec:what_is_Ainv}では「可逆」について説明してなかった.
+Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してなかった.
 逆行列と行列式は一定の関係が存在する.私的には可逆と行列式をからめた方が理解しやすいと考えたのでここで説明する.
 線形代数学では「正則」と「可逆」は同じ意味である.理解しやすい「可逆」を使う.
 再び$A\symbfit{x}=\symbfit{b}$で説明する.$A$の逆行列を用いると,$\symbfit{x}=A^{-1}\symbfit{b}$と解を表現することができる.
