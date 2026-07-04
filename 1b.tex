@@ -999,7 +999,193 @@ A^{-1} = \dfrac{1}{\det(A)}
 となり, ガウス-ジョルダン法で求めた結果と\underline{完全に一致する}. ※今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
 
 注意点だが, 余因子行列で逆行列を求めるには,$n^2$個の余因子($n-1$次の行列式)と$\det(A)$の計算が必要である. 行列式の計算コストを考えると, サイズが大きくなった時点で手計算でもコンピュータでもガウス-ジョルダン法に軍配が上がる. そして, これまでバラバラに見えていた「連立方程式」「逆行列」「行列式」「余因子展開」が1つの公式の中で合流したことを感じてほしい.
-\subsection{面積・体積}
+\subsection{面積・体積}\label{subsec:area_volume}
+これまで行列式は, 逆行列を持つかの判定やクラメルの定理といった代数の道具として活躍してきた. 実は行列式にはもう1つの顔がある. \textbf{幾何}の顔である.
+2次の行列式は\textbf{面積}を, 3次の行列式は\textbf{体積}を表す. 「ただの数の計算がなぜ図形の量になるのか」というのが一番の疑問になると思うので, そこを丁寧に追っていく.
+\subsubsection{三角形の面積と2次の行列式}
+\paragraph{原点を通る三角形}
+2つのベクトル$\symbfit{a}=[a_1\;a_2]^T,\;\symbfit{b}=[b_1\;b_2]^T$を用意し, 原点$O$と点$\symbfit{a}$, 点$\symbfit{b}$の3点を頂点とする三角形を考える(図\ref{fig:tri_origin}).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.9,>=stealth]
+    \fill[black!12] (0,0) -- (4,1) -- (1.5,3) -- cycle;
+    \draw[dashed] (4,1) -- (5.5,4) -- (1.5,3);
+    \draw (4,1) -- (1.5,3);
+    \draw[very thick,->] (0,0) -- (4,1) node[below right]{$\symbfit{a}=[a_1\;a_2]^T$};
+    \draw[very thick,->] (0,0) -- (1.5,3) node[above left]{$\symbfit{b}=[b_1\;b_2]^T$};
+    \node[above right] at (5.5,4) {$\symbfit{a}+\symbfit{b}$};
+    \node[below left] at (0,0) {$O$};
+    \node at (1.8,1.3) {$S$};
+    \node[black!60] at (3.6,2.6) {$S$};
+\end{tikzpicture}
+\caption{原点を通る三角形(灰色)を2枚貼り合わせると, $\symbfit{a}$と$\symbfit{b}$が作る平行四辺形になる}
+\label{fig:tri_origin}
+\end{figure}
+図\ref{fig:tri_origin}のように, この三角形をもう1枚コピーして貼り合わせると, $\symbfit{a}$と$\symbfit{b}$が作る\underline{平行四辺形がぴったり出来上がる}. 対角線が平行四辺形を半分に切っているだけなので当たり前である.
+つまり, 平行四辺形の面積さえ分かれば, 三角形の面積はその半分である. そして, その平行四辺形の面積こそが行列式なのである.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=2次の行列式と面積]
+    $\symbfit{a},\symbfit{b}$を列ベクトルとして並べた行列の行列式より,
+    \[
+        (\text{平行四辺形の面積}) = \left|\det\begin{bmatrix} a_1 & b_1 \\ a_2 & b_2 \end{bmatrix}\right| = |a_1b_2 - a_2b_1|,\qquad
+        S_{\text{三角形}} = \dfrac{1}{2}|a_1b_2 - a_2b_1|
+    \]
+\end{tcolorbox}
+絶対値がついている理由も今までの知識で説明できる. 列を交換すると行列式の符号が反転するのであった(式\eqref{eq:row_exchange}).
+つまり$\symbfit{a}$と$\symbfit{b}$を並べる順番によって行列式は負にもなり得る. 面積が負では困るので絶対値をとる. ※符号自体も「回転の向き」という意味を持っているが, ここでは深入りしない.
+\paragraph{なぜ行列式が面積になるのか(その1：直接計算)}
+ここが本セクションの山場である. まずは正直に計算して確かめるルートから.
+図\ref{fig:det_area}のように, 平行四辺形を大きな長方形($\text{横}\;a_1+b_1,\;\text{縦}\;a_2+b_2$)で囲む. すると平行四辺形の外側は, \underline{直角三角形4枚と長方形2枚}に分けられる. 各ピースの面積は図に記した通りである.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    \draw (0,0) rectangle (5.5,4);
+    \fill[black!12] (0,0) -- (4,1) -- (5.5,4) -- (1.5,3) -- cycle;
+    \fill[black!25] (0,0) -- (4,0) -- (4,1) -- cycle;
+    \fill[black!25] (1.5,3) -- (1.5,4) -- (5.5,4) -- cycle;
+    \fill[black!25] (0,0) -- (0,3) -- (1.5,3) -- cycle;
+    \fill[black!25] (4,1) -- (5.5,1) -- (5.5,4) -- cycle;
+    \fill[black!35] (4,0) rectangle (5.5,1);
+    \fill[black!35] (0,3) rectangle (1.5,4);
+    \draw[very thick,->] (0,0) -- (4,1);
+    \draw[very thick,->] (0,0) -- (1.5,3);
+    \node at (3.45,0.55) {$\frac{a_1a_2}{2}$};
+    \node at (2.6,3.72) {$\frac{a_1a_2}{2}$};
+    \node at (0.42,2.4) {$\frac{b_1b_2}{2}$};
+    \node at (5.02,2.6) {$\frac{b_1b_2}{2}$};
+    \node at (4.75,0.5) {$a_2b_1$};
+    \node at (0.75,3.5) {$a_2b_1$};
+    \node at (2.6,1.9) {$S_{\text{平行四辺形}}$};
+    \node[below right] at (3.4,0.95) {$\symbfit{a}$};
+    \node[left] at (1.4,2.6) {$\symbfit{b}$};
+    \draw[<->] (0,-0.3) -- (4,-0.3) node[midway,below]{$a_1$};
+    \draw[<->] (4,-0.3) -- (5.5,-0.3) node[midway,below]{$b_1$};
+    \draw[<->] (-0.3,0) -- (-0.3,3) node[midway,left]{$b_2$};
+    \draw[<->] (-0.3,3) -- (-0.3,4) node[midway,left]{$a_2$};
+\end{tikzpicture}
+\caption{長方形から外側の6ピースを引くと平行四辺形が残る}
+\label{fig:det_area}
+\end{figure}
+よって, 長方形から6ピースを引けば平行四辺形の面積となる.
+\begin{align*}
+    S_{\text{平行四辺形}} &= (a_1+b_1)(a_2+b_2) - 2\cdot\dfrac{a_1a_2}{2} - 2\cdot\dfrac{b_1b_2}{2} - 2\cdot a_2b_1 \\
+    &= a_1a_2 + a_1b_2 + a_2b_1 + b_1b_2 - a_1a_2 - b_1b_2 - 2a_2b_1 \\
+    &= a_1b_2 - a_2b_1
+\end{align*}
+確かに行列式と一致した. ただ, この説明だと「展開したらたまたま一致した」ようにも見えてしまう. なぜ一致するのか, 理屈の面からも見ておこう.
+\paragraph{なぜ行列式が面積になるのか(その2：行列式の性質から)}
+思い出してほしいのは基本性質の「\underline{ある列の倍数を別の列に足しても, $\det(A)$は変わらない}」である.
+実はこの操作, 幾何で見ると意味がはっきりする. 列の操作$\symbfit{b}\to\symbfit{b}+t\symbfit{a}$を行うと, 図\ref{fig:shear_area}(a)のように$\symbfit{b}$の先端は\underline{$\symbfit{a}$と平行な点線の上を滑るだけ}である.
+底辺$\symbfit{a}$は固定されたまま, 高さ$h$(底辺と点線の距離)も変わらない. 面積は底辺$\times$高さなので, \underline{この操作で面積は変わらない}. この変形を「せん断」という.
+\begin{figure}[H]\centering
+\begin{subfigure}{0.48\linewidth}\centering
+\begin{tikzpicture}[scale=0.62,>=stealth]
+    \fill[black!12] (0,0) -- (4,1) -- (5.5,4) -- (1.5,3) -- cycle;
+    \draw (0,0) -- (1.5,3) -- (5.5,4) -- (4,1);
+    \draw[dashed] (0,0) -- (5.1,3.9) -- (9.1,4.9) -- (4,1);
+    \draw[dotted,thick] (-0.8,2.425) -- (9.6,5.025);
+    \draw[very thick,->] (0,0) -- (4,1) node[below right]{$\symbfit{a}$};
+    \node[above left] at (1.5,3) {$\symbfit{b}$};
+    \node[below right] at (5.3,3.9) {$\symbfit{b}+t\symbfit{a}$};
+    \draw[<->] (0.9,0.225) -- (0.2824,2.6957) node[midway,left]{$h$};
+\end{tikzpicture}
+\caption{せん断しても底辺と高さは不変}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}\centering
+\begin{tikzpicture}[scale=0.62,>=stealth]
+    \fill[black!12] (0,0) rectangle (4,2.625);
+    \draw (0,0) rectangle (4,2.625);
+    \draw[dashed] (0,0) -- (4,1) -- (5.5,4) -- (1.5,3) -- cycle;
+    \node[below] at (2,0) {$p_1$};
+    \node[left] at (0,1.3125) {$p_2$};
+    \node at (7.2,2.4) {};
+\end{tikzpicture}
+\caption{せん断を2回行うと長方形になる}
+\end{subfigure}
+\caption{せん断は面積を変えない.行列式も変えない}
+\label{fig:shear_area}
+\end{figure}
+つまり, せん断という同じ操作に対して「面積」も「行列式」も\underline{同じように不変}なのである. ならば, せん断を繰り返して計算しやすい形に持ち込んでしまえばいい.
+\[
+    \begin{bmatrix} a_1 & b_1 \\ a_2 & b_2 \end{bmatrix}
+    \;\rightarrow\;
+    \begin{bmatrix} a_1 & 0 \\ a_2 & p_2 \end{bmatrix}
+    \;\rightarrow\;
+    \begin{bmatrix} a_1 & 0 \\ 0 & p_2 \end{bmatrix},
+    \qquad p_2 = b_2 - \dfrac{a_2b_1}{a_1}
+\]
+最後の行列の2つの列ベクトルは軸に沿っているので, 作られる図形は図\ref{fig:shear_area}(b)のような\underline{ただの長方形}である. 長方形の面積は縦$\times$横で$|a_1p_2| = |a_1b_2-a_2b_1|$.
+一方, 行列式もせん断で変わらないので, $\det = a_1p_2$(対角行列の行列式は対角積)のまま保たれている. どちらもせん断の前後で変わらない以上, 元の平行四辺形についても
+\[
+    (\text{面積}) = |\det|
+\]
+でなければならない. これが行列式が面積になる理由である.
+ここで気づいてほしい. この変形は\textbf{前進消去}そのものであり, $a_1$と$p_2$は\textbf{pivot}である. Section.\ref{subsub:How_solve_det}の「pivot積$=\det(A)$」が幾何の世界でも顔を出すのである.
+※$a_1=0$の場合は列を交換すれば良い. 図形は変わらないので面積は不変, 行列式は符号だけ反転するが, 絶対値をとるので問題ない.
+\paragraph{3点からなる三角形}
+原点を通らない, 一般の3点$P_1(x_1,y_1),\;P_2(x_2,y_2),\;P_3(x_3,y_3)$からなる三角形へ拡張する. と言っても新しい道具は不要である.
+\underline{図形は平行移動しても面積が変わらない}. そこで3点まるごと動かして$P_1$を原点に重ねる(全ての点から$P_1$の座標を引く). すると残り2点は原点から伸びる2辺のベクトルとなり, 先ほどの公式がそのまま使える.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=3点からなる三角形の面積]
+    \[
+        S = \dfrac{1}{2}\left|\det\begin{bmatrix}
+            x_2-x_1 & x_3-x_1 \\ y_2-y_1 & y_3-y_1
+        \end{bmatrix}\right|
+    \]
+\end{tcolorbox}
+\textbf{例：}$P_1(1,1),\;P_2(4,2),\;P_3(2,4)$のとき, 2辺のベクトルは$[3\;1]^T,[1\;3]^T$なので,
+\[
+    S = \dfrac{1}{2}\left|\det\begin{bmatrix}
+        3 & 1 \\ 1 & 3
+    \end{bmatrix}\right| = \dfrac{1}{2}|9-1| = 4
+\]
+\begin{enumerate}[label=※]
+    \item 公式集では
+    $S = \dfrac{1}{2}\left|\det\begin{bmatrix}
+        x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1
+    \end{bmatrix}\right|$
+    という3次の行列式もよく登場する. 一見別物だが, 第1行を第2行と第3行から引き(行の加減算で行列式は不変！), 第3列で余因子展開すると上の2次の式に一致する. ここでも今までの道具だけで説明がつく.
+\end{enumerate}
+\subsubsection{平行六面体の体積と3次の行列式}
+次は3次元に上がる. 3本のベクトル$\symbfit{a},\symbfit{b},\symbfit{c} \in \mathbb{R}^3$が張る平行四辺形の立体版を「\textbf{平行六面体}」という(図\ref{fig:box_volume}). 全ての面が平行四辺形でできた, 斜めに潰れた箱である.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    \fill[black!10] (0,0) -- (3.2,0.35) -- (4.2,2.7) -- (1.0,2.35) -- cycle;
+    \draw (3.2,0.35) -- (4.2,2.7) -- (1.0,2.35);
+    \draw (3.2,0.35) -- (4.45,1.3) -- (5.45,3.65) -- (4.2,2.7);
+    \draw (1.0,2.35) -- (2.25,3.3) -- (5.45,3.65);
+    \draw[dashed] (1.25,0.95) -- (4.45,1.3);
+    \draw[dashed] (1.25,0.95) -- (2.25,3.3);
+    \draw[very thick,->] (0,0) -- (3.2,0.35) node[below]{$\symbfit{a}$};
+    \draw[very thick,->] (0,0) -- (1.0,2.35) node[left]{$\symbfit{b}$};
+    \draw[very thick,->] (0,0) -- (1.25,0.95) node[above left]{$\symbfit{c}$};
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{$\symbfit{a},\symbfit{b},\symbfit{c}$が張る平行六面体}
+\label{fig:box_volume}
+\end{figure}
+\begin{tcolorbox}[colframe=black!75,colback=white,title=3次の行列式と体積]
+    $\symbfit{a},\symbfit{b},\symbfit{c}$を列ベクトルとして並べた行列の行列式より,
+    \[
+        V_{\text{平行六面体}} = \left|\det\begin{bmatrix}
+            \symbfit{a} & \symbfit{b} & \symbfit{c}
+        \end{bmatrix}\right|
+    \]
+\end{tcolorbox}
+説明は2次のときと\underline{全く同じ筋書き}で通る.
+まず, 列の加減算(せん断)は体積を変えない. トランプの束を机に置き, 横から押して斜めに滑らせることをイメージしてほしい. 束は斜めの箱に変形するが, 各カードの面積も束の高さも変わらないので\underline{体積は変わらない}. そして行列式もこの操作で変わらないのであった.
+あとは2次と同様, せん断を繰り返して3辺が軸に沿った\underline{直方体}まで変形すれば良い. 直方体の体積は縦$\times$横$\times$高さ, つまり対角要素の積である. 行列式も対角積(pivot積)なので, やはり
+\[
+    V = |\det|
+\]
+となる.\\
+\textbf{例：}$\symbfit{a}=[2\;0\;0]^T,\;\symbfit{b}=[1\;3\;0]^T,\;\symbfit{c}=[1\;1\;4]^T$のとき,
+\[
+    V = \left|\det\begin{bmatrix}
+        2 & 1 & 1 \\ 0 & 3 & 1 \\ 0 & 0 & 4
+    \end{bmatrix}\right| = |2\cdot3\cdot4| = 24
+\]
+上三角行列なので対角積で終わりである. 列の加減算だけで$\mathrm{diag}(2,3,4)$, つまり$2\times3\times4$の直方体に変形できることも実際に確かめてみるといい.
+\begin{enumerate}[label=※]
+    \item 三角形に対応する立体は, 4点からなる\textbf{四面体}である. その体積は$V_{\text{四面体}} = \dfrac{V_{\text{平行六面体}}}{6}$となる. 底面の三角形が平行四辺形の半分($\times\frac{1}{2}$)で, 錐の体積が柱の$\frac{1}{3}$だから合わせて$\frac{1}{6}$である.
+    \item Section.\ref{sec:inner_outer}の外積を学ぶと, 「底面積$\times$高さ」の形からも導ける. $(\symbfit{a}\times\symbfit{b})\cdot\symbfit{c} = \det[\,\symbfit{a}\;\symbfit{b}\;\symbfit{c}\,]$が成り立ち, これは\textbf{スカラー三重積}と呼ばれる. 外積を読んだ後に戻ってくると, また1本繋がるだろう.
+\end{enumerate}
 \subsection{逆行列と可逆性の関係}\label{subsec:Inv_and_able}
 \paragraph{逆行列の存在は解を一意にする}
 Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してなかった.
@@ -1030,7 +1216,7 @@ Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してな�
 と問われたら行列式を計算する.
 また,次のことが言える.
 「\textbf{逆行列を持つ時,必ず解を持つ.}」なぜなら確実に$\symbfit{x}=A^{-1}\symbfit{b}$とできるので,$\symbfit{x}$の存在を約束することができるからだ.
-\subsection{(発展)前進消去から見る可逆と非可逆と逆行列と}
+\subsection{(発展)前進消去から見る可逆と非可逆と逆行列と}\label{subsub:How_solve_det}
 ここでは先ほどの説明の「なぜ」に注目していこう.この説明に向けて伏線があったので予言通り回収しておく.
 \[
 \begin{bmatrix}A & \symbfit{e}_1 & \symbfit{e}_2 & \symbfit{e}_3 \end{bmatrix}=
