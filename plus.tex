@@ -9,8 +9,36 @@ QR分解はガウスの消去法を直交行列を用いて行う.
 \subsection{LU分解$_\text{LU Factorization}$}
 \subsubsection{LU分解とガウスの消去法}
 \begin{figure}[H]\centering
-    \includegraphics[width=0.8\linewidth]{process_of_LU.png}
-    \caption{$4\times4$行列の場合のLU分解過程}
+    \[
+    \underset{A}{\begin{bmatrix}
+        \ast & \ast & \ast & \ast \\
+        \ast & \ast & \ast & \ast \\
+        \ast & \ast & \ast & \ast \\
+        \ast & \ast & \ast & \ast
+    \end{bmatrix}}
+    \;\xrightarrow{\;L_1\;}\;
+    \underset{L_1A}{\begin{bmatrix}
+        \ast & \ast & \ast & \ast \\
+        0 & \symbf{\ast} & \symbf{\ast} & \symbf{\ast} \\
+        0 & \symbf{\ast} & \symbf{\ast} & \symbf{\ast} \\
+        0 & \symbf{\ast} & \symbf{\ast} & \symbf{\ast}
+    \end{bmatrix}}
+    \;\xrightarrow{\;L_2\;}\;
+    \underset{L_2L_1A}{\begin{bmatrix}
+        \ast & \ast & \ast & \ast \\
+         & \ast & \ast & \ast \\
+         & 0 & \symbf{\ast} & \symbf{\ast} \\
+         & 0 & \symbf{\ast} & \symbf{\ast}
+    \end{bmatrix}}
+    \;\xrightarrow{\;L_3\;}\;
+    \underset{L_3L_2L_1A=U}{\begin{bmatrix}
+        \ast & \ast & \ast & \ast \\
+         & \ast & \ast & \ast \\
+         &  & \ast & \ast \\
+         &  & 0 & \symbf{\ast}
+    \end{bmatrix}}
+    \]
+    \caption{$4\times4$行列の場合のLU分解過程(太字は各ステップで値が変わる要素)}
     \label{fig:process_of_LU}
 \end{figure}
 ガウスの消去法は線形方程式を最もシンプルな手法で求めることができた.これはコンピュータ上での計算においても標準的な手法となっている.前進消去は行列$A$を上三角行列$U$にすることであった.LU分解も変わらない.

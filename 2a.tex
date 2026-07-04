@@ -84,7 +84,20 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \[A\symbfit{x} = \begin{bmatrix}1 & 0 \\ 4 & 3 \\ 2 & 3\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} = x_1\begin{bmatrix}1 \\ 4 \\ 2\end{bmatrix}+x_2\begin{bmatrix}0 \\ 3 \\ 3\end{bmatrix}\]
 である. つまり, 2つの列ベクトルの線形結合すべてからなる列空間は, $\mathbb{R}^3$内で平面を張ることを意味していることがわかる. 
 \begin{figure}[H]\centering
-    \includegraphics[width=0.7\linewidth]{colspace.png}
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % 列空間(平面)のパッチ
+    \fill[black!10] (-1.4,-0.9) -- (3.8,-0.2) -- (5.6,1.5) -- (0.4,0.8) -- cycle;
+    \draw[black!50] (-1.4,-0.9) -- (3.8,-0.2) -- (5.6,1.5) -- (0.4,0.8) -- cycle;
+    \node[black!60] at (4.7,0.35) {$C(A)$};
+    % 平面内の列ベクトルとb
+    \draw[very thick,->] (0.5,0.2) -- (3.03,0.53) node[below]{$\symbfit{a}_1$};
+    \draw[very thick,->] (0.5,0.2) -- (1.94,1.55) node[above left]{$\symbfit{a}_2$};
+    \draw[line width=1.6pt,->] (0.5,0.2) -- (3.676,1.544) node[above right]{$\symbfit{b}\,(\text{解をもつ})$};
+    % 平面外のb'
+    \draw[dashed,thick,->] (0.5,0.2) -- (1.2,2.7) node[above]{$\symbfit{b}'\,(\text{解なし})$};
+    \draw[dotted] (1.2,2.7) -- (1.2,0.85);
+    \node[below left] at (0.5,0.2) {$O$};
+\end{tikzpicture}
     \caption{$\symbfit{b}$が列空間上にあれば, 解をもつ. そのとき, $\symbfit{b}$は列ベクトルの線形結合}
     \label{fig:colspace}
 \end{figure}
@@ -168,7 +181,22 @@ A = \begin{bmatrix}
 互いが直交しているので互いに表現し合えない.対して,同一平面上にあるベクトルを適切な倍数で伸ばして和をとれば互いにベクトルを表現することができてしまう.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{depend.png}
+\begin{tikzpicture}[scale=0.95,>=stealth]
+    \fill (0,0) circle (1.8pt);
+    \draw[very thick,->] (0,0) -- (0,2.4) node[above]{$\symbfit{v}_1$};
+    \draw[very thick,->] (0,0) -- (2.6,0) node[right]{$\symbfit{v}_2$};
+    \draw[very thick,->] (0,0) -- (1.9,-1.1) node[below right]{$\symbfit{v}_3$};
+    \node[left,align=right] at (-0.25,0) {平面内\\にない};
+\end{tikzpicture}\hspace{2.4cm}
+\begin{tikzpicture}[scale=0.95,>=stealth]
+    \node at (0.8,1.0) {平面内にある};
+    \fill (0,0) circle (1.8pt);
+    \node[above left] at (0,0.05) {$\symbf{0}$};
+    \draw[very thick,->] (0,0) -- (2.9,0) node[right]{$\symbfit{w}_3$};
+    \draw[very thick,->] (0,0) -- (-1.3,-1.2) node[below]{$\symbfit{w}_1$};
+    \draw[very thick,->] (0,0) -- (1.6,-1.2) node[below right]{$\symbfit{w}_2$};
+    \draw[dashed] (-1.3,-1.2) -- (1.6,-1.2);
+\end{tikzpicture}
 \caption{互いのベクトルの依存関係}
 \label{fig:depend}
 \end{figure}
@@ -615,7 +643,20 @@ P
 \end{tabularx}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.35\textwidth]{projector.png}
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % xy平面のパッチ
+    \fill[black!8] (0,0) -- (3.5,0) -- (5.075,1.05) -- (1.575,1.05) -- cycle;
+    \draw[->] (0,0) -- (4.2,0) node[right]{$x$};
+    \draw[->] (0,0) -- (1.9,1.27) node[above right]{$y$};
+    \draw[->] (0,0) -- (0,3.6) node[above]{$z$};
+    % ベクトルbと2つの射影
+    \draw[line width=1.6pt,->] (0,0) -- (3.4,2.8) node[above right]{$\symbfit{b}$};
+    \draw[very thick,->] (0,0) -- (3.4,0.6) node[below right]{$\symbfit{p}_2=P_2\symbfit{b}$};
+    \draw[very thick,->] (0,0) -- (0,2.2) node[left]{$\symbfit{p}_1=P_1\symbfit{b}$};
+    \draw[dashed] (3.4,2.8) -- (3.4,0.6);
+    \draw[dashed] (3.4,2.8) -- (0,2.2);
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
     \caption{z軸への射影$\symbfit{p}_1=P_1\symbfit{b}$とxy平面への射影$\symbfit{p}_2=P_2\symbfit{b}$}
 \end{figure}
 当たり前だが$\symbfit{p}_1 + \symbfit{p}_2 = \symbfit{b}$である.盲点だが $P_1 + P_2 = I $である.
@@ -636,7 +677,22 @@ P
 この直交が大事なのである.内積0を活用して,効率よく解くことができる.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.35\textwidth]{projector2.png}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+    % aが張る直線
+    \draw[black!50] (-0.9,-0.343) -- (5.0,1.906);
+    \draw[very thick,->] (0,0) -- (3.2,1.22) node[below right]{$\symbfit{a}$};
+    \draw[line width=1.6pt,->] (0,0) -- (2.0,2.6) node[above]{$\symbfit{b}$};
+    \draw[very thick,->] (0,0) -- (2.612,0.996);
+    \node[below right] at (2.55,0.95) {$\symbfit{p}=\hat{x}\symbfit{a}$};
+    \draw[dashed,->] (2.612,0.996) -- (2.0,2.6);
+    \node[right] at (2.45,1.85) {$\symbfit{e}=\symbfit{b}-\symbfit{p}$};
+    % 直角マーク(直線方向とeは直交)
+    \draw (2.444,0.932) -- (2.380,1.100) -- (2.548,1.164);
+    % なす角
+    \draw (0.75,0.286) arc[start angle=20.9,end angle=52.4,radius=0.8];
+    \node at (1.05,0.62) {$\theta$};
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
     \caption{直線への射影}
     \label{pro_line}
 \end{figure}
@@ -959,7 +1015,24 @@ S_N(x)=\sum_{k=1}^{N}\displaystyle \frac{2(-1)^k(6-\pi^2k^2)}{k^3}\sin(kx) \qqua
 
 \section{(発展) 最小2乗近似}\label{sec:least_square}
 \begin{center}
-    \includegraphics[width=0.7\textwidth]{least_square.png}
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % 3次元の斜投影: P(x,y,z) = (x+0.45y, z+0.30y)
+    \draw[->] (0,0) -- (5.6,0) node[right]{$x_1$};
+    \draw[->] (0,0) -- (2.3,1.53) node[above right]{$x_2$};
+    \draw[->] (0,0) -- (0,4.4) node[above]{$y$};
+    % モデル(平面) z = 0.4x + 0.3y + 1
+    \fill[yellow!50,draw=orange!80!black,opacity=0.85]
+        (0.435,1.30) -- (4.435,2.90) -- (6.01,5.00) -- (2.01,3.40) -- cycle;
+    % 実データ(赤丸)と残差(灰色の縦線)
+    \foreach \fx/\fy/\px/\py in {
+        1.45/2.00/1.45/2.40, 2.36/2.28/2.36/1.78, 3.675/3.10/3.675/3.70,
+        2.76/3.28/2.76/2.88, 4.95/4.24/4.95/4.74, 3.59/3.36/3.59/2.76,
+        4.45/3.20/4.45/3.55, 2.24/3.24/2.24/3.74}{
+        \draw[black!45] (\fx,\fy) -- (\px,\py);
+        \fill[red] (\px,\py) circle (2.3pt);
+    }
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
 \end{center}
 情報科学科では「数値解析」で扱う分野の内容である.しかし,それにとどまらず,データを扱う統計学や機械学
 習などには必ず触れる内容である.これを線形代数学の側面から学習していこう.
@@ -1057,7 +1130,17 @@ $A\symbfit{x}=\symbfit{b}$は解を持たない.$\to$最小二乗近似を用い
 \end{bmatrix}$.
 \begin{figure}[H]
     \centering
-    \includegraphics*[width=0.39\textwidth]{1dimLS.png}
+\begin{tikzpicture}[x=1.5cm,y=0.5cm,>=stealth]
+    \draw[->] (-0.6,0) -- (2.8,0) node[right]{$t$};
+    \draw[->] (0,-2.4) -- (0,7.2) node[above]{$b$};
+    \draw[thick] (-0.4,6.2) -- (2.3,-1.9) node[below right]{$b=5-3t$};
+    \draw[dashed] (0,5) -- (0,6);
+    \draw[dashed] (1,2) -- (1,0);
+    \draw[dashed] (2,-1) -- (2,0);
+    \fill (0,6) circle (2.2pt) node[right=3pt] {$(0,6)$};
+    \fill (1,0) circle (2.2pt) node[above right=1pt] {$(1,0)$};
+    \fill (2,0) circle (2.2pt) node[above right=1pt] {$(2,0)$};
+\end{tikzpicture}
     \caption{3点と近似直線$y=5-3x$の位置関係}
 \end{figure}
 \paragraph{直線のフィッテイングに関する補足}

@@ -807,7 +807,21 @@ chol(A)=
 と式変形することができる.式\eqref{eq:elipse_sum}を注目したい.$9,1$が行列$\Lambda$から来ており,括弧の中に
 $\symbfit{q}_1=(1,1)/\sqrt{2}$と$\symbfit{q}_2=(1,-1)/\sqrt{2}$が出現する.
 \begin{figure}[H]\centering
-        \includegraphics[width=0.7\linewidth]{elipse_2dim.png}
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right]{$x$};
+    \draw[->] (0,-2.4) -- (0,2.4) node[above]{$y$};
+    \draw[thick,rotate=45] (0,0) ellipse [x radius=0.633, y radius=1.9];
+    \draw[very thick,->] (0,0) -- (0.448,0.448) node[right]{$\symbfit{q}_1$};
+    \draw[very thick,->] (0,0) -- (-1.343,1.343) node[above left]{$\symbfit{q}_2$};
+\end{tikzpicture}
+\qquad$\Longrightarrow$\qquad
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right]{$X$};
+    \draw[->] (0,-2.4) -- (0,2.4) node[above]{$Y$};
+    \draw[thick] (0,0) ellipse [x radius=0.633, y radius=1.9];
+    \draw (0.633,-0.08) -- (0.633,0.08) node[below right=2pt]{$\frac{1}{3}$};
+    \draw (-0.08,1.9) -- (0.08,1.9) node[above right=1pt]{$1$};
+\end{tikzpicture}
         \caption{傾いた楕円$5x^2+8xy+5y^2=1$を真っ直ぐにした楕円$9X^2+Y^2=1$}
         \label{fig:elipse_2dim}
 \end{figure}

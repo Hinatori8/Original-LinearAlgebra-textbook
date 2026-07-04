@@ -105,7 +105,19 @@ $\begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$をz倍したベクトルたちの和
 $\begin{bmatrix} 6 \\ 4 \\ 2 \end{bmatrix}$となるようにx,y,zを求めたいという式となる.
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.6\textwidth]{cal_vec.png}
+\begin{tikzpicture}[scale=0.62,>=stealth]
+    % 3次元の斜投影: P(x,y,z) = (x+0.45y, z+0.30y)
+    \draw[->] (0,0) -- (6.8,0) node[right]{$x$};
+    \draw[->] (0,0) -- (2.7,1.8) node[above right]{$y$};
+    \draw[->] (0,0) -- (0,7.2) node[above]{$z$};
+    \draw[line width=2.2pt,black!35,->] (0,0) -- (7.8,3.2);
+    \node[right,black!45] at (7.8,3.2) {第3列の2倍$\,=\symbfit{b}=[6\;4\;2]^T$};
+    \draw[very thick,->] (0,0) -- (1.9,6.6) node[above]{第1列$\,[1\;2\;6]^T$};
+    \draw[very thick,->] (0,0) -- (4.25,-1.5) node[below]{第2列$\,[2\;5\;{-3}]^T$};
+    \draw[very thick,->] (0,0) -- (3.9,1.6) node[below right]{第3列$\,[3\;2\;1]^T$};
+    \node[below left] at (0,0) {$O$};
+    \node[align=left] at (3.6,-3.4) {列ベクトルの絵：$2(3,2,1)=(6,4,2)=\symbfit{b}$であるから$(x,y,z)=(0,0,2)$である.};
+\end{tikzpicture}
     \caption{連立方程式のベクトル空間的解釈}
     \label{fig:sample}
 \end{figure}\\
