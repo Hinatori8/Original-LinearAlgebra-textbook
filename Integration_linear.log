@@ -1,15 +1,18 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  4 JUL 2026 15:01
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  4 JUL 2026 15:04
  restricted system commands enabled.
- file:line:error style messages enabled.
-**/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear
-(/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear.tex
+**Integration_linear.tex
+(./Integration_linear.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
 Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
 Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
-Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended collection.
-luaotfload | conf : Root cache directory is "/home/g2431050/.texlive2026/texmf-var/luatex-cache/generic/names".
-luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-resolved path "/usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/fontloader-2023-12-28.lua".
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "/home/g2431050/.texlive2026/texmf-v
+ar/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "/usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/fontloader-
+2023-12-28.lua".
 Lua-only attribute luaotfload@noligature = 1
 luaotfload | init : Context OpenType loader version 3.134
 Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
@@ -17,7 +20,8 @@ Inserting `luaotfload.node_processor' in `hpack_filter'.
 Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
 Inserting `luaotfload.define_font' in `define_font'.
 Lua-only attribute luaotfload_color_attribute = 2
-luaotfload | conf : Root cache directory is "/home/g2431050/.texlive2026/texmf-var/luatex-cache/generic/names".
+luaotfload | conf : Root cache directory is "/home/g2431050/.texlive2026/texmf-v
+ar/luatex-cache/generic/names".
 Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
 Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
 Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
@@ -35,49 +39,66 @@ Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
 Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
 Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
 Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
-Inserting `tracingstacklevels' in `input_level_string'. (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/ltjsarticle.cls
+Inserting `tracingstacklevels' in `input_level_string'. (/usr/local/texlive/202
+6/texmf-dist/tex/luatex/luatexja/ltjsarticle.cls
 Document Class: ltjsarticle 2025-05-26 ltjsclasses 
 (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/luatexja.sty
 Package: luatexja 2026-04-20 Japanese Typesetting with Lua(La)TeX
- (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/luatexja-core.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/luatexja-core.sty
 Package: luatexja-core 2023-10-07 Core of LuaTeX-ja
- (/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexbase/luatexbase.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexbase/luatexbase.sty
 Package: luatexbase 2015/10/04 v1.3 luatexbase interface to LuaTeX 
- (/usr/local/texlive/2026/texmf-dist/tex/luatex/ctablestack/ctablestack.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/ctablestack/ctablestack.sty
 Package: ctablestack 2015/10/01 v1.0 Catcode table stable support
 \@catcodetablestackcnt=\count273
 )
 \CatcodeTableOther=\catcodetable14
 \CatcodeTableExpl=\catcodetable15
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 \pdftexcmds@toks=\toks17
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xkeyval/xkeyval.sty
 Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkvutils.tex
 \XKV@toks=\toks18
 \XKV@tempa@toks=\toks19
 \XKV@tempb@toks=\toks20
- (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/keyval.tex))
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/keyval.tex))
 \XKV@depth=\count274
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count275
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/everyhook/everyhook.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/svn-prov/svn-prov.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/everyhook/everyhook.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/svn-prov/svn-prov.sty
 Package: svn-prov 2010/04/24 v3.1862 Package Date/Version from SVN Keywords
 )
-Package: everyhook 2014/11/26 v1.2 (SVN Rev: 12)\ Hooks for low level TeX everyX primitives.
+Package: everyhook 2014/11/26 v1.2 (SVN Rev: 12)\ Hooks for low level TeX every
+X primitives.
 \everypar=\toks21
 \frozen@everymath=\toks22
 \frozen@everydisplay=\toks23
@@ -123,7 +144,8 @@ Custom whatsit box_boundary = 5
 Custom whatsit ja_al_boundary = 6
 Module luatexbase Info: Uninstalling kernel luatexbase code on input line 184
 (load cache: ltj-cid-auto-adobe-japan1.luc)
-Lua module: luatexja.charrange 2022-08-19 Handling the range of Japanese characters
+Lua module: luatexja.charrange 2022-08-19 Handling the range of Japanese charact
+ers
 Lua module: luatexja.stack 2022-08-20 LuaTeX-ja stack system
 Inserting `ltj.create_dir_whatsit' in `hpack_filter'.
 Inserting `ltj.create_dir_whatsit' in `post_linebreak_filter'.
@@ -176,7 +198,8 @@ Inserting `ltj.create_dir_whatsit' in `hpack_filter'.
 Removing  `luaotfload.node_processor' from `pre_linebreak_filter'.
 Inserting `ltj.set_stack_level' in `pre_linebreak_filter'.
 Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
-Lua module: luatexja.jfmglue 2026-01-07 Insertion process of JFM glues, [x]kanjiskip and others
+Lua module: luatexja.jfmglue 2026-01-07 Insertion process of JFM glues, [x]kanji
+skip and others
 Inserting `luatexja.beginpar.np_info' in `luatexja.jfmglue.whatsit_getinfo'.
 Inserting `luatexja.beginpar.np_info_after' in `luatexja.jfmglue.whatsit_after'.
 Inserting `ltj.mlist_to_hlist_pre' in `pre_mlist_to_hlist_filter'.
@@ -203,7 +226,8 @@ Inserting `ltj.set_stack_level' in `hpack_filter'.
 Inserting `luaotfload.node_processor' in `hpack_filter'.
 Inserting `ltj.main' in `hpack_filter'.
 Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
-Inserting `ltj.create_dir_whatsit' in `hpack_filter'. (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/ltj-base.sty
+Inserting `ltj.create_dir_whatsit' in `hpack_filter'.
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/ltj-base.sty
 Package: ltj-base 2021-03-16
 \ltj@tempcntb=\count280
 \ltj@tempcntc=\count281
@@ -238,168 +262,324 @@ Package: ltj-base 2021-03-16
 \ltj@@lua@unboxcheckdir@inner=\luafunction57
 \ltj@@lua@uncopycheckdir@inner=\luafunction58
 \ltj@@lua@uncopy@restore@whatsit@inner=\luafunction59
-(load cache: ltj-kinsoku_default.luc) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/ltj-latex.sty
+(load cache: ltj-kinsoku_default.luc)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/ltj-latex.sty
 Package: ltj-latex 2026-04-20 LaTeX support of LuaTeX-ja
-Inserting `ltj.direction' in `pre_shipout_filter'. (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjfont.sty
+Inserting `ltj.direction' in `pre_shipout_filter'.
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjfont.sty
 Package: lltjfont 2026-03-15 Patch to NFSS2 for LuaTeX-ja
 \ltj@@latex@plv=\count282
- (/usr/local/texlive/2026/texmf-dist/tex/latex/base/tuenc.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/tuenc.def
 File: tuenc.def 2025/07/18 v2.1d Standard LaTeX file
 \@remove@tlig@@@=\luafunction60
 LaTeX Font Info:    Redeclaring font encoding TU on input line 105.
-LaTeX Encoding Info:    Redeclaring text command \textquotesingle (encoding TU) on input line 148.
-LaTeX Encoding Info:    Redeclaring text command \textasciigrave (encoding TU) on input line 149.
-LaTeX Encoding Info:    Redeclaring text command \textquotedbl (encoding TU) on input line 150.
-LaTeX Encoding Info:    Redeclaring text command \textdollar (encoding TU) on input line 151.
-LaTeX Encoding Info:    Redeclaring text command \textless (encoding TU) on input line 152.
-LaTeX Encoding Info:    Redeclaring text command \textgreater (encoding TU) on input line 153.
-LaTeX Encoding Info:    Redeclaring text command \textbackslash (encoding TU) on input line 154.
-LaTeX Encoding Info:    Redeclaring text command \textasciicircum (encoding TU) on input line 155.
-LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding TU) on input line 156.
-LaTeX Encoding Info:    Redeclaring text command \textbraceleft (encoding TU) on input line 157.
-LaTeX Encoding Info:    Redeclaring text command \textbar (encoding TU) on input line 158.
-LaTeX Encoding Info:    Redeclaring text command \textbraceright (encoding TU) on input line 159.
-LaTeX Encoding Info:    Redeclaring text command \textasciitilde (encoding TU) on input line 160.
-LaTeX Encoding Info:    Redeclaring text command \textexclamdown (encoding TU) on input line 161.
-LaTeX Encoding Info:    Redeclaring text command \textcent (encoding TU) on input line 162.
-LaTeX Encoding Info:    Redeclaring text command \textsterling (encoding TU) on input line 163.
-LaTeX Encoding Info:    Redeclaring text command \textcurrency (encoding TU) on input line 164.
-LaTeX Encoding Info:    Redeclaring text command \textyen (encoding TU) on input line 165.
-LaTeX Encoding Info:    Redeclaring text command \textbrokenbar (encoding TU) on input line 166.
-LaTeX Encoding Info:    Redeclaring text command \textsection (encoding TU) on input line 167.
-LaTeX Encoding Info:    Redeclaring text command \textasciidieresis (encoding TU) on input line 168.
-LaTeX Encoding Info:    Redeclaring text command \textcopyright (encoding TU) on input line 169.
-LaTeX Encoding Info:    Redeclaring text command \textordfeminine (encoding TU) on input line 170.
-LaTeX Encoding Info:    Redeclaring text command \guillemetleft (encoding TU) on input line 171.
-LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding TU) on input line 172.
-LaTeX Encoding Info:    Redeclaring text command \textlnot (encoding TU) on input line 173.
-LaTeX Encoding Info:    Redeclaring text command \textregistered (encoding TU) on input line 174.
-LaTeX Encoding Info:    Redeclaring text command \textasciimacron (encoding TU) on input line 175.
-LaTeX Encoding Info:    Redeclaring text command \textdegree (encoding TU) on input line 176.
-LaTeX Encoding Info:    Redeclaring text command \textpm (encoding TU) on input line 177.
-LaTeX Encoding Info:    Redeclaring text command \texttwosuperior (encoding TU) on input line 178.
-LaTeX Encoding Info:    Redeclaring text command \textthreesuperior (encoding TU) on input line 179.
-LaTeX Encoding Info:    Redeclaring text command \textasciiacute (encoding TU) on input line 180.
-LaTeX Encoding Info:    Redeclaring text command \textmu (encoding TU) on input line 181.
-LaTeX Encoding Info:    Redeclaring text command \textparagraph (encoding TU) on input line 182.
-LaTeX Encoding Info:    Redeclaring text command \textperiodcentered (encoding TU) on input line 183.
-LaTeX Encoding Info:    Redeclaring text command \textonesuperior (encoding TU) on input line 184.
-LaTeX Encoding Info:    Redeclaring text command \textordmasculine (encoding TU) on input line 185.
-LaTeX Encoding Info:    Redeclaring text command \guillemetright (encoding TU) on input line 186.
-LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding TU) on input line 187.
-LaTeX Encoding Info:    Redeclaring text command \textonequarter (encoding TU) on input line 188.
-LaTeX Encoding Info:    Redeclaring text command \textonehalf (encoding TU) on input line 189.
-LaTeX Encoding Info:    Redeclaring text command \textthreequarters (encoding TU) on input line 190.
-LaTeX Encoding Info:    Redeclaring text command \textquestiondown (encoding TU) on input line 191.
-LaTeX Encoding Info:    Redeclaring text command \AE (encoding TU) on input line 192.
-LaTeX Encoding Info:    Redeclaring text command \DH (encoding TU) on input line 193.
-LaTeX Encoding Info:    Redeclaring text command \texttimes (encoding TU) on input line 194.
-LaTeX Encoding Info:    Redeclaring text command \O (encoding TU) on input line 195.
-LaTeX Encoding Info:    Redeclaring text command \TH (encoding TU) on input line 196.
-LaTeX Encoding Info:    Redeclaring text command \ss (encoding TU) on input line 197.
-LaTeX Encoding Info:    Redeclaring text command \ae (encoding TU) on input line 198.
-LaTeX Encoding Info:    Redeclaring text command \dh (encoding TU) on input line 199.
-LaTeX Encoding Info:    Redeclaring text command \textdiv (encoding TU) on input line 200.
-LaTeX Encoding Info:    Redeclaring text command \o (encoding TU) on input line 201.
-LaTeX Encoding Info:    Redeclaring text command \th (encoding TU) on input line 202.
-LaTeX Encoding Info:    Redeclaring text command \DJ (encoding TU) on input line 203.
-LaTeX Encoding Info:    Redeclaring text command \dj (encoding TU) on input line 204.
-LaTeX Encoding Info:    Redeclaring text command \i (encoding TU) on input line 205.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding TU) on input line 206.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding TU) on input line 207.
-LaTeX Encoding Info:    Redeclaring text command \L (encoding TU) on input line 208.
-LaTeX Encoding Info:    Redeclaring text command \l (encoding TU) on input line 209.
-LaTeX Encoding Info:    Redeclaring text command \NG (encoding TU) on input line 210.
-LaTeX Encoding Info:    Redeclaring text command \ng (encoding TU) on input line 211.
-LaTeX Encoding Info:    Redeclaring text command \OE (encoding TU) on input line 212.
-LaTeX Encoding Info:    Redeclaring text command \oe (encoding TU) on input line 213.
-LaTeX Encoding Info:    Redeclaring text command \textflorin (encoding TU) on input line 214.
-LaTeX Encoding Info:    Redeclaring text command \j (encoding TU) on input line 215.
-LaTeX Encoding Info:    Redeclaring text command \textasciicaron (encoding TU) on input line 216.
-LaTeX Encoding Info:    Redeclaring text command \textasciibreve (encoding TU) on input line 217.
-LaTeX Encoding Info:    Redeclaring text command \textacutedbl (encoding TU) on input line 218.
-LaTeX Encoding Info:    Redeclaring text command \textgravedbl (encoding TU) on input line 219.
-LaTeX Encoding Info:    Redeclaring text command \texttildelow (encoding TU) on input line 220.
-LaTeX Encoding Info:    Redeclaring text command \textbaht (encoding TU) on input line 221.
-LaTeX Encoding Info:    Redeclaring text command \SS (encoding TU) on input line 222.
-LaTeX Encoding Info:    Redeclaring text command \textcompwordmark (encoding TU) on input line 223.
-LaTeX Encoding Info:    Redeclaring text command \textendash (encoding TU) on input line 224.
-LaTeX Encoding Info:    Redeclaring text command \textemdash (encoding TU) on input line 225.
-LaTeX Encoding Info:    Redeclaring text command \textnonbreakinghyphen (encoding TU) on input line 226.
-LaTeX Encoding Info:    Redeclaring text command \textfiguredash (encoding TU) on input line 228.
-LaTeX Encoding Info:    Redeclaring text command \texthorizontalbar (encoding TU) on input line 230.
-LaTeX Encoding Info:    Redeclaring text command \textbardbl (encoding TU) on input line 232.
-LaTeX Encoding Info:    Redeclaring text command \textquoteleft (encoding TU) on input line 233.
-LaTeX Encoding Info:    Redeclaring text command \textquoteright (encoding TU) on input line 234.
-LaTeX Encoding Info:    Redeclaring text command \quotesinglbase (encoding TU) on input line 235.
-LaTeX Encoding Info:    Redeclaring text command \textquotedblleft (encoding TU) on input line 236.
-LaTeX Encoding Info:    Redeclaring text command \textquotedblright (encoding TU) on input line 237.
-LaTeX Encoding Info:    Redeclaring text command \quotedblbase (encoding TU) on input line 238.
-LaTeX Encoding Info:    Redeclaring text command \textdagger (encoding TU) on input line 239.
-LaTeX Encoding Info:    Redeclaring text command \textdaggerdbl (encoding TU) on input line 240.
-LaTeX Encoding Info:    Redeclaring text command \textbullet (encoding TU) on input line 241.
-LaTeX Encoding Info:    Redeclaring text command \textellipsis (encoding TU) on input line 242.
-LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding TU) on input line 243.
-LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding TU) on input line 244.
-LaTeX Encoding Info:    Redeclaring text command \guilsinglleft (encoding TU) on input line 245.
-LaTeX Encoding Info:    Redeclaring text command \guilsinglright (encoding TU) on input line 246.
-LaTeX Encoding Info:    Redeclaring text command \textreferencemark (encoding TU) on input line 247.
-LaTeX Encoding Info:    Redeclaring text command \textinterrobang (encoding TU) on input line 248.
-LaTeX Encoding Info:    Redeclaring text command \textfractionsolidus (encoding TU) on input line 249.
-LaTeX Encoding Info:    Redeclaring text command \textlquill (encoding TU) on input line 250.
-LaTeX Encoding Info:    Redeclaring text command \textrquill (encoding TU) on input line 251.
-LaTeX Encoding Info:    Redeclaring text command \textdiscount (encoding TU) on input line 252.
-LaTeX Encoding Info:    Redeclaring text command \textcolonmonetary (encoding TU) on input line 253.
-LaTeX Encoding Info:    Redeclaring text command \textlira (encoding TU) on input line 254.
-LaTeX Encoding Info:    Redeclaring text command \textnaira (encoding TU) on input line 255.
-LaTeX Encoding Info:    Redeclaring text command \textwon (encoding TU) on input line 256.
-LaTeX Encoding Info:    Redeclaring text command \textdong (encoding TU) on input line 257.
-LaTeX Encoding Info:    Redeclaring text command \texteuro (encoding TU) on input line 258.
-LaTeX Encoding Info:    Redeclaring text command \textpeso (encoding TU) on input line 259.
-LaTeX Encoding Info:    Redeclaring text command \textcelsius (encoding TU) on input line 260.
-LaTeX Encoding Info:    Redeclaring text command \textnumero (encoding TU) on input line 261.
-LaTeX Encoding Info:    Redeclaring text command \textcircledP (encoding TU) on input line 262.
-LaTeX Encoding Info:    Redeclaring text command \textrecipe (encoding TU) on input line 263.
-LaTeX Encoding Info:    Redeclaring text command \textservicemark (encoding TU) on input line 264.
-LaTeX Encoding Info:    Redeclaring text command \texttrademark (encoding TU) on input line 265.
-LaTeX Encoding Info:    Redeclaring text command \textohm (encoding TU) on input line 266.
-LaTeX Encoding Info:    Redeclaring text command \textmho (encoding TU) on input line 267.
-LaTeX Encoding Info:    Redeclaring text command \textestimated (encoding TU) on input line 268.
-LaTeX Encoding Info:    Redeclaring text command \textleftarrow (encoding TU) on input line 269.
-LaTeX Encoding Info:    Redeclaring text command \textuparrow (encoding TU) on input line 270.
-LaTeX Encoding Info:    Redeclaring text command \textrightarrow (encoding TU) on input line 271.
-LaTeX Encoding Info:    Redeclaring text command \textdownarrow (encoding TU) on input line 272.
-LaTeX Encoding Info:    Redeclaring text command \textminus (encoding TU) on input line 273.
-LaTeX Encoding Info:    Redeclaring text command \Hwithstroke (encoding TU) on input line 275.
-LaTeX Encoding Info:    Redeclaring text command \hwithstroke (encoding TU) on input line 276.
-LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encoding TU) on input line 277.
-LaTeX Encoding Info:    Redeclaring text command \textsurd (encoding TU) on input line 288.
-LaTeX Encoding Info:    Redeclaring text command \textlangle (encoding TU) on input line 289.
-LaTeX Encoding Info:    Redeclaring text command \textrangle (encoding TU) on input line 290.
-LaTeX Encoding Info:    Redeclaring text command \textblank (encoding TU) on input line 291.
-LaTeX Encoding Info:    Redeclaring text command \textvisiblespace (encoding TU) on input line 292.
-LaTeX Encoding Info:    Redeclaring text command \textopenbullet (encoding TU) on input line 293.
-LaTeX Encoding Info:    Redeclaring text command \textbigcircle (encoding TU) on input line 294.
-LaTeX Encoding Info:    Redeclaring text command \textmusicalnote (encoding TU) on input line 295.
-LaTeX Encoding Info:    Redeclaring text command \textmarried (encoding TU) on input line 296.
-LaTeX Encoding Info:    Redeclaring text command \textdivorced (encoding TU) on input line 297.
-LaTeX Encoding Info:    Redeclaring text command \textinterrobangdown (encoding TU) on input line 298.
-LaTeX Encoding Info:    Redeclaring text command \` (encoding TU) on input line 299.
-LaTeX Encoding Info:    Redeclaring text command \' (encoding TU) on input line 300.
-LaTeX Encoding Info:    Redeclaring text command \^ (encoding TU) on input line 301.
-LaTeX Encoding Info:    Redeclaring text command \~ (encoding TU) on input line 302.
-LaTeX Encoding Info:    Redeclaring text command \= (encoding TU) on input line 303.
-LaTeX Encoding Info:    Redeclaring text command \u (encoding TU) on input line 304.
-LaTeX Encoding Info:    Redeclaring text command \. (encoding TU) on input line 305.
-LaTeX Encoding Info:    Redeclaring text command \" (encoding TU) on input line 306.
-LaTeX Encoding Info:    Redeclaring text command \r (encoding TU) on input line 307.
-LaTeX Encoding Info:    Redeclaring text command \H (encoding TU) on input line 308.
-LaTeX Encoding Info:    Redeclaring text command \v (encoding TU) on input line 309.
-LaTeX Encoding Info:    Redeclaring text command \b (encoding TU) on input line 310.
-LaTeX Encoding Info:    Redeclaring text command \d (encoding TU) on input line 311.
-LaTeX Encoding Info:    Redeclaring text command \c (encoding TU) on input line 312.
-LaTeX Encoding Info:    Redeclaring text command \k (encoding TU) on input line 313.
-LaTeX Encoding Info:    Redeclaring text command \textcommabelow (encoding TU) on input line 314.
+LaTeX Encoding Info:    Redeclaring text command \textquotesingle (encoding TU)
+ on input line 148.
+LaTeX Encoding Info:    Redeclaring text command \textasciigrave (encoding TU) 
+on input line 149.
+LaTeX Encoding Info:    Redeclaring text command \textquotedbl (encoding TU) on
+ input line 150.
+LaTeX Encoding Info:    Redeclaring text command \textdollar (encoding TU) on i
+nput line 151.
+LaTeX Encoding Info:    Redeclaring text command \textless (encoding TU) on inp
+ut line 152.
+LaTeX Encoding Info:    Redeclaring text command \textgreater (encoding TU) on 
+input line 153.
+LaTeX Encoding Info:    Redeclaring text command \textbackslash (encoding TU) o
+n input line 154.
+LaTeX Encoding Info:    Redeclaring text command \textasciicircum (encoding TU)
+ on input line 155.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding TU) 
+on input line 156.
+LaTeX Encoding Info:    Redeclaring text command \textbraceleft (encoding TU) o
+n input line 157.
+LaTeX Encoding Info:    Redeclaring text command \textbar (encoding TU) on inpu
+t line 158.
+LaTeX Encoding Info:    Redeclaring text command \textbraceright (encoding TU) 
+on input line 159.
+LaTeX Encoding Info:    Redeclaring text command \textasciitilde (encoding TU) 
+on input line 160.
+LaTeX Encoding Info:    Redeclaring text command \textexclamdown (encoding TU) 
+on input line 161.
+LaTeX Encoding Info:    Redeclaring text command \textcent (encoding TU) on inp
+ut line 162.
+LaTeX Encoding Info:    Redeclaring text command \textsterling (encoding TU) on
+ input line 163.
+LaTeX Encoding Info:    Redeclaring text command \textcurrency (encoding TU) on
+ input line 164.
+LaTeX Encoding Info:    Redeclaring text command \textyen (encoding TU) on inpu
+t line 165.
+LaTeX Encoding Info:    Redeclaring text command \textbrokenbar (encoding TU) o
+n input line 166.
+LaTeX Encoding Info:    Redeclaring text command \textsection (encoding TU) on 
+input line 167.
+LaTeX Encoding Info:    Redeclaring text command \textasciidieresis (encoding T
+U) on input line 168.
+LaTeX Encoding Info:    Redeclaring text command \textcopyright (encoding TU) o
+n input line 169.
+LaTeX Encoding Info:    Redeclaring text command \textordfeminine (encoding TU)
+ on input line 170.
+LaTeX Encoding Info:    Redeclaring text command \guillemetleft (encoding TU) o
+n input line 171.
+LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding TU) o
+n input line 172.
+LaTeX Encoding Info:    Redeclaring text command \textlnot (encoding TU) on inp
+ut line 173.
+LaTeX Encoding Info:    Redeclaring text command \textregistered (encoding TU) 
+on input line 174.
+LaTeX Encoding Info:    Redeclaring text command \textasciimacron (encoding TU)
+ on input line 175.
+LaTeX Encoding Info:    Redeclaring text command \textdegree (encoding TU) on i
+nput line 176.
+LaTeX Encoding Info:    Redeclaring text command \textpm (encoding TU) on input
+ line 177.
+LaTeX Encoding Info:    Redeclaring text command \texttwosuperior (encoding TU)
+ on input line 178.
+LaTeX Encoding Info:    Redeclaring text command \textthreesuperior (encoding T
+U) on input line 179.
+LaTeX Encoding Info:    Redeclaring text command \textasciiacute (encoding TU) 
+on input line 180.
+LaTeX Encoding Info:    Redeclaring text command \textmu (encoding TU) on input
+ line 181.
+LaTeX Encoding Info:    Redeclaring text command \textparagraph (encoding TU) o
+n input line 182.
+LaTeX Encoding Info:    Redeclaring text command \textperiodcentered (encoding 
+TU) on input line 183.
+LaTeX Encoding Info:    Redeclaring text command \textonesuperior (encoding TU)
+ on input line 184.
+LaTeX Encoding Info:    Redeclaring text command \textordmasculine (encoding TU
+) on input line 185.
+LaTeX Encoding Info:    Redeclaring text command \guillemetright (encoding TU) 
+on input line 186.
+LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding TU) 
+on input line 187.
+LaTeX Encoding Info:    Redeclaring text command \textonequarter (encoding TU) 
+on input line 188.
+LaTeX Encoding Info:    Redeclaring text command \textonehalf (encoding TU) on 
+input line 189.
+LaTeX Encoding Info:    Redeclaring text command \textthreequarters (encoding T
+U) on input line 190.
+LaTeX Encoding Info:    Redeclaring text command \textquestiondown (encoding TU
+) on input line 191.
+LaTeX Encoding Info:    Redeclaring text command \AE (encoding TU) on input lin
+e 192.
+LaTeX Encoding Info:    Redeclaring text command \DH (encoding TU) on input lin
+e 193.
+LaTeX Encoding Info:    Redeclaring text command \texttimes (encoding TU) on in
+put line 194.
+LaTeX Encoding Info:    Redeclaring text command \O (encoding TU) on input line
+ 195.
+LaTeX Encoding Info:    Redeclaring text command \TH (encoding TU) on input lin
+e 196.
+LaTeX Encoding Info:    Redeclaring text command \ss (encoding TU) on input lin
+e 197.
+LaTeX Encoding Info:    Redeclaring text command \ae (encoding TU) on input lin
+e 198.
+LaTeX Encoding Info:    Redeclaring text command \dh (encoding TU) on input lin
+e 199.
+LaTeX Encoding Info:    Redeclaring text command \textdiv (encoding TU) on inpu
+t line 200.
+LaTeX Encoding Info:    Redeclaring text command \o (encoding TU) on input line
+ 201.
+LaTeX Encoding Info:    Redeclaring text command \th (encoding TU) on input lin
+e 202.
+LaTeX Encoding Info:    Redeclaring text command \DJ (encoding TU) on input lin
+e 203.
+LaTeX Encoding Info:    Redeclaring text command \dj (encoding TU) on input lin
+e 204.
+LaTeX Encoding Info:    Redeclaring text command \i (encoding TU) on input line
+ 205.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding TU) on input lin
+e 206.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding TU) on input lin
+e 207.
+LaTeX Encoding Info:    Redeclaring text command \L (encoding TU) on input line
+ 208.
+LaTeX Encoding Info:    Redeclaring text command \l (encoding TU) on input line
+ 209.
+LaTeX Encoding Info:    Redeclaring text command \NG (encoding TU) on input lin
+e 210.
+LaTeX Encoding Info:    Redeclaring text command \ng (encoding TU) on input lin
+e 211.
+LaTeX Encoding Info:    Redeclaring text command \OE (encoding TU) on input lin
+e 212.
+LaTeX Encoding Info:    Redeclaring text command \oe (encoding TU) on input lin
+e 213.
+LaTeX Encoding Info:    Redeclaring text command \textflorin (encoding TU) on i
+nput line 214.
+LaTeX Encoding Info:    Redeclaring text command \j (encoding TU) on input line
+ 215.
+LaTeX Encoding Info:    Redeclaring text command \textasciicaron (encoding TU) 
+on input line 216.
+LaTeX Encoding Info:    Redeclaring text command \textasciibreve (encoding TU) 
+on input line 217.
+LaTeX Encoding Info:    Redeclaring text command \textacutedbl (encoding TU) on
+ input line 218.
+LaTeX Encoding Info:    Redeclaring text command \textgravedbl (encoding TU) on
+ input line 219.
+LaTeX Encoding Info:    Redeclaring text command \texttildelow (encoding TU) on
+ input line 220.
+LaTeX Encoding Info:    Redeclaring text command \textbaht (encoding TU) on inp
+ut line 221.
+LaTeX Encoding Info:    Redeclaring text command \SS (encoding TU) on input lin
+e 222.
+LaTeX Encoding Info:    Redeclaring text command \textcompwordmark (encoding TU
+) on input line 223.
+LaTeX Encoding Info:    Redeclaring text command \textendash (encoding TU) on i
+nput line 224.
+LaTeX Encoding Info:    Redeclaring text command \textemdash (encoding TU) on i
+nput line 225.
+LaTeX Encoding Info:    Redeclaring text command \textnonbreakinghyphen (encodi
+ng TU) on input line 226.
+LaTeX Encoding Info:    Redeclaring text command \textfiguredash (encoding TU) 
+on input line 228.
+LaTeX Encoding Info:    Redeclaring text command \texthorizontalbar (encoding T
+U) on input line 230.
+LaTeX Encoding Info:    Redeclaring text command \textbardbl (encoding TU) on i
+nput line 232.
+LaTeX Encoding Info:    Redeclaring text command \textquoteleft (encoding TU) o
+n input line 233.
+LaTeX Encoding Info:    Redeclaring text command \textquoteright (encoding TU) 
+on input line 234.
+LaTeX Encoding Info:    Redeclaring text command \quotesinglbase (encoding TU) 
+on input line 235.
+LaTeX Encoding Info:    Redeclaring text command \textquotedblleft (encoding TU
+) on input line 236.
+LaTeX Encoding Info:    Redeclaring text command \textquotedblright (encoding T
+U) on input line 237.
+LaTeX Encoding Info:    Redeclaring text command \quotedblbase (encoding TU) on
+ input line 238.
+LaTeX Encoding Info:    Redeclaring text command \textdagger (encoding TU) on i
+nput line 239.
+LaTeX Encoding Info:    Redeclaring text command \textdaggerdbl (encoding TU) o
+n input line 240.
+LaTeX Encoding Info:    Redeclaring text command \textbullet (encoding TU) on i
+nput line 241.
+LaTeX Encoding Info:    Redeclaring text command \textellipsis (encoding TU) on
+ input line 242.
+LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding TU)
+ on input line 243.
+LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding 
+TU) on input line 244.
+LaTeX Encoding Info:    Redeclaring text command \guilsinglleft (encoding TU) o
+n input line 245.
+LaTeX Encoding Info:    Redeclaring text command \guilsinglright (encoding TU) 
+on input line 246.
+LaTeX Encoding Info:    Redeclaring text command \textreferencemark (encoding T
+U) on input line 247.
+LaTeX Encoding Info:    Redeclaring text command \textinterrobang (encoding TU)
+ on input line 248.
+LaTeX Encoding Info:    Redeclaring text command \textfractionsolidus (encoding
+ TU) on input line 249.
+LaTeX Encoding Info:    Redeclaring text command \textlquill (encoding TU) on i
+nput line 250.
+LaTeX Encoding Info:    Redeclaring text command \textrquill (encoding TU) on i
+nput line 251.
+LaTeX Encoding Info:    Redeclaring text command \textdiscount (encoding TU) on
+ input line 252.
+LaTeX Encoding Info:    Redeclaring text command \textcolonmonetary (encoding T
+U) on input line 253.
+LaTeX Encoding Info:    Redeclaring text command \textlira (encoding TU) on inp
+ut line 254.
+LaTeX Encoding Info:    Redeclaring text command \textnaira (encoding TU) on in
+put line 255.
+LaTeX Encoding Info:    Redeclaring text command \textwon (encoding TU) on inpu
+t line 256.
+LaTeX Encoding Info:    Redeclaring text command \textdong (encoding TU) on inp
+ut line 257.
+LaTeX Encoding Info:    Redeclaring text command \texteuro (encoding TU) on inp
+ut line 258.
+LaTeX Encoding Info:    Redeclaring text command \textpeso (encoding TU) on inp
+ut line 259.
+LaTeX Encoding Info:    Redeclaring text command \textcelsius (encoding TU) on 
+input line 260.
+LaTeX Encoding Info:    Redeclaring text command \textnumero (encoding TU) on i
+nput line 261.
+LaTeX Encoding Info:    Redeclaring text command \textcircledP (encoding TU) on
+ input line 262.
+LaTeX Encoding Info:    Redeclaring text command \textrecipe (encoding TU) on i
+nput line 263.
+LaTeX Encoding Info:    Redeclaring text command \textservicemark (encoding TU)
+ on input line 264.
+LaTeX Encoding Info:    Redeclaring text command \texttrademark (encoding TU) o
+n input line 265.
+LaTeX Encoding Info:    Redeclaring text command \textohm (encoding TU) on inpu
+t line 266.
+LaTeX Encoding Info:    Redeclaring text command \textmho (encoding TU) on inpu
+t line 267.
+LaTeX Encoding Info:    Redeclaring text command \textestimated (encoding TU) o
+n input line 268.
+LaTeX Encoding Info:    Redeclaring text command \textleftarrow (encoding TU) o
+n input line 269.
+LaTeX Encoding Info:    Redeclaring text command \textuparrow (encoding TU) on 
+input line 270.
+LaTeX Encoding Info:    Redeclaring text command \textrightarrow (encoding TU) 
+on input line 271.
+LaTeX Encoding Info:    Redeclaring text command \textdownarrow (encoding TU) o
+n input line 272.
+LaTeX Encoding Info:    Redeclaring text command \textminus (encoding TU) on in
+put line 273.
+LaTeX Encoding Info:    Redeclaring text command \Hwithstroke (encoding TU) on 
+input line 275.
+LaTeX Encoding Info:    Redeclaring text command \hwithstroke (encoding TU) on 
+input line 276.
+LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encodin
+g TU) on input line 277.
+LaTeX Encoding Info:    Redeclaring text command \textsurd (encoding TU) on inp
+ut line 288.
+LaTeX Encoding Info:    Redeclaring text command \textlangle (encoding TU) on i
+nput line 289.
+LaTeX Encoding Info:    Redeclaring text command \textrangle (encoding TU) on i
+nput line 290.
+LaTeX Encoding Info:    Redeclaring text command \textblank (encoding TU) on in
+put line 291.
+LaTeX Encoding Info:    Redeclaring text command \textvisiblespace (encoding TU
+) on input line 292.
+LaTeX Encoding Info:    Redeclaring text command \textopenbullet (encoding TU) 
+on input line 293.
+LaTeX Encoding Info:    Redeclaring text command \textbigcircle (encoding TU) o
+n input line 294.
+LaTeX Encoding Info:    Redeclaring text command \textmusicalnote (encoding TU)
+ on input line 295.
+LaTeX Encoding Info:    Redeclaring text command \textmarried (encoding TU) on 
+input line 296.
+LaTeX Encoding Info:    Redeclaring text command \textdivorced (encoding TU) on
+ input line 297.
+LaTeX Encoding Info:    Redeclaring text command \textinterrobangdown (encoding
+ TU) on input line 298.
+LaTeX Encoding Info:    Redeclaring text command \` (encoding TU) on input line
+ 299.
+LaTeX Encoding Info:    Redeclaring text command \' (encoding TU) on input line
+ 300.
+LaTeX Encoding Info:    Redeclaring text command \^ (encoding TU) on input line
+ 301.
+LaTeX Encoding Info:    Redeclaring text command \~ (encoding TU) on input line
+ 302.
+LaTeX Encoding Info:    Redeclaring text command \= (encoding TU) on input line
+ 303.
+LaTeX Encoding Info:    Redeclaring text command \u (encoding TU) on input line
+ 304.
+LaTeX Encoding Info:    Redeclaring text command \. (encoding TU) on input line
+ 305.
+LaTeX Encoding Info:    Redeclaring text command \" (encoding TU) on input line
+ 306.
+LaTeX Encoding Info:    Redeclaring text command \r (encoding TU) on input line
+ 307.
+LaTeX Encoding Info:    Redeclaring text command \H (encoding TU) on input line
+ 308.
+LaTeX Encoding Info:    Redeclaring text command \v (encoding TU) on input line
+ 309.
+LaTeX Encoding Info:    Redeclaring text command \b (encoding TU) on input line
+ 310.
+LaTeX Encoding Info:    Redeclaring text command \d (encoding TU) on input line
+ 311.
+LaTeX Encoding Info:    Redeclaring text command \c (encoding TU) on input line
+ 312.
+LaTeX Encoding Info:    Redeclaring text command \k (encoding TU) on input line
+ 313.
+LaTeX Encoding Info:    Redeclaring text command \textcommabelow (encoding TU) 
+on input line 314.
 )
 \Cht=\dimen153
 \cht=\dimen154
@@ -435,9 +615,12 @@ LaTeX Info: Redefining \fontshapeforce on input line 833.
 \ltj@@jfont@@jfmonly@@inner=\luafunction71
 \ltj@@does@alt@set@@inner=\luafunction72
 \ltj@@cipath@clear@inner=\luafunction73
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjdefs.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjdefs.sty
 Package: lltjdefs 2024-05-16 Default font settings of LuaTeX-ja
-luaotfload | db : Font names database loaded from /home/g2431050/.texlive2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz(load cache: extra_lmroman10-regular.luc)
+luaotfload | db : Font names database loaded from /home/g2431050/.texlive2026/te
+xmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz(load cache: extra_lmr
+oman10-regular.luc)
 LaTeX Font Info:    Font shape `JT3/mc/m/n' will be
 (Font)              scaled to size 9.24713pt on input line 69.
 
@@ -449,11 +632,15 @@ LaTeX Font Info:    Font shape `JY3/mc/m/n' will be
 \symmincho=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `mincho' in version `bold'
 (Font)                  JY3/mc/m/n --> JY3/gt/m/n on input line 78.
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjcore.sty
-Package: lltjcore 2026-04-20 Patch to LaTeX2e Kernel for LuaTeX-ja (for LaTeX2e >=2025-06-01)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjcore.sty
+Package: lltjcore 2026-04-20 Patch to LaTeX2e Kernel for LuaTeX-ja (for LaTeX2e
+ >=2025-06-01)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2026-03-20 L3 programming layer (loader) 
- (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
 File: l3backend-luatex.def 2026-02-18 L3 backend support: PDF output (LuaTeX)
 \l__color_backend_stack_int=\count283
 Inserting `l3color' in `luaotfload.parse_color'.))
@@ -476,21 +663,28 @@ Inserting `l3color' in `luaotfload.parse_color'.))
 \@@paperwidth=\dimen166
 \@@topmargin=\dimen167
 LaTeX Info: Redefining \underline on input line 302.
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-atbegshi.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-atbegshi.
+sty
 Package: lltjp-atbegshi 2024-05-14 Patching \shipout hooks for LuaTeX-ja
 \l__platex_shipout_dummy_box=\box69
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-geometry.sty
-Package: lltjp-geometry 2024-05-16 Patch to geometry for LuaTeX-ja with vertical writing mode
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-geometry.
+sty
+Package: lltjp-geometry 2024-05-16 Patch to geometry for LuaTeX-ja with vertica
+l writing mode
  (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 )))
 \ltj@temp@cctb=\catcodetable16
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/luatexja-compat.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/luatexja-compat.sty
 Package: luatexja-compat 2025-09-21 Compatibility with pTeX
 (load cache: ltj-jisx0208.luc)
 \hour=\count284
 \minute=\count285
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/leqno.clo
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/leqno.clo
 File: leqno.clo 2016/12/29 v1.2b Standard LaTeX option (left equation numbers)
 )
 \jsc@mpt=\dimen168
@@ -526,19 +720,25 @@ LaTeX Info: Redefining \gt on input line 1214.
 \jsc@tocl@width=\dimen171
 \@lnumwidth=\dimen172
 \bibindent=\dimen173
- (/usr/local/texlive/2026/texmf-dist/tex/platex/jsclasses/jslogo.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/platex/jsclasses/jslogo.sty
 Package: jslogo 2019/07/25 okumura, texjporg
 LaTeX Info: Redefining \TeX on input line 82.
 LaTeX Info: Redefining \LaTeX on input line 135.
 LaTeX Info: Redefining \LaTeXe on input line 188.
 )
 \heisei=\count294
-) (./preamble.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+)
+(./preamble.tex
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
 Package: xparse 2025-10-09 L3 Experimental document command parser
 )
 Package: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
-Lua module: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX (/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
-Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaT
+eX
 \l__fontspec_script_int=\count295
 \l__fontspec_language_int=\count296
 \l__fontspec_strnum_int=\count297
@@ -553,9 +753,12 @@ Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTe
 \l__fontspec_tmpa_dim=\dimen174
 \l__fontspec_tmpb_dim=\dimen175
 \l__fontspec_tmpc_dim=\dimen176
- (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg)(load cache: extra_lmroman10-bold.luc)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg)(load cache:
+ extra_lmroman10-bold.luc)
 LaTeX Font Info:    Font shape `JT3/mc/b/n' in size <10> not available
 (Font)              Font shape `JT3/gt/m/n' tried instead on input line 3974.
 LaTeX Font Info:    Font shape `JT3/gt/m/n' will be
@@ -564,15 +767,24 @@ LaTeX Font Info:    Font shape `JY3/mc/b/n' in size <10> not available
 (Font)              Font shape `JY3/gt/m/n' tried instead on input line 3974.
 LaTeX Font Info:    Font shape `JY3/gt/m/n' will be
 (Font)              scaled to size 8.44485pt on input line 3974.
-(load cache: extra_haranoajigothic-medium.luc))) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-fontspec.sty) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-preset.sty
+(load cache: extra_haranoajigothic-medium.luc)))
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-fontspec.
+sty)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-preset.
+sty
 Package: luatexja-preset 2025-10-26 Japanese font presets
- (/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
 Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
 )
 \g__ltjpreset_applycount_int=\count306
- (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-fontspec.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-fontspe
+c.sty
 Package: luatexja-fontspec 2025-09-30 fontspec support of LuaTeX-ja
- (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-fontspec-29e.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/addons/luatexja-fontspe
+c-29e.sty
 Package: luatexja-fontspec-29e 2025-11-01 fontspec support of LuaTeX-ja
 \g__ltj_fontspec_altnumber_int=\count307
 ))
@@ -584,7 +796,8 @@ Package luatexja-fontspec Warning: \addjfontfeature(s) ignored;
 (luatexja-fontspec)                it cannot be used with a font that wasn't
 (luatexja-fontspec)                selected by luatexja-fontspec.
 
-(load cache: extra_haranoajigothic-heavy.luc)(load cache: extra_haranoajimincho-light.luc)
+(load cache: extra_haranoajigothic-heavy.luc)(load cache: extra_haranoajimincho-
+light.luc)
 
 Package fontspec Info: 
 (fontspec)             HaranoAjiMincho-Regular scale = 0.924715.
@@ -618,7 +831,10 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'HaranoAjiMincho-Regular.otf(0)' created
 (fontspec)             for font 'HaranoAjiMincho-Regular.otf' with options
-(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=0.924715,Kerning=Off,Script=CJK,FontFace={l}{n}{Font=HaranoAjiMincho-Light.otf,},BoldFont=HaranoAjiMincho-Bold.otf,YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Script=CJK].
+(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=
+0.924715,Kerning=Off,Script=CJK,FontFace={l}{n}{Font=HaranoAjiMincho-Light.otf,
+},BoldFont=HaranoAjiMincho-Bold.otf,YokoFeatures={JFM=ujis},TateFeatures={JFM=u
+jisv},Script=CJK].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
@@ -626,14 +842,19 @@ Package fontspec Info:
 
 LaTeX Font Info:    Redeclaring symbol font `mincho' on input line 775.
 LaTeX Font Info:    Overwriting symbol font `mincho' in version `normal'
-(Font)                  JY3/mc/m/n --> JY3/HaranoAjiMincho-Regular.otf(0)/m/n on input line 775.
+(Font)                  JY3/mc/m/n --> JY3/HaranoAjiMincho-Regular.otf(0)/m/n o
+n input line 775.
 LaTeX Font Info:    Overwriting symbol font `mincho' in version `bold'
-(Font)                  JY3/gt/m/n --> JY3/HaranoAjiMincho-Regular.otf(0)/m/n on input line 775.
+(Font)                  JY3/gt/m/n --> JY3/HaranoAjiMincho-Regular.otf(0)/m/n o
+n input line 775.
 LaTeX Font Info:    Overwriting symbol font `mincho' in version `bold'
-(Font)                  JY3/HaranoAjiMincho-Regular.otf(0)/m/n --> JY3/HaranoAjiMincho-Regular.otf(0)/b/n on input line 775.
+(Font)                  JY3/HaranoAjiMincho-Regular.otf(0)/m/n --> JY3/HaranoAj
+iMincho-Regular.otf(0)/b/n on input line 775.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 775.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 775.
 (load cache: extra_haranoajigothic-regular.luc)
 
@@ -669,7 +890,10 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'HaranoAjiGothic-Regular.otf(0)' created
 (fontspec)             for font 'HaranoAjiGothic-Regular.otf' with options
-(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=0.924715,Kerning=Off,Script=CJK,FontFace={eb}{n}{Font=HaranoAjiGothic-Heavy.otf,},BoldFont=HaranoAjiGothic-Bold.otf,YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Script=CJK].
+(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=
+0.924715,Kerning=Off,Script=CJK,FontFace={eb}{n}{Font=HaranoAjiGothic-Heavy.otf
+,},BoldFont=HaranoAjiGothic-Bold.otf,YokoFeatures={JFM=ujis},TateFeatures={JFM=
+ujisv},Script=CJK].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
@@ -677,9 +901,11 @@ Package fontspec Info:
 
 LaTeX Font Info:    Redeclaring math alphabet \mathgt on input line 775.
 LaTeX Font Info:    Overwriting math alphabet `\mathgt' in version `normal'
-(Font)                  JY3/gt/m/n --> JY3/HaranoAjiGothic-Regular.otf(0)/m/n on input line 775.
+(Font)                  JY3/gt/m/n --> JY3/HaranoAjiGothic-Regular.otf(0)/m/n o
+n input line 775.
 LaTeX Font Info:    Overwriting math alphabet `\mathgt' in version `bold'
-(Font)                  JY3/gt/m/n --> JY3/HaranoAjiGothic-Regular.otf(0)/m/n on input line 775.
+(Font)                  JY3/gt/m/n --> JY3/HaranoAjiGothic-Regular.otf(0)/m/n o
+n input line 775.
 
 Package fontspec Info: 
 (fontspec)             HaranoAjiGothic-Medium scale = 0.924715.
@@ -704,7 +930,9 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'HaranoAjiGothic-Medium.otf(0)' created for
 (fontspec)             font 'HaranoAjiGothic-Medium.otf' with options
-(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=0.924715,Kerning=Off,Script=CJK,BoldFont=HaranoAjiGothic-Medium.otf,YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Script=CJK].
+(fontspec)             [YokoFeatures={JFM=ujis},TateFeatures={JFM=ujisv},Scale=
+0.924715,Kerning=Off,Script=CJK,BoldFont=HaranoAjiGothic-Medium.otf,YokoFeature
+s={JFM=ujis},TateFeatures={JFM=ujisv},Script=CJK].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
@@ -712,7 +940,8 @@ Package fontspec Info:
 
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mathtools.sty
 Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
- (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count308
 \calc@Bcount=\count309
@@ -724,23 +953,28 @@ LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count310
 \calc@Cskip=\skip54
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip55
 
 For additional information on amsmath, use the `?' option.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
- (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks28
 \ex@=\dimen179
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen180
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count311
@@ -802,171 +1036,318 @@ LaTeX Info: Redefining \] on input line 2951.
 \l_MT_below_shortintertext_sep=\dimen194
 \xmathstrut@box=\box73
 \xmathstrut@dim=\dimen195
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty
 Package: unicode-math 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
- (/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty
-Package: unicode-math-luatex 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.
+sty
+Package: unicode-math-luatex 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaL
+aTeX
  (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fix-cm.sty
 Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
- (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ts1enc.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/ts1enc.def
 File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
 LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
-LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1) on input line 49.
-LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) on input line 52.
-LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) on input line 55.
-LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) on input line 56.
-LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding TS1) on input line 57.
-LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) on input line 58.
-LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1) on input line 59.
-LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding TS1) on input line 60.
-LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on input line 61.
-LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) on input line 62.
-LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) on input line 63.
-LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) on input line 64.
-LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS1) on input line 65.
-LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input line 66.
-LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on input line 67.
-LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on input line 68.
-LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) on input line 69.
-LaTeX Encoding Info:    Redeclaring text command \textcapitalcompwordmark (encoding TS1) on input line 70.
-LaTeX Encoding Info:    Redeclaring text command \textascendercompwordmark (encoding TS1) on input line 71.
-LaTeX Encoding Info:    Redeclaring text command \textquotestraightbase (encoding TS1) on input line 72.
-LaTeX Encoding Info:    Redeclaring text command \textquotestraightdblbase (encoding TS1) on input line 73.
-LaTeX Encoding Info:    Redeclaring text command \texttwelveudash (encoding TS1) on input line 74.
-LaTeX Encoding Info:    Redeclaring text command \textthreequartersemdash (encoding TS1) on input line 75.
-LaTeX Encoding Info:    Redeclaring text command \textleftarrow (encoding TS1) on input line 76.
-LaTeX Encoding Info:    Redeclaring text command \textrightarrow (encoding TS1) on input line 77.
-LaTeX Encoding Info:    Redeclaring text command \textblank (encoding TS1) on input line 78.
-LaTeX Encoding Info:    Redeclaring text command \textdollar (encoding TS1) on input line 79.
-LaTeX Encoding Info:    Redeclaring text command \textquotesingle (encoding TS1) on input line 80.
-LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encoding TS1) on input line 81.
-LaTeX Encoding Info:    Redeclaring text command \textdblhyphen (encoding TS1) on input line 92.
-LaTeX Encoding Info:    Redeclaring text command \textfractionsolidus (encoding TS1) on input line 93.
-LaTeX Encoding Info:    Redeclaring text command \textzerooldstyle (encoding TS1) on input line 94.
-LaTeX Encoding Info:    Redeclaring text command \textoneoldstyle (encoding TS1) on input line 95.
-LaTeX Encoding Info:    Redeclaring text command \texttwooldstyle (encoding TS1) on input line 96.
-LaTeX Encoding Info:    Redeclaring text command \textthreeoldstyle (encoding TS1) on input line 97.
-LaTeX Encoding Info:    Redeclaring text command \textfouroldstyle (encoding TS1) on input line 98.
-LaTeX Encoding Info:    Redeclaring text command \textfiveoldstyle (encoding TS1) on input line 99.
-LaTeX Encoding Info:    Redeclaring text command \textsixoldstyle (encoding TS1) on input line 100.
-LaTeX Encoding Info:    Redeclaring text command \textsevenoldstyle (encoding TS1) on input line 101.
-LaTeX Encoding Info:    Redeclaring text command \texteightoldstyle (encoding TS1) on input line 102.
-LaTeX Encoding Info:    Redeclaring text command \textnineoldstyle (encoding TS1) on input line 103.
-LaTeX Encoding Info:    Redeclaring text command \textlangle (encoding TS1) on input line 104.
-LaTeX Encoding Info:    Redeclaring text command \textminus (encoding TS1) on input line 105.
-LaTeX Encoding Info:    Redeclaring text command \textrangle (encoding TS1) on input line 106.
-LaTeX Encoding Info:    Redeclaring text command \textmho (encoding TS1) on input line 107.
-LaTeX Encoding Info:    Redeclaring text command \textbigcircle (encoding TS1) on input line 108.
-LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on input line 109.
-LaTeX Encoding Info:    Redeclaring text command \textohm (encoding TS1) on input line 115.
-LaTeX Encoding Info:    Redeclaring text command \textlbrackdbl (encoding TS1) on input line 116.
-LaTeX Encoding Info:    Redeclaring text command \textrbrackdbl (encoding TS1) on input line 117.
-LaTeX Encoding Info:    Redeclaring text command \textuparrow (encoding TS1) on input line 118.
-LaTeX Encoding Info:    Redeclaring text command \textdownarrow (encoding TS1) on input line 119.
-LaTeX Encoding Info:    Redeclaring text command \textasciigrave (encoding TS1) on input line 120.
-LaTeX Encoding Info:    Redeclaring text command \textborn (encoding TS1) on input line 121.
-LaTeX Encoding Info:    Redeclaring text command \textdivorced (encoding TS1) on input line 122.
-LaTeX Encoding Info:    Redeclaring text command \textdied (encoding TS1) on input line 123.
-LaTeX Encoding Info:    Redeclaring text command \textleaf (encoding TS1) on input line 124.
-LaTeX Encoding Info:    Redeclaring text command \textmarried (encoding TS1) on input line 125.
-LaTeX Encoding Info:    Redeclaring text command \textmusicalnote (encoding TS1) on input line 126.
-LaTeX Encoding Info:    Redeclaring text command \texttildelow (encoding TS1) on input line 127.
-LaTeX Encoding Info:    Redeclaring text command \textdblhyphenchar (encoding TS1) on input line 128.
-LaTeX Encoding Info:    Redeclaring text command \textasciibreve (encoding TS1) on input line 129.
-LaTeX Encoding Info:    Redeclaring text command \textasciicaron (encoding TS1) on input line 130.
-LaTeX Encoding Info:    Redeclaring text command \textacutedbl (encoding TS1) on input line 131.
-LaTeX Encoding Info:    Redeclaring text command \textgravedbl (encoding TS1) on input line 132.
-LaTeX Encoding Info:    Redeclaring text command \textdagger (encoding TS1) on input line 133.
-LaTeX Encoding Info:    Redeclaring text command \textdaggerdbl (encoding TS1) on input line 134.
-LaTeX Encoding Info:    Redeclaring text command \textbardbl (encoding TS1) on input line 135.
-LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding TS1) on input line 136.
-LaTeX Encoding Info:    Redeclaring text command \textbullet (encoding TS1) on input line 137.
-LaTeX Encoding Info:    Redeclaring text command \textcelsius (encoding TS1) on input line 138.
-LaTeX Encoding Info:    Redeclaring text command \textdollaroldstyle (encoding TS1) on input line 139.
-LaTeX Encoding Info:    Redeclaring text command \textcentoldstyle (encoding TS1) on input line 140.
-LaTeX Encoding Info:    Redeclaring text command \textflorin (encoding TS1) on input line 141.
-LaTeX Encoding Info:    Redeclaring text command \textcolonmonetary (encoding TS1) on input line 142.
-LaTeX Encoding Info:    Redeclaring text command \textwon (encoding TS1) on input line 143.
-LaTeX Encoding Info:    Redeclaring text command \textnaira (encoding TS1) on input line 144.
-LaTeX Encoding Info:    Redeclaring text command \textguarani (encoding TS1) on input line 145.
-LaTeX Encoding Info:    Redeclaring text command \textpeso (encoding TS1) on input line 146.
-LaTeX Encoding Info:    Redeclaring text command \textlira (encoding TS1) on input line 147.
-LaTeX Encoding Info:    Redeclaring text command \textrecipe (encoding TS1) on input line 148.
-LaTeX Encoding Info:    Redeclaring text command \textinterrobang (encoding TS1) on input line 149.
-LaTeX Encoding Info:    Redeclaring text command \textinterrobangdown (encoding TS1) on input line 150.
-LaTeX Encoding Info:    Redeclaring text command \textdong (encoding TS1) on input line 151.
-LaTeX Encoding Info:    Redeclaring text command \texttrademark (encoding TS1) on input line 152.
-LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding TS1) on input line 153.
-LaTeX Encoding Info:    Redeclaring text command \textpilcrow (encoding TS1) on input line 154.
-LaTeX Encoding Info:    Redeclaring text command \textbaht (encoding TS1) on input line 155.
-LaTeX Encoding Info:    Redeclaring text command \textnumero (encoding TS1) on input line 156.
-LaTeX Encoding Info:    Redeclaring text command \textdiscount (encoding TS1) on input line 157.
-LaTeX Encoding Info:    Redeclaring text command \textestimated (encoding TS1) on input line 158.
-LaTeX Encoding Info:    Redeclaring text command \textopenbullet (encoding TS1) on input line 159.
-LaTeX Encoding Info:    Redeclaring text command \textservicemark (encoding TS1) on input line 160.
-LaTeX Encoding Info:    Redeclaring text command \textlquill (encoding TS1) on input line 161.
-LaTeX Encoding Info:    Redeclaring text command \textrquill (encoding TS1) on input line 162.
-LaTeX Encoding Info:    Redeclaring text command \textcent (encoding TS1) on input line 163.
-LaTeX Encoding Info:    Redeclaring text command \textsterling (encoding TS1) on input line 164.
-LaTeX Encoding Info:    Redeclaring text command \textcurrency (encoding TS1) on input line 165.
-LaTeX Encoding Info:    Redeclaring text command \textyen (encoding TS1) on input line 166.
-LaTeX Encoding Info:    Redeclaring text command \textbrokenbar (encoding TS1) on input line 167.
-LaTeX Encoding Info:    Redeclaring text command \textsection (encoding TS1) on input line 168.
-LaTeX Encoding Info:    Redeclaring text command \textasciidieresis (encoding TS1) on input line 169.
-LaTeX Encoding Info:    Redeclaring text command \textcopyright (encoding TS1) on input line 170.
-LaTeX Encoding Info:    Redeclaring text command \textordfeminine (encoding TS1) on input line 171.
-LaTeX Encoding Info:    Redeclaring text command \textcopyleft (encoding TS1) on input line 172.
-LaTeX Encoding Info:    Redeclaring text command \textlnot (encoding TS1) on input line 173.
-LaTeX Encoding Info:    Redeclaring text command \textcircledP (encoding TS1) on input line 174.
-LaTeX Encoding Info:    Redeclaring text command \textregistered (encoding TS1) on input line 175.
-LaTeX Encoding Info:    Redeclaring text command \textasciimacron (encoding TS1) on input line 176.
-LaTeX Encoding Info:    Redeclaring text command \textdegree (encoding TS1) on input line 177.
-LaTeX Encoding Info:    Redeclaring text command \textpm (encoding TS1) on input line 178.
-LaTeX Encoding Info:    Redeclaring text command \texttwosuperior (encoding TS1) on input line 179.
-LaTeX Encoding Info:    Redeclaring text command \textthreesuperior (encoding TS1) on input line 180.
-LaTeX Encoding Info:    Redeclaring text command \textasciiacute (encoding TS1) on input line 181.
-LaTeX Encoding Info:    Redeclaring text command \textmu (encoding TS1) on input line 182.
-LaTeX Encoding Info:    Redeclaring text command \textparagraph (encoding TS1) on input line 183.
-LaTeX Encoding Info:    Redeclaring text command \textperiodcentered (encoding TS1) on input line 184.
-LaTeX Encoding Info:    Redeclaring text command \textreferencemark (encoding TS1) on input line 185.
-LaTeX Encoding Info:    Redeclaring text command \textonesuperior (encoding TS1) on input line 186.
-LaTeX Encoding Info:    Redeclaring text command \textordmasculine (encoding TS1) on input line 187.
-LaTeX Encoding Info:    Redeclaring text command \textsurd (encoding TS1) on input line 188.
-LaTeX Encoding Info:    Redeclaring text command \textonequarter (encoding TS1) on input line 189.
-LaTeX Encoding Info:    Redeclaring text command \textonehalf (encoding TS1) on input line 190.
-LaTeX Encoding Info:    Redeclaring text command \textthreequarters (encoding TS1) on input line 191.
-LaTeX Encoding Info:    Redeclaring text command \texteuro (encoding TS1) on input line 192.
-LaTeX Encoding Info:    Redeclaring text command \texttimes (encoding TS1) on input line 193.
-LaTeX Encoding Info:    Redeclaring text command \textdiv (encoding TS1) on input line 194.
-)) (/usr/local/texlive/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty
-Package: lualatex-math 2022/01/01 v1.12 Patches for mathematics typesetting with LuaLaTeX
-Lua module: lualatex-math 2013/08/03 v1.3 Patches for mathematics typesetting with LuaLaTeX)
+LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1)
+ on input line 49.
+LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) 
+on input line 52.
+LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) o
+n input line 55.
+LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) o
+n input line 56.
+LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding T
+S1) on input line 57.
+LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) o
+n input line 58.
+LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1
+) on input line 59.
+LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding
+ TS1) on input line 60.
+LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on
+ input line 61.
+LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) o
+n input line 62.
+LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) o
+n input line 63.
+LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) 
+on input line 64.
+LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS
+1) on input line 65.
+LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input lin
+e 66.
+LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on 
+input line 67.
+LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on inpu
+t line 68.
+LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) 
+on input line 69.
+LaTeX Encoding Info:    Redeclaring text command \textcapitalcompwordmark (enco
+ding TS1) on input line 70.
+LaTeX Encoding Info:    Redeclaring text command \textascendercompwordmark (enc
+oding TS1) on input line 71.
+LaTeX Encoding Info:    Redeclaring text command \textquotestraightbase (encodi
+ng TS1) on input line 72.
+LaTeX Encoding Info:    Redeclaring text command \textquotestraightdblbase (enc
+oding TS1) on input line 73.
+LaTeX Encoding Info:    Redeclaring text command \texttwelveudash (encoding TS1
+) on input line 74.
+LaTeX Encoding Info:    Redeclaring text command \textthreequartersemdash (enco
+ding TS1) on input line 75.
+LaTeX Encoding Info:    Redeclaring text command \textleftarrow (encoding TS1) 
+on input line 76.
+LaTeX Encoding Info:    Redeclaring text command \textrightarrow (encoding TS1)
+ on input line 77.
+LaTeX Encoding Info:    Redeclaring text command \textblank (encoding TS1) on i
+nput line 78.
+LaTeX Encoding Info:    Redeclaring text command \textdollar (encoding TS1) on 
+input line 79.
+LaTeX Encoding Info:    Redeclaring text command \textquotesingle (encoding TS1
+) on input line 80.
+LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encodin
+g TS1) on input line 81.
+LaTeX Encoding Info:    Redeclaring text command \textdblhyphen (encoding TS1) 
+on input line 92.
+LaTeX Encoding Info:    Redeclaring text command \textfractionsolidus (encoding
+ TS1) on input line 93.
+LaTeX Encoding Info:    Redeclaring text command \textzerooldstyle (encoding TS
+1) on input line 94.
+LaTeX Encoding Info:    Redeclaring text command \textoneoldstyle (encoding TS1
+) on input line 95.
+LaTeX Encoding Info:    Redeclaring text command \texttwooldstyle (encoding TS1
+) on input line 96.
+LaTeX Encoding Info:    Redeclaring text command \textthreeoldstyle (encoding T
+S1) on input line 97.
+LaTeX Encoding Info:    Redeclaring text command \textfouroldstyle (encoding TS
+1) on input line 98.
+LaTeX Encoding Info:    Redeclaring text command \textfiveoldstyle (encoding TS
+1) on input line 99.
+LaTeX Encoding Info:    Redeclaring text command \textsixoldstyle (encoding TS1
+) on input line 100.
+LaTeX Encoding Info:    Redeclaring text command \textsevenoldstyle (encoding T
+S1) on input line 101.
+LaTeX Encoding Info:    Redeclaring text command \texteightoldstyle (encoding T
+S1) on input line 102.
+LaTeX Encoding Info:    Redeclaring text command \textnineoldstyle (encoding TS
+1) on input line 103.
+LaTeX Encoding Info:    Redeclaring text command \textlangle (encoding TS1) on 
+input line 104.
+LaTeX Encoding Info:    Redeclaring text command \textminus (encoding TS1) on i
+nput line 105.
+LaTeX Encoding Info:    Redeclaring text command \textrangle (encoding TS1) on 
+input line 106.
+LaTeX Encoding Info:    Redeclaring text command \textmho (encoding TS1) on inp
+ut line 107.
+LaTeX Encoding Info:    Redeclaring text command \textbigcircle (encoding TS1) 
+on input line 108.
+LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on
+ input line 109.
+LaTeX Encoding Info:    Redeclaring text command \textohm (encoding TS1) on inp
+ut line 115.
+LaTeX Encoding Info:    Redeclaring text command \textlbrackdbl (encoding TS1) 
+on input line 116.
+LaTeX Encoding Info:    Redeclaring text command \textrbrackdbl (encoding TS1) 
+on input line 117.
+LaTeX Encoding Info:    Redeclaring text command \textuparrow (encoding TS1) on
+ input line 118.
+LaTeX Encoding Info:    Redeclaring text command \textdownarrow (encoding TS1) 
+on input line 119.
+LaTeX Encoding Info:    Redeclaring text command \textasciigrave (encoding TS1)
+ on input line 120.
+LaTeX Encoding Info:    Redeclaring text command \textborn (encoding TS1) on in
+put line 121.
+LaTeX Encoding Info:    Redeclaring text command \textdivorced (encoding TS1) o
+n input line 122.
+LaTeX Encoding Info:    Redeclaring text command \textdied (encoding TS1) on in
+put line 123.
+LaTeX Encoding Info:    Redeclaring text command \textleaf (encoding TS1) on in
+put line 124.
+LaTeX Encoding Info:    Redeclaring text command \textmarried (encoding TS1) on
+ input line 125.
+LaTeX Encoding Info:    Redeclaring text command \textmusicalnote (encoding TS1
+) on input line 126.
+LaTeX Encoding Info:    Redeclaring text command \texttildelow (encoding TS1) o
+n input line 127.
+LaTeX Encoding Info:    Redeclaring text command \textdblhyphenchar (encoding T
+S1) on input line 128.
+LaTeX Encoding Info:    Redeclaring text command \textasciibreve (encoding TS1)
+ on input line 129.
+LaTeX Encoding Info:    Redeclaring text command \textasciicaron (encoding TS1)
+ on input line 130.
+LaTeX Encoding Info:    Redeclaring text command \textacutedbl (encoding TS1) o
+n input line 131.
+LaTeX Encoding Info:    Redeclaring text command \textgravedbl (encoding TS1) o
+n input line 132.
+LaTeX Encoding Info:    Redeclaring text command \textdagger (encoding TS1) on 
+input line 133.
+LaTeX Encoding Info:    Redeclaring text command \textdaggerdbl (encoding TS1) 
+on input line 134.
+LaTeX Encoding Info:    Redeclaring text command \textbardbl (encoding TS1) on 
+input line 135.
+LaTeX Encoding Info:    Redeclaring text command \textperthousand (encoding TS1
+) on input line 136.
+LaTeX Encoding Info:    Redeclaring text command \textbullet (encoding TS1) on 
+input line 137.
+LaTeX Encoding Info:    Redeclaring text command \textcelsius (encoding TS1) on
+ input line 138.
+LaTeX Encoding Info:    Redeclaring text command \textdollaroldstyle (encoding 
+TS1) on input line 139.
+LaTeX Encoding Info:    Redeclaring text command \textcentoldstyle (encoding TS
+1) on input line 140.
+LaTeX Encoding Info:    Redeclaring text command \textflorin (encoding TS1) on 
+input line 141.
+LaTeX Encoding Info:    Redeclaring text command \textcolonmonetary (encoding T
+S1) on input line 142.
+LaTeX Encoding Info:    Redeclaring text command \textwon (encoding TS1) on inp
+ut line 143.
+LaTeX Encoding Info:    Redeclaring text command \textnaira (encoding TS1) on i
+nput line 144.
+LaTeX Encoding Info:    Redeclaring text command \textguarani (encoding TS1) on
+ input line 145.
+LaTeX Encoding Info:    Redeclaring text command \textpeso (encoding TS1) on in
+put line 146.
+LaTeX Encoding Info:    Redeclaring text command \textlira (encoding TS1) on in
+put line 147.
+LaTeX Encoding Info:    Redeclaring text command \textrecipe (encoding TS1) on 
+input line 148.
+LaTeX Encoding Info:    Redeclaring text command \textinterrobang (encoding TS1
+) on input line 149.
+LaTeX Encoding Info:    Redeclaring text command \textinterrobangdown (encoding
+ TS1) on input line 150.
+LaTeX Encoding Info:    Redeclaring text command \textdong (encoding TS1) on in
+put line 151.
+LaTeX Encoding Info:    Redeclaring text command \texttrademark (encoding TS1) 
+on input line 152.
+LaTeX Encoding Info:    Redeclaring text command \textpertenthousand (encoding 
+TS1) on input line 153.
+LaTeX Encoding Info:    Redeclaring text command \textpilcrow (encoding TS1) on
+ input line 154.
+LaTeX Encoding Info:    Redeclaring text command \textbaht (encoding TS1) on in
+put line 155.
+LaTeX Encoding Info:    Redeclaring text command \textnumero (encoding TS1) on 
+input line 156.
+LaTeX Encoding Info:    Redeclaring text command \textdiscount (encoding TS1) o
+n input line 157.
+LaTeX Encoding Info:    Redeclaring text command \textestimated (encoding TS1) 
+on input line 158.
+LaTeX Encoding Info:    Redeclaring text command \textopenbullet (encoding TS1)
+ on input line 159.
+LaTeX Encoding Info:    Redeclaring text command \textservicemark (encoding TS1
+) on input line 160.
+LaTeX Encoding Info:    Redeclaring text command \textlquill (encoding TS1) on 
+input line 161.
+LaTeX Encoding Info:    Redeclaring text command \textrquill (encoding TS1) on 
+input line 162.
+LaTeX Encoding Info:    Redeclaring text command \textcent (encoding TS1) on in
+put line 163.
+LaTeX Encoding Info:    Redeclaring text command \textsterling (encoding TS1) o
+n input line 164.
+LaTeX Encoding Info:    Redeclaring text command \textcurrency (encoding TS1) o
+n input line 165.
+LaTeX Encoding Info:    Redeclaring text command \textyen (encoding TS1) on inp
+ut line 166.
+LaTeX Encoding Info:    Redeclaring text command \textbrokenbar (encoding TS1) 
+on input line 167.
+LaTeX Encoding Info:    Redeclaring text command \textsection (encoding TS1) on
+ input line 168.
+LaTeX Encoding Info:    Redeclaring text command \textasciidieresis (encoding T
+S1) on input line 169.
+LaTeX Encoding Info:    Redeclaring text command \textcopyright (encoding TS1) 
+on input line 170.
+LaTeX Encoding Info:    Redeclaring text command \textordfeminine (encoding TS1
+) on input line 171.
+LaTeX Encoding Info:    Redeclaring text command \textcopyleft (encoding TS1) o
+n input line 172.
+LaTeX Encoding Info:    Redeclaring text command \textlnot (encoding TS1) on in
+put line 173.
+LaTeX Encoding Info:    Redeclaring text command \textcircledP (encoding TS1) o
+n input line 174.
+LaTeX Encoding Info:    Redeclaring text command \textregistered (encoding TS1)
+ on input line 175.
+LaTeX Encoding Info:    Redeclaring text command \textasciimacron (encoding TS1
+) on input line 176.
+LaTeX Encoding Info:    Redeclaring text command \textdegree (encoding TS1) on 
+input line 177.
+LaTeX Encoding Info:    Redeclaring text command \textpm (encoding TS1) on inpu
+t line 178.
+LaTeX Encoding Info:    Redeclaring text command \texttwosuperior (encoding TS1
+) on input line 179.
+LaTeX Encoding Info:    Redeclaring text command \textthreesuperior (encoding T
+S1) on input line 180.
+LaTeX Encoding Info:    Redeclaring text command \textasciiacute (encoding TS1)
+ on input line 181.
+LaTeX Encoding Info:    Redeclaring text command \textmu (encoding TS1) on inpu
+t line 182.
+LaTeX Encoding Info:    Redeclaring text command \textparagraph (encoding TS1) 
+on input line 183.
+LaTeX Encoding Info:    Redeclaring text command \textperiodcentered (encoding 
+TS1) on input line 184.
+LaTeX Encoding Info:    Redeclaring text command \textreferencemark (encoding T
+S1) on input line 185.
+LaTeX Encoding Info:    Redeclaring text command \textonesuperior (encoding TS1
+) on input line 186.
+LaTeX Encoding Info:    Redeclaring text command \textordmasculine (encoding TS
+1) on input line 187.
+LaTeX Encoding Info:    Redeclaring text command \textsurd (encoding TS1) on in
+put line 188.
+LaTeX Encoding Info:    Redeclaring text command \textonequarter (encoding TS1)
+ on input line 189.
+LaTeX Encoding Info:    Redeclaring text command \textonehalf (encoding TS1) on
+ input line 190.
+LaTeX Encoding Info:    Redeclaring text command \textthreequarters (encoding T
+S1) on input line 191.
+LaTeX Encoding Info:    Redeclaring text command \texteuro (encoding TS1) on in
+put line 192.
+LaTeX Encoding Info:    Redeclaring text command \texttimes (encoding TS1) on i
+nput line 193.
+LaTeX Encoding Info:    Redeclaring text command \textdiv (encoding TS1) on inp
+ut line 194.
+))
+(/usr/local/texlive/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.st
+y
+Package: lualatex-math 2022/01/01 v1.12 Patches for mathematics typesetting wit
+h LuaLaTeX
+Lua module: lualatex-math 2013/08/03 v1.3 Patches for mathematics typesetting wi
+th LuaLaTeX)
 \g__um_fam_int=\count324
 \g__um_fonts_used_int=\count325
 \l__um_primecount_int=\count326
 \g__um_primekern_muskip=\muskip18
- (/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-unicode-math.sty) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.t
+ex)))
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-unicode-m
+ath.sty) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: luatex.def on input line 106.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/luatex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/luatex.def
 File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
 ))
 \Gin@req@height=\dimen196
 \Gin@req@width=\dimen197
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: luatex.def on input line 274.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -976,7 +1357,8 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/siunitx/siunitx.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2026-04-15 v3.5.4 A comprehensive (SI) units package
 \l__siunitx_number_uncert_offset_int=\count327
 \l__siunitx_number_exponent_fixed_int=\count328
@@ -990,8 +1372,10 @@ Package: siunitx 2026-04-15 v3.5.4 A comprehensive (SI) units package
 \l__siunitx_number_group_min_int=\count336
 \l__siunitx_number_group_minimum_int=\count337
 \l__siunitx_compound_count_int=\count338
- (/usr/local/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
-Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
 )
 \l__siunitx_table_tmp_box=\box74
 \l__siunitx_table_tmp_dim=\dimen198
@@ -1009,7 +1393,8 @@ Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages 
 \l__siunitx_sexagesimal_tmp_dim=\dimen258
 \l__siunitx_sexagesimal_marker_box=\box80
 \l__siunitx_sexagesimal_unit_box=\box81
- (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen259
 \ar@mcellbox=\box82
@@ -1018,7 +1403,9 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \extratabsurround=\skip59
 \backup@length=\skip60
 \ar@cellbox=\box83
-)) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-siunitx.sty) (/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-siunitx.s
+ty) (/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box84
 \UL@hyphenbox=\box85
 \UL@skip=\skip61
@@ -1031,7 +1418,10 @@ Package: ulem 2019/11/18
 \ULdepth=\dimen263
 )
 LaTeX Font Info:    Calculating math sizes for size <10.95001> on input line 7.
-luaotfload | cache : Lookup cache loaded from /home/g2431050/.texlive2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc.(load cache: extra_latinmodernmath-regular.luc)
+
+luaotfload | cache : Lookup cache loaded from /home/g2431050/.texlive2026/texmf-
+var/luatex-cache/generic/names/luaotfload-lookup-cache.luc.(load cache: extra_la
+tinmodernmath-regular.luc)
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Latin Modern Math/B" (it
@@ -1041,13 +1431,15 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'LatinModernMath(0)' created for font
 (fontspec)             'Latin Modern Math' with options
-(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,RawFeature={mathfontdimen=xetex}].
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCap
+sFont={},Script=Math,RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:Latin Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;"
 
 
 Package fontspec Info: 
@@ -1058,35 +1450,45 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'LatinModernMath(1)' created for font
 (fontspec)             'Latin Modern Math' with options
-(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,Font=Latin
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCap
+sFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,F
+ont=Latin
 (fontspec)             Modern
 (fontspec)             Math,Style=MathScript},{Size=-6.570006,Font=Latin
 (fontspec)             Modern
-(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=
+xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <9.3075085->"name:Latin Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6.570006-9.3075085>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;"<6.570006-9.3075085>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6.570006>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;+ssty=0;"<-6.570006>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;+ssty=1;"
 
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 8.44485pt on input line 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 8.44485pt on input line 7.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
 (Font)              `operators' in the math version `normal' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line 7.
+(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line
+ 7.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
 (Font)              `operators' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input line 7.
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input lin
+e 7.
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Latin Modern Math/B" (it
@@ -1096,31 +1498,39 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'LatinModernMath(2)' created for font
 (fontspec)             'Latin Modern Math' with options
-(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,Font=Latin
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCap
+sFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,F
+ont=Latin
 (fontspec)             Modern
 (fontspec)             Math,Style=MathScript},{Size=-6.570006,Font=Latin
 (fontspec)             Modern
-(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},RawFeature={mathfontdimen=tex2}].
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=
+xetex},RawFeature={mathfontdimen=tex2}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <9.3075085->"name:Latin Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;"<6.570006-9.3075085>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex2;"<6.570006-9.3075085>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;+ssty=0;"<-6.570006>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex2;+ssty=0;"<-6.570006>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;+ssty=1;"
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex2;+ssty=1;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
 (Font)              `symbols' in the math version `normal' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
-(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input line 7.
+(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input lin
+e 7.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
 (Font)              `symbols' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
-(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input line 7.
+(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input lin
+e 7.
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "Latin Modern Math/B" (it
@@ -1130,34 +1540,45 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'LatinModernMath(3)' created for font
 (fontspec)             'Latin Modern Math' with options
-(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,Font=Latin
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCap
+sFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,F
+ont=Latin
 (fontspec)             Modern
 (fontspec)             Math,Style=MathScript},{Size=-6.570006,Font=Latin
 (fontspec)             Modern
-(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},RawFeature={mathfontdimen=tex3}].
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=
+xetex},RawFeature={mathfontdimen=tex3}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <9.3075085->"name:Latin Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;"<6.570006-9.3075085>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex3;"<6.570006-9.3075085>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;+ssty=0;"<-6.570006>"name:Latin
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex3;+ssty=0;"<-6.570006>"name:Latin
 (fontspec)             Modern
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;+ssty=1;"
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;mathfontdimen=tex3;+ssty=1;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `normal' on input line 7.
+(Font)              `largesymbols' in the math version `normal' on input line 7
+.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
-(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input line 7.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input lin
+e 7.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `bold' on input line 7.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
-(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input line 7.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input lin
+e 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 6.47299pt on input line 7.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 4.62357pt on input line 7.
 (load cache: extra_texgyrepagellamath-regular.luc)
 
@@ -1185,39 +1606,49 @@ Package fontspec Info:
 Package fontspec Info: 
 (fontspec)             Font family 'TeXGyrePagellaMath(0)' created for font
 (fontspec)             'TeX Gyre Pagella Math' with options
-(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,Font=TeX
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCap
+sFont={},Script=Math,SizeFeatures={{Size=9.3075085-},{Size=6.570006-9.3075085,F
+ont=TeX
 (fontspec)             Gyre Pagella
 (fontspec)             Math,Style=MathScript},{Size=-6.570006,Font=TeX Gyre
 (fontspec)             Pagella
-(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},Scale={MatchUppercase}].
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=
+xetex},Scale={MatchUppercase}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <9.3075085->s*[0.97571242040924]"name:TeX Gyre Pagella
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6.570006-9.3075085>s*[0.97571242040924]"name:TeX
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;"<6.570006-9.3075085>s*[0.97571242040924]"name:TeX
 (fontspec)             Gyre Pagella
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6.570006>s*[0.97571242040924]"name:TeX
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;+ssty=0;"<-6.570006>s*[0.97571242040924]"name:TeX
 (fontspec)             Gyre Pagella
-(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=x
+etex;+ssty=1;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 8.91057pt on input line 7.
 \sym__um_fam1=\mathgroup5
 LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `normal'
-(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/m/n on input line 7.
+(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(
+0)/m/n on input line 7.
 LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `bold'
-(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(0)/b/n on input line 7.
+(Font)                  TU/TeXGyrePagellaMath(0)/m/n --> TU/TeXGyrePagellaMath(
+0)/b/n on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 9.75708pt on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 6.82996pt on input line 7.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 4.87854pt on input line 7.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
- (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count343
@@ -1232,8 +1663,10 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layouthoffset=\dimen270
 \Gm@layoutvoffset=\dimen271
 \Gm@dimlist=\toks35
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
 \f@nch@headwidth=\skip62
 \f@nch@offset@elh=\skip63
 \f@nch@offset@erh=\skip64
@@ -1249,20 +1682,23 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthC=\skip74
 \f@nch@widthR=\skip75
 \@temptokenb=\toks36
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count346
 \float@exts=\toks37
 \float@box=\box87
 \@float@everytoks=\toks38
 \@floatcapt=\box88
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip76
 \multirow@cntb=\count347
 \multirow@dima=\skip77
 \bigstrutjot=\dimen272
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen273
 \lightrulewidth=\dimen274
@@ -1281,9 +1717,11 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count350
 \@lastruleclass=\count351
 \@thisrulewidth=\dimen285
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen286
 \captionmargin=\dimen287
@@ -1295,7 +1733,10 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen293
 Package caption Info: Unknown document class (or package),
 (caption)             standard defaults will be used.
-Package caption Info: \@makecaption = \long macro:#1#2->{\small \advance \leftskip .0628\linewidth \advance \rightskip .0628\linewidth \vskip \abovecaptionskip \sbox \@tempboxa {#1{\hskip 1\zw }#2}\ifdim \wd \@tempboxa <\hsize \centering \fi #1{\hskip 1\zw }#2\par \vskip \belowcaptionskip } on input line 1175.
+Package caption Info: \@makecaption = \long macro:#1#2->{\small \advance \lefts
+kip .0628\linewidth \advance \rightskip .0628\linewidth \vskip \abovecaptionski
+p \sbox \@tempboxa {#1{\hskip 1\zw }#2}\ifdim \wd \@tempboxa <\hsize \centering
+ \fi #1{\hskip 1\zw }#2\par \vskip \belowcaptionskip } on input line 1175.
 )
 
 Package caption Warning: Unknown document class (or package),
@@ -1311,14 +1752,16 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count354
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count355
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/framed/framed.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/framed/framed.sty
 Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
 \OuterFrameSep=\skip78
 \fb@frw=\dimen294
 \fb@frh=\dimen295
 \FrameRule=\dimen296
 \FrameSep=\dimen297
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/enumitem/enumitem.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \enitkv@toks@=\toks39
 \labelindent=\skip79
@@ -1327,7 +1770,8 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@inbox=\box89
 \enit@count@id=\count356
 \enitdp@description=\count357
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/tabularx.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@col@width=\dimen299
 \TX@old@table=\dimen300
@@ -1336,7 +1780,8 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@delta=\dimen303
 \TX@cols=\count358
 \TX@ftn=\toks41
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/multicol.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/multicol.sty
 Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
 \c@tracingmulticols=\count359
 \mult@box=\box90
@@ -1406,24 +1851,37 @@ Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
 \colbreak@box=\box135
 \mc@col@check@num=\count368
 \g__mc_curr_col_int=\count369
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
 Package: tcolorbox 2025/11/28 version 6.9.0 text color boxes
- (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x
 \pgfutil@everybye=\toks42
 \pgfutil@tempdima=\dimen313
 \pgfutil@tempdimb=\dimen314
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
 \pgfutil@abb=\box136
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
 Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks43
 \pgfkeys@temptoks=\toks44
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex
 \pgfkeys@tmptoks=\toks45
 ))
 \pgf@x=\dimen315
@@ -1446,32 +1904,66 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \t@pgf@tokb=\toks47
 \t@pgf@tokc=\toks48
 \pgf@sys@id@count=\count374
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
 Driver file for pgf: pgfsys-luatex.def
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.d
+ef
 File: pgfsys-luatex.def 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
-))) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfsyssoftpath@smallbuffer@items=\count375
 \pgfsyssoftpath@bigbuffer@items=\count376
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen325
 \pgfmath@count=\count377
 \pgfmath@box=\box137
 \pgfmath@toks=\toks49
 \pgfmath@stack@operand=\toks50
 \pgfmath@stack@operation=\toks51
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count378
-)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@picminx=\dimen326
 \pgf@picmaxx=\dimen327
@@ -1487,75 +1979,125 @@ File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@yy=\dimen337
 \pgf@zx=\dimen338
 \pgf@zy=\dimen339
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@path@lastx=\dimen340
 \pgf@path@lasty=\dimen341
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex
 File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@shorten@end@additional=\dimen342
 \pgf@shorten@start@additional=\dimen343
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box138
 \pgf@hbox=\box139
 \pgf@layerbox@main=\box140
 \pgf@picture@serial@count=\count379
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgflinewidth=\dimen344
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@pt@x=\dimen345
 \pgf@pt@y=\dimen346
 \pgf@pt@temp=\dimen347
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex
 File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowsep=\dimen348
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen349
 \pgf@sys@shading@range@num=\count380
 \pgf@shadingcount=\count381
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box141
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex
 File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex
 File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box142
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@nodesepstart=\dimen350
 \pgf@nodesepend=\dimen351
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen352
 \pgffor@skip=\dimen353
 \pgffor@stack=\toks52
 \pgffor@toks=\toks53
-)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@plot@mark@count=\count382
 \pgfplotmarksize=\dimen354
@@ -1576,23 +2118,30 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikznumberofchildren=\count384
 \tikznumberofcurrentchild=\count385
 \tikz@fig@count=\count386
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfmatrixcurrentrow=\count387
 \pgfmatrixcurrentcolumn=\count388
 \pgf@matrix@numberofcolumns=\count389
 )
 \tikz@expandcount=\count390
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/verbatim.sty
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/verbatim.sty
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \every@verbatim=\toks54
 \verbatim@line=\toks55
 \verbatim@in@stream=\read3
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/environ/environ.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/environ/environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
- (/usr/local/texlive/2026/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \tcb@titlebox=\box147
@@ -1608,7 +2157,8 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \tcb@temp=\box153
 \tcb@temp=\box154
 \tcb@temp=\box155
- (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
 Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
 \c@tcbrastercolumn=\count394
 \c@tcbrasterrow=\count395
@@ -1618,14 +2168,18 @@ Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
 Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
 Package: tikzfill.image 2026/04/23 v1.2.0 Image filling library for TikZ
- (/usr/local/texlive/2026/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.co
+de.tex
 File: tikzlibraryfill.image.code.tex 2026/04/23 v1.2.0 Image filling library
 \l__tikzfill_tmpa_dim=\dimen364
 \l__tikzfill_tmpb_dim=\dimen365
 \l__tikzfill_img_box=\box156
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
 Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
 Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
 (/usr/local/texlive/2026/texmf-dist/tex/latex/pdfcol/pdfcol.sty
 Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
@@ -1634,7 +2188,8 @@ Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
 \tcb@testbox=\box157
 \tcb@totalupperbox=\box158
 \tcb@totallowerbox=\box159
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
 Library (tcolorbox): 'tcbhooks.code.tex' version '6.9.0'
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbtheorems.code.tex
 Library (tcolorbox): 'tcbtheorems.code.tex' version '6.9.0'
@@ -1644,7 +2199,9 @@ Library (tcolorbox): 'tcbfitting.code.tex' version '6.9.0'
 \tcb@lowerfitdim=\dimen367
 \tcb@upperfitdim=\dimen368
 \tcb@cur@hbadness=\count398
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.te
+x
 Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.9.0'
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
 Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
@@ -1661,25 +2218,33 @@ Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
 \lst@newlines=\count403
 \lst@lineno=\count404
 \lst@maxwidth=\dimen372
- (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 \c@lstnumber=\count405
 \lst@skipnumbers=\count406
 \lst@framebox=\box161
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
 Package: listings 2025/11/14 1.11b (Carsten Heinz)
- (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-listings.sty (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexbase/luatexbase-cctb.sty
-Package: luatexbase-cctb 2015/10/04 v1.3 luatexbase interface to LuaTeX (legacy subpackage) 
+
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-listings.
+sty
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexbase/luatexbase-cctb.sty
+Package: luatexbase-cctb 2015/10/04 v1.3 luatexbase interface to LuaTeX (legacy
+ subpackage) 
 )
 \ltj@lst@japanese@min=\count407
 \CatcodeTableLTJlistings=\catcodetable17
 \ltj@lst@frame@lslimit@h=\dimen373
 \ltj@lst@frame@lslimit@d=\dimen374
- (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 \lst@WFtoken=\toks57
 \lst@WF=\write4
@@ -1690,59 +2255,81 @@ File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
-(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.te
+x
 Library (tcolorbox): 'tcblistingscore.code.tex' version '6.9.0'
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
 Library (tcolorbox): 'tcbprocessing.code.tex' version '6.9.0'
 )
 \c@tcblisting=\count408
 ))
-Package tcolorbox Info: Library `listingsutf8' is compatible with pdftex only. Library `listings` is loaded instead. on input line 29.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
+Package tcolorbox Info: Library `listingsutf8' is compatible with pdftex only. 
+Library `listings` is loaded instead. on input line 29.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
 Library (tcolorbox): 'tcbexternal.code.tex' version '6.9.0'
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbmagazine.code.tex
 Library (tcolorbox): 'tcbmagazine.code.tex' version '6.9.0'
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbvignette.code.tex
 Library (tcolorbox): 'tcbvignette.code.tex' version '6.9.0'
-(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryfadings.code.tex
 File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings
+.code.tex
 File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
 Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
 )) (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-04-24 v7.01q Hypertext links for LaTeX
- (/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
- (/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
  (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count409
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
 )
 \@linkdim=\dimen375
 \Hy@linkcounter=\count410
 \Hy@pagecounter=\count411
- (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-04-24 v7.01q Hyperref: PDFDocEncoding definition (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count412
- (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-04-24 v7.01q Hyperref: PDF Unicode definition (HO)
 )
 Package hyperref Info: Option `unicode' set `true' on input line 4070.
@@ -1754,16 +2341,20 @@ Package hyperref Info: Backreferencing OFF on input line 4219.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4466.
 \c@Hy@tempcnt=\count413
- (/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip19
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4805.
 \XeTeXLinkMargin=\dimen376
- (/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
 ))
 \Fld@menulength=\count414
 \Field@Width=\dimen377
@@ -1780,32 +2371,44 @@ Package hyperref Info: PDF/A mode OFF on input line 6121.
 \c@Hfootnote=\count417
 )
 Package hyperref Info: Driver (autodetected): hluatex.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hluatex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hluatex.def
 File: hluatex.def 2026-04-24 v7.01q Hyperref driver for luaTeX
 \Fld@listcount=\count418
 \c@bookmark@seq@number=\count419
- (/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
 )
 \Hy@SectionHShift=\skip82
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
-File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
+)
 \BKM@id=\count420
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/minted/minted.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/minted/minted.sty
 Package: minted 2026/03/03 v3.8.0 Yet another Pygments shim for LaTeX
- (/usr/local/texlive/2026/texmf-dist/tex/generic/catchfile/catchfile.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/catchfile/catchfile.sty
 Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/etexcmds/etexcmds.sty
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/fvextra/fvextra.sty
-Package: fvextra 2026/02/25 v1.14.0 fvextra - extensions and patches for fancyvrb
- (/usr/local/texlive/2026/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fvextra/fvextra.sty
+Package: fvextra 2026/02/25 v1.14.0 fvextra - extensions and patches for fancyv
+rb
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
 Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
 \FV@CodeLineNo=\count421
 \FV@InFile=\read4
@@ -1813,17 +2416,22 @@ Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
 \c@FancyVerbLine=\count422
 \FV@StepNumber=\count423
 \FV@OutFile=\write5
-) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-fancyvrb.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-fancyvrb.
+sty
 
 LaTeX Warning: You have requested package `fancyvrb',
                but the package provides `lltjp-fancyvrb'.
 
 Package: lltjp-fancyvrb 2026-04-18 Patch to fancyvrb for LuaTeX-ja
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/upquote/upquote.sty
-Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbatim
- (/usr/local/texlive/2026/texmf-dist/tex/latex/base/textcomp.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/lineno/lineno.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lineno/lineno.sty
 Package: lineno 2026/03/08 line numbers on paragraphs v5.9
 \linenopenalty=\count424
 \output=\toks58
@@ -1867,36 +2475,50 @@ Package: lineno 2026/03/08 line numbers on paragraphs v5.9
 \FV@LineIndentBox=\box168
 \c@FV@BreakBufferDepth=\count445
 \FV@LineWidth=\dimen389
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
-Package: latex2pydata 2026/02/25 v0.7.0 latex2pydata - write data to file in Python literal format
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgfopts/pgfopts.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
+Package: latex2pydata 2026/02/25 v0.7.0 latex2pydata - write data to file in Py
+thon literal format
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgfopts/pgfopts.sty
 Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
 \pgfopts@list@add@a@toks=\toks59
 \pgfopts@list@add@b@toks=\toks60
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/shellesc.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/shellesc.sty
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
 Package shellesc Info: Restricted shell escape enabled on input line 77.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/newfloat/newfloat.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/newfloat/newfloat.sty
 Package: newfloat 2023/10/01 v1.2 Defining new floating environments (AR)
 Package newfloat Info: Unsupported document class, or \@chapter 
 (newfloat)             was already redefined by another package.
-Package newfloat Info: \@chapter = macro:->\def \Hy@next {\Hy@MakeCurrentHrefAuto {\Hy@chapapp *}\Hy@raisedlink {\hyper@anchorstart {\@currentHref }\hyper@anchorend }}\ifnum \c@secnumdepth >\m@ne \@ifundefined {if@mainmatter}\iftrue {\csname if@mainmatter\endcsname }\let \Hy@next \relax \fi \fi \Hy@next \Hy@org@chapter .
-Package newfloat Info: \Hy@org@chapter = macro:[#1]#2->\NR@gettitle {#1}\NR@chapter [{#1}]{#2}.
+Package newfloat Info: \@chapter = macro:->\def \Hy@next {\Hy@MakeCurrentHrefAu
+to {\Hy@chapapp *}\Hy@raisedlink {\hyper@anchorstart {\@currentHref }\hyper@anc
+horend }}\ifnum \c@secnumdepth >\m@ne \@ifundefined {if@mainmatter}\iftrue {\cs
+name if@mainmatter\endcsname }\let \Hy@next \relax \fi \fi \Hy@next \Hy@org@cha
+pter .
+Package newfloat Info: \Hy@org@chapter = macro:[#1]#2->\NR@gettitle {#1}\NR@cha
+pter [{#1}]{#2}.
 Package newfloat Info: \algocf@original@chapter = undefined.
 )
 \c@minted@FancyVerbLineTemp=\count446
-Package newfloat Info: New float `listing' with options `fileext=lol,placement=tbp' on input line 1985.
+Package newfloat Info: New float `listing' with options `fileext=lol,placement=
+tbp' on input line 1985.
 \c@listing=\count447
 Package newfloat Info: float type `listing'=4 on input line 1985.
 Package caption Info: New subtype `sublisting' on input line 1985.
 \c@sublisting=\count448
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/indentfirst.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/chngcntr/chngcntr.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/chngcntr/chngcntr.sty
 Package: chngcntr 2018/04/09 v1.1a change counter resetting
 Package chngcntr Info: \counterwithout already defined.
 (chngcntr)             Quitting chngcntr on input line 21.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/titlesec/titlesec.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \ttl@box=\box169
 \beforetitleunit=\skip84
@@ -1907,18 +2529,22 @@ Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \titlewidth=\dimen392
 \titlewidthlast=\dimen393
 \titlewidthfirst=\dimen394
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/needspace/needspace.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/needspace/needspace.sty
 Package: needspace 2025/03/13 v1.3e reserve vertical space
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/cancel/cancel.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cancel/cancel.sty
 Package: cancel 2013/04/12 v2.2 Cancel math terms
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/appendix/appendix.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/appendix/appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
 \c@@pps=\count449
 \c@@ppsavesec=\count450
 \c@@ppsaveapp=\count451
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 98.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/tocloft/tocloft.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tocloft/tocloft.sty
 Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
 Package tocloft Info: The document has section divisions on input line 51.
 \cftparskip=\skip86
@@ -1954,10 +2580,12 @@ Package tocloft Info: The document has section divisions on input line 51.
 \cftbeforetabskip=\skip114
 \cfttabindent=\skip115
 \cfttabnumwidth=\skip116
-)) (/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-array.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/luatex/luatexja/patches/lltjp-array.sty
 Package: lltjp-array 2024-07-21 Patch to array for LuaTeX-ja
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 8.
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 8.
  (./Integration_linear.aux)
 \openout1 = Integration_linear.aux
 
@@ -1986,7 +2614,8 @@ LaTeX Font Info:    ... okay on input line 8.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 8.
 LaTeX Font Info:    ... okay on input line 8.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  TU/LatinModernMath(1)/m/n --> TU/lmr/m/n on input line 8.
+(Font)                  TU/LatinModernMath(1)/m/n --> TU/lmr/m/n on input line 
+8.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 8.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
@@ -2033,13 +2662,20 @@ Package unicode-math Warning: I'm going to overwrite the following commands
 \everyMPtoPDFconversion=\toks63
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
-File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-d
+ictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 8.
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 8.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -2085,22 +2721,30 @@ Package newfloat Info: Trying Plan B...
 Package newfloat Info: `float' package detected.
 (./intro.tex(load cache: extra_lmroman17-regular.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 19.17854pt on input line 2.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 19.17854pt on input line 2.
 (load cache: extra_lmroman12-bold.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 19.17854pt on input line 2.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 19.17854pt on input line 2.
 (load cache: extra_lmroman12-regular.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 11.09656pt on input line 3.
 <use_pic/Welcome.png, id=43, 234.20833pt x 291.75667pt>
 File: use_pic/Welcome.png Graphic file (type png)
@@ -2108,9 +2752,12 @@ File: use_pic/Welcome.png Graphic file (type png)
 Package luatex.def Info: use_pic/Welcome.png  used on input line 6.
 (luatex.def)             Requested size: 298.75697pt x 372.19629pt.
 LaTeX Font Info:    Calculating math sizes for size <13.14001> on input line 8.
+
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 7.76755pt on input line 8.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 5.54828pt on input line 8.
 LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 11.7085pt on input line 8.
@@ -2120,10 +2767,13 @@ LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
 (Font)              scaled to size 5.85425pt on input line 8.
  [1
 
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./use_pic/Welcome.png>]
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./use_pic
+/Welcome.png>]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 15.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 15.
  [2]
 <title_picture/strang.pdf, id=58, 845.04689pt x 597.50789pt>
@@ -2141,58 +2791,79 @@ File: title_picture/scene .pdf Graphic file (type pdf)
 <use title_picture/scene .pdf>
 Package luatex.def Info: title_picture/scene .pdf  used on input line 75.
 (luatex.def)             Requested size: 121.99255pt x 162.59828pt.
- [3<./title_picture/strang.pdf><./title_picture/guitar.jpg><./title_picture/scene .pdf>]
+ [3<./title_picture/strang.pdf><./title_picture/guitar.jpg><./title_picture/scen
+e .pdf>]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 13.31584pt on input line 82.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 13.31584pt on input line 82.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 13.31584pt on input line 82.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 13.31584pt on input line 82.
  (./Integration_linear.toc)
 \tf@toc=\write6
 
 \openout6 = Integration_linear.toc
- [4]) (./1a.tex [5]
+ [4])
+(./1a.tex [5]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 12.24504pt on input line 34.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 12.24504pt on input line 34.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 10.9783pt on input line 35.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 10.9783pt on input line 35.
 (load cache: extra_lmroman7-regular.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 6.47299pt on input line 45.
 (load cache: extra_lmroman5-regular.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 4.62357pt on input line 45.
  [6] [7]
 
-LaTeX Warning: Reference `sec:diagonalization' on page 8 undefined on input line 200.
+LaTeX Warning: Reference `sec:diagonalization' on page 8 undefined on input lin
+e 200.
 
 
 LaTeX Warning: Reference `sec:gram' on page 8 undefined on input line 201.
 
-[8] [9](load cache: extra_lmroman7-bold.luc)(load cache: extra_lmroman5-bold.luc)
+[8] [9](load cache: extra_lmroman7-bold.luc)(load cache: extra_lmroman5-bold.luc
+)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 10.13382pt on input line 253.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 10.13382pt on input line 253.
  [10] [11] [12] [13] [14] [15] [16]
 
-LaTeX Warning: Reference `sub:nondegenerate' on page 17 undefined on input line 670.
+LaTeX Warning: Reference `sub:nondegenerate' on page 17 undefined on input line
+ 670.
 
 [17] [18]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 6.47299pt on input line 787.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 6.47299pt on input line 787.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 4.62357pt on input line 787.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+
 (Font)              scaled to size 4.62357pt on input line 787.
 
 
@@ -2200,23 +2871,31 @@ LaTeX Warning: Reference `sec:LU' on page 19 undefined on input line 790.
 
 [19] [20] [21]
 
-LaTeX Warning: Reference `sec:startGram' on page 22 undefined on input line 925.
+LaTeX Warning: Reference `sec:startGram' on page 22 undefined on input line 925
+.
 
 
 LaTeX Warning: Reference `sec:depends' on page 22 undefined on input line 945.
 
 
-LaTeX Warning: Reference `sub:space_base' on page 22 undefined on input line 946.
+LaTeX Warning: Reference `sub:space_base' on page 22 undefined on input line 94
+6.
 
 [22] [23] [24] [25] [26] [27] [28] [29] [30]
 Overfull \hbox (1.50899pt too wide) in paragraph at lines 1680--1684
-|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 も |十 |分 |有 |益 |な |情 |報 |だ |が\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/b/n/10.95001 置 |換 |行 |列 $\TU/LatinModernMath(1)/m/n/10.95001 𝑃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |導 |入 |に |も |な |る\TU/lmr/m/n/10.95001 . []$[]$[] 
+|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 も |十 |分 |有 |益 |な 
+|情 |報 |だ |が\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/
+b/n/10.95001 置 |換 |行 |列 $\TU/LatinModernMath(1)/m/n/10.95001 𝑃$ |\JY
+3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |導 |入 |に |も |な |
+る\TU/lmr/m/n/10.95001 . []$[]$[] 
  []
 
 [31] [32] [33](load cache: extra_lmmono10-regular.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiGothic-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 1995.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiGothic-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 9.24713pt on input line 1995.
  [34] [35] [36] [37]) (./1b.tex [38]
 Overfull \hbox (1.49164pt too wide) detected at line 98
@@ -2225,13 +2904,23 @@ Overfull \hbox (1.49164pt too wide) detected at line 98
 
 [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50]
 Overfull \hbox (26.71863pt too wide) in paragraph at lines 1023--1031
-[]|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 図 [][]\TU/lmr/m/n/10.95001 5.1[][] |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |よ |う |に\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 こ |の |三 |角 |形 |を |も |う \TU/lmr/m/n/10.95001 1 |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 枚 |コ |ピ |ー |し |て |貼 |り |合 |わ |せ |る |と\TU/lmr/m/n/10.95001 , $\TU/LatinModernMath(1)/m/n/10.95001 𝒂$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 と $\TU/LatinModernMath(1)/m/n/10.95001 𝒃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 が |作 |る[]$[]$[]\TU/lmr/m/n/10.95001 .
+[]|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 図 [][]\TU/lmr/m/n/10.9500
+1 5.1[][] |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |よ |う |に\
+TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 こ |
+の |三 |角 |形 |を |も |う \TU/lmr/m/n/10.95001 1 |\JY3/HaranoAjiMincho-
+Regular.otf(0)/m/n/10.95001 枚 |コ |ピ |ー |し |て |貼 |り |合 |わ |
+せ |る |と\TU/lmr/m/n/10.95001 , $\TU/LatinModernMath(1)/m/n/10.95001 𝒂$ 
+|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 と $\TU/LatinModernMath(1)/m
+/n/10.95001 𝒃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 が |作 |
+る[]$[]$[]\TU/lmr/m/n/10.95001 .
  []
 
 [51]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 8.32242pt on input line 1089.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+
 (Font)              scaled to size 8.32242pt on input line 1089.
  [52] [53] [54]
 Overfull \hbox (1.49164pt too wide) detected at line 1240
@@ -2248,10 +2937,12 @@ Class ltjsarticle Warning: deprecated old font command `\bf' used.
 
 [55]
 
-LaTeX Warning: Reference `sec:ad_inner' on page 56 undefined on input line 1347.
+LaTeX Warning: Reference `sec:ad_inner' on page 56 undefined on input line 1347
+.
 
 [56] [57] [58]) (./out_bib.tex) [59]
-runsystem(latexminted cleantemp  --timestamp 20260704150146 53910A8569EDC37C16AC93B2604C1F76)...executed.
+runsystem(latexminted cleantemp  --timestamp 20260704150451 53910A8569EDC37C16AC
+93B2604C1F76)...executed.
  (./Integration_linear.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2267,12 +2958,31 @@ Here is how much of LuaTeX's memory you used:
  49299 strings out of 475900
  244637,1977958 words of node,token memory allocated
  9974 words of node memory still in use:
-   36 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 3874 attribute, 100 glue_spec, 385 attribute_list, 2 write, 39 user_defined, 24 pdf_literal, 4 pdf_action, 24 pdf_colorstack nodes
-   avail lists: 1:21,2:61081,3:1083,4:916,5:399,6:160,7:7380,8:113,9:3184,10:48,11:46
+   36 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 3874 attribute, 100 glue
+_spec, 385 attribute_list, 2 write, 39 user_defined, 24 pdf_literal, 4 pdf_actio
+n, 24 pdf_colorstack nodes
+   avail lists: 1:21,2:61081,3:1083,4:916,5:399,6:160,7:7380,8:113,9:3184,10:48,
+11:46
  70562 multiletter control sequences out of 65536+600000
- 152 fonts using 211735335 bytes
- 119i,14n,130p,2102b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman9-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
+ 152 fonts using 211735143 bytes
+ 119i,14n,130p,2062b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman9-regular.ot
+f></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf
+></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.o
+tf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern
+-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-
+regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-m
+ath/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/p
+ublic/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/ope
+ntype/public/lm/lmroman12-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/
+opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist
+/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist
+/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-d
+ist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texl
+ive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texl
+ive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
+
 Output written on Integration_linear.pdf (59 pages, 10344835 bytes).
 
 PDF statistics: 889 PDF objects out of 1000 (max. 8388607)
