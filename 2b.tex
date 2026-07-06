@@ -834,7 +834,7 @@ $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は�
 小さい方の固有値$\lambda_2=1$から長半径は$1/\sqrt{\lambda_2}=1$となる.
 \subsection{演習問題}
 固有値と固有ベクトルが全てなので, そんなに問題を作れない. 
-\paragraph{問題13.1}
+\paragraph{演習13.1}
 次の固有値を求めよ. 
 \begin{table}[H]
 \begin{tabular}{lll}
@@ -846,7 +846,7 @@ $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は�
     (6)$\begin{bmatrix}2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{bmatrix}$
 \end{tabular}
 \end{table}
-\paragraph{問題13.2}
+\paragraph{演習13.2}
 以下の$A$と$A^{-1}$の固有値と固有ベクトルを計算せよ.さらに,発展を読んだ人はトレースを確かめよ.
 \[
 A=\begin{bmatrix}0 & 2 \\ 1 & 1\end{bmatrix}
@@ -856,7 +856,7 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 \begin{flushright}
     (ストラング：線形代数イントロダクション p.312)
 \end{flushright}
-\paragraph{問題13.3}
+\paragraph{演習13.3}
 (自認)爆速フィボナッチ数列を作ろう. ふと思った. 
 \[y_1 = 1, y_2 = 1, y_{t+2}=y_{t+1} + y_t\]
 がフィボナッチ数列である. では
@@ -888,7 +888,7 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
     \[\begin{bmatrix}a & b \\ c & d \end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d & -b \\ -c & a\end{bmatrix}\]
     を用いると, 逆行列は早く求められる. 
 \end{enumerate}
-\paragraph{問題13.4}
+\paragraph{演習13.4}
 グラムシュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
 再掲すると, 
 \[\symbfit{a} = \symbfit{A}\quad \rightarrow \quad \symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\]
@@ -910,11 +910,11 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
     \item $\symbfit{b}$を$\symbfit{q}_i$からなる列ベクトルとそれ以外からなる要素からなる行ベクトルの積で表現しましょう. これを$\symbfit{c}$でも行う. 
     \item $P=QR$を作れ. 
 \end{enumerate}
-\paragraph{問題13.5$_{難}$}
+\paragraph{演習13.5$_{難}$}
 2024年度線形代数学(2b)の期末テストの\fbox{2}を解いてみましょう. 
 この問題では固有値が2つしか求まらない. つまり, 固有値が重複していると言うことである. 
 この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラムシュミットの正規直交化法」を行わなければいけない. 
-\paragraph{問題13.6$_{参考}$}
+\paragraph{演習13.6$_{参考}$}
 とある多変数関数$f(x)$と関数上の点$u$について議論する.(x,uは列ベクトル)\\
 $f(x)$を$u$についてのテイラー展開で2次まで近似すると,
 \[
@@ -1144,7 +1144,7 @@ Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シ
 $
     \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
 $である.Section.\ref{sec:gram}で紹介したアルゴリズムでは$A,B,C,a,b,c$を用いていたが,より一般化するために,($a,b,c$)を($a_1,a_2,a_3$)とし($A,B,C$)を($v_1,v_2,v_3$)で拡張可能にする.
-演習問題13.4より, 
+演習演習13.4より, 
 \begin{align*}
         P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}

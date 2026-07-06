@@ -179,7 +179,7 @@ A^{-1} = \begin{bmatrix}
 他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いらずに求めることができる.演習問題で確認せよ.
 \subsection{演習問題}
 \subsubsection*{問題}
-\paragraph{問題4.1}
+\paragraph{演習4.1}
 次の逆行列を求めよ.\\
 \begin{tabular}{llll}
     (1)$\begin{bmatrix}
@@ -198,7 +198,7 @@ A^{-1} = \begin{bmatrix}
 \begin{flushright}
     （三宅敏恒「線形代数概論」p69）
 \end{flushright}
-\paragraph{問題4.2}
+\paragraph{演習4.2}
 次の逆行列を求めよ.\\(発展まで読んだ人向け.ガウス-ジョルダン法を使わずに解けるとなお良い.)\\
 \begin{tabular}{lll}
     (1)2次回転行列$R(\pi)$ &
@@ -213,7 +213,7 @@ A^{-1} = \begin{bmatrix}
     (自作)
 \end{flushright}
 \subsubsection*{解答}
-\paragraph{問題4.1}
+\paragraph{演習4.1}
 いずれもガウス-ジョルダン法を用いることで逆行列を求めることが可能である.\\
 \begin{tabular}{llll}
     (1)$\begin{bmatrix}
@@ -229,10 +229,10 @@ A^{-1} = \begin{bmatrix}
         1 & 0 & -1 & 0 \\ -1 & -3 & 2 & -2 \\ -1 & 0 & 2 & 0 \\ 0 & 1 & 0 & 1
     \end{bmatrix}$
 \end{tabular}
-\paragraph{問題4.2}
+\paragraph{演習4.2}
 ガウス-ジョルダン法を用いずとも工夫して計算しましょう.
 \begin{enumerate}[label=(\arabic*)]
-    \item 問題3.2(3)より,回転行列の積は要素単位では角度を足していく.積が単位行列となることは,回転を行っていないことを意味する.
+    \item 演習3.2(3)より,回転行列の積は要素単位では角度を足していく.積が単位行列となることは,回転を行っていないことを意味する.
     $R(\pi)$は$\pi$[rad]回転させるのなら,さらに$-\pi$[rad]回転させれば元に戻る.よって逆行列は$R(-\pi)$となる.
     \[R(\theta)R(-\theta)=I\]
     \item 1,2行を交換する置換行列である.再び1,2行を交換すれば元に戻る.つまり交換していないことになるので逆行列は,
@@ -449,7 +449,7 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
 \paragraph{2つの行,列が同じな行列式}
 2つの行が同じである行列における行列式は$0$となる. 言われれば当たり前と感じる. 
 行を交換すると符号が反転することを使うと, 
-\begin{align*}
+\begin{align}
     \begin{vmatrix}
         a & b \\
         a & b 
@@ -461,8 +461,8 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
     2  \begin{vmatrix}
         a & b \\
         a & b 
-    \end{vmatrix} = 0
-\end{align*}
+    \end{vmatrix} = 0 \label{eq:det_same}
+\end{align}
 こちらも転置すれば一致することを考えれば, 列においても成り立つ. 
 \subsubsection{覚えていると有利}
 \paragraph{サラスの公式}
@@ -1313,6 +1313,149 @@ A^{-1} = \dfrac{1}{ad-bc}
     \end{bmatrix}=
     \dfrac{1}{\det(A)}
     \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
+\subsection{演習問題}
+ここで私の結論を述べておきたい。全ての行列式は特徴的な行列式を除けば「行変換と余因子展開」で全て解決する。特徴的な行列式とは上三角行列に対する行列式など、余因子展開を使うまでもなく答えがすぐわかるような行列式をさす。極論余因子展開ですべての行列式が解けてしまうが、例で示したように0が多い行・列を選びたい。余因子展開をする前に、行変換をして0を増やすことができるか検討することも時に早いことがある。
+\subsubsection*{問題}
+\paragraph{演習5.1}
+行列式をサラスの公式で計算せよ.
+\begin{table}[H]\centering
+    \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
+        (1)\:$\begin{vmatrix}
+            1 & 3 \\ 2 & 4
+        \end{vmatrix}$ &(2)\:$\begin{vmatrix}
+            3 & -1 \\ -5 & 2
+        \end{vmatrix}$ &(3)\:$\begin{vmatrix}
+            1 & 2 \\ 1 & 2
+        \end{vmatrix}$\\[1cm]
+        (4)\:$\begin{vmatrix}
+            1 & 2 & 0 \\ 0 & -5 & 2 \\ 7 & 0 & 0
+        \end{vmatrix}$ &(5)\:$\begin{vmatrix}
+            0 & 1 & -2 \\ 1 & 3 & 0 \\ 0 & -2 & 5
+        \end{vmatrix}$
+    \end{tabular}
+\end{table}
+\begin{flushright}
+    （三宅敏恒「線形代数概論」p91）
+\end{flushright}
+\paragraph{演習5.2}
+行列式を計算せよ.
+\begin{table}[H]\centering
+    \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
+        (1)\:$\begin{vmatrix}
+            2 & 0 & -4 \\ 0 & 3 & 2 \\ 0 & -1 & -1
+        \end{vmatrix}$ &
+        (2)\:$\begin{vmatrix}
+            2 & 3 & 5 \\ 8 & 13 & -1 \\ 6 & -9 & 6
+        \end{vmatrix}$ &
+        (3)\:$\begin{vmatrix}
+            12 & 16 & 32 \\ -6 & 13 & 4 \\ 15 & 10 & -20
+        \end{vmatrix}$\\[2cm]
+        (4)\:$\begin{vmatrix}
+            -9 & 6 & 3 \\ -2 & 2 & 4 \\ 5 & -5 & -10
+        \end{vmatrix}$ &
+        (5)\:$\begin{vmatrix}
+            99 & 100 & 101 \\ 100 & 99 & 100 \\ 101 & 101 & 99
+        \end{vmatrix}$ &
+        (6)\:$\begin{vmatrix}
+            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0        
+        \end{vmatrix}$ 
+    \end{tabular}
+\end{table}
+\paragraph{演習5.3}
+\begin{enumerate}[label=(\arabic*)]
+    \item $Q^{-1}=Q^T$かつ$Q^{-1}Q=I$が成り立つ行列を直交行列という.直交行列$Q$に対して, $\det(Q)=\pm 1$になることを示せ。
+    \item 次の行列式を計算せよ.
+    \[Q_1 = \begin{bmatrix}
+        \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta
+    \end{bmatrix},\qquad
+    Q_2 = \begin{bmatrix}
+        1-2\cos^2\theta & -2\sin\theta\cos\theta \\ -2\sin\theta\cos\theta & 1-2\sin^2\theta
+    \end{bmatrix}\]
+\end{enumerate}
+\paragraph{演習5.4}
+行操作を用いて,$3\times 3$の「ヴァンデルモンド(ヴァンデルモンデ)行列式」が\\
+\[\det
+\begin{bmatrix}
+    1 & a & a^2 \\
+    1 & b & b^2 \\
+    1 & c & c^2
+\end{bmatrix}=(b-a)(c-a)(c-b)\]
+であることを示せ.
+\begin{flushright}
+    (ストラング：線形代数イントロダクションp268)
+\end{flushright}
+\paragraph{演習5.5}
+正定値対称行列Pは$P=LDL^T$と対角化することが可能である.次の正定値対称行列Pを定義する.
+\[
+P=
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    1 & 2 & 3 \\
+    1 & 3 & 7
+\end{bmatrix}\rightarrow
+L=
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    1 & 1 & 0 \\
+    1 & 2 & 1
+\end{bmatrix}\quad D=
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 2
+\end{bmatrix}からなる行列で対角化できる.\]
+$\det(P)$を求めよ.
+\begin{flushright}
+    (自作)
+\end{flushright}
+\subsubsection*{解答}
+\paragraph{演習5.1}
+サラスの公式に従って計算すると、
+\begin{table}[H]\centering
+    \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
+        (1)\:$\begin{vmatrix}
+            1 & 3 \\ 2 & 4
+        \end{vmatrix} = -2$ &(2)\:$\begin{vmatrix}
+            3 & -1 \\ -5 & 2
+        \end{vmatrix} = 1$ &(3)\:$\begin{vmatrix}
+            1 & 2 \\ 1 & 2
+        \end{vmatrix} = 0$\\[1cm]
+        (4)\:$\begin{vmatrix}
+            1 & 2 & 0 \\ 0 & -5 & 2 \\ 7 & 0 & 0
+        \end{vmatrix} = 28$ &(5)\:$\begin{vmatrix}
+            0 & 1 & -2 \\ 1 & 3 & 0 \\ 0 & -2 & 5
+        \end{vmatrix} = -1$
+    \end{tabular}
+\end{table}
+ちなみに(3)は式(\ref{eq:det_same})より、0と一発でわかる.
+\paragraph{演習5.4}
+一般式は見づらい.ヴァンデルモンド行列は特徴的な形をしている.構成する要素の総積が答えである.\\
+また総積とはとりうる組み合わせの差同士の積である.\\
+一般式を付す.\\
+\[V \coloneq
+\begin{bmatrix}
+    1 & x_1 & x_1^2 & \cdots & x_1^{n-1} \\
+    1 & x_2 & x_2^2 & \cdots & x_2^{n-1} \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    1 & x_n & x_n^2 & \cdots & x_n^{n-1} \\
+\end{bmatrix}のとき,\det(V)=\det(V^T)=\prod_{1 \leq i < j \leq n}^{}(x_j-x_i)\]
+常に「下の行の要素ー上の要素」であることに注意.
+\paragraph{演習5.5}
+サラスの公式より三角行列は0を通らない対角要素のみが積算される.また対角行列Dは対角要素のみが積算になる.\\
+\[
+P=LDL^T \Leftrightarrow
+\begin{bmatrix}
+    1 & 1 & 1 \\
+    1 & 2 & 3 \\
+    1 & 3 & 7
+\end{bmatrix} =
+\begin{bmatrix}1 & 0 & 0 \\1 & 1 & 0 \\ 1 & 2 & 1\end{bmatrix}
+\begin{bmatrix}1 & 0 & 0 \\0 & 1 & 0 \\0 & 0 & 2\end{bmatrix}
+\begin{bmatrix}1 & 1 & 1 \\0 & 1 & 2 \\0 & 0 & 1\end{bmatrix}
+\]
+よって$\det(L)=\det(L^T)=1$, $\det(D)=2$であるから,
+\[\det(P)=\det(L)\cdot\det(D)\cdot\det(L^T)=1\cdot2\cdot1=2.\]
+線形代数学2bでは「対角化」について学ぶ.対角化がいかに計算に対して嬉しい前処理かがわかる一端が見える.
 \section{外積と内積}\label{sec:inner_outer}
 \subsection{転置と内積の表現}\label{sub:inner_outer_i}
 \paragraph{内積表現}
@@ -1429,7 +1572,7 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \end{align*}
 つまり,この行列式を計算したら,$a\symbfit{i}+b\symbfit{j}+c\symbfit{k}$と値がでる.このときの$a,b,c$が$ \symbfit{a},\symbfit{b}$の共に直交するベクトルの要素となる.
 \subsection{演習問題}
-\paragraph{問題6.1}
+\paragraph{演習6.1}
 3つのプロセッサを搭載する電子機器の温度$T$は,各プロセッサで消費される電力$p_1,p_2,p_3$を用いて
 \[ T = a_1p_1 + a_2p_2 + a_3p_3 + b\]
 と表現できる.
