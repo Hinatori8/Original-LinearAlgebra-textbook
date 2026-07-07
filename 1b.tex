@@ -1428,6 +1428,91 @@ $\det(P)$を求めよ.
     \end{tabular}
 \end{table}
 ちなみに(3)は式(\ref{eq:det_same})より、0と一発でわかる.
+\paragraph{演習5.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item 第1列で余因子展開すると、
+    \[\begin{vmatrix}
+            2 & 0 & -4 \\ 0 & 3 & 2 \\ 0 & -1 & -1
+        \end{vmatrix} = (-1)^{(1+1)}\cdot 2\begin{vmatrix}
+        3 & 2 \\ -1 & -1
+    \end{vmatrix} = 2(-3+2)=-2\]
+    \item 行の変換をしても行列式の値は変わらないので、
+    \[\begin{vmatrix}
+            2 & 3 & 5 \\ 8 & 13 & -1 \\ 6 & -9 & 6
+        \end{vmatrix}=\begin{vmatrix}
+            2 & 3 & 5 \\ 0 & 1 & -21 \\ 0 & -18 & -9
+        \end{vmatrix}. \]
+        よって
+        \[\begin{vmatrix}
+            2 & 3 & 5 \\ 0 & 1 & -21 \\ 0 & -18 & -9
+        \end{vmatrix} = 2\begin{vmatrix}
+            1 & -21 \\ -18 & -9
+        \end{vmatrix} = -18\begin{vmatrix}
+            1 & -12 \\ 2 & 1
+        \end{vmatrix} = -18(1+24) = -450\]
+    \item 
+    \[\begin{vmatrix}
+            12 & 16 & 32 \\ -6 & 13 & 4 \\ 15 & 10 & -20
+        \end{vmatrix} = 4\begin{vmatrix}
+            3 & 4 & 8 \\ -6 & 13 & 4 \\ 15 & 10 & -20
+        \end{vmatrix} = 4\begin{vmatrix}
+            3 & 4 & 8 \\ 0 & 21 & 20 \\ 0 & -10 & -60
+        \end{vmatrix} = -40\begin{vmatrix}
+            3 & 4 & 8 \\ 0 & 21 & 20 \\ 0 & 1 & 6
+        \end{vmatrix} = -120\begin{vmatrix}
+            21 & 20 \\ 1 & 6
+        \end{vmatrix} = -12720\]
+    \item 
+        \[\begin{vmatrix}
+            -9 & 6 & 3 \\ -2 & 2 & 4 \\ 5 & -5 & -10
+        \end{vmatrix}=-3\cdot -2\cdot 5\begin{vmatrix}
+            3 & -2 & 1 \\ 1 & -1 & -2 \\ 1 & -1 & -2
+        \end{vmatrix}=0\]
+    \item 
+        \[\begin{vmatrix}
+            99 & 100 & 101 \\ 100 & 99 & 100 \\ 101 & 101 & 99
+        \end{vmatrix} = \begin{vmatrix}
+            -1 & 1 & 1 \\ 100 & -99 & 100 \\ 1 & 2 & -1
+        \end{vmatrix} = \begin{vmatrix}
+            -1 & 1 & 1 \\ 0 & 1 & 200 \\ 0 & 3 & 0
+        \end{vmatrix} = -1\begin{vmatrix}
+            1 & 200 \\ 3 & 0
+        \end{vmatrix} = 0\]
+        \item 第1行で余因子展開すると、
+        \begin{align*}
+        \begin{vmatrix}
+            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0        
+        \end{vmatrix} &= \begin{vmatrix}
+            1 & 1 & 1 & 2 \\ 0 & 1 & -1 & 0 \\ 1 & 3 & 1 & 0 \\ 1 & -2 & 0 & 0
+        \end{vmatrix}-\begin{vmatrix}
+            0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 0 \\ 2 & 1 & 3 & 0 \\ 1 & 1 & -2 & 0
+        \end{vmatrix}+\begin{vmatrix}
+            0 & 1 & 0 & 1 \\ 0 & 0 & 1 & -1 \\ 2 & 1 & 3 & 1 \\ 1 & 1 & -2 & 0
+        \end{vmatrix}\\
+            &= 2\begin{vmatrix}
+                0 & 1 & -1 \\ 1 & 3 & 1 \\ 1 & -2 & 0
+            \end{vmatrix}- 2\begin{vmatrix}
+                0 & 1 & 0 \\ 2 & 1 & 3 \\ 1 & 1 & -2
+            \end{vmatrix}+\begin{vmatrix}
+                0 & 1 & 0 & 1 \\ 0 & 0 & 1 & -1 \\ 0 & -1 & 7 & 1 \\ 1 & 1 & -2 & 0
+            \end{vmatrix}\\
+            &= 2\begin{vmatrix}
+                0 & 1 & -1 \\ 1 & 3 & 1 \\ 1 & -2 & 0
+            \end{vmatrix}- 2\begin{vmatrix}
+                0 & 1 & 0 \\ 2 & 1 & 3 \\ 1 & 1 & -2
+            \end{vmatrix}+\begin{vmatrix}
+                1 & 0& 1 \\ 0 & 1 & -1 \\ -1 & 7 & 1
+            \end{vmatrix}\\
+            &= 0 - 0 + 0\\
+            &=0 
+        \end{align*}
+\end{enumerate}
+\paragraph{演習5.3}
+\begin{enumerate}[label=(\arabic*)]
+    \item 
+    \[\det(Q^{-1}Q) = \det(Q^T)\det(Q) = (\det(Q))^2 = \det(I) = 1\quad\therefore\;\det(Q) = \pm 1\]
+    \item いずれも直交行列であるため行列式の値は1もしくは-1となる.
+\end{enumerate}
 \paragraph{演習5.4}
 一般式は見づらい.ヴァンデルモンド行列は特徴的な形をしている.構成する要素の総積が答えである.\\
 また総積とはとりうる組み合わせの差同士の積である.\\

@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  7 JUL 2026 08:34
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  7 JUL 2026 15:10
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear
@@ -2155,16 +2155,21 @@ Class ltjsarticle Warning: deprecated old font command `\bf' used.
 (ltjsarticle)              class has defined the old font commands like
 (ltjsarticle)              `\bf' only for compatibility on input line 1268.
 
-[18] [19] [20]
+[18] [19]
+Overfull \hbox (1.89836pt too wide) detected at line 1464
+[] \TU/LatinModernMath(1)/m/n/10.95001 = 4 [] = 4 [] = −40 [] = −120 [] = −12720
+ []
 
-LaTeX Warning: Reference `sec:ad_inner' on page 21 undefined on input line 1490.
+[20] [21]
 
-[21] [22]
+LaTeX Warning: Reference `sec:ad_inner' on page 22 undefined on input line 1575.
 
-LaTeX Warning: Citation `optimizer' on page 23 undefined on input line 1588.
+[22] [23]
 
-[23])
-runsystem(latexminted cleantemp  --timestamp 20260707083400 53910A8569EDC37C16AC93B2604C1F76)...executed.
+LaTeX Warning: Citation `optimizer' on page 24 undefined on input line 1673.
+
+[24])
+runsystem(latexminted cleantemp  --timestamp 20260707151015 53910A8569EDC37C16AC93B2604C1F76)...executed.
  (./Integration_linear.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2177,19 +2182,19 @@ LaTeX Warning: There were undefined references.
 )
 
 Here is how much of LuaTeX's memory you used:
- 48912 strings out of 475900
+ 48923 strings out of 475900
  244632,1977958 words of node,token memory allocated
- 6721 words of node memory still in use:
-   35 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 2398 attribute, 100 glue_spec, 250 attribute_list, 2 write, 38 user_defined, 24 pdf_literal, 1 pdf_action, 24 pdf_colorstack nodes
-   avail lists: 1:20,2:56135,3:1085,4:751,5:319,6:69,7:7380,8:113,9:3065,10:34,11:17
+ 6889 words of node memory still in use:
+   35 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 2475 attribute, 100 glue_spec, 257 attribute_list, 2 write, 38 user_defined, 24 pdf_literal, 1 pdf_action, 24 pdf_colorstack nodes
+   avail lists: 1:20,2:56051,3:1085,4:841,5:321,6:69,7:7380,8:113,9:3065,10:34,11:17
  70372 multiletter control sequences out of 65536+600000
- 117 fonts using 167095579 bytes
+ 117 fonts using 167095435 bytes
  119i,18n,130p,2102b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman9-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
-Output written on Integration_linear.pdf (23 pages, 340805 bytes).
+Output written on Integration_linear.pdf (24 pages, 344040 bytes).
 
-PDF statistics: 440 PDF objects out of 1000 (max. 8388607)
- 350 compressed objects within 4 object streams
- 126 named destinations out of 1000 (max. 1048576)
+PDF statistics: 455 PDF objects out of 1000 (max. 8388607)
+ 364 compressed objects within 4 object streams
+ 137 named destinations out of 1000 (max. 1048576)
  384 words of extra memory for PDF output out of 10000 (max. 100000000)
 
