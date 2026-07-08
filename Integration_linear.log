@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  7 JUL 2026 15:10
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.5.14)  9 JUL 2026 00:20
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/home/g2431050/LuaLaTeX/L_class/Integration/Integration_linear
@@ -2083,67 +2083,183 @@ Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring ON on input line 8.
 Package newfloat Info: Trying Plan B...
 Package newfloat Info: `float' package detected.
-(./1b.tex
-LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 9.24713pt on input line 1.
-LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 9.24713pt on input line 1.
+(./intro.tex(load cache: extra_lmroman17-regular.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 19.17854pt on input line 2.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 19.17854pt on input line 2.
 (load cache: extra_lmroman12-bold.luc)
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 12.24504pt on input line 1.
+(Font)              scaled to size 19.17854pt on input line 2.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 12.24504pt on input line 1.
+(Font)              scaled to size 19.17854pt on input line 2.
+(load cache: extra_lmroman12-regular.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 11.09656pt on input line 3.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 10.9783pt on input line 2.
+(Font)              scaled to size 11.09656pt on input line 3.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 10.9783pt on input line 2.
+(Font)              scaled to size 11.09656pt on input line 3.
+<title_pic/Welcome.png, id=43, 234.20833pt x 291.75667pt>
+File: title_pic/Welcome.png Graphic file (type png)
+<use title_pic/Welcome.png>
+Package luatex.def Info: title_pic/Welcome.png  used on input line 6.
+(luatex.def)             Requested size: 298.75697pt x 372.19629pt.
+LaTeX Font Info:    Calculating math sizes for size <13.14001> on input line 8.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 7.76755pt on input line 8.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 5.54828pt on input line 8.
+LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
+(Font)              scaled to size 11.7085pt on input line 8.
+LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
+(Font)              scaled to size 8.1959pt on input line 8.
+LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(0)/m/n' will be
+(Font)              scaled to size 5.85425pt on input line 8.
+ [1
+
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./title_pic/Welcome.png>]
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 9.24713pt on input line 15.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 9.24713pt on input line 15.
+ [2]
+<title_pic/strang.pdf, id=58, 845.04689pt x 597.50789pt>
+File: title_pic/strang.pdf Graphic file (type pdf)
+<use title_pic/strang.pdf>
+Package luatex.def Info: title_pic/strang.pdf  used on input line 54.
+(luatex.def)             Requested size: 248.96162pt x 176.03537pt.
 
 
-LaTeX Warning: Reference `eq:ex_gaussian_A' on page 1 undefined on input line 23.
+LaTeX Warning: Citation `strang' on page 3 undefined on input line 60.
 
-[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
+<title_pic/guitar.jpg, id=62, 252.945pt x 191.38167pt>
+File: title_pic/guitar.jpg Graphic file (type jpg)
+<use title_pic/guitar.jpg>
+Package luatex.def Info: title_pic/guitar.jpg  used on input line 67.
+(luatex.def)             Requested size: 170.78883pt x 129.22377pt.
+<title_pic/scene .pdf, id=63, 3035.34pt x 4047.12pt>
+File: title_pic/scene .pdf Graphic file (type pdf)
+<use title_pic/scene .pdf>
+Package luatex.def Info: title_pic/scene .pdf  used on input line 75.
+(luatex.def)             Requested size: 121.99255pt x 162.59828pt.
+[3<./title_pic/strang.pdf><./title_pic/guitar.jpg><./title_pic/scene .pdf>]
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 13.31584pt on input line 82.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 13.31584pt on input line 82.
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 13.31584pt on input line 82.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 13.31584pt on input line 82.
+ (./Integration_linear.toc)
+\tf@toc=\write6
 
-]
+\openout6 = Integration_linear.toc
+ [4]) (./1a.tex [5]
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 12.24504pt on input line 34.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 12.24504pt on input line 34.
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 10.9783pt on input line 35.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 10.9783pt on input line 35.
+(load cache: extra_lmroman7-regular.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 6.47299pt on input line 45.
+(load cache: extra_lmroman5-regular.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 4.62357pt on input line 45.
+ [6] [7]
+
+LaTeX Warning: Citation `strang' on page 8 undefined on input line 187.
+
+
+LaTeX Warning: Reference `sec:diagonalization' on page 8 undefined on input line 200.
+
+
+LaTeX Warning: Reference `sec:gram' on page 8 undefined on input line 201.
+
+[8] [9](load cache: extra_lmroman7-bold.luc)(load cache: extra_lmroman5-bold.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 10.13382pt on input line 253.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 10.13382pt on input line 253.
+
+
+LaTeX Warning: Citation `FG2' on page 10 undefined on input line 255.
+
+[10] [11] [12] [13] [14] [15] [16]
+
+LaTeX Warning: Reference `sub:nondegenerate' on page 17 undefined on input line 670.
+
+[17] [18]
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 6.47299pt on input line 787.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 6.47299pt on input line 787.
+LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 4.62357pt on input line 787.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
+(Font)              scaled to size 4.62357pt on input line 787.
+
+
+LaTeX Warning: Reference `sec:LU' on page 19 undefined on input line 790.
+
+
+LaTeX Warning: Citation `Trefethen-Bau' on page 19 undefined on input line 790.
+
+[19] [20]
+
+LaTeX Warning: Reference `sec:startGram' on page 21 undefined on input line 925.
+
+
+LaTeX Warning: Reference `sec:depends' on page 21 undefined on input line 945.
+
+
+LaTeX Warning: Reference `sub:space_base' on page 21 undefined on input line 946.
+
+[21] [22] [23] [24] [25] [26] [27] [28] [29]
+
+LaTeX Warning: Citation `linear_math' on page 30 undefined on input line 1683.
+
+
+Overfull \hbox (1.50899pt too wide) in paragraph at lines 1681--1685
+|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 も |十 |分 |有 |益 |な |情 |報 |だ |が\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/b/n/10.95001 置 |換 |行 |列 $\TU/LatinModernMath(1)/m/n/10.95001 𝑃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |導 |入 |に |も |な |る\TU/lmr/m/n/10.95001 . []$[]$[] 
+ []
+
+[30] [31] [32](load cache: extra_lmmono10-regular.luc)
+LaTeX Font Info:    Font shape `JT3/HaranoAjiGothic-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 9.24713pt on input line 1996.
+LaTeX Font Info:    Font shape `JY3/HaranoAjiGothic-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 9.24713pt on input line 1996.
+ [33] [34]
+
+LaTeX Warning: Citation `optimizer' on page 35 undefined on input line 2113.
+
+
+LaTeX Warning: Citation `optimizer' on page 35 undefined on input line 2129.
+
+[35] [36] [37]) (./1b.tex [38]
 Overfull \hbox (1.49164pt too wide) detected at line 98
 [] \TU/LatinModernMath(1)/m/n/10.95001 = [] → [] → []
  []
 
-LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 10.13382pt on input line 124.
-LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/b/n' will be
-(Font)              scaled to size 10.13382pt on input line 124.
-
-LaTeX Warning: Reference `subsub:I_and_P' on page 2 undefined on input line 125.
-
-[2] [3]
-
-LaTeX Warning: Reference `subsub:I_and_P' on page 4 undefined on input line 244.
-
-(load cache: extra_lmroman7-regular.luc)(load cache: extra_lmroman5-regular.luc) [4]
-LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 6.47299pt on input line 340.
-LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 4.62357pt on input line 340.
- [5] [6] [7]
-
-LaTeX Warning: Reference `subsub:I_and_P' on page 8 undefined on input line 547.
-
-[8](load cache: extra_lmroman7-bold.luc)(load cache: extra_lmroman5-bold.luc) [9] [10]
-
-LaTeX Warning: Reference `eq:Ab_k' on page 11 undefined on input line 831.
-
-[11] [12] [13]
-Overfull \hbox (26.71863pt too wide) in paragraph at lines 1023--1031
-[]|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 図 [][]\TU/lmr/m/n/10.95001 2.1[][] |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |よ |う |に\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 こ |の |三 |角 |形 |を |も |う \TU/lmr/m/n/10.95001 1 |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 枚 |コ |ピ |ー |し |て |貼 |り |合 |わ |せ |る |と\TU/lmr/m/n/10.95001 , $\TU/LatinModernMath(1)/m/n/10.95001 𝒂$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 と $\TU/LatinModernMath(1)/m/n/10.95001 𝒃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 が |作 |る[]$[]$[]\TU/lmr/m/n/10.95001 .
+[39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51]
+Overfull \hbox (26.71863pt too wide) in paragraph at lines 1038--1046
+[]|\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 図 [][]\TU/lmr/m/n/10.95001 5.1[][] |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 の |よ |う |に\TU/lmr/m/n/10.95001 , |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 こ |の |三 |角 |形 |を |も |う \TU/lmr/m/n/10.95001 1 |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 枚 |コ |ピ |ー |し |て |貼 |り |合 |わ |せ |る |と\TU/lmr/m/n/10.95001 , $\TU/LatinModernMath(1)/m/n/10.95001 𝒂$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 と $\TU/LatinModernMath(1)/m/n/10.95001 𝒃$ |\JY3/HaranoAjiMincho-Regular.otf(0)/m/n/10.95001 が |作 |る[]$[]$[]\TU/lmr/m/n/10.95001 .
  []
 
-[14]
+[52]
 LaTeX Font Info:    Font shape `JT3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 8.32242pt on input line 1089.
+(Font)              scaled to size 8.32242pt on input line 1104.
 LaTeX Font Info:    Font shape `JY3/HaranoAjiMincho-Regular.otf(0)/m/n' will be
-(Font)              scaled to size 8.32242pt on input line 1089.
- [15] [16] [17]
-Overfull \hbox (1.49164pt too wide) detected at line 1240
+(Font)              scaled to size 8.32242pt on input line 1104.
+ [53] [54] [55]
+Overfull \hbox (1.49164pt too wide) detected at line 1255
 [] \TU/LatinModernMath(1)/m/n/10.95001 = [] → [] → []
  []
 
@@ -2153,23 +2269,23 @@ Class ltjsarticle Warning: deprecated old font command `\bf' used.
 (ltjsarticle)              new font selection scheme called NFSS2 with several
 (ltjsarticle)              new, combinable font commands. This ltjsarticle
 (ltjsarticle)              class has defined the old font commands like
-(ltjsarticle)              `\bf' only for compatibility on input line 1268.
+(ltjsarticle)              `\bf' only for compatibility on input line 1283.
 
-[18] [19]
-Overfull \hbox (1.89836pt too wide) detected at line 1464
+[56] [57] [58] [59]
+Overfull \hbox (1.89836pt too wide) detected at line 1523
 [] \TU/LatinModernMath(1)/m/n/10.95001 = 4 [] = 4 [] = −40 [] = −120 [] = −12720
  []
 
-[20] [21]
+[60] [61] [62]
 
-LaTeX Warning: Reference `sec:ad_inner' on page 22 undefined on input line 1575.
+LaTeX Warning: Reference `sec:ad_inner' on page 63 undefined on input line 1700.
 
-[22] [23]
+[63] [64] [65]
 
-LaTeX Warning: Citation `optimizer' on page 24 undefined on input line 1673.
+LaTeX Warning: Citation `optimizer' on page 66 undefined on input line 1880.
 
-[24])
-runsystem(latexminted cleantemp  --timestamp 20260707151015 53910A8569EDC37C16AC93B2604C1F76)...executed.
+[66])
+runsystem(latexminted cleantemp  --timestamp 20260709002009 53910A8569EDC37C16AC93B2604C1F76)...executed.
  (./Integration_linear.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2179,22 +2295,25 @@ L3 programming layer <2026-03-20>
 
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 )
 
 Here is how much of LuaTeX's memory you used:
- 48923 strings out of 475900
- 244632,1977958 words of node,token memory allocated
- 6889 words of node memory still in use:
-   35 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 2475 attribute, 100 glue_spec, 257 attribute_list, 2 write, 38 user_defined, 24 pdf_literal, 1 pdf_action, 24 pdf_colorstack nodes
-   avail lists: 1:20,2:56051,3:1085,4:841,5:321,6:69,7:7380,8:113,9:3065,10:34,11:17
- 70372 multiletter control sequences out of 65536+600000
- 117 fonts using 167095435 bytes
+ 49400 strings out of 475900
+ 244637,1977958 words of node,token memory allocated
+ 10742 words of node memory still in use:
+   36 hlist, 2 vlist, 17 rule, 2 glue, 4 kern, 1 glyph, 4226 attribute, 100 glue_spec, 417 attribute_list, 2 write, 39 user_defined, 24 pdf_literal, 4 pdf_action, 24 pdf_colorstack nodes
+   avail lists: 1:21,2:62768,3:1121,4:916,5:407,6:160,7:7577,8:113,9:3258,10:48,11:32
+ 70613 multiletter control sequences out of 65536+600000
+ 152 fonts using 211734567 bytes
  119i,18n,130p,2102b,2768s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman9-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
-Output written on Integration_linear.pdf (24 pages, 344040 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman9-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/tex-gyre-math/texgyrepagella-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Regular.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf></usr/local/texlive/2026/texmf-dist/fonts/opentype/public/haranoaji/HaranoAjiMincho-Bold.otf></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy6.pfb>
+Output written on Integration_linear.pdf (66 pages, 10372701 bytes).
 
-PDF statistics: 455 PDF objects out of 1000 (max. 8388607)
- 364 compressed objects within 4 object streams
- 137 named destinations out of 1000 (max. 1048576)
- 384 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 978 PDF objects out of 1000 (max. 8388607)
+ 826 compressed objects within 9 object streams
+ 344 named destinations out of 1000 (max. 1048576)
+ 512 words of extra memory for PDF output out of 10000 (max. 100000000)
 

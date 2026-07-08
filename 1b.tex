@@ -177,6 +177,7 @@ A^{-1} = \begin{bmatrix}
 このようにガウス-ジョルダンの消去法をしなくても求められる行列が存在する.
 個人的には逆行列を求める煩わしい工程を除き,要素に着目して逆行列が\underline{さも当たり前}のように決まるのは面白いと感じる.
 他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いらずに求めることができる.演習問題で確認せよ.
+\newpage
 \subsection{演習問題}
 \subsubsection*{問題}
 \paragraph{演習4.1}
@@ -273,7 +274,8 @@ A^{-1} = \begin{bmatrix}
 \begin{itemize}
     \item 行列式の大公式(Big Formula)
     \item 余因子と余因子展開
-    \item 余因子行列
+    \item クラメルの定理と余因子行列
+    \item 面積・体積
 \end{itemize}
 \subsection{(重要)基本性質}
 \subsubsection{必須}
@@ -790,7 +792,20 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
     a_{n1} &  \cdots & a_{nn} 
 \end{vmatrix}
 \end{align*}
-これを$j$列の全ての行で行えば良い. 
+これを$j$列の全ての行で行えば良い.
+
+ここまでの結果に名前をつけて整理しよう. 展開で残る小さい行列式, つまり$A$から第$i$行と第$j$列を取り除いてできる行列式を「\textbf{小行列式}」といい, $M_{ij}$と書く. さらに符号を含めた
+\[
+    C_{ij} = (-1)^{i+j}M_{ij}
+\]
+を$i$行$j$列に対する「\textbf{余因子}」という. 式\eqref{eq:cofactor_expansion}のカッコ内はまさしく$C_{11},C_{12},C_{13}$だったのである. この記号を使うと, 余因子展開はシンプルにまとめられる.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=余因子展開$_{\text{cofactor expansion}}$]
+    行列式は, どこか1つの行(または列)に沿って「要素$\times$余因子」の和をとることで求められる.
+    \begin{equation}
+        \det(A) = a_{i1}C_{i1} + a_{i2}C_{i2} + \cdots + a_{in}C_{in}\qquad(\text{第}i\text{行で展開})\label{eq:cofactor_sum}
+    \end{equation}
+    列で展開する場合も同様に, $\det(A) = a_{1j}C_{1j} + a_{2j}C_{2j} + \cdots + a_{nj}C_{nj}$となる.
+\end{tcolorbox}
 \paragraph{具体例}
 実際に具体例を挙げる. 第1列で余因子展開を実行する. 
 \[\begin{vmatrix}
@@ -939,7 +954,7 @@ A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}
     a_{32} & a_{33}
 \end{vmatrix}
 \]
-残った小さい行列式を見てほしい. $A$から\underline{1の位置(2行1列)の行と列を取り除いた}形をしている. これを「\textbf{小行列式}」といい, $M_{21}$と書く. 符号を含めた$C_{21}=(-1)^{2+1}M_{21}$は, 余因子展開のたびに毎回作っていた$A$の2行1列に対する「\textbf{余因子}」そのものである.
+残った小さい行列式を見てほしい. $A$から\underline{1の位置(2行1列)の行と列を取り除いた}形をしている. これは$A$の2行1列に対する小行列式$M_{21}$であり, 符号を含めれば式\eqref{eq:cofactor_sum}で定義した「\textbf{余因子}」$C_{21}=(-1)^{2+1}M_{21}$そのものである.
 同じことを$\symbfit{x}_2$の第3要素でもやってみる. 今度は$A$の第3列を$\symbfit{e}_2$に置き換えて, 第3列で余因子展開をする.
 \[
 (\symbfit{x}_2\text{の第3要素}) = \dfrac{1}{\det(A)}
@@ -1313,6 +1328,7 @@ A^{-1} = \dfrac{1}{ad-bc}
     \end{bmatrix}=
     \dfrac{1}{\det(A)}
     \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
+    \newpage
 \subsection{演習問題}
 ここで私の結論を述べておきたい。全ての行列式は特徴的な行列式を除けば「行変換と余因子展開」で全て解決する。特徴的な行列式とは上三角行列に対する行列式など、余因子展開を使うまでもなく答えがすぐわかるような行列式をさす。極論余因子展開ですべての行列式が解けてしまうが、例で示したように0が多い行・列を選びたい。余因子展開をする前に、行変換をして0を増やすことができるか検討することも時に早いことがある。
 \subsubsection*{問題}
@@ -1361,6 +1377,9 @@ A^{-1} = \dfrac{1}{ad-bc}
         \end{vmatrix}$ 
     \end{tabular}
 \end{table}
+\begin{flushright}
+    （三宅敏恒「線形代数概論」p91）
+\end{flushright}
 \paragraph{演習5.3}
 \begin{enumerate}[label=(\arabic*)]
     \item $Q^{-1}=Q^T$かつ$Q^{-1}Q=I$が成り立つ行列を直交行列という.直交行列$Q$に対して, $\det(Q)=\pm 1$になることを示せ。
@@ -1408,6 +1427,46 @@ $\det(P)$を求めよ.
 \begin{flushright}
     (自作)
 \end{flushright}
+\paragraph{演習5.6}
+行列$A$の余因子行列$\tilde{A}$を求めよ。もし行列$A$が正則行列ならば、$A$の逆行列を余因子行列を用いて求めよ。
+\begin{table}[H]\centering
+    \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
+        (1)\:$\begin{bmatrix}
+            1 & -2 & 2 \\ 4 & 1 & -1 \\ 2 & -1 & 3
+        \end{bmatrix}$ & 
+        (2)\:$\begin{bmatrix}
+            2 & 4 & 1 \\ 1 & -2 & 1 \\ 0 & 5 & -1
+        \end{bmatrix}$ &
+        (3)\:$\begin{bmatrix}
+            2 & -1 & -2 \\ -1 & 0 & 3 \\ 3 & -2 & 5
+        \end{bmatrix}$
+    \end{tabular}
+\end{table}
+\begin{flushright}
+    （三宅敏恒「線形代数概論」p109）
+\end{flushright}
+\paragraph{演習5.7}
+連立一次方程式をクラメルの公式を用いて解け。
+\begin{enumerate}[label=(\arabic*)]
+    \item \[\begin{bmatrix}
+        1 & -2 & 1 \\ 1 & 1 & -1 \\ 2 & -1 & 3
+    \end{bmatrix}\begin{bmatrix}
+        x_1 \\ x_2 \\ x_3
+    \end{bmatrix} = \begin{bmatrix}
+        0 \\ 1 \\ 2
+    \end{bmatrix}\]
+    \item 
+    \[\begin{bmatrix}
+        2 & -1 & -1 \\ 3 & 1 & 5 \\ 1 & 1 & 3
+    \end{bmatrix}\begin{bmatrix}
+        x_1 \\ x_2 \\ x_3
+    \end{bmatrix} = \begin{bmatrix}
+        3 \\ 5 \\ 2
+    \end{bmatrix}\]
+\end{enumerate}
+\begin{flushright}
+    （三宅敏恒「線形代数概論」p109）
+\end{flushright}
 \subsubsection*{解答}
 \paragraph{演習5.1}
 サラスの公式に従って計算すると、
@@ -1448,8 +1507,8 @@ $\det(P)$を求めよ.
         \end{vmatrix} = 2\begin{vmatrix}
             1 & -21 \\ -18 & -9
         \end{vmatrix} = -18\begin{vmatrix}
-            1 & -12 \\ 2 & 1
-        \end{vmatrix} = -18(1+24) = -450\]
+            1 & -21 \\ 2 & 1
+        \end{vmatrix} = -18(1+42) = -774\]
     \item 
     \[\begin{vmatrix}
             12 & 16 & 32 \\ -6 & 13 & 4 \\ 15 & 10 & -20
@@ -1466,52 +1525,46 @@ $\det(P)$を求めよ.
         \[\begin{vmatrix}
             -9 & 6 & 3 \\ -2 & 2 & 4 \\ 5 & -5 & -10
         \end{vmatrix}=-3\cdot -2\cdot 5\begin{vmatrix}
-            3 & -2 & 1 \\ 1 & -1 & -2 \\ 1 & -1 & -2
+            3 & -2 & -1 \\ 1 & -1 & -2 \\ 1 & -1 & -2
         \end{vmatrix}=0\]
-    \item 
+    \item 第2行から第1行を, 第3行から第1行を引く. その後, 第1行から第2行の99倍を引き, 第3行から第2行の2倍を引くと,
         \[\begin{vmatrix}
             99 & 100 & 101 \\ 100 & 99 & 100 \\ 101 & 101 & 99
         \end{vmatrix} = \begin{vmatrix}
-            -1 & 1 & 1 \\ 100 & -99 & 100 \\ 1 & 2 & -1
+            99 & 100 & 101 \\ 1 & -1 & -1 \\ 2 & 1 & -2
         \end{vmatrix} = \begin{vmatrix}
-            -1 & 1 & 1 \\ 0 & 1 & 200 \\ 0 & 3 & 0
-        \end{vmatrix} = -1\begin{vmatrix}
-            1 & 200 \\ 3 & 0
-        \end{vmatrix} = 0\]
-        \item 第1行で余因子展開すると、
+            0 & 199 & 200 \\ 1 & -1 & -1 \\ 0 & 3 & 0
+        \end{vmatrix} = (-1)^{2+1}\begin{vmatrix}
+            199 & 200 \\ 3 & 0
+        \end{vmatrix} = 600\]
+        最後は第1列で余因子展開した.
+        \item 左上に単位行列が埋まっているので, 行の変換で第4,5行を先に消してしまう.
+        第4行から(第1行の2倍), (第2行), (第3行の3倍)を引き, 第5行から(第1行), (第2行)を引いて(第3行の2倍)を足すと,
         \begin{align*}
         \begin{vmatrix}
-            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0        
+            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0
         \end{vmatrix} &= \begin{vmatrix}
-            1 & 1 & 1 & 2 \\ 0 & 1 & -1 & 0 \\ 1 & 3 & 1 & 0 \\ 1 & -2 & 0 & 0
-        \end{vmatrix}-\begin{vmatrix}
-            0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 0 \\ 2 & 1 & 3 & 0 \\ 1 & 1 & -2 & 0
-        \end{vmatrix}+\begin{vmatrix}
-            0 & 1 & 0 & 1 \\ 0 & 0 & 1 & -1 \\ 2 & 1 & 3 & 1 \\ 1 & 1 & -2 & 0
+            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 1 & -4 \\ 0 & 0 & 0 & -4 & -3
         \end{vmatrix}\\
-            &= 2\begin{vmatrix}
-                0 & 1 & -1 \\ 1 & 3 & 1 \\ 1 & -2 & 0
-            \end{vmatrix}- 2\begin{vmatrix}
-                0 & 1 & 0 \\ 2 & 1 & 3 \\ 1 & 1 & -2
-            \end{vmatrix}+\begin{vmatrix}
-                0 & 1 & 0 & 1 \\ 0 & 0 & 1 & -1 \\ 0 & -1 & 7 & 1 \\ 1 & 1 & -2 & 0
-            \end{vmatrix}\\
-            &= 2\begin{vmatrix}
-                0 & 1 & -1 \\ 1 & 3 & 1 \\ 1 & -2 & 0
-            \end{vmatrix}- 2\begin{vmatrix}
-                0 & 1 & 0 \\ 2 & 1 & 3 \\ 1 & 1 & -2
-            \end{vmatrix}+\begin{vmatrix}
-                1 & 0& 1 \\ 0 & 1 & -1 \\ -1 & 7 & 1
-            \end{vmatrix}\\
-            &= 0 - 0 + 0\\
-            &=0 
+            &= \begin{vmatrix}
+            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 1 & -4 \\ 0 & 0 & 0 & 0 & -19
+        \end{vmatrix}\qquad(\text{第5行に第4行の4倍を足した})\\
+            &= 1\cdot1\cdot1\cdot1\cdot(-19)\\
+            &= -19
         \end{align*}
+        上三角行列に変形できたので, 行列式は対角要素の積で求まる.
 \end{enumerate}
 \paragraph{演習5.3}
 \begin{enumerate}[label=(\arabic*)]
     \item 
     \[\det(Q^{-1}Q) = \det(Q^T)\det(Q) = (\det(Q))^2 = \det(I) = 1\quad\therefore\;\det(Q) = \pm 1\]
-    \item いずれも直交行列であるため行列式の値は1もしくは-1となる.
+    \item $Q_1$はサラスの公式より$\det(Q_1) = \cos^2\theta + \sin^2\theta = 1$. $Q_2$も同様に,
+    \begin{align*}
+        \det(Q_2) &= (1-2\cos^2\theta)(1-2\sin^2\theta) - 4\sin^2\theta\cos^2\theta \\
+        &= 1 - 2\sin^2\theta - 2\cos^2\theta + 4\sin^2\theta\cos^2\theta - 4\sin^2\theta\cos^2\theta \\
+        &= 1 - 2(\sin^2\theta + \cos^2\theta) = -1
+    \end{align*}
+    いずれも直交行列なので, 計算する前から(1)より$\pm1$のどちらかになると予想できる.
 \end{enumerate}
 \paragraph{演習5.4}
 一般式は見づらい.ヴァンデルモンド行列は特徴的な形をしている.構成する要素の総積が答えである.\\
@@ -1541,6 +1594,78 @@ P=LDL^T \Leftrightarrow
 よって$\det(L)=\det(L^T)=1$, $\det(D)=2$であるから,
 \[\det(P)=\det(L)\cdot\det(D)\cdot\det(L^T)=1\cdot2\cdot1=2.\]
 線形代数学2bでは「対角化」について学ぶ.対角化がいかに計算に対して嬉しい前処理かがわかる一端が見える.
+\paragraph{演習5.6}
+余因子$C_{ij}=(-1)^{i+j}M_{ij}$を9個計算し, その\textbf{転置}が余因子行列$\tilde{A}$となる. $\det(A)\neq0$ならば$A^{-1}=\tilde{A}/\det(A)$である.
+\begin{enumerate}[label=(\arabic*)]
+    \item 余因子を書き出すと,
+    \[
+    \begin{array}{lll}
+        C_{11}=\begin{vmatrix}1 & -1 \\ -1 & 3\end{vmatrix}=2, &
+        C_{12}=-\begin{vmatrix}4 & -1 \\ 2 & 3\end{vmatrix}=-14, &
+        C_{13}=\begin{vmatrix}4 & 1 \\ 2 & -1\end{vmatrix}=-6, \\[4mm]
+        C_{21}=4, & C_{22}=-1, & C_{23}=-3, \\[1mm]
+        C_{31}=0, & C_{32}=9, & C_{33}=9
+    \end{array}
+    \]
+    また, 第1行の余因子が求まっているので, 余因子展開(式\eqref{eq:cofactor_sum})で行列式も済ませてしまう.
+    \[\det(A) = a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13} = 1\cdot2+(-2)(-14)+2\cdot(-6) = 18\]
+    よって,
+    \[
+    \tilde{A} = C^T = \begin{bmatrix}
+        2 & 4 & 0 \\ -14 & -1 & 9 \\ -6 & -3 & 9
+    \end{bmatrix},\qquad
+    A^{-1} = \dfrac{\tilde{A}}{\det(A)} = \dfrac{1}{18}\begin{bmatrix}
+        2 & 4 & 0 \\ -14 & -1 & 9 \\ -6 & -3 & 9
+    \end{bmatrix}
+    \]
+    \item 同様に$\det(A)=3$より,
+    \[
+    \tilde{A} = \begin{bmatrix}
+        -3 & 9 & 6 \\ 1 & -2 & -1 \\ 5 & -10 & -8
+    \end{bmatrix},\qquad
+    A^{-1} = \dfrac{1}{3}\begin{bmatrix}
+        -3 & 9 & 6 \\ 1 & -2 & -1 \\ 5 & -10 & -8
+    \end{bmatrix}
+    \]
+    \item 同様に$\det(A)=-6$より,
+    \[
+    \tilde{A} = \begin{bmatrix}
+        6 & 9 & -3 \\ 14 & 16 & -4 \\ 2 & 1 & -1
+    \end{bmatrix},\qquad
+    A^{-1} = -\dfrac{1}{6}\begin{bmatrix}
+        6 & 9 & -3 \\ 14 & 16 & -4 \\ 2 & 1 & -1
+    \end{bmatrix}
+    \]
+\end{enumerate}
+\fbox{コメント}
+
+いずれも$\det(A)\neq0$なので正則である. 余因子の計算はミスをしやすいので, $A\tilde{A}=\det(A)I$が成り立つかで検算すると良い. 逆行列の検算($AA^{-1}=I$)と同じことを分数が現れる前に行えるのが嬉しい.\\
+\paragraph{演習5.7}
+クラメルの定理より, $A$の第$i$列を$\symbfit{b}$に置き換えた行列$B_i$を用いて$x_i = \det(B_i)/\det(A)$と求まる.
+\begin{enumerate}[label=(\arabic*)]
+    \item $\det(A)=9$である. 各$B_i$の行列式を計算すると,
+    \[
+    \det(B_1)=\begin{vmatrix}
+        0 & -2 & 1 \\ 1 & 1 & -1 \\ 2 & -1 & 3
+    \end{vmatrix}=7,\quad
+    \det(B_2)=\begin{vmatrix}
+        1 & 0 & 1 \\ 1 & 1 & -1 \\ 2 & 2 & 3
+    \end{vmatrix}=5,\quad
+    \det(B_3)=\begin{vmatrix}
+        1 & -2 & 0 \\ 1 & 1 & 1 \\ 2 & -1 & 2
+    \end{vmatrix}=3
+    \]
+    \[
+    \therefore\;x_1 = \dfrac{7}{9},\quad x_2 = \dfrac{5}{9},\quad x_3 = \dfrac{3}{9} = \dfrac{1}{3}
+    \]
+    \item 同様に$\det(A)=-2$であり, $\det(B_1)=-4,\;\det(B_2)=-3,\;\det(B_3)=1$なので,
+    \[
+    \therefore\;x_1 = \dfrac{-4}{-2}=2,\quad x_2 = \dfrac{-3}{-2}=\dfrac{3}{2},\quad x_3 = \dfrac{1}{-2}=-\dfrac{1}{2}
+    \]
+\end{enumerate}
+\fbox{コメント}
+
+(1)のように解が汚い分数になっても, クラメルの定理なら\uline{他の要素の計算に誤差が波及しない}. 簡約化では分数が出た瞬間に計算が辛くなるので, 3次程度ならクラメルの定理も十分選択肢になる. 求めた解は元の方程式に代入して確かめてみよう.
 \section{外積と内積}\label{sec:inner_outer}
 \subsection{転置と内積の表現}\label{sub:inner_outer_i}
 \paragraph{内積表現}
@@ -1617,24 +1742,24 @@ A_{ij} = \begin{cases}
 \end{cases}
 \]
 $A$の$j$列目は$j$番目のグループに属する学生を表し, $i$行目は学生$i$が所属するグループを表す. 
-\[G_{ij} = \sum_k A_{ik}^T A_{kj} = \sum_k A_{ki} A_{kj}\]
+\[G_{ij} = \sum_k (A^T)_{ik} A_{kj} = \sum_k A_{ki} A_{kj}\]
 より「グループ$i$とグループ$j$に両方に所属する学生数」となることがわかる. そして, グラム行列$G$の対角要素$G_{ii}$は「グループ$i$に所属する学生数」となる. 
 \subsection{外積}
 外積は一部の高校生は計算を簡単にするためのテクニックとして学ぶも方もいるが,習わない人が多い.この外積は内積と似た形をいているのに習わないのはおかしい.さらに言えば,
 この外積は非常に便利である.高校数学で使われたように,特に高校数学で輝く.
-ここでは外積とは何なのか説明していく.\bigskip\\
-
+さきほどの内積の数倍の説明をして、外積の魅力を伝えていきたいと思う。
+\paragraph{外積とは}
 2つの零でないベクトル$\symbfit{a}=\begin{bmatrix}a_1 & a_2 & a_3\end{bmatrix}^T,\symbfit{b}=\begin{bmatrix}b_1 & b_2 & b_3\end{bmatrix}^T$が与えられるとき,$\symbfit{a}$と$\symbfit{b}$の両方に直交するベクトル$\symbfit{c}=\begin{bmatrix}c_1 & c_2 & c_3\end{bmatrix}^T$を求めるとする.
 \begin{align}
-   \symbfit{a}^T\symbfit{c}=a_1c_1+a_2c_2+a_3c_3=0\\
-   \symbfit{b}^T\symbfit{c}=b_1c_1+b_2c_2+b_3c_3=0
+   \symbfit{a}^T\symbfit{c}=a_1c_1+a_2c_2+a_3c_3=0 \label{eq:outer_1}\\
+   \symbfit{b}^T\symbfit{c}=b_1c_1+b_2c_2+b_3c_3=0 \label{eq:outer_2}
 \end{align}
-$c_3$を削除するために,式(1)の両辺を$b_3$倍,式(2)の両辺を$a_3$倍して,引き算すると,
+$c_3$を削除するために,式\eqref{eq:outer_1}の両辺を$b_3$倍,式\eqref{eq:outer_2}の両辺を$a_3$倍して,引き算すると,
 \[
     (a_1b_3-a_3b_1)c_1+(a_2b_3-a_3b_2)c_2=0
 \]
 となる.この式は$pc_1+qc_2=0$の形をしているから,$c_1=q,\;c_2=-p$が解になることがわかる.
-これによって,$c_1,c_2$が求まる.そして,式(1)などに代入すれば$c_3$が求まる.
+これによって,$c_1,c_2$が求まる.そして,式\eqref{eq:outer_1}などに代入すれば$c_3$が求まる.
 答えを示すと,
 \[
     \symbfit{c}=\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
@@ -1646,16 +1771,98 @@ $c_3$を削除するために,式(1)の両辺を$b_3$倍,式(2)の両辺を$a_3$
     \]
 \end{tcolorbox}
 「これ覚えるの？」と思ったかもしれない.実はこの要素の並び方は不思議なことに\textbf{行列式}になっている!
-\\
+
 $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatrix}0 & 1 & 0\end{bmatrix}^T,\;\symbfit{k}=\begin{bmatrix}0 & 0 & 1\end{bmatrix}^T$を用いると,
-\begin{align*}
-    \symbfit{a}\times \symbfit{b}&=(a_2b_3-a_3b_2)\symbfit{i}+(a_3b_1-a_1b_3)\symbfit{j}+(a_1b_2-a_2b_1)\symbfit{k}\\
+\begin{align}
+    \symbfit{a}\times \symbfit{b}&=(a_2b_3-a_3b_2)\symbfit{i}+(a_3b_1-a_1b_3)\symbfit{j}+(a_1b_2-a_2b_1)\symbfit{k} \label{eq:outer_3}\\
                                 &=\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
                                 -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
-                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\\
-                                &=\begin{vmatrix}\symbfit{i} & \symbfit{j} & \symbfit{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3\end{vmatrix}\qquad(\text{余因子展開より})
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\label{eq:outer_4}\\
+                                &=\begin{vmatrix}\symbfit{i} & \symbfit{j} & \symbfit{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3\end{vmatrix}\qquad(\text{余因子展開より})\noindent
+\end{align}
+\paragraph{直交と幾何学的な記述}
+式\eqref{eq:outer_1}と式\eqref{eq:outer_2}が示すように$\symbfit{a}\times \symbfit{b}$の結果である$\symbfit{c}$は$\symbfit{a}$もしくは$\symbfit{b}$に対して直交していることがわかる。
+実際、式\eqref{eq:outer_4}より
+\begin{align*}
+    (\symbfit{a} \times \symbfit{b})^T\symbfit{a} &= \left(\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
+                                -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\right)^T\symbfit{a}\\[2mm]
+                                & = \begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}a_1 
+                                -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}a_2
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}a_3 \\[2mm]
+                                & = 0
 \end{align*}
-つまり,この行列式を計算したら,$a\symbfit{i}+b\symbfit{j}+c\symbfit{k}$と値がでる.このときの$a,b,c$が$ \symbfit{a},\symbfit{b}$の共に直交するベクトルの要素となる.
+同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる。
+
+次は幾何学的に見てみよう。外積の向きは「右手系」で定められる。右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である。
+\begin{tcolorbox}[colframe=black!80,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
+$\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める。このときその回転方向が右手の親指を除く他4本の方向のとき、$\symbfit{a} \times \symbfit{b}$は親指の方向となる。
+
+さらに、$\symbfit{a}$と$\symbfit{b}$のなす角$\theta\;(0\leq \theta \leq \pi)$は、
+\begin{equation}
+    |\symbfit{a} \times \symbfit{b}| = |\symbfit{a}||\symbfit{b}|\sin\theta \label{eq:outer_theta}
+\end{equation}
+が成り立つ。
+\begin{framed}
+(証明)\\
+式\eqref{eq:outer_3}よりベクトルの長さを計算すると、
+\begin{align*}
+    |\symbfit{a}\times \symbfit{b}|^2 &= (a_2b_3-a_3b_2)^2+(a_3b_1-a_1b_3)^2+(a_1b_2-a_2b_1)^2 \\
+    & = (a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2) - (a_1b_1 + a_2b_2 + a_3b_3)^2 \\
+    & = |\symbfit{a}|^2|\symbfit{b}|^2 - (\symbfit{a}^T\symbfit{b})^2 \\
+    & = |\symbfit{a}|^2|\symbfit{b}|^2 - |\symbfit{a}|^2|\symbfit{b}|^2\cos^2\theta \\
+    & = |\symbfit{a}|^2|\symbfit{b}|^2(1-\cos^2\theta)\\
+    & = |\symbfit{a}|^2|\symbfit{b}|^2\sin^2\theta
+\end{align*}
+また、$0\leq \theta \leq \pi$とすることで平方根をとったときに$\sin\theta\geq0$より正のみとなる。
+\end{framed}
+\end{tcolorbox}
+
+ここまでの外積をまとめる。
+ベクトルはその長さと方向によって特徴づけられるので、
+\begin{itemize}
+    \item $\symbfit{a} \times \symbfit{b}$は$\symbfit{a}$と$\symbfit{b}$の両方に直交しており、
+    \item その方向は右手系で与えられ、
+    \item その長さは$|\symbfit{a}||\symbfit{b}|\sin\theta$
+\end{itemize}
+で与えれるベクトルといえる。実際、物理学者はこれらの性質をもつベクトルを$\symbfit{a} \times \symbfit{b}$の\uline{定義}と考えているらしい。
+
+「外積$\symbfit{a}\times \symbfit{b}$の長さは、$\symbfit{a}$と$\symbfit{b}$で定めれる平行四辺形の面積に等しい」という事実を最後に紹介する。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % aとbが張る平行四辺形
+    \draw (5.2,0) -- (6.3,2.6) -- (1.1,2.6);
+    \draw[very thick,->] (0,0) -- (5.2,0) node[midway,below]{$\symbfit{a}$};
+    \draw[very thick,->] (0,0) -- (1.1,2.6) node[midway,left]{$\symbfit{b}$};
+    % 高さ|b|sinθ
+    \draw[dashed] (1.1,2.6) -- (1.1,0);
+    \node[right] at (1.15,1.3) {$|\symbfit{b}|\sin\theta$};
+    \draw (1.28,0) -- (1.28,0.18) -- (1.1,0.18);
+    % なす角
+    \draw (0.55,0) arc[start angle=0,end angle=67,radius=0.55];
+    \node at (0.72,0.42) {$\theta$};
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{$\symbfit{a}$と$\symbfit{b}$が定める平行四辺形. 底辺$|\symbfit{a}|$と高さ$|\symbfit{b}|\sin\theta$の積が面積となる}
+\label{fig:cross_area}
+\end{figure}
+図\ref{fig:cross_area}が示すように$\symbfit{a}$と$\symbfit{b}$が同じ始点をもつとき、底辺$|\symbfit{a}|$、高さ$|\symbfit{b}|\sin\theta$の平行四辺形を定める。その面積は、
+\begin{equation}
+    S = |\symbfit{a}|(|\symbfit{b}|\sin\theta) = |\symbfit{a}\times \symbfit{b}| \label{eq:cross_area}
+\end{equation}
+三角形の面積はこれの半分なのは言うまでもない。高校数学で学んだ公式が出現する。
+\[\dfrac{1}{2} |\symbfit{a}||\symbfit{b}|\sin\theta = \dfrac{1}{2}|\symbfit{a}\times \symbfit{b}|\]
+\paragraph{外積の性質}
+$\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す。
+\begin{enumerate}
+    \item $\symbfit{a}\times \symbfit{b} = - \symbfit{b} \times \symbfit{a}$
+    \item $(t\symbfit{a}) \times \symbfit{b} =  \symbfit{a} \times (t\symbfit{b})$
+    \item $\symbfit{a}\times (\symbfit{b}+\symbfit{c}) = \symbfit{a} \times \symbfit{b} + \symbfit{a} \times \symbfit{c}$
+    \item $(\symbfit{a}+\symbfit{b})\times \symbfit{c}= \symbfit{a} \times \symbfit{c} + \symbfit{b} \times \symbfit{c}$
+    \item $\symbfit{a}^T(\symbfit{b}\times\symbfit{c}) = (\symbfit{a}\times\symbfit{b})^T\symbfit{c}$
+    \item $\symbfit{a}\times(\symbfit{b}\times\symbfit{c}) = (\symbfit{a}^T\symbfit{c})\symbfit{b} -  (\symbfit{a}^T\symbfit{b})\symbfit{c}$
+\end{enumerate}
+いずれもベクトルを成分で表現して式変形することで証明することができる。
 \subsection{演習問題}
 \paragraph{演習6.1}
 3つのプロセッサを搭載する電子機器の温度$T$は,各プロセッサで消費される電力$p_1,p_2,p_3$を用いて
@@ -1672,4 +1879,5 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \begin{flushright}
     (最適化数学$^{\cite{optimizer}}$)改
 \end{flushright}
+%TODO: スカラー三重積を求める演習問題を作る
 \newpage
