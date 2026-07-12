@@ -1875,9 +1875,109 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
         p_1 & p_2 & p_3
     \end{bmatrix}^T$として,これらと$b$で温度$T$を表現せよ.
 \end{enumerate}
-このとき,
+このとき, プロセッサが3つとも何も処理をしていない状態(アイドル状態)では$\symbfit{p}=\begin{bmatrix}
+    10 & 10 & 10
+\end{bmatrix}^T$であり、その時の温度は$T=30$℃であるとする。
+それぞれがフルパワーのときの温度を示す。このとき、他2つはアイドル状態である。
+\begin{itemize}
+    \item プロセッサ1がフルパワー：$\symbfit{p}=\begin{bmatrix}
+    100 & 10 & 10
+\end{bmatrix}^T$で$T=60$℃
+\item プロセッサ2がフルパワー：$\symbfit{p}=\begin{bmatrix}
+    10 & 100 & 10
+\end{bmatrix}^T$で$T=70$℃
+\item プロセッサ3がフルパワー：$\symbfit{p}=\begin{bmatrix}
+    10 & 10 & 100
+\end{bmatrix}^T$で$T=65$℃
+\end{itemize}
+\begin{enumerate}[label=(\arabic*),start=2]
+    \item 
+3つのプロセッサが同じ電力$\symbfit{p}'$で動作しているとき、温度$T\leq 85$℃に抑えるという条件の元で、$\symbfit{p}'$はどのくらい大きくできるか？
+\end{enumerate}
 \begin{flushright}
     (最適化数学$^{\cite{optimizer}}$)改
 \end{flushright}
+\paragraph{演習6.1}
+ある雑誌のアンケートは, 前半15問, 後半15問の計30項目からなる. 
+各質問には「めったにない」「ときどき」「たいてい」の選択肢から回答する．
+回答は30次元ベクトル$\symbfit{a}$で記録され，その値$a_i$は選択肢の順に $a_i = 1, 2, 3$ である．
+記入されたアンケートの集計スコアを次のように計算する．
+前半の質問$1 \sim 15$では, 「ときどき」の回答には1点, 「たいてい」には2点をつけ, 
+後半の質問$16 \sim 30$では2点と4点をつける
+(「めったにない」は前半・後半ともに0点). 集計スコア$s$を$s = \symbfit{w}^T\symbfit{a}+v$として表せ.
+\begin{flushright}
+    (最適化数学$^{\cite{optimizer}}$)改
+\end{flushright}
+\begin{enumerate}[label=※]
+    \item 選択した番号と点数の関係式をまず求める.
+\end{enumerate}
+\subsubsection*{解答}
+\paragraph{演習6.1}
+\begin{enumerate}
+    \item \[T = \symbfit{a}^T\symbfit{p} + b\]
+    \item 条件より係数$\symbfit{a}$と$b$を求める連立方程式を立てると,
+    \[\begin{cases}
+        30 &= 10a_1 + 10a_2 + 10a_3 + b \\
+        60 &= 100a_1 + 10a_2 + 10a_3 + b \\
+        70 &= 10a_1 + 100a_2 + 10a_3 + b \\
+        65 &= 10a_1 + 10a_2 + 100a_3 + b \\
+    \end{cases}\quad\Longleftrightarrow\quad
+    \begin{bmatrix}
+        10 & 10 & 10 & 1 \\
+        100 & 10 & 10 & 1 \\
+        10 & 100 & 10 & 1 \\
+        10 & 10 & 100 & 1
+    \end{bmatrix}\begin{bmatrix}
+        a_1 \\ a_2 \\ a_3 \\ b
+    \end{bmatrix} = \begin{bmatrix}
+        30 \\ 60 \\ 70 \\ 65
+    \end{bmatrix}\quad(A\symbfit{x} = \symbfit{b})\]
+    ガウスの消去法で解くと、
+    \[\begin{bmatrix}
+        A\:\symbfit{b}\;
+    \end{bmatrix} =     \begin{bmatrix}
+        10 & 10 & 10 & 1 & 30 \\
+        100 & 10 & 10 & 1 & 60 \\
+        10 & 100 & 10 & 1 & 70 \\
+        10 & 10 & 100 & 1 & 65
+    \end{bmatrix}\quad \rightarrow\quad \begin{bmatrix}
+        10 & 10 & 10 & 1 & 30 \\
+        & 90 & 90 & 9 & 240 \\
+        && 90 & 9 & 200 \\
+        &&& -9 & -165
+    \end{bmatrix}\qquad
+    \therefore\;\begin{bmatrix}
+        a_1 \\ a_2 \\ a_3 \\ b
+    \end{bmatrix} = \begin{bmatrix}
+        1/3 \\ 4/9 \\ 7/18 \\ 55/3
+    \end{bmatrix}\]
+ $\symbfit{p}' = \begin{bmatrix}
+        p' & p' & p'
+    \end{bmatrix}$とすると、
+    \[T = \frac{1}{3}p' + \frac{4}{9}p' + \frac{7}{18}p' + \frac{55}{3} \leq 85\qquad \therefore\;p' = \frac{400}{7}\]
+\end{enumerate}
+\paragraph{演習6.2}
+前半15問は選択した番号から1を引いたものがそのまま点数となっている。
+後半15問は選択した番号から1を引いたものに2をかけたものが点数となっていることがわかる。前半はすぐわかるが、後半は$y=ax+b$として選択番号と点数の間で成り立つ関係式を連立して求めると良い。
+
+以上より、
+\begin{align*}
+    s &= \sum_{i=1}^{15}(a_i-1) + \sum_{i=16}^{30}2(a_i-1)\\
+     &= \sum_{i=1}^{15}a_i + 2\sum_{i=16}^{30}a_i - 45\\
+     & = \begin{bmatrix}
+     1 \\ 1 \\ \vdots \\ 1
+     \end{bmatrix}^T
+     \begin{bmatrix}
+        a_1 \\ a_2 \\ \vdots \\ a_{15}
+     \end{bmatrix} + \begin{bmatrix}
+        2 \\ 2 \\ \vdots \\ 2
+     \end{bmatrix}^T
+     \begin{bmatrix}
+        a_{16} \\ a_{17} \\ \vdots \\ a_{30}
+     \end{bmatrix} -45
+\end{align*}
+よって、$\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル、$v=-45$とすれば、集計スコア$s$は
+\[s = \symbfit{w}^T\symbfit{a}+v\]
+と表現できる。
 %TODO: スカラー三重積を求める演習問題を作る
 \newpage
