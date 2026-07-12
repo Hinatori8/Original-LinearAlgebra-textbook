@@ -129,7 +129,10 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
 固有値と固有ベクトルの解き方について説明する.解くには\uline{とある行列式を利用すればよい}のだが,なぜそれで
 求まるかまで順に説明していく.\\
 行列 A に対する固有値と固有ベクトルには$A\symbfit{x}=\lambda\symbfit{x}$が成り立っていた.これを解くためにそこから以下のような
-ステップを踏む.※上記の式を「基本方程式」と以降呼ぶ.
+ステップを踏む.
+\begin{enumerate}[label=※]
+    \item 上記の式を「基本方程式」と以降呼ぶ.
+\end{enumerate}
 \begin{align*}
     A\symbfit{x} &=\lambda\symbfit{x}\\
     (A-\lambda I)\symbfit{x}&=\symbfit{0}
@@ -445,10 +448,12 @@ Q = \begin{bmatrix}
     Q^TQ&=I\label{eq:QTQI}\\
     Q^{-1}&=Q^T \label{eq:Q-1T}   
 \end{align}
-が成り立つ.\\
-※また,正規でなくても直交ベクトルの場合,
-\[
-A^T A=D \qquad(Dは\text{対角行列であり,}D=\mathrm{diag}(\|\mathbf a_1\|^2,\dots,\|\mathbf a_n\|^2)\geq 0)\]
+が成り立つ.
+\begin{enumerate}[label=※]
+    \item また,正規でなくても直交ベクトルの場合,
+    \[
+    A^T A=D \qquad(Dは\text{対角行列であり,}D=\mathrm{diag}(\|\mathbf a_1\|^2,\dots,\|\mathbf a_n\|^2)\geq 0)\]
+\end{enumerate}
 \end{tcolorbox}
 \subsubsection{実対称行列$A$において,$A\symbfit{x}=λ\symbfit{x}$が持つ特別な性質}
 ここでは実対称行列$A$にフォーカスして,実対称行列に成り立つ特別な性質を見てみよう.実対称行列は対称なので,$A=A^T$ を満たす.このとき，固有値が異なる固有ベクトルは必ず直交する.証明する.
@@ -665,8 +670,10 @@ Q^{-1} = Q^T = \frac{1}{\sqrt{10}}
 \textbf{3.}\\
 「左上行列式」とは$1\times1,2\times2,\cdots,n\times n$である.行列の左上から行列式を計算する範囲を広げていく.
 左上行列式の結果がすべて正の値になるという意味である.\\
-※左上行列式は一般的な名称でないことがわかった.正式には「主座小行列式$_{\text{leading principal minor}}$」と呼ぶらしい.\\
-参照：\url{https://www.dr-eriksen.no/teaching/GRA6035/2010/lecture5.pdf}\\
+\begin{enumerate}[label=※]
+    \item 左上行列式は一般的な名称でないことがわかった.正式には「主座小行列式$_{\text{leading principal minor}}$」と呼ぶらしい.\\
+    参照：\url{https://www.dr-eriksen.no/teaching/GRA6035/2010/lecture5.pdf}
+\end{enumerate}
 \textbf{4.}\\
 $A\symbfit{x}=\lambda\symbfit{x}$に対して,$\symbfit{x}^T$をかけると
 $\symbfit{x}^TA\symbfit{x}=\lambda\symbfit{x}^T\symbfit{x}=\lambda\|\symbfit{x}\|^2>0\qquad(\forall_{\lambda_i} > 0)$\\
@@ -922,8 +929,10 @@ f(x)=f(u)+(x-u)^T \frac{\partial f}{\partial x}\;u+\frac{1}{2}(x-u)^T\;H(u)(x-u)
 と表現できる.このとき,$H(u)$は2回微分が含まれる.\\
 2回微分は曲率を意味し,「どれくらい曲がっているか」を表す.そのため,Hの要素は各方向の曲率が入る.\\
 つまり,点$u$が停留点(傾きが0の点)の場合を考えている.では$\displaystyle\frac{\partial}{\partial x}\;f(u)=0$であるとき,$\displaystyle(x-u)^T \frac{\partial f}{\partial x}\;u$はゼロとなるため,$\displaystyle\frac{1}{2}(x-u)^T\;H(u)(x-u)$が決定項となる.\\
-H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にとってどんな意味を持つか.\\
-※正の曲がりを凸,負の曲がりを凹という.
+H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にとってどんな意味を持つか.
+\begin{enumerate}[label=※]
+    \item 正の曲がりを凸,負の曲がりを凹という.
+\end{enumerate}
 \begin{flushright}
     (ストラング：計算理工学p.66-68から自作)
 \end{flushright}

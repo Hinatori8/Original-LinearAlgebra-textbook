@@ -74,8 +74,10 @@ $\begin{bmatrix} I & A^{-1}\end{bmatrix}$になることは何となく上の性
     2 & -1 & 0 \\
     -1 & 2 & -1 \\
     0 & -1 & 2
-\end{bmatrix}$の逆行列を求めてみる.\\
-※簡約化のやり方は説明しているので,ちょっと違ったプロセスを辿って書いてみる.
+\end{bmatrix}$の逆行列を求めてみる.
+\begin{enumerate}[label=※]
+    \item 簡約化のやり方は説明しているので,ちょっと違ったプロセスを辿って書いてみる.
+\end{enumerate}
 \[
 \begin{bmatrix}A & \symbfit{e}_1 & \symbfit{e}_2 & \symbfit{e}_3 \end{bmatrix}=
 \begin{bmatrix}
@@ -1011,7 +1013,10 @@ A^{-1} = \dfrac{1}{\det(A)}
         3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3
     \end{bmatrix}
 \]
-となり, ガウス-ジョルダン法で求めた結果と\uline{完全に一致する}. ※今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
+となり, ガウス-ジョルダン法で求めた結果と\uline{完全に一致する}.
+\begin{enumerate}[label=※]
+    \item 今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
+\end{enumerate}
 
 注意点だが, 余因子行列で逆行列を求めるには,$n^2$個の余因子($n-1$次の行列式)と$\det(A)$の計算が必要である. 行列式の計算コストを考えると, サイズが大きくなった時点で手計算でもコンピュータでもガウス-ジョルダン法に軍配が上がる. そして, これまでバラバラに見えていた「連立方程式」「逆行列」「行列式」「余因子展開」が\uline{1つの公式の中で合流した}ことを感じてほしい.
 \subsection{面積・体積}\label{subsec:area_volume}
@@ -1136,7 +1141,9 @@ A^{-1} = \dfrac{1}{\det(A)}
 \]
 でなければならない. \uline{これが行列式が面積になる理由である}.
 ここで気づいてほしい. この変形は\textbf{前進消去}そのものであり, $a_1$と$p_2$は\textbf{pivot}である. Section.\ref{subsub:How_solve_det}の「pivot積$=\det(A)$」が幾何の世界でも顔を出すのである.
-※$a_1=0$の場合は列を交換すれば良い. 図形は変わらないので面積は不変, 行列式は符号だけ反転するが, 絶対値をとるので問題ない.
+\begin{enumerate}[label=※]
+    \item $a_1=0$の場合は列を交換すれば良い. 図形は変わらないので面積は不変, 行列式は符号だけ反転するが, 絶対値をとるので問題ない.
+\end{enumerate}
 \paragraph{3点からなる三角形}
 原点を通らない, 一般の3点$P_1(x_1,y_1),\;P_2(x_2,y_2),\;P_3(x_3,y_3)$からなる三角形へ拡張する. と言っても新しい道具は不要である.
 \uline{図形は平行移動しても面積が変わらない}. そこで3点まるごと動かして$P_1$を原点に重ねる(全ての点から$P_1$の座標を引く). すると残り2点は原点から伸びる2辺のベクトルとなり, 先ほどの公式がそのまま使える.
@@ -1950,7 +1957,9 @@ S = \dfrac{1}{2}\left|\det\begin{bmatrix}
     a_1 & a_2 & 1 \\ b_1 & b_2 & 1 \\ c_1 & c_2 & 1
 \end{bmatrix}\right|
 \]
-※行列式は転置しても変わらないので、$\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた。\\
+\begin{enumerate}[label=※]
+    \item 行列式は転置しても変わらないので、$\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた。\\
+\end{enumerate}
 Section.\ref{subsec:area_volume}の※の公式と全く同じものが出てきた。新しい公式が増えたのではなく、「1を並べる」という一見不思議な操作の\uline{幾何学的な意味が1つ深まった}と捉えてほしい。
 \paragraph{外積の性質}
 $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す。

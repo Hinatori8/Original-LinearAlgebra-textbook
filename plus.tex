@@ -199,7 +199,10 @@ Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法�
 \end{table}
 そこで次なる手は\textbf{Householderを用いたQR分解}である.これはHouseholder reflectionを用いるのだが,これまで使わずに説明してきた\uline{直交射影}を説明しなければいけなくなる.これは数学すぎて難易度がグンとあがる.
 筆者としてはHouseholderを用いたQR分解は是非学んでほしいと思っている.Trefethen-Bau$^{\cite{Trefethen-Bau}}$では\textbf{LU分解}と比較されていた.
-QR分解の理論背景の解説は除き,その違いを軽く説明する.\\※画像は\cite{Trefethen-Bau}から引用.\\
+QR分解の理論背景の解説は除き,その違いを軽く説明する.
+\begin{enumerate}[label=※]
+    \item 画像は\cite{Trefethen-Bau}から引用.
+\end{enumerate}
 \begin{minipage}[m]{0.49\linewidth}
 \begin{figure}[H]\centering
     \includegraphics[width=\linewidth]{householder.png}
@@ -347,8 +350,9 @@ a_{31}a_{11} + a_{32}a_{12} + a_{33}a_{13}
     \item 右特異ベクトル$\symbfit{v}$は行列$A^TA$の固有ベクトル
 \end{itemize}
 ということも同時にわかる.ではどうやって固有値分解を求めるか？$A^TA$とすれば対称行列となるので,固有値分解をする行列と同じ条件になる.加えて,$ A\symbfit{v}_k = \sigma_k\symbfit{u}_k$は固有値のときと似ている.
-\medskip\\
-※右特異ベクトル$v_k$と左特異ベクトル$u_k$は工学では\textbf{カルーネン--レーベ基底$_{\textbf{Karhunen-Loève basis}}$}と呼ばれる.「レーベ」とも「ローブ」とも.
+\begin{enumerate}[label=※]
+    \item 右特異ベクトル$v_k$と左特異ベクトル$u_k$は工学では\textbf{カルーネン--レーベ基底$_{\textbf{Karhunen-Loève basis}}$}と呼ばれる.「レーベ」とも「ローブ」とも.
+\end{enumerate}
 \subsubsection{特異値分解の求め方}
 ここでは,実際に特異値分解してみよう.例として,
 \[
