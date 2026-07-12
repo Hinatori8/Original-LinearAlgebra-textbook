@@ -14,7 +14,7 @@
 が成り立つ行列である.
 また,そのような行列$A^{-1}$が存在するとき,行列$A$は\textbf{可逆である}.
 \end{tcolorbox}
-\underline{上記の性質を満たす行列を「逆行列」というので,逆行列の性質自体が逆行列の定義である}.
+\uline{上記の性質を満たす行列を「逆行列」というので,逆行列の性質自体が逆行列の定義である}.
 今の状態では「可逆」という言葉は単なる用語に過ぎないが,以降の内容では度々登場する.すべての行列が逆行列を持つわけではない.
 逆行列を持つ行列$A$における$A\symbfit{x}=\symbfit{b}$においては,逆行列を掛けることで,解が求まる.
 \begin{equation}
@@ -38,7 +38,7 @@
 
 求めた逆行列が計算ミスを起こしていないかの確認の手段に使える.正しく逆行列が求められていれば単位行列になるはずである.
 \paragraph{逆行列は一意}
-行列に対する逆行列は\underline{一意に定まる}.
+行列に対する逆行列は\uline{一意に定まる}.
 一意に定まる証明は典型的な一意に定まらない仮定で示せる.
 \begin{framed}
     逆行列が2つあると過程する.その行列はそれぞれ$B,C$とする.
@@ -68,8 +68,8 @@ AA^{-1}=A\begin{bmatrix}\symbfit{x}_1 & \symbfit{x}_2 & \symbfit{x}_3\end{bmatri
 
 これより拡大係数行列$\begin{bmatrix} A & I\end{bmatrix}$を用意する,この行列に$A^{-1}$をかけたとしたら,
 $\begin{bmatrix} I & A^{-1}\end{bmatrix}$になることは何となく上の性質からわかるだろう.
-    つまり3次正方行列の逆行列を求めたい場合は,\underline{$A$と$I$を横並びにした$3\times 6$}\\\underline{の拡大係数行列を用意して,左半分が単位行列になるように,
-簡約化と同じ手法を取れば右半分は$A$の逆行列}\\\underline{となる}.\\
+    つまり3次正方行列の逆行列を求めたい場合は,\uline{$A$と$I$を横並びにした$3\times 6$}\\\uline{の拡大係数行列を用意して,左半分が単位行列になるように,
+簡約化と同じ手法を取れば右半分は$A$の逆行列}\\\uline{となる}.\\
 試しに,$A=\begin{bmatrix}
     2 & -1 & 0 \\
     -1 & 2 & -1 \\
@@ -175,7 +175,7 @@ A^{-1} = \begin{bmatrix}
 \]
 
 このようにガウス-ジョルダンの消去法をしなくても求められる行列が存在する.
-個人的には逆行列を求める煩わしい工程を除き,要素に着目して逆行列が\underline{さも当たり前}のように決まるのは面白いと感じる.
+個人的には逆行列を求める煩わしい工程を除き,要素に着目して逆行列が\uline{さも当たり前}のように決まるのは面白いと感じる.
 他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いらずに求めることができる.演習問題で確認せよ.
 \newpage
 \subsection{演習問題}
@@ -921,8 +921,8 @@ A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}
     d & -b \\ -c & a
 \end{bmatrix}
 \]
-と, 数字を1つも使わずに\underline{文字のまま逆行列の公式が完成してしまった}. 2次の逆行列の公式として暗記していた人も多いだろうが, \uline{その正体はクラメルの定理だった}のである.
-ここで分子に注目してほしい. いずれも$A$の\underline{要素1つに符号がついただけ}の形をしている. 実はこれが「\textbf{余因子}」であり, ここから「\textbf{余因子行列}」が姿を現す.
+と, 数字を1つも使わずに\uline{文字のまま逆行列の公式が完成してしまった}. 2次の逆行列の公式として暗記していた人も多いだろうが, \uline{その正体はクラメルの定理だった}のである.
+ここで分子に注目してほしい. いずれも$A$の\uline{要素1つに符号がついただけ}の形をしている. 実はこれが「\textbf{余因子}」であり, ここから「\textbf{余因子行列}」が姿を現す.
 \paragraph{一般化と余因子行列}
 この流れを一般化していく. 見やすさのため3次で示すが, $n$次でも全く同じことができる. $A^{-1}$の列ベクトルを$\symbfit{x}_1,\symbfit{x}_2,\symbfit{x}_3$とすると, Section.\ref{sub:Gauss_jordan}でやったように$AA^{-1}=I$は列ごとに,
 \[
@@ -954,7 +954,7 @@ A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}
     a_{32} & a_{33}
 \end{vmatrix}
 \]
-残った小さい行列式を見てほしい. $A$から\underline{1の位置(2行1列)の行と列を取り除いた}形をしている. これは$A$の2行1列に対する小行列式$M_{21}$であり, 符号を含めれば式\eqref{eq:cofactor_sum}で定義した「\textbf{余因子}」$C_{21}=(-1)^{2+1}M_{21}$そのものである.
+残った小さい行列式を見てほしい. $A$から\uline{1の位置(2行1列)の行と列を取り除いた}形をしている. これは$A$の2行1列に対する小行列式$M_{21}$であり, 符号を含めれば式\eqref{eq:cofactor_sum}で定義した「\textbf{余因子}」$C_{21}=(-1)^{2+1}M_{21}$そのものである.
 同じことを$\symbfit{x}_2$の第3要素でもやってみる. 今度は$A$の第3列を$\symbfit{e}_2$に置き換えて, 第3列で余因子展開をする.
 \[
 (\symbfit{x}_2\text{の第3要素}) = \dfrac{1}{\det(A)}
@@ -985,7 +985,7 @@ A^{-1} = \dfrac{1}{\det(A)}
         A^{-1} = \dfrac{\mathrm{adj}(A)}{\det(A)} = \dfrac{C^T}{\det(A)}
     \]
 \end{tcolorbox}
-予告通り, $A^{-1}$の\underline{全ての要素の分母に$\det(A)$が現れた}. 分母が0では困るので, $\det(A)\neq0$でないと逆行列が作れないこともこの公式から見えてくる. この話はSection.\ref{subsec:Inv_and_able}へ繋がっていく.
+予告通り, $A^{-1}$の\uline{全ての要素の分母に$\det(A)$が現れた}. 分母が0では困るので, $\det(A)\neq0$でないと逆行列が作れないこともこの公式から見えてくる. この話はSection.\ref{subsec:Inv_and_able}へ繋がっていく.
 
 2次正方行列で公式を確かめてみよう. 余因子は$C_{11}=d,\;C_{12}=-c,\;C_{21}=-b,\;C_{22}=a$なので,
 \[
@@ -1011,7 +1011,7 @@ A^{-1} = \dfrac{1}{\det(A)}
         3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3
     \end{bmatrix}
 \]
-となり, ガウス-ジョルダン法で求めた結果と\underline{完全に一致する}. ※今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
+となり, ガウス-ジョルダン法で求めた結果と\uline{完全に一致する}. ※今回は$A$が対称行列なので, たまたま$C^T=C$となっている.
 
 注意点だが, 余因子行列で逆行列を求めるには,$n^2$個の余因子($n-1$次の行列式)と$\det(A)$の計算が必要である. 行列式の計算コストを考えると, サイズが大きくなった時点で手計算でもコンピュータでもガウス-ジョルダン法に軍配が上がる. そして, これまでバラバラに見えていた「連立方程式」「逆行列」「行列式」「余因子展開」が\uline{1つの公式の中で合流した}ことを感じてほしい.
 \subsection{面積・体積}\label{subsec:area_volume}
@@ -1035,7 +1035,7 @@ A^{-1} = \dfrac{1}{\det(A)}
 \caption{原点を通る三角形(灰色)を2枚貼り合わせると, $\symbfit{a}$と$\symbfit{b}$が作る平行四辺形になる}
 \label{fig:tri_origin}
 \end{figure}
-図\ref{fig:tri_origin}のように, この三角形をもう1枚コピーして貼り合わせると, $\symbfit{a}$と$\symbfit{b}$が作る\underline{平行四辺形がぴったり出来上がる}. 対角線が平行四辺形を半分に切っているだけなので当たり前である.
+図\ref{fig:tri_origin}のように, この三角形をもう1枚コピーして貼り合わせると, $\symbfit{a}$と$\symbfit{b}$が作る\uline{平行四辺形がぴったり出来}\\\uline{上がる}. 対角線が平行四辺形を半分に切っているだけなので当たり前である.
 つまり, 平行四辺形の面積さえ分かれば, 三角形の面積はその半分である. そして, その\uline{平行四辺形の面積こそが行列式}なのである.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=2次の行列式と面積]
     $\symbfit{a},\symbfit{b}$を列ベクトルとして並べた行列の行列式より,
@@ -1045,10 +1045,13 @@ A^{-1} = \dfrac{1}{\det(A)}
     \]
 \end{tcolorbox}
 絶対値がついている理由も今までの知識で説明できる. 列を交換すると行列式の符号が反転するのであった(式\eqref{eq:row_exchange}).
-つまり$\symbfit{a}$と$\symbfit{b}$を並べる順番によって行列式は負にもなり得る. 面積が負では困るので絶対値をとる. ※符号自体も「回転の向き」という意味を持っているが, ここでは深入りしない.
+つまり$\symbfit{a}$と$\symbfit{b}$を並べる順番によって行列式は負にもなり得る. 面積が負では困るので絶対値をとる. 
+\begin{enumerate}[label=※]
+    \item 符号自体も「回転の向き」という意味を持っているが, ここでは深入りしない.
+\end{enumerate}
 \paragraph{なぜ行列式が面積になるのか(その1：直接計算)}
 ここが本セクションの山場である. まずは正直に計算して確かめるルートから.
-図\ref{fig:det_area}のように, 平行四辺形を大きな長方形($\text{横}\;a_1+b_1,\;\text{縦}\;a_2+b_2$)で囲む. すると平行四辺形の外側は, \underline{直角三角形4枚と長方形2枚}に分けられる. 各ピースの面積は図に記した通りである.
+図\ref{fig:det_area}のように, 平行四辺形を大きな長方形($\text{横}\;a_1+b_1,\;\text{縦}\;a_2+b_2$)で囲む. すると平行四辺形の外側は, \uline{直角三角形4枚と長方形2枚}に分けられる. 各ピースの面積は図に記した通りである.
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
     \draw (0,0) rectangle (5.5,4);
@@ -1087,8 +1090,8 @@ A^{-1} = \dfrac{1}{\det(A)}
 \uline{確かに行列式と一致した}. ただ, この説明だと「展開したらたまたま一致した」ようにも見えてしまう. なぜ一致するのか, 理屈の面からも見ておこう.
 \paragraph{なぜ行列式が面積になるのか(その2：行列式の性質から)}
 思い出してほしいのは基本性質の「ある列の倍数を別の列に足しても, \uline{$\det(A)$は変わらない}」である.
-実はこの操作, 幾何で見ると意味がはっきりする. 列の操作$\symbfit{b}\to\symbfit{b}+t\symbfit{a}$を行うと, 図\ref{fig:shear_area}(a)のように$\symbfit{b}$の先端は\underline{$\symbfit{a}$と平行な点線の上を滑るだけ}である.
-底辺$\symbfit{a}$は固定されたまま, 高さ$h$(底辺と点線の距離)も変わらない. 面積は底辺$\times$高さなので, \underline{この操作で面積は変わらない}. この変形を「\textbf{せん断}」という.
+実はこの操作, 幾何で見ると意味がはっきりする. 列の操作$\symbfit{b}\to\symbfit{b}+t\symbfit{a}$を行うと, 図\ref{fig:shear_area}(a)のように$\symbfit{b}$の先端は\uline{$\symbfit{a}$と平行な点線の上を滑るだけ}である.
+底辺$\symbfit{a}$は固定されたまま, 高さ$h$(底辺と点線の距離)も変わらない. 面積は底辺$\times$高さなので, \uline{この操作で面積は変わらない}. この変形を「\textbf{せん断}」という.
 \begin{figure}[H]\centering
 \begin{subfigure}{0.48\linewidth}\centering
 \begin{tikzpicture}[scale=0.62,>=stealth]
@@ -1117,7 +1120,7 @@ A^{-1} = \dfrac{1}{\det(A)}
 \caption{せん断は面積を変えない.行列式も変えない}
 \label{fig:shear_area}
 \end{figure}
-つまり, せん断という同じ操作に対して「面積」も「行列式」も\underline{同じように不変}なのである. ならば, せん断を繰り返して計算しやすい形に持ち込んでしまえばいい.
+つまり, せん断という同じ操作に対して「面積」も「行列式」も\uline{同じように不変}なのである. ならば, せん断を繰り返して計算しやすい形に持ち込んでしまえばいい.
 \[
     \begin{bmatrix} a_1 & b_1 \\ a_2 & b_2 \end{bmatrix}
     \;\rightarrow\;
@@ -1126,7 +1129,7 @@ A^{-1} = \dfrac{1}{\det(A)}
     \begin{bmatrix} a_1 & 0 \\ 0 & p_2 \end{bmatrix},
     \qquad p_2 = b_2 - \dfrac{a_2b_1}{a_1}
 \]
-最後の行列の2つの列ベクトルは軸に沿っているので, 作られる図形は図\ref{fig:shear_area}(b)のような\underline{ただの長方形}である. 長方形の面積は縦$\times$横で$|a_1p_2| = |a_1b_2-a_2b_1|$.
+最後の行列の2つの列ベクトルは軸に沿っているので, 作られる図形は図\ref{fig:shear_area}(b)のような\uline{ただの長方形}である. 長方形の面積は縦$\times$横で$|a_1p_2| = |a_1b_2-a_2b_1|$.
 一方, 行列式もせん断で変わらないので, $\det = a_1p_2$(対角行列の行列式は対角積)のまま保たれている. どちらもせん断の前後で変わらない以上, 元の平行四辺形についても
 \[
     (\text{面積}) = |\det|
@@ -1136,7 +1139,7 @@ A^{-1} = \dfrac{1}{\det(A)}
 ※$a_1=0$の場合は列を交換すれば良い. 図形は変わらないので面積は不変, 行列式は符号だけ反転するが, 絶対値をとるので問題ない.
 \paragraph{3点からなる三角形}
 原点を通らない, 一般の3点$P_1(x_1,y_1),\;P_2(x_2,y_2),\;P_3(x_3,y_3)$からなる三角形へ拡張する. と言っても新しい道具は不要である.
-\underline{図形は平行移動しても面積が変わらない}. そこで3点まるごと動かして$P_1$を原点に重ねる(全ての点から$P_1$の座標を引く). すると残り2点は原点から伸びる2辺のベクトルとなり, 先ほどの公式がそのまま使える.
+\uline{図形は平行移動しても面積が変わらない}. そこで3点まるごと動かして$P_1$を原点に重ねる(全ての点から$P_1$の座標を引く). すると残り2点は原点から伸びる2辺のベクトルとなり, 先ほどの公式がそのまま使える.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=3点からなる三角形の面積]
     \[
         S = \dfrac{1}{2}\left|\det\begin{bmatrix}
@@ -1155,7 +1158,7 @@ A^{-1} = \dfrac{1}{\det(A)}
     $S = \dfrac{1}{2}\left|\det\begin{bmatrix}
         x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1
     \end{bmatrix}\right|$
-    という3次の行列式もよく登場する. 一見別物だが, 第1行を第2行と第3行から引き(行の加減算で行列式は不変！), 第3列で余因子展開すると上の2次の式に一致する. ここでも今までの道具だけで説明がつく.
+    という3次の行列式もよく登場する. 一見別物だが, 第1行を第2行と第3行から引き(行の加減算で行列式は不変！), 第3列で余因子展開すると上の2次の式に一致する. ここでも今までの道具だけで説明がつく. なお, 「なぜ1を並べるのか」という種明かしはSection.\ref{sec:inner_outer}の三重積で行う.
 \end{enumerate}
 \subsubsection{平行六面体の体積と3次の行列式}
 次は3次元に上がる. 3本のベクトル$\symbfit{a},\symbfit{b},\symbfit{c} \in \mathbb{R}^3$が張る平行四辺形の立体版を「\textbf{平行六面体}」という(図\ref{fig:box_volume}). 全ての面が平行四辺形でできた, 斜めに潰れた箱である.
@@ -1183,9 +1186,9 @@ A^{-1} = \dfrac{1}{\det(A)}
         \end{bmatrix}\right|
     \]
 \end{tcolorbox}
-説明は2次のときと\underline{全く同じ筋書き}で通る.
-まず, 列の加減算(せん断)は体積を変えない. トランプの束を机に置き, 横から押して斜めに滑らせることをイメージしてほしい. 束は斜めの箱に変形するが, 各カードの面積も束の高さも変わらないので\underline{体積は変わらない}. そして行列式もこの操作で変わらないのであった.
-あとは2次と同様, せん断を繰り返して3辺が軸に沿った\underline{直方体}まで変形すれば良い. 直方体の体積は縦$\times$横$\times$高さ, つまり対角要素の積である. 行列式も対角積(pivot積)なので, やはり
+説明は2次のときと\uline{全く同じ筋書き}で通る.
+まず, 列の加減算(せん断)は体積を変えない. トランプの束を机に置き, 横から押して斜めに滑らせることをイメージしてほしい. 束は斜めの箱に変形するが, 各カードの面積も束の高さも変わらないので\uline{体積は変わらない}. そして行列式もこの操作で変わらないのであった.
+あとは2次と同様, せん断を繰り返して3辺が軸に沿った\uline{直方体}まで変形すれば良い. 直方体の体積は縦$\times$横$\times$高さ, つまり対角要素の積である. 行列式も対角積(pivot積)なので, やはり
 \[
     V = |\det|
 \]
@@ -1208,14 +1211,14 @@ Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してな�
 線形代数学では「正則」と「可逆」は同じ意味である.理解しやすい「可逆」を使う.
 再び$A\symbfit{x}=\symbfit{b}$で説明する.$A$の逆行列を用いると,$\symbfit{x}=A^{-1}\symbfit{b}$と解を表現することができる.
 これまでの内容で解は一意に定まるときもあれば,パラメータ付きの解になることがあることがわかった.
-逆行列は一意に定まることは紹介した.これより,\underline{$\symbfit{x}=A^{-1}\symbfit{b}$が成り立つ時,解が1つでなるに決まっている}.
+逆行列は一意に定まることは紹介した.これより,\uline{$\symbfit{x}=A^{-1}\symbfit{b}$が成り立つ時,解が1つでなるに決まっている}.
 これを転じて言えることは,
 \begin{center}
     「\textbf{行列$A$が逆行列を持つ時,$A\symbfit{x}=\symbfit{b}$を満たす解は一意でなけらばならない.}」    
 \end{center}
 このような行列を「可逆な行列」という.逆を「非可逆な行列」と言う.
 
-逆行列を持たない行列に対する解は「無数解」もしくは「解なし」となるのか？答えは\underline{Yes}である.
+逆行列を持たない行列に対する解は「無数解」もしくは「解なし」となるのか？答えは\uline{Yes}である.
 この2択は簡約化もしくはガウスの消去法で判断することになる.逆行列が存在しない行列に対してガウス-ジョルダン法をすると,
 途中で0除算などになってできなくなる.これによって逆行列が存在しないことがわかる.
 ただ,解が一意かどうかの判断はガウス-ジョルダン法による逆行列の有無に限らない.実は行列式からでも判断することができる.
@@ -1223,7 +1226,7 @@ Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してな�
 解が一意かどうか知りたいだけなのに簡約化して解を求めたり,ガウス-ジョルダン法で逆行列を調べるのは遠回りな気がしないだろうか?
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列式からみる解の一意性]
 \begin{center}
-    \underline{$\det(A) \neq 0$である時,行列$A$は可逆である.それはつまり,逆行列$A^{-1}$をもつ}.
+    \uline{$\det(A) \neq 0$である時,行列$A$は可逆である.それはつまり,逆行列$A^{-1}$をもつ}.
 \end{center}
 逆行列を持つためこの行列$A$における解は一意となる.
 \end{tcolorbox}
@@ -1666,7 +1669,8 @@ P=LDL^T \Leftrightarrow
 \fbox{コメント}
 
 (1)のように解が汚い分数になっても, クラメルの定理なら\uline{他の要素の計算に誤差が波及しない}. 簡約化では分数が出た瞬間に計算が辛くなるので, 3次程度ならクラメルの定理も十分選択肢になる. 求めた解は元の方程式に代入して確かめてみよう.
-\section{外積と内積}\label{sec:inner_outer}
+\section{(重要)外積と内積}\label{sec:inner_outer}
+ここでは「外積」と「内積」について説明する。セクション全体を(重要)としているが、内積では「転置表現の内積」、外積では平行四辺形の面積と四面体の体積がテストに出題されるので、そこだけ読めば良い。全体を読めばなぜそうなるのかが理解できる。
 \subsection{転置と内積の表現}\label{sub:inner_outer_i}
 \paragraph{内積表現}
 \[
@@ -1682,7 +1686,7 @@ P=LDL^T \Leftrightarrow
 \begin{bmatrix}-3 \\ -2 \\ -1\end{bmatrix}=1\cdot(-3)+2\cdot(-2)+3\cdot(-1)=-10\label{eq:inner2}
 \end{align}
 
-高校数学において,内積は式(\ref{eq:inner1})のように$\vec{a}\cdot\vec{b}$と表現していた.しかし,私たちは\textbf{転置}を学んだので,\underline{転置を用いた内積表現が可能となる.}
+高校数学において,内積は式(\ref{eq:inner1})のように$\vec{a}\cdot\vec{b}$と表現していた.しかし,私たちは\textbf{転置}を学んだので,\uline{転置を用いた内積表現が可能となる.}
 私のこだわりだが,行列の演算をしているなら,内積も行列の演算で表現したい.
 行列の計算では,AB なら A の第 1 行と B の第 1 列というように十字に計算する.行列の計算法則で内積の計算をするにはどうしたらいいだろうか？それは転置である.列ベクトル AB の内
 積を計算したい場合,A を転置させることで,縦に長い行列から横に長い行列に変わる.これが式(\ref{eq:inner2})である.このまま行列の積を取れ
@@ -1783,15 +1787,15 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \paragraph{直交と幾何学的な記述}
 式\eqref{eq:outer_1}と式\eqref{eq:outer_2}が示すように$\symbfit{a}\times \symbfit{b}$の結果である$\symbfit{c}$は$\symbfit{a}$もしくは$\symbfit{b}$に対して直交していることがわかる。
 実際、式\eqref{eq:outer_4}より
-\begin{align*}
+\begin{align}
     (\symbfit{a} \times \symbfit{b})^T\symbfit{a} &= \left(\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
                                 -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
-                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\right)^T\symbfit{a}\\[2mm]
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\symbfit{k}\right)^T\symbfit{a} \label{eq:in_and_out}\\[2mm]
                                 & = \begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}a_1 
                                 -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}a_2
-                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}a_3 \\[2mm]
-                                & = 0
-\end{align*}
+                                +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}a_3 \notag\\[2mm]
+                                & = 0 \notag
+\end{align}
 同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる。
 
 次は幾何学的に見てみよう。外積の向きは「右手系」で定められる。右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である。
@@ -1827,7 +1831,7 @@ $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定め�
 \end{itemize}
 で与えれるベクトルといえる。実際、物理学者はこれらの性質をもつベクトルを$\symbfit{a} \times \symbfit{b}$の\uline{定義}と考えているらしい。
 
-「外積$\symbfit{a}\times \symbfit{b}$の長さは、$\symbfit{a}$と$\symbfit{b}$で定めれる平行四辺形の面積に等しい」という事実を最後に紹介する。
+「外積$\symbfit{a}\times \symbfit{b}$の長さは、$\symbfit{a}$と$\symbfit{b}$で定めれる平行四辺形の面積に等しい」という事実から紹介する。
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
     % aとbが張る平行四辺形
@@ -1851,7 +1855,103 @@ $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定め�
     S = |\symbfit{a}|(|\symbfit{b}|\sin\theta) = |\symbfit{a}\times \symbfit{b}| \label{eq:cross_area}
 \end{equation}
 三角形の面積はこれの半分なのは言うまでもない。高校数学で学んだ公式が出現する。
-\[\dfrac{1}{2} |\symbfit{a}||\symbfit{b}|\sin\theta = \dfrac{1}{2}|\symbfit{a}\times \symbfit{b}|\]
+\begin{equation}
+\dfrac{1}{2} |\symbfit{a}||\symbfit{b}|\sin\theta = \dfrac{1}{2}|\symbfit{a}\times \symbfit{b}| \label{eq:outer_tri}
+\end{equation}
+Section.\ref{subsec:area_volume}でも平行四辺形や三角形の面積を求めたが、あちらは2次の行列式、つまり\uline{平面上の図形}が対象であった。外積のこの公式は\uline{3次元空間に浮かんだ三角形}にもそのまま使えるのが役割の違いである。
+\paragraph{三重積}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % 平行六面体 (底面: b,c / 第3辺: a)
+    \draw (5.2,0) -- (6.1,2.6) -- (0.9,2.6);                    % 前面
+    \draw (5.2,0) -- (6.7,1.1) -- (7.6,3.7) -- (6.1,2.6);       % 右側面
+    \draw (0.9,2.6) -- (2.4,3.7) -- (7.6,3.7);                  % 上面
+    \draw[dashed] (1.5,1.1) -- (6.7,1.1);                       % 底面の奥の辺
+    \draw[dashed] (1.5,1.1) -- (2.4,3.7);                       % 奥の縦の辺
+    % 3本のベクトル
+    \draw[very thick,->] (0,0) -- (5.2,0) node[midway,below]{$\symbfit{b}$};
+    \draw[very thick,->] (0,0) -- (1.5,1.1) node[below right]{$\symbfit{c}$};
+    \draw[very thick,->] (0,0) -- (0.9,2.6) node[midway,right]{$\symbfit{a}$};
+    % b×c(底面に垂直)
+    \draw[line width=1.6pt,->] (0,0) -- (0,3.4);
+    \node[left] at (-0.05,3.25) {$\symbfit{b}\times\symbfit{c}$};
+    % なす角θ
+    \draw[->] (0,1.1) arc[start angle=90,end angle=70.9,radius=1.1];
+    \node at (0.23,1.38) {$\theta$};
+    % 高さh
+    \draw[dotted] (-0.45,2.6) -- (0.9,2.6);
+    \draw[<->] (-0.45,0) -- (-0.45,2.6) node[midway,left]{$h$};
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{$\symbfit{b},\symbfit{c}$が張る底面と第3の辺$\symbfit{a}$. $\symbfit{b}\times\symbfit{c}$は底面に垂直であり, 高さは$h=|\symbfit{a}|\cos\theta$となる}
+\label{fig:triple_product}
+\end{figure}
+図\ref{fig:triple_product}が示すように、この平行六面体の体積は、
+\[V = |\symbfit{b}\times\symbfit{c}|\cdot h= |\symbfit{b}\times\symbfit{c}||\symbfit{a}||\cos\theta| = |\symbfit{a}^T(\symbfit{b}\times\symbfit{c})|\]
+となる。$|\symbfit{b}\times\symbfit{c}|$が$\symbfit{b},\symbfit{c}$が張る平行四辺形の面積になることはすでに述べた。
+
+重要なのは\uline{この体積は行列式で求められる}ことである。式\eqref{eq:outer_4}を用いる。
+$\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい。
+\[ \symbfit{a}^T\symbfit{d} = \symbfit{d}^T\symbfit{a}\]
+が成り立つことを用いる。
+これにより、式\eqref{eq:in_and_out}が使い回せる。
+\begin{align*}
+    \symbfit{a}^T(\symbfit{b}\times\symbfit{c}) &= (\symbfit{b}\times\symbfit{c})^T \symbfit{a} \\
+    & = \begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}a_1 
+                                -\begin{vmatrix}b_1&b_3\\c_1&c_3\end{vmatrix}a_2
+                                +\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}a_3 \\
+    & = \begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}
+\end{align*}
+このベクトルと外積の内積は「\textbf{スカラー三重積}」と呼ばれる。
+これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である。あちらでは\textbf{せん断}を使って$V=|\det|$を示したが、外積から出発しても\uline{同じ結論に合流した}。新しい公式が増えたわけではないので安心してほしい。
+\paragraph{三角形の面積への応用}
+もう1つ、Section.\ref{subsec:area_volume}の※で登場した「1を並べた3次の行列式」の種明かしをしよう。なぜ第3列に1を並べると三角形の面積になるのか。答えは「\uline{三角形を高さ1の平面へ持ち上げて、四面体を作っていた}」である。
+
+3点$\symbfit{a}=[a_1\;a_2]^T,\;\symbfit{b}=[b_1\;b_2]^T,\;\symbfit{c}=[c_1\;c_2]^T$からなる三角形(面積$S$)に対し、第3要素に1を付け足したベクトル
+$\tilde{\symbfit{a}}=[a_1\;a_2\;1]^T,\;\tilde{\symbfit{b}}=[b_1\;b_2\;1]^T,\;\tilde{\symbfit{c}}=[c_1\;c_2\;1]^T$
+は、この三角形を平面$z=1$へ持ち上げた3点となる(図\ref{fig:tri_triple})。持ち上げは平行移動と同じなので面積は$S$のまま変わらない。
+ここで原点$O$と持ち上げた3点からなる\textbf{四面体}を考える。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.5,>=stealth]
+    % 平面z=1のパッチ
+    \fill[black!8] (-0.725,0.85) -- (3.275,0.85) -- (4.625,1.75) -- (0.625,1.75) -- cycle;
+    \draw[black!50] (-0.725,0.85) -- (3.275,0.85) -- (4.625,1.75) -- (0.625,1.75) -- cycle;
+    \node[black!60,right] at (3.7,1.0) {平面$z=1$};
+    % 持ち上げた三角形
+    \fill[black!25] (0.49,1.06) -- (3.025,1.15) -- (2.355,1.57) -- cycle;
+    \draw (0.49,1.06) -- (3.025,1.15) -- (2.355,1.57) -- cycle;
+    \node at (1.95,1.24) {$S$};
+    \node[left] at (0.49,1.06) {$\tilde{\symbfit{a}}$};
+    \node[right] at (3.025,1.15) {$\tilde{\symbfit{b}}$};
+    \node[above] at (2.355,1.6) {$\tilde{\symbfit{c}}$};
+    % 四面体の辺
+    \draw (0,0) -- (0.49,1.06);
+    \draw (0,0) -- (3.025,1.15);
+    \draw[dashed] (0,0) -- (2.355,1.57);
+    % 高さ1
+    \draw[dotted,thick] (0,0) -- (0,1);
+    \fill (0,1) circle (0.8pt);
+    \node[left] at (-0.03,0.5) {$1$};
+    \fill (0,0) circle (1.0pt);
+    \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{$z=1$の平面へ持ち上げた三角形と原点$O$が作る四面体。$O$から底面の平面までの高さは1}
+\label{fig:tri_triple}
+\end{figure}
+この四面体の体積を\uline{2通りの方法}で求めて比較する。
+錐の体積の公式では、底面積$S$、高さは$O$から平面$z=1$までの距離でちょうど1なので$V_{\text{四面体}}=\dfrac{1}{3}S$。
+一方、四面体の体積は3本のベクトルが張る平行六面体の$\dfrac{1}{6}$であり(Section.\ref{subsec:area_volume}の※)、平行六面体の体積はいま学んだスカラー三重積で書ける。同じ体積なのだから、
+\[
+\dfrac{S}{3} = \dfrac{1}{6}\left|\det\begin{bmatrix}
+    a_1 & a_2 & 1 \\ b_1 & b_2 & 1 \\ c_1 & c_2 & 1
+\end{bmatrix}\right|
+\qquad\therefore\;
+S = \dfrac{1}{2}\left|\det\begin{bmatrix}
+    a_1 & a_2 & 1 \\ b_1 & b_2 & 1 \\ c_1 & c_2 & 1
+\end{bmatrix}\right|
+\]
+※行列式は転置しても変わらないので、$\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた。\\
+Section.\ref{subsec:area_volume}の※の公式と全く同じものが出てきた。新しい公式が増えたのではなく、「1を並べる」という一見不思議な操作の\uline{幾何学的な意味が1つ深まった}と捉えてほしい。
 \paragraph{外積の性質}
 $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す。
 \begin{enumerate}
@@ -1979,5 +2079,6 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 よって、$\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル、$v=-45$とすれば、集計スコア$s$は
 \[s = \symbfit{w}^T\symbfit{a}+v\]
 と表現できる。
+\paragraph{}
 %TODO: スカラー三重積を求める演習問題を作る
 \newpage

@@ -42,7 +42,7 @@ QR分解はガウスの消去法を直交行列を用いて行う.
     \label{fig:process_of_LU}
 \end{figure}
 ガウスの消去法は線形方程式を最もシンプルな手法で求めることができた.これはコンピュータ上での計算においても標準的な手法となっている.前進消去は行列$A$を上三角行列$U$にすることであった.LU分解も変わらない.
-前進消去ではPivot倍の行ベクトルを減算していったがこれに相当する手法を\textbf{下三角行列}$L_k$における\underline{行列の掛け算}で行う
+前進消去ではPivot倍の行ベクトルを減算していったがこれに相当する手法を\textbf{下三角行列}$L_k$における\uline{行列の掛け算}で行う
 \[
     L_{m-1}\cdots L_2L_1A = U, \qquad A \in \mathbb{R}^{m\times m}
 \]
@@ -136,7 +136,7 @@ QR分解はガウスの消去法を直交行列を用いて行う.
         1 &&& \\ 2 & 1 && \\ 4 && 1 & \\ 3 &&& 1
     \end{bmatrix}    
 \]
-\underline{符号を反転するだけでよい}.実際掛け合わせると単位行列になる.これはまさしく逆行列の性質である.
+\uline{符号を反転するだけでよい}.実際掛け合わせると単位行列になる.これはまさしく逆行列の性質である.
 行列$L$は符号を反転させて掛け合わせるだけで,作ることができる.アルゴリズムにおいては実際に行列同士の掛け算は行わない.行列同士の積ですら計算は重たいから避けたいのである.
 LU分解の過程も実際に計算してみると確かに上手くいっていることがわかるだろう.求めてきた行列$L_k$の逆行列の積を求めて,$A=LU$の順番に行列を並べると,式\eqref{eq:ex_LU}と一致する.
 \subsubsection{ステップ毎の列ベクトルの変化と乗数$l_{jk}$}
@@ -182,7 +182,7 @@ QR分解は直交行列$Q$と上三角行列(right triangular)$R$からなる行
 行列を展開して比較した方がわかりやすいと思う.前セクションで説明したように,直交行列と上三角行列となっていることが確認できる.
 \subsection{Gram--SchmidtとHouseholder}
 Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法を説明した.実はこれはQR分解を行うために使用されるアルゴリズムである.そのため,前セクションで示した.
-しかし,実際は使われていない.浮動小数点演算では不安定になりやすい.最初に考えられたCGS法では\underline{減算}が多用される.この減算が行われる度に,\textbf{桁落ち}をさせる可能性がある.桁落ちは大きさがほぼ等しい数同士での減算で起きやすい.
+しかし,実際は使われていない.浮動小数点演算では不安定になりやすい.最初に考えられたCGS法では\uline{減算}が多用される.この減算が行われる度に,\textbf{桁落ち}をさせる可能性がある.桁落ちは大きさがほぼ等しい数同士での減算で起きやすい.
 たとえば,
 \[
     1.234568 - 1.234567 = 0.000001 
@@ -197,7 +197,7 @@ Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法�
     MGS法 & $\symbfit{v}  \leftarrow \symbfit{v} - (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & $\symbfit{v} \approx (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i$時点で桁落ち発生
 \end{tabular}
 \end{table}
-そこで次なる手は\textbf{Householderを用いたQR分解}である.これはHouseholder reflectionを用いるのだが,これまで使わずに説明してきた\underline{直交射影}を説明しなければいけなくなる.これは数学すぎて難易度がグンとあがる.
+そこで次なる手は\textbf{Householderを用いたQR分解}である.これはHouseholder reflectionを用いるのだが,これまで使わずに説明してきた\uline{直交射影}を説明しなければいけなくなる.これは数学すぎて難易度がグンとあがる.
 筆者としてはHouseholderを用いたQR分解は是非学んでほしいと思っている.Trefethen-Bau$^{\cite{Trefethen-Bau}}$では\textbf{LU分解}と比較されていた.
 QR分解の理論背景の解説は除き,その違いを軽く説明する.\\※画像は\cite{Trefethen-Bau}から引用.\\
 \begin{minipage}[m]{0.49\linewidth}
@@ -220,7 +220,7 @@ QR分解の理論背景の解説は除き,その違いを軽く説明する.\\�
 \end{figure}
 
 \subsection{計算へA=QRを活用する}
-QR分解の良さは\underline{安定してガウスの消去を行える}ことである. 
+QR分解の良さは\uline{安定してガウスの消去を行える}ことである. 
 \paragraph{最小二乗近似解に対して}
 最小二乗近似解は$A^TA\symbfit{\hat{x}}=A^T\symbfit{b}$を解くことで求めることが可能であった.これは$A\symbfit{x}=\symbfit{b}$を解くより,
 解の誤差の拡大が大きくなる.(※「条件数」で示せるため割愛)そこで$A=QR$を使うと,非常に安定して計算することができる.
@@ -238,7 +238,7 @@ A^TA\symbfit{\hat{x}}=A^T\symbfit{b} \quad \Rightarrow \quad(QR)^TQR\symbfit{\ha
 \end{align*}
 いずれにおいても
 \[R\symbfit{x} = Q^T\symbfit{b}\]
-となった. 行列$R$は上三角行列であるため, この形はまさしく\underline{前進消去済みの形}である. 
+となった. 行列$R$は上三角行列であるため, この形はまさしく\uline{前進消去済みの形}である. 
 \section{(独学)特異値分解$_{\text{Singular Value Decomposition}}$}
 Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue decomposition}}$}だと紹介した.しかし,固有値分解は全ての行列に対して可能ではない.ここでは\textbf{特異値分解$_{\text{Singular Value Decomposition}}$}を紹介する.
 この対角化は全ての行列に対して成り立つため,学んでおいて損はないと考えている.
@@ -261,7 +261,7 @@ Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue dec
     固有値分解の条件の1つとして,$n$次正方行列において,固有ベクトルが$n$本なければいけない.
     \item \textbf{$A\symbfit{x}=\lambda\symbfit{x}$とするには$A$は正方行列でなければならない}
 \end{enumerate}
-つまり,\underline{行列$A$の\textbf{特異ベクトル}はこれらの問題を完璧に解決する.}
+つまり,\uline{行列$A$の\textbf{特異ベクトル}はこれらの問題を完璧に解決する.}
 \subsection{特異値分解の求め方}
 \subsubsection{特異ベクトルと特異値}
 固有ベクトルでは1つのベクトル$\symbfit{x}$のみでよかったが,$\symbfit{u}$と$\symbfit{v}$の特異ベクトルの集合が必要となる.
@@ -615,7 +615,7 @@ V^T &=
         -0.06687 \\ -0.06793 \\ -0.06854 \\ \vdots \\ -0.00034 
     \end{bmatrix}^T
     + \cdots +
-    \underline{
+    \uline{
     0
     \begin{bmatrix}
         -0.02619 \\ 0.06739 \\  0.05172 \\\vdots \\ -0.00935

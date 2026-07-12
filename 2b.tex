@@ -100,7 +100,7 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
         \item $A\symbfit{x}=\lambda\symbfit{x}$における$\lambda$を「\textbf{固有値}」という.
     \end{itemize}
 \end{tcolorbox}
-例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\underline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解ということ}である.
+例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解ということ}である.
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
 
@@ -122,11 +122,11 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
                 &= \lambda\cdot \lambda\symbfit{x} \\
                 &= \lambda^2\symbfit{x}
 \end{align*}
-これより,「固有値は2乗されるが,\underline{固有ベクトルは変わらない}ことがわかる」.固有ベクトルは方向を変えないベクトルであるから,
+これより,「固有値は2乗されるが,\uline{固有ベクトルは変わらない}ことがわかる」.固有ベクトルは方向を変えないベクトルであるから,
 何度掛けても方向は変わらないのは当たり前である.帰納的に$A^n$の固有値は$\lambda^n$となるが,固有ベクトルは$\symbfit{x}$となる.これは「情報理論」「符号理論」でも使う重要な知識である.
 \subsection{固有値と固有ベクトルの求め方}
 \subsubsection{固有値と固有ベクトルの求め方}\label{subsub:howToEig}
-固有値と固有ベクトルの解き方について説明する.解くには\underline{とある行列式を利用すればよい}のだが,なぜそれで
+固有値と固有ベクトルの解き方について説明する.解くには\uline{とある行列式を利用すればよい}のだが,なぜそれで
 求まるかまで順に説明していく.\\
 行列 A に対する固有値と固有ベクトルには$A\symbfit{x}=\lambda\symbfit{x}$が成り立っていた.これを解くためにそこから以下のような
 ステップを踏む.※上記の式を「基本方程式」と以降呼ぶ.
@@ -173,7 +173,7 @@ $(A-\lambda I)=A'$とすれば, 私たちは$A'\symbfit{x}=\mathbf{0}$の解を�
         \item 授業では恐らく$t$を用いているため,$g_A(t) = \det(A - tE)$ ($E$は単位行列)で教わるかもしれない.        
     \end{enumerate}
 \end{tcolorbox}
-\underline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}.行列$A$が$n$次正方行列である場合, 重複を許して, $n$個の固有値が存在する.
+\uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}.行列$A$が$n$次正方行列である場合, 重複を許して, $n$個の固有値が存在する.
 \begin{enumerate}[label=※]
     \item 重複を許すので, 厳密には$n$個以下と言える. 
     \item 固有値は実数の範囲では存在しない行列は存在する. 虚数になりえると言うことである. 
@@ -225,12 +225,12 @@ $\begin{bmatrix}
         y = t
     \end{cases*} \hspace{0.5cm}\rightarrow \hspace{0.5cm}
     \symbfit{x}=t
-    \underline{
+    \uline{
     \begin{bmatrix}
         1 \\ 1
     \end{bmatrix}}
 \]
-\underline{$t$倍のベクトルすべてが固有ベクトル}となる.例えば,
+\uline{$t$倍のベクトルすべてが固有ベクトル}となる.例えば,
 \[
     t\begin{bmatrix}
         -1/2 \\ 1
@@ -290,11 +290,11 @@ $\begin{bmatrix}
     \end{bmatrix}
 \]
 などである.重要なのはこれに限らない.対称行列はあくまで\textbf{必ず}対角化可能とである.対角化ができる行列であれば対称行列でなくてもいい.しかし,テストでは対称行列が出題される.それはなぜか？
-答えは対称行列が持つ\underline{とてつもなく重要な定理が絡んでいるからである}.それは行列$A$が対称行列であるならば$A=S\Lambda S^{-1}$において,行列$S$は\textbf{直交行列}$Q$となることである！
+答えは対称行列が持つ\uline{とてつもなく重要な定理が絡んでいるからである}.それは行列$A$が対称行列であるならば$A=S\Lambda S^{-1}$において,行列$S$は\textbf{直交行列}$Q$となることである！
 次のセクションで説明するが,「冪乗」と「逆行列」に対して強力である.行列の数値計算にとっても直交行列は非常に安定で, 有用性を話せばキリがない. 
 
 \subsubsection{直交行列の性質と冪乗計算}
-実対称行列は対角可能条件を満たすこともさることながら, 行列$S$を直交行列に\underline{することができる}(ここは厳密に言っておく)ことが恐ろしい. 
+実対称行列は対角可能条件を満たすこともさることながら, 行列$S$を直交行列に\uline{することができる}(ここは厳密に言っておく)ことが恐ろしい. 
 直交行列にする方法はこの後説明すが, まず直交行列がなんなのかわからないといけない. 直交行列は端的に言うと, 
 \[Q^{-1} = Q^T\]
 が成り立つ. これは凄まじい. $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない. 
@@ -477,7 +477,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
     \item 幾何や物理では「主軸定理」と呼ぶ
 \end{enumerate}
 
-この定理は\underline{$Q\Lambda Q^T$と「することが可能」と言うことを強調したい}.対称行列の固有ベクトルは互いに直交するが,必ずしも$\|\symbfit{q}_i\|=1$を満たすとは限らない.直交行列$Q$を出現させるにはこの条件が必要である.
+この定理は\uline{$Q\Lambda Q^T$と「することが可能」と言うことを強調したい}.対称行列の固有ベクトルは互いに直交するが,必ずしも$\|\symbfit{q}_i\|=1$を満たすとは限らない.直交行列$Q$を出現させるにはこの条件が必要である.
 この条件を満たす列ベクトルの例としては,
 \[
 \dfrac{1}{\sqrt{2}}
@@ -676,7 +676,7 @@ $\symbfit{x}^TA\symbfit{x}=\lambda\symbfit{x}^T\symbfit{x}=\lambda\|\symbfit{x}\
 正定値行列は独立な列からなる$R$を用いて,$A=R^T R$と分解することができる.\\
 これを「コレスキー分解$_{\text{cholesky decomposition}}$」という.「数値解析」で習うだろう.
 \subsubsection{エネルギーに基づく定義で判定する}
-正定値行列の判定における\underline{理想的な手法}を特筆して説明する.正定値行列は対称行列からさらに「固有値が正」となるが,このアプローチでは明示的に固有値を使っていない.
+正定値行列の判定における\uline{理想的な手法}を特筆して説明する.正定値行列は対称行列からさらに「固有値が正」となるが,このアプローチでは明示的に固有値を使っていない.
 \begin{tcolorbox}[colframe=black!80,colback=white,title=エネルギーによる判定]
 行列$S$が正定値行列である必要十分条件は,$\symbfit{x}\neq \symbfit{0}$である全てのベクトル$\symbfit{x}$でエネルギー$\symbfit{x}^TS\symbfit{x}$が正となることである.
 \begin{equation}
@@ -715,7 +715,7 @@ Section.\ref{subsub:matome}における4.について,さらに進んだ説明�
                             &=c^2_1\lambda_1\symbfit{x}_1^T\symbfit{x}_1+\cdots+c^2_n\lambda_n\symbfit{x}_n^T\symbfit{x}_n\\
                             &=c^2_1\lambda_1\|\symbfit{x}_1\|^2 +\cdots+c^2_n\lambda_n\|\symbfit{x}_n\|^2 > 0
 \end{align*}
-つまり,\underline{すべての非零ベクトルで式\eqref{eq:def_energy}が成り立つ.}
+つまり,\uline{すべての非零ベクトルで式\eqref{eq:def_energy}が成り立つ.}
 
 つぎに,Section.\ref{subsub:matome}における5.についてである.正定値行列は\hyperlink{cholesky}{コレスキー分解}$chol(A)=R^TR$が可能である.
 仮に,$A=R^TR$と分解が可能であったとき,
@@ -826,7 +826,7 @@ $\symbfit{q}_1=(1,1)/\sqrt{2}$と$\symbfit{q}_2=(1,-1)/\sqrt{2}$が出現する.
         \label{fig:elipse_2dim}
 \end{figure}
 図\ref{fig:elipse_2dim}(左)は楕円に対して,固有ベクトルの方向を示したものである.図からわかるように\textbf{傾いた楕円の軸は,Sの固有ベクトルの方向を向いている}.これが$S=Q\Lambda Q^T$が「\textbf{主軸定理}」
-とよばれている理由である.\underline{その式が楕円の軸を表している.}さらに,\textbf{軸の長さは固有値によって示される.}
+とよばれている理由である.\uline{その式が楕円の軸を表している.}さらに,\textbf{軸の長さは固有値によって示される.}
 \[
     X = \dfrac{x+y}{\sqrt{2}}, Y = \dfrac{x-y}{\sqrt{2}}\:\text{とすると,}\;9X^2+Y^2=1
 \]
@@ -895,7 +895,7 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 \[\symbfit{B}=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{B}}{\|\symbfit{B}\|}\]
 \[\symbfit{C}=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{C}}{\|\symbfit{C}\|}\]
 文字の置き方をミスったせいでわかりづらいが, $\symbfit{A},\symbfit{B},\symbfit{C}$は列ベクトルである. 
-この時, \underline{$\|\symbfit{q}_i\|=1$を満たす}. 
+この時, \uline{$\|\symbfit{q}_i\|=1$を満たす}. 
 とある行列
 \[
     P = \begin{bmatrix}
@@ -935,7 +935,7 @@ H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にと�
 
     上記の3問はSection.\ref{subsub:eig_trace}を用いても解ける. 
     例えば(3)では行列式は6,対角要素の和は7である. 
-    よって, \underline{固有値は足して7,掛けて6となり, 秒殺で求まる}. 
+    よって, \uline{固有値は足して7,掛けて6となり, 秒殺で求まる}. 
     \item 
     もちろん普通に行列式を解いても解ける. このように見る
     \[\det(A-\lambda I) = \det\begin{bmatrix}
