@@ -1477,6 +1477,15 @@ $\det(P)$を求めよ.
 \begin{flushright}
     （三宅敏恒「線形代数概論」p109）
 \end{flushright}
+\paragraph{演習5.8}
+以下の空欄を適切な数値で埋めよ.
+\begin{itemize}
+    \item $xy$平面内の三点$A(1,-2),\;B(5,0),\;C(2,4)$を頂点とする三角形の面積は\fbox{\makebox[1.2cm][c]{(ゆ)}}である.
+    \item $xyz$空間内の四点$A(1,1,1),\;B(2,2,3),\;C(4,2,1),\;D(2,4,3)$を頂点とする四面体の体積は\fbox{\makebox[1.2cm][c]{(よ)}}である.
+\end{itemize}
+\begin{flushright}
+    （2025線形代数学1b）改
+\end{flushright}
 \subsubsection*{解答}
 \paragraph{演習5.1}
 サラスの公式に従って計算すると、
@@ -1676,6 +1685,34 @@ P=LDL^T \Leftrightarrow
 \fbox{コメント}
 
 (1)のように解が汚い分数になっても, クラメルの定理なら\uline{他の要素の計算に誤差が波及しない}. 簡約化では分数が出た瞬間に計算が辛くなるので, 3次程度ならクラメルの定理も十分選択肢になる. 求めた解は元の方程式に代入して確かめてみよう.
+\paragraph{演習5.8}
+いずれもSection.\ref{subsec:area_volume}の内容そのままである.
+\begin{enumerate}[label=(\arabic*)]
+    \item \uline{図形は平行移動しても面積が変わらない}ので, 点$A$が原点に重なるように3点を平行移動する. 2辺のベクトルは
+    \[
+        \overrightarrow{AB} = \begin{bmatrix} 4 \\ 2 \end{bmatrix},\qquad
+        \overrightarrow{AC} = \begin{bmatrix} 1 \\ 6 \end{bmatrix}
+    \]
+    となるので, 三角形の面積は平行四辺形(行列式)の半分より,
+    \[
+        S = \dfrac{1}{2}\left|\det\begin{bmatrix} 4 & 1 \\ 2 & 6 \end{bmatrix}\right| = \dfrac{1}{2}|24-2| = 11 \qquad\therefore\;(\text{ゆ}) = 11
+    \]
+    \item 四面体も考え方は全く同じである. 点$A$が原点に重なるように4点を平行移動すると, 3辺のベクトルは
+    \[
+        \overrightarrow{AB} = \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix},\qquad
+        \overrightarrow{AC} = \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix},\qquad
+        \overrightarrow{AD} = \begin{bmatrix} 1 \\ 3 \\ 2 \end{bmatrix}
+    \]
+    この3本が張る平行六面体の体積は行列式で求められ, 四面体はその$\dfrac{1}{6}$であった. 0がある第3行で余因子展開すると,
+    \[
+        V = \dfrac{1}{6}\left|\det\begin{bmatrix} 1 & 3 & 1 \\ 1 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}\right|
+        = \dfrac{1}{6}\left|2\begin{vmatrix} 3 & 1 \\ 1 & 3 \end{vmatrix} + 2\begin{vmatrix} 1 & 3 \\ 1 & 1 \end{vmatrix}\right|
+        = \dfrac{1}{6}|16-4| = 2 \qquad\therefore\;(\text{よ}) = 2
+    \]
+\end{enumerate}
+\fbox{コメント}
+
+(1)は「1を並べた3次の行列式」$S = \dfrac{1}{2}\left|\det\begin{bmatrix} 1 & -2 & 1 \\ 5 & 0 & 1 \\ 2 & 4 & 1 \end{bmatrix}\right|$でも同じ11が出る. 別ルートで解けるということは, そのまま\uline{検算に使える}ということである.
 \section{(重要)外積と内積}\label{sec:inner_outer}
 ここでは「外積」と「内積」について説明する。セクション全体を(重要)としているが、内積では「転置表現の内積」、外積では平行四辺形の面積と四面体の体積がテストに出題されるので、そこだけ読めば良い。全体を読めばなぜそうなるのかが理解できる。
 \subsection{転置と内積の表現}\label{sub:inner_outer_i}
@@ -2020,6 +2057,11 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 \begin{enumerate}[label=※]
     \item 選択した番号と点数の関係式をまず求める.
 \end{enumerate}
+\paragraph{演習6.3}
+3点$P(-1,2,4),\;Q(2,2,1),\;R(0,4,5)$を通る平面に直交するベクトルを1つ求めよ。
+\begin{flushright}
+    (自作)
+\end{flushright}
 \subsubsection*{解答}
 \paragraph{演習6.1}
 \begin{enumerate}
@@ -2088,6 +2130,29 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 よって、$\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル、$v=-45$とすれば、集計スコア$s$は
 \[s = \symbfit{w}^T\symbfit{a}+v\]
 と表現できる。
+\paragraph{演習6.3}
+3点を通る平面は、$P$を始点とする2本のベクトル$\overrightarrow{PQ},\;\overrightarrow{PR}$が張る平面である。
+外積$\overrightarrow{PQ}\times\overrightarrow{PR}$はこの2本の両方に直交するので、\uline{そのまま平面に直交するベクトルとなる}。
+まず2本のベクトルを求めると、
+\[
+\overrightarrow{PQ} = \begin{bmatrix} 2-(-1) \\ 2-2 \\ 1-4 \end{bmatrix} = \begin{bmatrix} 3 \\ 0 \\ -3 \end{bmatrix},\qquad
+\overrightarrow{PR} = \begin{bmatrix} 0-(-1) \\ 4-2 \\ 5-4 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}
+\]
+外積は式\eqref{eq:outer_4}の行列式で計算すれば良い。
+\begin{align*}
+\overrightarrow{PQ}\times\overrightarrow{PR} =
+\begin{vmatrix}
+    \symbfit{i} & \symbfit{j} & \symbfit{k} \\ 3 & 0 & -3 \\ 1 & 2 & 1
+\end{vmatrix}
+&= (0\cdot1-(-3)\cdot2)\symbfit{i} - (3\cdot1-(-3)\cdot1)\symbfit{j} + (3\cdot2-0\cdot1)\symbfit{k}\\
+&= 6\symbfit{i}-6\symbfit{j}+6\symbfit{k}
+\end{align*}
+よって$\begin{bmatrix} 6 & -6 & 6 \end{bmatrix}^T$が平面に直交するベクトルである。
+直交するベクトルは\uline{スカラー倍しても直交したまま}なので、$\frac{1}{6}$倍した$\begin{bmatrix} 1 & -1 & 1 \end{bmatrix}^T$と答えるとスマートである。
+\fbox{コメント}
+
+答えが本当に直交しているかは、内積で秒で検算できる。実際、$[1\;{-1}\;1]\,[3\;0\;{-3}]^T = 3-0-3 = 0$、$[1\;{-1}\;1]\,[1\;2\;1]^T = 1-2+1 = 0$である。
+外積を計算したら内積で検算。セットで覚えておくと事故が減る。
 \paragraph{}
 %TODO: スカラー三重積を求める演習問題を作る
 \newpage
