@@ -41,7 +41,7 @@
 行列に対する逆行列は\uline{一意に定まる}.
 一意に定まる証明は典型的な一意に定まらない仮定で示せる.
 \begin{framed}
-    逆行列が2つあると過程する.その行列はそれぞれ$B,C$とする.
+    逆行列が2つあると仮定する.その行列はそれぞれ$B,C$とする.
 \begin{align*}
     AB=BA = I \\
     AC=CA = I 
@@ -121,7 +121,7 @@ $\begin{bmatrix} I & A^{-1}\end{bmatrix}$になることは何となく上の性
     I & A^{-1}
 \end{bmatrix}
 \]
-このやり方は手計算では辛いだろうから,簡約化の方法に従った方がいい.手を動かして,結果が同じなることを確認せよ.ただ,この過程を辿ったの理由は「\textbf{行列式}」を習う時に使いたいからだ.
+このやり方は手計算では辛いだろうから,簡約化の方法に従った方がいい.手を動かして,結果が同じになることを確認せよ.ただ,この過程を辿った理由は「\textbf{行列式}」を習う時に使いたいからだ.
 \subsection{(発展)ガウス--ジョルダン法不要}
 \subsubsection{単位行列から見る逆行列の性質}\label{sub:I_inv}
 Section.\ref{subsub:I_and_P}では単位行列のスカラー倍から対角行列が掛けられる行列に対してどのように作用するかを見た.
@@ -178,8 +178,8 @@ A^{-1} = \begin{bmatrix}
 
 このようにガウス-ジョルダンの消去法をしなくても求められる行列が存在する.
 個人的には逆行列を求める煩わしい工程を除き,要素に着目して逆行列が\uline{さも当たり前}のように決まるのは面白いと感じる.
-他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いらずに求めることができる.演習問題で確認せよ.
-\newpage
+他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いずに求めることができる.演習問題で確認せよ.
+
 \subsection{演習問題}
 \subsubsection*{問題}
 \paragraph{演習4.1}
@@ -269,6 +269,7 @@ A^{-1} = \begin{bmatrix}
     \]
     理論が実際に活きるときが一番楽しい.
 \end{enumerate}
+\newpage
 \section{行列式}\label{sec:det}
 行列式は(1b)に出題される重要単元である.私現在では行列式を使用する頻度は少ないが,テスト範囲であるならしっかり勉強しなければならない.
 行列式は例に漏れず,線形代数学においてはこれまで習ってきた内容が関係するため決してつまらない単元ではない.
@@ -306,7 +307,7 @@ $\det$を用いたほうが明示的に行列式であることを示してく�
 \end{vmatrix} = ad-bc\]
 となる. 左上から右下へ, 右上から左下へという様にクロスで積をとったものを引き算する. 
 3次正方行列までが公式として存在し, 覚えなければいけない. しかし, 「余因子」というものにも触れる必要があるので, 
-その「サラスの公式」は後ほど紹介する. いづれも(重要)である. 
+その「サラスの公式」は後ほど紹介する. いずれも(重要)である.
 \paragraph{$n$次単位行列の行列式}
 $n$次単位行列の行列式は必ず1である. 
 \[\begin{vmatrix}
@@ -742,7 +743,7 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 \end{enumerate}
 
 さて, これらの事実を踏まえて$n$次の正方行列における余因子展開していこう. 
-ここれで$j$列で余因子展開を行っている. 
+ここでは$j$列で余因子展開を行っている.
 \begin{align*}
 \det(A) &= \begin{vmatrix}
     a_{11} & \cdots & a_{1j} & \cdots & a_{1n} \\
@@ -831,7 +832,7 @@ $3\times3$の場合, 行列式の6つの項を3つに分ける.
 
 \subsubsection{余因子行列}
 余因子行列の自然な出現を目指すために, まずは「\textbf{クラメルの定理}」から学んでいこう. 
-クラメルの定理は$A\symbfit{x}=\symbfit{b}$の解を行列式を用いて求める方法であるが, 理論的には綺麗なだけで実用的にはない. 行列式を陽に計算することは計算量においても数値安定性においても壊滅的である. 
+クラメルの定理は$A\symbfit{x}=\symbfit{b}$の解を行列式を用いて求める方法であるが, 理論的には綺麗なだけで実用的ではない.行列式を陽に計算することは計算量においても数値安定性においても壊滅的である. 
 \paragraph{クラメルの定理}
 $A\symbfit{x}=\symbfit{b}$を, 消去(ガウスの消去法)によってではなく代数的に解く. また, $A$の逆行列を求める. 実は$A^{-1}$の各要素の分母に$\det(A)$が現れるのでお楽しみに.
 
@@ -1019,7 +1020,7 @@ A^{-1} = \dfrac{1}{\det(A)}
 \end{enumerate}
 
 注意点だが, 余因子行列で逆行列を求めるには,$n^2$個の余因子($n-1$次の行列式)と$\det(A)$の計算が必要である. 行列式の計算コストを考えると, サイズが大きくなった時点で手計算でもコンピュータでもガウス-ジョルダン法に軍配が上がる. そして, これまでバラバラに見えていた「連立方程式」「逆行列」「行列式」「余因子展開」が\uline{1つの公式の中で合流した}ことを感じてほしい.
-\subsection{面積・体積}\label{subsec:area_volume}
+\subsection{(重要)面積・体積}\label{subsec:area_volume}
 これまで行列式は, 逆行列を持つかの判定やクラメルの定理といった代数の道具として活躍してきた. 実は行列式にはもう1つ\textbf{幾何}の面で活用できる.
 2次の行列式は\textbf{面積}を, 3次の行列式は\textbf{体積}を表す. 行列式と面積・体積の関係は, これまでの代数的な話とは全く違う視点であるように感じる. しかし, \uline{これまでの知識を使って説明できる}ので, ぜひ理解してほしい.
 \subsubsection{三角形の面積と2次の行列式}
@@ -1218,10 +1219,10 @@ Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してな�
 線形代数学では「正則」と「可逆」は同じ意味である.理解しやすい「可逆」を使う.
 再び$A\symbfit{x}=\symbfit{b}$で説明する.$A$の逆行列を用いると,$\symbfit{x}=A^{-1}\symbfit{b}$と解を表現することができる.
 これまでの内容で解は一意に定まるときもあれば,パラメータ付きの解になることがあることがわかった.
-逆行列は一意に定まることは紹介した.これより,\uline{$\symbfit{x}=A^{-1}\symbfit{b}$が成り立つ時,解が1つでなるに決まっている}.
+逆行列は一意に定まることは紹介した.これより,\uline{$\symbfit{x}=A^{-1}\symbfit{b}$が成り立つ時,解が1つになるに決まっている}.
 これを転じて言えることは,
 \begin{center}
-    「\textbf{行列$A$が逆行列を持つ時,$A\symbfit{x}=\symbfit{b}$を満たす解は一意でなけらばならない.}」    
+    「\textbf{行列$A$が逆行列を持つ時,$A\symbfit{x}=\symbfit{b}$を満たす解は一意でなければならない.}」
 \end{center}
 このような行列を「可逆な行列」という.逆を「非可逆な行列」と言う.
 
@@ -1338,9 +1339,9 @@ A^{-1} = \dfrac{1}{ad-bc}
     \end{bmatrix}=
     \dfrac{1}{\det(A)}
     \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
-    \newpage
+    
 \subsection{演習問題}
-ここで私の結論を述べておきたい。全ての行列式は特徴的な行列式を除けば「行変換と余因子展開」で全て解決する。特徴的な行列式とは上三角行列に対する行列式など、余因子展開を使うまでもなく答えがすぐわかるような行列式をさす。極論余因子展開ですべての行列式が解けてしまうが、例で示したように0が多い行・列を選びたい。余因子展開をする前に、行変換をして0を増やすことができるか検討することも時に早いことがある。
+ここで私の結論を述べておきたい. 全ての行列式は特徴的な行列式を除けば「行変換と余因子展開」で全て解決する. 特徴的な行列式とは上三角行列に対する行列式など, 余因子展開を使うまでもなく答えがすぐわかるような行列式をさす. 極論余因子展開ですべての行列式が解けてしまうが, 例で示したように0が多い行・列を選びたい. 余因子展開をする前に, 行変換をして0を増やすことができるか検討することも時に早いことがある. 
 \subsubsection*{問題}
 \paragraph{演習5.1}
 行列式をサラスの公式で計算せよ.
@@ -1392,7 +1393,7 @@ A^{-1} = \dfrac{1}{ad-bc}
 \end{flushright}
 \paragraph{演習5.3}
 \begin{enumerate}[label=(\arabic*)]
-    \item $Q^{-1}=Q^T$かつ$Q^{-1}Q=I$が成り立つ行列を直交行列という.直交行列$Q$に対して, $\det(Q)=\pm 1$になることを示せ。
+    \item $Q^{-1}=Q^T$かつ$Q^{-1}Q=I$が成り立つ行列を直交行列という.直交行列$Q$に対して, $\det(Q)=\pm 1$になることを示せ. 
     \item 次の行列式を計算せよ.
     \[Q_1 = \begin{bmatrix}
         \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta
@@ -1438,7 +1439,7 @@ $\det(P)$を求めよ.
     (自作)
 \end{flushright}
 \paragraph{演習5.6}
-行列$A$の余因子行列$\tilde{A}$を求めよ。もし行列$A$が正則行列ならば、$A$の逆行列を余因子行列を用いて求めよ。
+行列$A$の余因子行列$\tilde{A}$を求めよ. もし行列$A$が正則行列ならば, $A$の逆行列を余因子行列を用いて求めよ. 
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{bmatrix}
@@ -1456,7 +1457,7 @@ $\det(P)$を求めよ.
     （三宅敏恒「線形代数概論」p109）
 \end{flushright}
 \paragraph{演習5.7}
-連立一次方程式をクラメルの公式を用いて解け。
+連立一次方程式をクラメルの公式を用いて解け. 
 \begin{enumerate}[label=(\arabic*)]
     \item \[\begin{bmatrix}
         1 & -2 & 1 \\ 1 & 1 & -1 \\ 2 & -1 & 3
@@ -1488,7 +1489,7 @@ $\det(P)$を求めよ.
 \end{flushright}
 \subsubsection*{解答}
 \paragraph{演習5.1}
-サラスの公式に従って計算すると、
+サラスの公式に従って計算すると, 
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{vmatrix}
@@ -1505,16 +1506,16 @@ $\det(P)$を求めよ.
         \end{vmatrix} = -1$
     \end{tabular}
 \end{table}
-ちなみに(3)は式(\ref{eq:det_same})より、0と一発でわかる.
+ちなみに(3)は式(\ref{eq:det_same})より, 0と一発でわかる.
 \paragraph{演習5.2}
 \begin{enumerate}[label=(\arabic*)]
-    \item 第1列で余因子展開すると、
+    \item 第1列で余因子展開すると, 
     \[\begin{vmatrix}
             2 & 0 & -4 \\ 0 & 3 & 2 \\ 0 & -1 & -1
         \end{vmatrix} = (-1)^{(1+1)}\cdot 2\begin{vmatrix}
         3 & 2 \\ -1 & -1
     \end{vmatrix} = 2(-3+2)=-2\]
-    \item 行の変換をしても行列式の値は変わらないので、
+    \item 行の変換をしても行列式の値は変わらないので, 
     \[\begin{vmatrix}
             2 & 3 & 5 \\ 8 & 13 & -1 \\ 6 & -9 & 6
         \end{vmatrix}=\begin{vmatrix}
@@ -1713,8 +1714,9 @@ P=LDL^T \Leftrightarrow
 \fbox{コメント}
 
 (1)は「1を並べた3次の行列式」$S = \dfrac{1}{2}\left|\det\begin{bmatrix} 1 & -2 & 1 \\ 5 & 0 & 1 \\ 2 & 4 & 1 \end{bmatrix}\right|$でも同じ11が出る. 別ルートで解けるということは, そのまま\uline{検算に使える}ということである.
-\section{(重要)外積と内積}\label{sec:inner_outer}
-ここでは「外積」と「内積」について説明する。セクション全体を(重要)としているが、内積では「転置表現の内積」、外積では平行四辺形の面積と四面体の体積がテストに出題されるので、そこだけ読めば良い。全体を読めばなぜそうなるのかが理解できる。
+\newpage
+\section{外積と内積}\label{sec:inner_outer}
+ここでは「外積」と「内積」について説明する. テストに直接関わりがないかもしれないが, 一度目を通しおくことで今後の知識がより深く理解できるようになると思われる.
 \subsection{転置と内積の表現}\label{sub:inner_outer_i}
 \paragraph{内積表現}
 \[
@@ -1742,12 +1744,12 @@ P=LDL^T \Leftrightarrow
 \end{tcolorbox}
 転置表現のいいところは多数のデータで一気に内積を取れるところである.
 今までの書き方では行列(列ベクトルではない)のような平面的な数字の羅列に対する内積表現ができなかった.
-他にもメリットがある.\\式(\ref{eq:inner1})からわかるように,内積を表すドットは掛け算と似ている上,小さくて見えずらい.読者は積極的に転置表現を使って欲しい.
+他にもメリットがある.\\式(\ref{eq:inner1})からわかるように,内積を表すドットは掛け算と似ている上,小さくて見えづらい.読者は積極的に転置表現を使って欲しい.
 
 特に内積 0 は重要な意味を果たす.
 これは工学や経済学など幅広い分野でつかわれている.Section.\ref{sec:ad_inner}で特集している.
 \paragraph{行列積の内積表現}
-大学の受業で説明を受けたであろう行列積の計算方法は内積表現から来たものであると考えている.
+大学の授業で説明を受けたであろう行列積の計算方法は内積表現から来たものであると考えている.
 $\symbfit{a}^T_i$を行列$A$における第$i$行目の行ベクトルとすると,
 \[
     AB =
@@ -1793,9 +1795,9 @@ $A$の$j$列目は$j$番目のグループに属する学生を表し, $i$行目
 \[G_{ij} = \sum_k (A^T)_{ik} A_{kj} = \sum_k A_{ki} A_{kj}\]
 より「グループ$i$とグループ$j$に両方に所属する学生数」となることがわかる. そして, グラム行列$G$の対角要素$G_{ii}$は「グループ$i$に所属する学生数」となる. 
 \subsection{外積}
-外積は一部の高校生は計算を簡単にするためのテクニックとして学ぶも方もいるが,習わない人が多い.この外積は内積と似た形をいているのに習わないのはおかしい.さらに言えば,
+外積は一部の高校生は計算を簡単にするためのテクニックとして学ぶ方もいるが,習わない人が多い.この外積は内積と似た形をしているのに習わないのはおかしい.さらに言えば,
 この外積は非常に便利である.高校数学で使われたように,特に高校数学で輝く.
-さきほどの内積の数倍の説明をして、外積の魅力を伝えていきたいと思う。
+さきほどの内積の数倍の説明をして, 外積の魅力を伝えていきたいと思う. 
 \paragraph{外積とは}
 2つの零でないベクトル$\symbfit{a}=\begin{bmatrix}a_1 & a_2 & a_3\end{bmatrix}^T,\symbfit{b}=\begin{bmatrix}b_1 & b_2 & b_3\end{bmatrix}^T$が与えられるとき,$\symbfit{a}$と$\symbfit{b}$の両方に直交するベクトル$\symbfit{c}=\begin{bmatrix}c_1 & c_2 & c_3\end{bmatrix}^T$を求めるとする.
 \begin{align}
@@ -1829,8 +1831,8 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
                                 &=\begin{vmatrix}\symbfit{i} & \symbfit{j} & \symbfit{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3\end{vmatrix}\qquad(\text{余因子展開より})\noindent
 \end{align}
 \paragraph{直交と幾何学的な記述}
-式\eqref{eq:outer_1}と式\eqref{eq:outer_2}が示すように$\symbfit{a}\times \symbfit{b}$の結果である$\symbfit{c}$は$\symbfit{a}$もしくは$\symbfit{b}$に対して直交していることがわかる。
-実際、式\eqref{eq:outer_4}より
+式\eqref{eq:outer_1}と式\eqref{eq:outer_2}が示すように$\symbfit{a}\times \symbfit{b}$の結果である$\symbfit{c}$は$\symbfit{a}$もしくは$\symbfit{b}$に対して直交していることがわかる. 
+実際, 式\eqref{eq:outer_4}より
 \begin{align}
     (\symbfit{a} \times \symbfit{b})^T\symbfit{a} &= \left(\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\symbfit{i}
                                 -\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\symbfit{j}
@@ -1840,20 +1842,20 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
                                 +\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}a_3 \notag\\[2mm]
                                 & = 0 \notag
 \end{align}
-同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる。
+同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる. 
 
-次は幾何学的に見てみよう。外積の向きは「右手系」で定められる。右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である。
+次は幾何学的に見てみよう. 外積の向きは「右手系」で定められる. 右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である. 
 \begin{tcolorbox}[colframe=black!80,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
-$\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める。このときその回転方向が右手の親指を除く他4本の方向のとき、$\symbfit{a} \times \symbfit{b}$は親指の方向となる。
+$\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める. このときその回転方向が右手の親指を除く他4本の方向のとき, $\symbfit{a} \times \symbfit{b}$は親指の方向となる. 
 
-さらに、$\symbfit{a}$と$\symbfit{b}$のなす角$\theta\;(0\leq \theta \leq \pi)$は、
+さらに, $\symbfit{a}$と$\symbfit{b}$のなす角$\theta\;(0\leq \theta \leq \pi)$は, 
 \begin{equation}
     |\symbfit{a} \times \symbfit{b}| = |\symbfit{a}||\symbfit{b}|\sin\theta \label{eq:outer_theta}
 \end{equation}
-が成り立つ。
+が成り立つ. 
 \begin{framed}
 (証明)\\
-式\eqref{eq:outer_3}よりベクトルの長さを計算すると、
+式\eqref{eq:outer_3}よりベクトルの長さを計算すると, 
 \begin{align*}
     |\symbfit{a}\times \symbfit{b}|^2 &= (a_2b_3-a_3b_2)^2+(a_3b_1-a_1b_3)^2+(a_1b_2-a_2b_1)^2 \\
     & = (a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2) - (a_1b_1 + a_2b_2 + a_3b_3)^2 \\
@@ -1862,20 +1864,20 @@ $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定め�
     & = |\symbfit{a}|^2|\symbfit{b}|^2(1-\cos^2\theta)\\
     & = |\symbfit{a}|^2|\symbfit{b}|^2\sin^2\theta
 \end{align*}
-また、$0\leq \theta \leq \pi$とすることで平方根をとったときに$\sin\theta\geq0$より正のみとなる。
+また, $0\leq \theta \leq \pi$とすることで平方根をとったときに$\sin\theta\geq0$より正のみとなる. 
 \end{framed}
 \end{tcolorbox}
 
-ここまでの外積をまとめる。
-ベクトルはその長さと方向によって特徴づけられるので、
+ここまでの外積をまとめる. 
+ベクトルはその長さと方向によって特徴づけられるので, 
 \begin{itemize}
-    \item $\symbfit{a} \times \symbfit{b}$は$\symbfit{a}$と$\symbfit{b}$の両方に直交しており、
-    \item その方向は右手系で与えられ、
+    \item $\symbfit{a} \times \symbfit{b}$は$\symbfit{a}$と$\symbfit{b}$の両方に直交しており, 
+    \item その方向は右手系で与えられ, 
     \item その長さは$|\symbfit{a}||\symbfit{b}|\sin\theta$
 \end{itemize}
-で与えれるベクトルといえる。実際、物理学者はこれらの性質をもつベクトルを$\symbfit{a} \times \symbfit{b}$の\uline{定義}と考えているらしい。
+で与えられるベクトルといえる. 実際, 物理学者はこれらの性質をもつベクトルを$\symbfit{a} \times \symbfit{b}$の\uline{定義}と考えているらしい.
 
-「外積$\symbfit{a}\times \symbfit{b}$の長さは、$\symbfit{a}$と$\symbfit{b}$で定めれる平行四辺形の面積に等しい」という事実から紹介する。
+「外積$\symbfit{a}\times \symbfit{b}$の長さは, $\symbfit{a}$と$\symbfit{b}$で定められる平行四辺形の面積に等しい」という事実から紹介する.
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
     % aとbが張る平行四辺形
@@ -1894,15 +1896,15 @@ $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定め�
 \caption{$\symbfit{a}$と$\symbfit{b}$が定める平行四辺形. 底辺$|\symbfit{a}|$と高さ$|\symbfit{b}|\sin\theta$の積が面積となる}
 \label{fig:cross_area}
 \end{figure}
-図\ref{fig:cross_area}が示すように$\symbfit{a}$と$\symbfit{b}$が同じ始点をもつとき、底辺$|\symbfit{a}|$、高さ$|\symbfit{b}|\sin\theta$の平行四辺形を定める。その面積は、
+図\ref{fig:cross_area}が示すように$\symbfit{a}$と$\symbfit{b}$が同じ始点をもつとき, 底辺$|\symbfit{a}|$, 高さ$|\symbfit{b}|\sin\theta$の平行四辺形を定める. その面積は, 
 \begin{equation}
     S = |\symbfit{a}|(|\symbfit{b}|\sin\theta) = |\symbfit{a}\times \symbfit{b}| \label{eq:cross_area}
 \end{equation}
-三角形の面積はこれの半分なのは言うまでもない。高校数学で学んだ公式が出現する。
+三角形の面積はこれの半分なのは言うまでもない. 高校数学で学んだ公式が出現する. 
 \begin{equation}
 \dfrac{1}{2} |\symbfit{a}||\symbfit{b}|\sin\theta = \dfrac{1}{2}|\symbfit{a}\times \symbfit{b}| \label{eq:outer_tri}
 \end{equation}
-Section.\ref{subsec:area_volume}でも平行四辺形や三角形の面積を求めたが、あちらは2次の行列式、つまり\uline{平面上の図形}が対象であった。外積のこの公式は\uline{3次元空間に浮かんだ三角形}にもそのまま使えるのが役割の違いである。
+Section.\ref{subsec:area_volume}でも平行四辺形や三角形の面積を求めたが, あちらは2次の行列式, つまり\uline{平面上の図形}が対象であった. 外積のこの公式は\uline{3次元空間に浮かんだ三角形}にもそのまま使えるのが役割の違いである. 
 \paragraph{三重積}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
@@ -1930,15 +1932,15 @@ Section.\ref{subsec:area_volume}でも平行四辺形や三角形の面積を求
 \caption{$\symbfit{b},\symbfit{c}$が張る底面と第3の辺$\symbfit{a}$. $\symbfit{b}\times\symbfit{c}$は底面に垂直であり, 高さは$h=|\symbfit{a}|\cos\theta$となる}
 \label{fig:triple_product}
 \end{figure}
-図\ref{fig:triple_product}が示すように、この平行六面体の体積は、
+図\ref{fig:triple_product}が示すように, この平行六面体の体積は, 
 \[V = |\symbfit{b}\times\symbfit{c}|\cdot h= |\symbfit{b}\times\symbfit{c}||\symbfit{a}||\cos\theta| = |\symbfit{a}^T(\symbfit{b}\times\symbfit{c})|\]
-となる。$|\symbfit{b}\times\symbfit{c}|$が$\symbfit{b},\symbfit{c}$が張る平行四辺形の面積になることはすでに述べた。
+となる. $|\symbfit{b}\times\symbfit{c}|$が$\symbfit{b},\symbfit{c}$が張る平行四辺形の面積になることはすでに述べた. 
 
-重要なのは\uline{この体積は行列式で求められる}ことである。式\eqref{eq:outer_4}を用いる。
-$\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい。
+重要なのは\uline{この体積は行列式で求められる}ことである. 式\eqref{eq:outer_4}を用いる. 
+$\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい. 
 \[ \symbfit{a}^T\symbfit{d} = \symbfit{d}^T\symbfit{a}\]
-が成り立つことを用いる。
-これにより、式\eqref{eq:in_and_out}が使い回せる。
+が成り立つことを用いる. 
+これにより, 式\eqref{eq:in_and_out}が使い回せる. 
 \begin{align*}
     \symbfit{a}^T(\symbfit{b}\times\symbfit{c}) &= (\symbfit{b}\times\symbfit{c})^T \symbfit{a} \\
     & = \begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}a_1 
@@ -1946,15 +1948,15 @@ $\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい。
                                 +\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}a_3 \\
     & = \begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}
 \end{align*}
-このベクトルと外積の内積は「\textbf{スカラー三重積}」と呼ばれる。
-これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である。あちらでは\textbf{せん断}を使って$V=|\det|$を示したが、外積から出発しても\uline{同じ結論に合流した}。新しい公式が増えたわけではないので安心してほしい。
+このベクトルと外積の内積は「\textbf{スカラー三重積}」と呼ばれる. 
+これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である. あちらでは\textbf{せん断}を使って$V=|\det|$を示したが, 外積から出発しても\uline{同じ結論に合流した}. 新しい公式が増えたわけではないので安心してほしい. 
 \paragraph{三角形の面積への応用}
-もう1つ、Section.\ref{subsec:area_volume}の※で登場した「1を並べた3次の行列式」の種明かしをしよう。なぜ第3列に1を並べると三角形の面積になるのか。答えは「\uline{三角形を高さ1の平面へ持ち上げて、四面体を作っていた}」である。
+もう1つ, Section.\ref{subsec:area_volume}の※で登場した「1を並べた3次の行列式」の種明かしをしよう. なぜ第3列に1を並べると三角形の面積になるのか. 答えは「\uline{三角形を高さ1の平面へ持ち上げて, 四面体を作っていた}」である. 
 
-3点$\symbfit{a}=[a_1\;a_2]^T,\;\symbfit{b}=[b_1\;b_2]^T,\;\symbfit{c}=[c_1\;c_2]^T$からなる三角形(面積$S$)に対し、第3要素に1を付け足したベクトル
+3点$\symbfit{a}=[a_1\;a_2]^T,\;\symbfit{b}=[b_1\;b_2]^T,\;\symbfit{c}=[c_1\;c_2]^T$からなる三角形(面積$S$)に対し, 第3要素に1を付け足したベクトル
 $\tilde{\symbfit{a}}=[a_1\;a_2\;1]^T,\;\tilde{\symbfit{b}}=[b_1\;b_2\;1]^T,\;\tilde{\symbfit{c}}=[c_1\;c_2\;1]^T$
-は、この三角形を平面$z=1$へ持ち上げた3点となる(図\ref{fig:tri_triple})。持ち上げは平行移動と同じなので面積は$S$のまま変わらない。
-ここで原点$O$と持ち上げた3点からなる\textbf{四面体}を考える。
+は, この三角形を平面$z=1$へ持ち上げた3点となる(図\ref{fig:tri_triple}). 持ち上げは平行移動と同じなので面積は$S$のまま変わらない. 
+ここで原点$O$と持ち上げた3点からなる\textbf{四面体}を考える. 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=1.5,>=stealth]
     % 平面z=1のパッチ
@@ -1979,12 +1981,12 @@ $\tilde{\symbfit{a}}=[a_1\;a_2\;1]^T,\;\tilde{\symbfit{b}}=[b_1\;b_2\;1]^T,\;\ti
     \fill (0,0) circle (1.0pt);
     \node[below left] at (0,0) {$O$};
 \end{tikzpicture}
-\caption{$z=1$の平面へ持ち上げた三角形と原点$O$が作る四面体。$O$から底面の平面までの高さは1}
+\caption{$z=1$の平面へ持ち上げた三角形と原点$O$が作る四面体. $O$から底面の平面までの高さは1}
 \label{fig:tri_triple}
 \end{figure}
-この四面体の体積を\uline{2通りの方法}で求めて比較する。
-錐の体積の公式では、底面積$S$、高さは$O$から平面$z=1$までの距離でちょうど1なので$V_{\text{四面体}}=\dfrac{1}{3}S$。
-一方、四面体の体積は3本のベクトルが張る平行六面体の$\dfrac{1}{6}$であり(Section.\ref{subsec:area_volume}の※)、平行六面体の体積はいま学んだスカラー三重積で書ける。同じ体積なのだから、
+この四面体の体積を\uline{2通りの方法}で求めて比較する. 
+錐の体積の公式では, 底面積$S$, 高さは$O$から平面$z=1$までの距離でちょうど1なので$V_{\text{四面体}}=\dfrac{1}{3}S$. 
+一方, 四面体の体積は3本のベクトルが張る平行六面体の$\dfrac{1}{6}$であり(Section.\ref{subsec:area_volume}の※), 平行六面体の体積はいま学んだスカラー三重積で書ける. 同じ体積なのだから, 
 \[
 \dfrac{S}{3} = \dfrac{1}{6}\left|\det\begin{bmatrix}
     a_1 & a_2 & 1 \\ b_1 & b_2 & 1 \\ c_1 & c_2 & 1
@@ -1995,11 +1997,11 @@ S = \dfrac{1}{2}\left|\det\begin{bmatrix}
 \end{bmatrix}\right|
 \]
 \begin{enumerate}[label=※]
-    \item 行列式は転置しても変わらないので、$\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた。\\
+    \item 行列式は転置しても変わらないので, $\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた.
 \end{enumerate}
-Section.\ref{subsec:area_volume}の※の公式と全く同じものが出てきた。新しい公式が増えたのではなく、「1を並べる」という一見不思議な操作の\uline{幾何学的な意味が1つ深まった}と捉えてほしい。
+Section.\ref{subsec:area_volume}の※の公式と全く同じものが出てきた. 新しい公式が増えたのではなく, 「1を並べる」という一見不思議な操作の\uline{幾何学的な意味が1つ深まった}と捉えてほしい. 
 \paragraph{外積の性質}
-$\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す。
+$\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す. 
 \begin{enumerate}
     \item $\symbfit{a}\times \symbfit{b} = - \symbfit{b} \times \symbfit{a}$
     \item $(t\symbfit{a}) \times \symbfit{b} =  \symbfit{a} \times (t\symbfit{b})$
@@ -2008,7 +2010,7 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \item $\symbfit{a}^T(\symbfit{b}\times\symbfit{c}) = (\symbfit{a}\times\symbfit{b})^T\symbfit{c}$
     \item $\symbfit{a}\times(\symbfit{b}\times\symbfit{c}) = (\symbfit{a}^T\symbfit{c})\symbfit{b} -  (\symbfit{a}^T\symbfit{b})\symbfit{c}$
 \end{enumerate}
-いずれもベクトルを成分で表現して式変形することで証明することができる。
+いずれもベクトルを成分で表現して式変形することで証明することができる. 
 \subsection{演習問題}
 \paragraph{演習6.1}
 3つのプロセッサを搭載する電子機器の温度$T$は,各プロセッサで消費される電力$p_1,p_2,p_3$を用いて
@@ -2023,8 +2025,8 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 \end{enumerate}
 このとき, プロセッサが3つとも何も処理をしていない状態(アイドル状態)では$\symbfit{p}=\begin{bmatrix}
     10 & 10 & 10
-\end{bmatrix}^T$であり、その時の温度は$T=30$℃であるとする。
-それぞれがフルパワーのときの温度を示す。このとき、他2つはアイドル状態である。
+\end{bmatrix}^T$であり, その時の温度は$T=30$℃であるとする. 
+それぞれがフルパワーのときの温度を示す. このとき, 他2つはアイドル状態である. 
 \begin{itemize}
     \item プロセッサ1がフルパワー：$\symbfit{p}=\begin{bmatrix}
     100 & 10 & 10
@@ -2038,13 +2040,13 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 \end{itemize}
 \begin{enumerate}[label=(\arabic*),start=2]
     \item 
-3つのプロセッサが同じ電力$\symbfit{p}'$で動作しているとき、温度$T\leq 85$℃に抑えるという条件の元で、$\symbfit{p}'$はどのくらい大きくできるか？
+3つのプロセッサが同じ電力$p'$で動作しているとき, 温度$T\leq 85$℃に抑えるという条件の元で, $p'$はどのくらい大きくできるか？
 \end{enumerate}
 \begin{flushright}
     (最適化数学$^{\cite{optimizer}}$)改
 \end{flushright}
-\paragraph{演習6.1}
-ある雑誌のアンケートは, 前半15問, 後半15問の計30項目からなる. 
+\paragraph{演習6.2}
+ある雑誌のアンケートは, 前半15問, 後半15問の計30項目からなる.
 各質問には「めったにない」「ときどき」「たいてい」の選択肢から回答する．
 回答は30次元ベクトル$\symbfit{a}$で記録され，その値$a_i$は選択肢の順に $a_i = 1, 2, 3$ である．
 記入されたアンケートの集計スコアを次のように計算する．
@@ -2058,7 +2060,7 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \item 選択した番号と点数の関係式をまず求める.
 \end{enumerate}
 \paragraph{演習6.3}
-3点$P(-1,2,4),\;Q(2,2,1),\;R(0,4,5)$を通る平面に直交するベクトルを1つ求めよ。
+3点$P(-1,2,4),\;Q(2,2,1),\;R(0,4,5)$を通る平面に直交するベクトルを1つ求めよ. 
 \begin{flushright}
     (自作)
 \end{flushright}
@@ -2083,7 +2085,7 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \end{bmatrix} = \begin{bmatrix}
         30 \\ 60 \\ 70 \\ 65
     \end{bmatrix}\quad(A\symbfit{x} = \symbfit{b})\]
-    ガウスの消去法で解くと、
+    ガウスの消去法で解くと, 
     \[\begin{bmatrix}
         A\:\symbfit{b}\;
     \end{bmatrix} =     \begin{bmatrix}
@@ -2102,16 +2104,17 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \end{bmatrix} = \begin{bmatrix}
         1/3 \\ 4/9 \\ 7/18 \\ 55/3
     \end{bmatrix}\]
- $\symbfit{p}' = \begin{bmatrix}
+ $\symbfit{p} = \begin{bmatrix}
         p' & p' & p'
-    \end{bmatrix}$とすると、
-    \[T = \frac{1}{3}p' + \frac{4}{9}p' + \frac{7}{18}p' + \frac{55}{3} \leq 85\qquad \therefore\;p' = \frac{400}{7}\]
+    \end{bmatrix}^T$とすると,
+    \[T = \frac{1}{3}p' + \frac{4}{9}p' + \frac{7}{18}p' + \frac{55}{3} \leq 85\qquad \therefore\;p' \leq \frac{400}{7}\]
+    つまり, 最大で$\dfrac{400}{7}\;(\approx 57.1)$まで大きくできる.
 \end{enumerate}
 \paragraph{演習6.2}
-前半15問は選択した番号から1を引いたものがそのまま点数となっている。
-後半15問は選択した番号から1を引いたものに2をかけたものが点数となっていることがわかる。前半はすぐわかるが、後半は$y=ax+b$として選択番号と点数の間で成り立つ関係式を連立して求めると良い。
+前半15問は選択した番号から1を引いたものがそのまま点数となっている. 
+後半15問は選択した番号から1を引いたものに2をかけたものが点数となっていることがわかる. 前半はすぐわかるが, 後半は$y=ax+b$として選択番号と点数の間で成り立つ関係式を連立して求めると良い. 
 
-以上より、
+以上より, 
 \begin{align*}
     s &= \sum_{i=1}^{15}(a_i-1) + \sum_{i=16}^{30}2(a_i-1)\\
      &= \sum_{i=1}^{15}a_i + 2\sum_{i=16}^{30}a_i - 45\\
@@ -2127,18 +2130,18 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
         a_{16} \\ a_{17} \\ \vdots \\ a_{30}
      \end{bmatrix} -45
 \end{align*}
-よって、$\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル、$v=-45$とすれば、集計スコア$s$は
+よって, $\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル, $v=-45$とすれば, 集計スコア$s$は
 \[s = \symbfit{w}^T\symbfit{a}+v\]
-と表現できる。
+と表現できる. 
 \paragraph{演習6.3}
-3点を通る平面は、$P$を始点とする2本のベクトル$\overrightarrow{PQ},\;\overrightarrow{PR}$が張る平面である。
-外積$\overrightarrow{PQ}\times\overrightarrow{PR}$はこの2本の両方に直交するので、\uline{そのまま平面に直交するベクトルとなる}。
-まず2本のベクトルを求めると、
+3点を通る平面は, $P$を始点とする2本のベクトル$\overrightarrow{PQ},\;\overrightarrow{PR}$が張る平面である. 
+外積$\overrightarrow{PQ}\times\overrightarrow{PR}$はこの2本の両方に直交するので, \uline{そのまま平面に直交するベクトルとなる}. 
+まず2本のベクトルを求めると, 
 \[
 \overrightarrow{PQ} = \begin{bmatrix} 2-(-1) \\ 2-2 \\ 1-4 \end{bmatrix} = \begin{bmatrix} 3 \\ 0 \\ -3 \end{bmatrix},\qquad
 \overrightarrow{PR} = \begin{bmatrix} 0-(-1) \\ 4-2 \\ 5-4 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}
 \]
-外積は式\eqref{eq:outer_4}の行列式で計算すれば良い。
+外積は式\eqref{eq:outer_4}の行列式で計算すれば良い. 
 \begin{align*}
 \overrightarrow{PQ}\times\overrightarrow{PR} =
 \begin{vmatrix}
@@ -2147,9 +2150,9 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 &= (0\cdot1-(-3)\cdot2)\symbfit{i} - (3\cdot1-(-3)\cdot1)\symbfit{j} + (3\cdot2-0\cdot1)\symbfit{k}\\
 &= 6\symbfit{i}-6\symbfit{j}+6\symbfit{k}
 \end{align*}
-よって$\begin{bmatrix} 6 & -6 & 6 \end{bmatrix}^T$が平面に直交するベクトルである。
-直交するベクトルは\uline{スカラー倍しても直交したまま}なので、$\frac{1}{6}$倍した$\begin{bmatrix} 1 & -1 & 1 \end{bmatrix}^T$と答えるとスマートである。\\
+よって$\begin{bmatrix} 6 & -6 & 6 \end{bmatrix}^T$が平面に直交するベクトルである. 
+直交するベクトルは\uline{スカラー倍しても直交したまま}なので, $\frac{1}{6}$倍した$\begin{bmatrix} 1 & -1 & 1 \end{bmatrix}^T$と答えるとスマートである. \\
 \fbox{コメント}
 
-答えが本当に直交しているかは、内積で秒で検算できる。実際、$[1\;{-1}\;1]\,[3\;0\;{-3}]^T = 3-0-3 = 0$、$[1\;{-1}\;1]\,[1\;2\;1]^T = 1-2+1 = 0$である。
-外積を計算したら内積で検算。セットで覚えておくと事故が減る。
+答えが本当に直交しているかは, 内積で秒で検算できる. 実際, $[1\;{-1}\;1]\,[3\;0\;{-3}]^T = 3-0-3 = 0$, $[1\;{-1}\;1]\,[1\;2\;1]^T = 1-2+1 = 0$である. 
+外積を計算したら内積で検算. セットで覚えておくと事故が減る. 
