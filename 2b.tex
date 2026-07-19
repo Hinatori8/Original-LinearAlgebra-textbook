@@ -18,7 +18,7 @@ A=BC
 そこで,$A$を「計算しやすい形」に分解できないかを考える.
 
 その代表例が,分解の中に\textbf{対角行列$_{\text{diagonal matrix}}$}を登場させる方法である.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=対角化可能$_{\textbf{diagonalizable}}$行列に対する対角化$_{\textbf{diagonalization}}$]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=対角化可能$_{\textbf{diagonalizable}}$行列に対する対角化$_{\textbf{diagonalization}}$]
 正方行列$A$について,ある可逆行列$S$と対角行列$\Lambda$が存在して
 \begin{equation}
 A=S\Lambda S^{-1} \label{eq:diagonalization}
@@ -46,7 +46,7 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
 \end{framed}
 
 さて,今回の私たちのゴールをより詳細に示す.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
     $n\times n$行列$A$がn個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
     それらを固有ベクトル行列$S$の列ベクトルとする.つまり,
     \[S =\begin{bmatrix}
@@ -94,7 +94,7 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
 「方向が変わらない」より,元のベクトルから,「長さが変わる」ことを許せば,
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
 と表現できる.右辺は$\symbfit{x}$の$\lambda$倍ということである.これはまさしく式\eqref{eq:def_eig}である.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{}}$]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{}}$]
     \begin{itemize}
         \item 正方行列$A$より,$\symbfit{x}$では,$A\symbfit{x}$が同じ方向となる.そのようなベクトルを行列$A$の「\textbf{固有ベクトル}」
         \item $A\symbfit{x}=\lambda\symbfit{x}$における$\lambda$を「\textbf{固有値}」という.
@@ -167,7 +167,7 @@ $(A-\lambda I)=A'$とすれば, 私たちは$A'\symbfit{x}=\mathbf{0}$の解を�
     \item \textbf{非自明解}：$A\symbfit{x}=\symbfit{0}$を満たす非零の解
 \end{enumerate}
 \hypertarget{eig}{}
-\begin{tcolorbox}[colframe=black!80,colback=white,title=固有値の等式$g_{A}(\lambda)$]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値の等式$g_{A}(\lambda)$]
     $A-\lambda I$が非可逆行列である時, かつその時に限り, 数$\lambda$は「固有値」である.
     \begin{equation}
        g_{A}(\lambda)\:： \det (A-\lambda I) = 0 \label{eq:system_of_eig} 
@@ -259,7 +259,7 @@ $\begin{bmatrix}
 \end{bmatrix}$と求まれば正解である.
 \subsubsection{(発展)固有値の積と和}\label{subsub:eig_trace}
 固有値に関する補足知識である.固有値と行列におけるおもしろい関係を紹介する.これは固有値の\textbf{検算}として使えるだろう.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=行列式と要素に現れる固有値のヒント]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列式と要素に現れる固有値のヒント]
 \begin{itemize}
     \item n個の固有値の積は行列式に等しい
     \item n個の固有値の和はn個の対角要素の和に等しい(「Aのトレース」という)
@@ -273,7 +273,7 @@ $\begin{bmatrix}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
 ここでは必ず対角可能となる条件を述べる.下記の条件を満たさなくてもまぐれでできてしまうこともある.
 \hypertarget{parametric}{}
-\begin{tcolorbox}[colframe=black!80,colback=white,title=対角可能条件]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=対角可能条件]
 \begin{itemize}
     \item 固有値がすべて異なる場合,固有ベクトルは線形独立である.\\
      n個の異なる固有値を持つ$n$次正方行列は必ず対角化可能である.
@@ -303,7 +303,7 @@ $\begin{bmatrix}
 が成り立つ. これは凄まじい. $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない. 
 しかし, ガウス-ジョルダン法は一切不要である. 転置するだけで良い. 
 以下の法則が成り立つ.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=直交行列Qと対角化]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=直交行列Qと対角化]
     直交行列$Q$は$Q^{-1}=Q^T$が成り立つので,
 \[
     A = Q\Lambda Q^T 
@@ -350,7 +350,7 @@ $\begin{bmatrix}
 さて対角化によってどんなメリットがあるのだろうか？例として冪乗計算の高速性が挙げられる(これはテストに出る).
 行列の積を繰り返し計算する冪乗は計算量が多く,効率性が求められる.ましてや人間の暗算や手計算では到底扱える代物ではない.
 しかしこの対角化は可能にしうる.以下の計算を見てほしい.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=Aのk乗行列]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=Aのk乗行列]
 直交行列となるかどうか関係なく,冪乗はシンプルな計算となる.テストでは直交行列が出現するが,そうでなくても冪乗計算が高速になることを示したい.
 \paragraph{直交行列が出現する場合}
 \begin{align*}   
@@ -442,7 +442,7 @@ Q = \begin{bmatrix}
         0 & 0 & 1
     \end{bmatrix}=I
 \end{align}
-\begin{tcolorbox}[colframe=black!80,colback=white,title=直交行列$Q$が満たす条件]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=直交行列$Q$が満たす条件]
 式(\ref{eq:q_iq_j})が成り立つ列ベクトルからなる行列(例に挙げた行列$Q$)を\textbf{直交行列}という.加えて直交行列は
 \begin{align}
     Q^TQ&=I\label{eq:QTQI}\\
@@ -472,7 +472,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
 したがって $\lambda_i\neq\lambda_j$ なら $\symbfit{x}_i^T\symbfit{x}_j=0$（直交）.つまり,実対称行列においては固有ベクトルは\textbf{互いに直交している}ことがわかる.
 つまり,この固有ベクトルはすでに直交しているので,正規化すると正規直交な固有ベクトルを列にもつ直交行列 $Q$（$Q^TQ=I$）が作れてしまう.また,$Q^TQ=I$は$Q^{-1}Q=I$より$Q^T=Q^{-1}$が成り立つ(直交行列の重要性質).
 これらをまとめたのが以下の定理である.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
     すべての実対称行列$_{\text{real symmetric matrix}}$は,実数固有値からなる$\Lambda$と正規直交する固有ベクトルからなる行列$Q$を用いて,$A=Q\Lambda Q^T$と分解される.：
     \begin{center}
         \textbf{実対称行列の対角化}$\qquad A=Q\Lambda Q^{-1}=Q\Lambda Q^T$ただし,$Q^{-1}=Q^T$
@@ -656,7 +656,7 @@ Q^{-1} = Q^T = \frac{1}{\sqrt{10}}
 実対称行列において, さらに強力な行列を紹介する. 「パターン認識」で初めて出会うと思う. 
 \subsubsection{正定値行列の判定方法まとめ}\label{subsub:matome}
 全ての固有値が正の対称行列を「\textbf{正定値行列}$_{\text{positive definite matrix}}$」と呼ぶ.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=正定値行列で互いに成り立つ5つの性質]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=正定値行列で互いに成り立つ5つの性質]
 \textbf{実対称行列が以下の５つの性質のどれかを満たすとき,その行列は以下のすべてを満たす:}
     \begin{enumerate}
     \item n個の固有値がすべて正である.
@@ -684,7 +684,7 @@ $\symbfit{x}^TA\symbfit{x}=\lambda\symbfit{x}^T\symbfit{x}=\lambda\|\symbfit{x}\
 これを「コレスキー分解$_{\text{cholesky decomposition}}$」という.「数値解析」で習うだろう.
 \subsubsection{エネルギーに基づく定義で判定する}
 正定値行列の判定における\uline{理想的な手法}を特筆して説明する.正定値行列は対称行列からさらに「固有値が正」となるが,このアプローチでは明示的に固有値を使っていない.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=エネルギーによる判定]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=エネルギーによる判定]
 行列$S$が正定値行列である必要十分条件は,$\symbfit{x}\neq \symbfit{0}$である全てのベクトル$\symbfit{x}$でエネルギー$\symbfit{x}^TS\symbfit{x}$が正となることである.
 \begin{equation}
     \symbfit{x}^TS\symbfit{x} > 0  \label{eq:def_energy}
@@ -1171,7 +1171,7 @@ $である.Section.\ref{sec:gram}で紹介したアルゴリズムでは$A,B,C,a
 同様に
 \[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{b}\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
 これを繰り返していくと, 
-\begin{tcolorbox}[colframe=black!80,colback=white,title=グラムシュミットからQR分解]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=グラムシュミットからQR分解]
 \[
 A=QR \qquad \Leftrightarrow \qquad
 \begin{bmatrix}
@@ -1200,7 +1200,7 @@ QR分解について, 後に触れる. ここでは引き続き, 安定したグ
 \end{equation}
 この式(\ref{eq:CGS_loop})がCGS法の根幹となる.各ベクトルに対して,$(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$を\verb|for|文で減算し続けて,作られた$\symbfit{v}_j$を最後に自身のノルムで正規化する.
 となるだろう.実際にアルゴリズムを見てみよう.表記方法はTrefethen \& Bau$^{\cite{Trefethen-Bau}}$を参考にする.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=Claasical Gram--Schmidt Algorithm (unstable)]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=Claasical Gram--Schmidt Algorithm (unstable)]
 \begin{minipage}[t]{0.34\textwidth}
 \begin{table}[H]\centering
     \begin{tabular}{l}
@@ -1288,7 +1288,7 @@ $ \symbfit{v}_j $ & $=$ & $ \symbfit{v}_j^{(j)} $ &$=$ & $P_{\perp \symbfit{q}_{
 \end{tabular}
 \end{table}
 ,$P_{\bot \symbfit{q}_k}$を掛けた結果を引き継いでを繰り返していることがわかり,for文で行うのだろうなとなんとなくわかるだろう.では最後にアルゴリズムを見ておしまいとする.表記方法は同じく参考している.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=Modified Gram--Schmidt Algorithm]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=Modified Gram--Schmidt Algorithm]
 \begin{minipage}[t]{0.34\textwidth}
 \begin{table}[H]\centering
     \begin{tabular}{l}

@@ -55,7 +55,7 @@
 \subsection{線形結合}
 この言葉は高校数学ではなかった.実はこれは高校生の頃に何気なくやっていることに名称がついただけの話である.
 \begin{center}
-\uline{線形結合は「k倍したベクトル同士を足せますよ」.これだけの話.}    
+\uline{線形結合は「$k$倍したベクトル同士を足せますよ」.これだけの話.}    
 \end{center}
 \[
 c\symbfit{v}+d\symbfit{w}=c\begin{bmatrix}1 \\ 1\end{bmatrix}+d\begin{bmatrix}2 \\ 3\end{bmatrix} =
@@ -66,7 +66,7 @@ c\symbfit{v}+d\symbfit{w}=c\begin{bmatrix}1 \\ 1\end{bmatrix}+d\begin{bmatrix}2 
 そして上から数字を第1要素,第2要素...なんて読んでいく.これはx軸方向に,y軸方向にとか言っているとz軸方向で詰んでしまうからだと思ってほしい.
 そうなると第2要素までのベクトルを2次元ベクトル,第n要素まであるベクトルは$n$次元ベクトルとなるね.
 事前に言っておくが,4次元以降のベクトルは想像できないので,割り切って紙面上数字と思って学習した方が脳に優しいのでおすすめ.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=線形結合$_{\text{linear combination}}$]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=線形結合$_{\text{linear combination}}$]
 $c\symbfit{v}$と$d\symbfit{w}$の和は,$\symbfit{v}$と$\symbfit{w}$の線形結合である.
 \end{tcolorbox}
 
@@ -145,7 +145,7 @@ $\begin{bmatrix} x \\ y \\ z \end{bmatrix} =
 \paragraph{線形結合から行列へ}
 ここに来て頑張りどころが初めてくる.ここで行列の書き方と行列の積を紹介する.ここは定義として飲み込んでほしい.
 行列同士の計算方法はSection.\ref{sec:matrixRule}で説明するため安心してほしい.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=行列とベクトルの積]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列とベクトルの積]
 \[
 \begin{bmatrix}
     & & \\
@@ -488,7 +488,7 @@ Aの対角成分が1でそれ以外が0となった.これが簡約化である.
 それを見て小技を蓄えていくと良いだろう.
 \subsection{(重要)rank,階数なるもの}
 rankは簡約化の問題とセットで出題されている.本当は「列空間」(Section.\ref{subsub:colspace}(発展))というものを学んでからの方がrankが何を指しているのかわかりやすい.発展内容であるため,ここでは飛ばして結論だけ言っておしまいにする.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=rankとpivotの関係]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=rankとpivotの関係]
 \begin{center}
     \textbf{pivotの個数}
 \end{center}
@@ -659,7 +659,7 @@ $
 \]\\
 これで求められた.\\
 
-\begin{tcolorbox}[colframe=black!80,colback=white,title= パラメータの存在条件]
+\begin{tcolorbox}[colframe=black!75,colback=white,title= パラメータの存在条件]
 \begin{center}
    \textbf{行列Aの列数$\neq$pivotの個数}
 \end{center}
@@ -835,7 +835,7 @@ LU分解の利点は\uline{優れた行列に対してはデータを半分で�
 行列$L$が有名な「パスカルの三角形」からなるため,パスカル行列である.その積は対称な行列となるため,対称パスカル行列と呼ばれている.
 \paragraph{対称行列に対するLU分解}
 「\textbf{対称行列}」とは対角要素を対称の軸として,要素が対称に並んだ行列を指す.対称行列はかなり重要な行列であり,(2b)で大々的に扱う行列である.また,機械学習や統計,パターン認識でも対称行列は山ほど出現する.
-パスカル行列も対称行列である.この対称行列に対するLD分解はより優れている.実例を見せよう.実は何度も使っている式(\ref{eq:ex_gaussian_A})は対称行列である.
+パスカル行列も対称行列である.この対称行列に対するこの分解はより優れている.実例を見せよう.実は何度も使っている式(\ref{eq:ex_gaussian_A})は対称行列である.
 その結果は3つの行列の積とできる.
 \begin{align}
     A &= LU \notag\\
@@ -904,7 +904,7 @@ LU分解自体の計算は大変だが一度しておけば2回目以降の$A\sy
 そのベクトルの合成によって指すベクトルが$\symbfit{b}$と一致することを式で表すと,$A\symbfit{x}=\symbfit{b}$となる.
 では$A\symbfit{x}$が表現できるベクトルに限界はあるのだろうか？わかりやすい例としては,x倍y倍が自然数に限定した場合,明らかに,表現できない領域が現れる.\\
 このように,Aの列ベクトルが表現できる領域を「列空間」という.
-\begin{tcolorbox}[colframe=black!80,colback=white,title={$A\symbfit{x}=\symbfit{b}$における解の存在条件}]
+\begin{tcolorbox}[colframe=black!75,colback=white,title={$A\symbfit{x}=\symbfit{b}$における解の存在条件}]
 $A\symbfit{x}=\symbfit{b}$が解を持つのは,$\symbfit{b}$が列空間に含まれるときであり,その時に限る.
 \end{tcolorbox}
 行列$A$の列空間はC(A)と書く.Cは列の英語の「Column」かと.
@@ -1334,7 +1334,7 @@ $[A|\symbfit{b}]=
 \section{(重要)行列操作のルール}\label{sec:matrixRule}
 \subsection{和と差とスカラー倍の法則}
 $A\symbfit{x}=\symbfit{b}$で行列同士の掛け算を少しやっているが,改めてまとめる.これから行列同士の計算が本格的に必要になってくるからだ.
-\begin{tcolorbox}[colframe=black!80,colback=white,title={行列和と行列差の計算可能な条件,スカラー倍の計算}]
+\begin{tcolorbox}[colframe=black!75,colback=white,title={行列和と行列差の計算可能な条件,スカラー倍の計算}]
 和と差について,\textbf{行列の\hyperlink{size}{サイズ}が同じであれば}計算することができる.
 \[
 \begin{bmatrix}
@@ -1370,7 +1370,7 @@ i行j列にある要素は$a_{ij}$また$A(i,j)$と書くのが一般的であ�
 \subsubsection{基本操作}
 \paragraph{要素同士の掛け合わせ手順}
 では行列積の話をしよう.行列積には和と差同様,行列の形によっては計算できないときがある.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=行列積の計算可能なサイズの組み合わせ]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の計算可能なサイズの組み合わせ]
 行列$A$,Bが計算できるためには,「Aがn列からなるとき,Bはn行からなる必要がある」\\
 文字で見ると難しいが視覚的にわかりやすい書き方がある.
 \[A:m\times n \; \; B:n\times k\]
@@ -2046,7 +2046,7 @@ A^T=
 \]
 \end{itemize}
 実際に簡単な行列を作って検証してみると一層理解が深まるだろう.また,例では2つの行列だったが,n個の行列でも成り立つ.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=転置の性質]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=転置の性質]
 \begin{align*}
     (A_1+A_2+\dots+A_n)^T&=A_1^T+A_2^T+\dots+A_n^T\\
         (A_1A_2\dots A_n)^T&=A_n^T\dots A_2^TA_1^T

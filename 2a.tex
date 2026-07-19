@@ -29,7 +29,7 @@
 \section{ベクトル空間と部分空間}
 Section.\ref{subsub:colspace}では「列空間」について述べた. 2aでは「部分空間」が出題されたため, 私達は「空間」というものをどの道理解しなければならない. 
 \subsection{ベクトル空間}
-\begin{tcolorbox}[colback=white,colframe=black!80,title=空間の定義]
+\begin{tcolorbox}[colback=white,colframe=black!75,title=空間の定義]
     空間$\mathbb{R}^n$は, n個の実数を要素とする列ベクトル全体の集合である. 
 \end{tcolorbox}
 要素が実数であるから$\mathbb{R}$である. 複素数である場合は, 空間$\mathbb{C}^n$である. 
@@ -43,7 +43,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \paragraph{部分空間}
 ベクトル空間を必ずしも全てのベクトルを用いるとは限らない. 例えば, 3次元空間上の直線上の点を考える. この直線も直線上の全ての点を属させる空間である. 平面も同様である. その平面は, それ自身でベクトル平面となっている. 
 例えば, 直交座標上に1次関数を描いたことがあるだろうが, 直線はあなたが作った空間$\mathbb{R^1}$であり, ベクトル空間$\mathbb{R}^2$の部分空間である. 
-\begin{tcolorbox}[colback=white,colframe=black!80,title=部分空間の定義]
+\begin{tcolorbox}[colback=white,colframe=black!75,title=部分空間の定義]
     ベクトル空間の部分空間とは, \uline{$\mathbf{0}$を含む}ベクトル集合であり, 次の2つの要求を満たすものである. 
 
     部分空間のベクトル$\symbfit{v},\symbfit{w}$とスカラー$c$について, 
@@ -76,7 +76,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \end{enumerate}
 \paragraph{列空間}
 列空間はこれまでの内容で触れてきたので, 最も重要な部分空間かもしれない. 行列$A$が実数を要素とする3次正方行列であるなら, この行列が作る部分空間(列空間)は空間$\mathbb{R}^3$のベクトルからなることから, 空間$\mathbb{R}^3$の部分空間と言える. 
-\begin{tcolorbox}[colframe=black!80,colback=white,title=列空間の定義]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=列空間の定義]
     \textbf{列空間}は, 列ベクトルの線形結合で表現されるベクトルの全てからなる. その線形結合は, $A\symbfit{x}$として取りうるもの全てであり, 列空間$C(A)$を張る. 
 \end{tcolorbox}
 
@@ -209,7 +209,7 @@ $\symbfit{v}_2$と$\symbfit{v}_1$と$\symbfit{v}_3$は\textbf{線形独立}と�
 このとき,$\symbfit{w}_2$と$\symbfit{w}_1$と$\symbfit{w}_3$は\textbf{線形従属}という.
 
 線形結合で表現できる場合は線形従属といえるなら,線形結合の式を用いて線形従属か線形独立かどうかの評価ができそうである.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=線形独立の定義]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=線形独立の定義]
 \hspace{1em}ベクトルの列$\symbfit{v}_1,\cdots,\symbfit{v}_n$は,零ベクトルとなる線形結合が$0\symbfit{v}_1+0\symbfit{v}_2+\cdots+0\symbfit{v}_n$のみであるとき,\\
 \textbf{線形独立}である.
 \begin{framed}
@@ -265,7 +265,7 @@ Strangの初学本で学習していたときは,なぜ簡約化によって線�
 行列において,簡約化をしたとき,次に用いるのはパラメータを用いた解の表現である.前期から引き継ぐが,pivotが存在しない列と対応するようにパラメータを用意していた.その変数の数とpivotがない列の数は一致する.というより,
 pivotが存在しない列があるほどパラメータが必要であった.では線形独立を考えるとき,パラメータは必要だろうか？線形独立であるとき,解は全て0である.パラメータがあるということは最低でも0以外の解があることを寡黙に訴えている.\\
 つまり,\textbf{線形独立であることは前提としてパラメータが1つもあってはならない.}このとき,解は一意に定まる.さらに(右辺)=0であるから,自動的にその一意な解とは$\symbfit{x}=\mathbf{0}$となる.\\
-\begin{tcolorbox}[colframe=black!80,colback=white,title=列について非退化]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=列について非退化]
 \hspace{1em}pivotがない列を\textbf{自由列}と呼び,変数を\textbf{自由変数}と呼ぶ.\\
 $A$の列ベクトルが線形独立であるのは,その階数rank=n(列数)のときである.pivotがn個あり,自由変数がない.$\symbfit{x}=\mathbf{0}$のみが零空間にある(解である).\\
 \end{tcolorbox}
@@ -301,7 +301,7 @@ $A\symbfit{x}=\mathbf{0}$のAが逆行列を持つとき,$A^{-1}A\symbfit{x}=A^{
 \end{framed}
 まず$A\symbfit{x}=\mathbf{0}$において$\symbfit{x}=\mathbf{0}$のとき,線形独立であるという話をした.
 そこから簡約化について議論は進んでいった.しかし,正方行列に限り,この列ベクトルが"線形独立か"判断をするに限るなら簡約化は不要であり,もっと簡単に判別できる.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=線形独立かの判断方法]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=線形独立かの判断方法]
 \[
 \det(A)\neq 0 \quad\text{であるとき,}A\symbfit{x}=\mathbf{0}\;において\;\symbfit{x}=\mathbf{0}
 \]
@@ -373,7 +373,7 @@ $[A|\symbfit{b}]=
 この列空間は冗長である.もうお分かりだと思うが,$\begin{bmatrix}2 \\ 4 \\ 6\end{bmatrix}$は$\begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$のスカラー倍で表現することができる.
 つまり,\eqref{colmun_A}を表現する3つの列ベクトルは\textbf{線形従属}であることがわかる.この列空間のrankは2である.では列ベクトルが2つとななるまで,冗長なベクトルを除外していこう.残ったベクトルはどんなベクトルになるのだろうか？
 これは\textbf{線形独立}に決まっている.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=基底の定義]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=基底の定義]
 \hspace{1em}ベクトル空間の\textbf{基底}とは,次の2つの性質を持つようなベクトルの列である.\\
 \textbf{基底ベクトルは,線形独立であり,空間を張る.}
 \end{tcolorbox}
@@ -558,16 +558,16 @@ $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmat
     \item 線形従属かの判定をする
 \end{itemize}
 \paragraph{説明の方針}
-私はこれから2通りの説明をする. 私が最初に学んだ時は, 「射影(Projector)」から説明している参考書であった.実はグラムシュミット法を構成する式は2つの見方ができる. 射影に加え, 基底展開(basis expansion)から説明することが可能であり, こちらの方が個人的には理解しやすいと考えている. 
+私はこれから2通りの説明をする. 私が最初に学んだ時は, 「射影」から説明している参考書であった.実はグラムシュミット法を構成する式は2つの見方ができる. 射影に加え, 「正規直交展開」から説明することが可能であり, こちらの方が個人的には理解しやすいと考えている. 
 もちろんゴールとなる式は同じになる. 射影からのルートは興味があったり, Section.\ref{sec:least_square}(最小二乗法)を読む前に見ると良いかもしれない. 
-\subsection{基底と基底展開}\label{subsec:basis}
+\subsection{基底と正規直交展開}\label{subsec:basis}
 \paragraph{線形独立と次元の不等式}
 $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形独立であれば, $k\leq n$である. つまり, 
 \begin{center}
     「線形独立な$n$次元のベクトルの集合に含まれるベクトルの数は, たかだか$n$個である」
 \end{center}
 2次元平面上のベクトルで3つベクトルが存在すれば, これは必ず線形従属になるのは明らかである. ここから線形従属となる条件が見えてくる. 
-\begin{tcolorbox}[colback=white,colframe=black!80,title=線形従属となるベクトルの個数]
+\begin{tcolorbox}[colback=white,colframe=black!75,title=線形従属となるベクトルの個数]
     \begin{center}「$n+1$個以上の$n$次元のベクトル集合は, 線形従属である」\end{center}
 \end{tcolorbox}
 これまで私たちは線形独立の条件や判別方法を数学的に見てきたが, ここまで読んできた読者には「確かに, 言われてみればそうだわ」と思えるかもしれない. 
@@ -575,11 +575,141 @@ $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形
 ということを主張しているだけで, ベクトル同士が独立かどうかは別問題である. 
 \paragraph{基底}
 Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗長なベクトルを除き, 残ったベクトルが基底ベクトルであるという説明をした. ここでは, 列空間という枠組みを超えて, より一般的な話をしよう. 
-基底ベクトルの線型結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. 
-\begin{tcolorbox}[colback=white,colframe=black!80,title=基底$_{\text{basis}}$]
+基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする。
+\begin{tcolorbox}[colback=white,colframe=black!75,title=基底$_{\text{basis}}$]
     $n$個の線形独立な$n$次元のベクトルの集合(つまり, 線形独立なベクトルの集合としては最大のもの)を\textbf{基底}$_{\text{basis}}$という. 
 \end{tcolorbox}
-図\ref{fig:colspace}においては$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が基底となる. 
+図\ref{fig:colspace}においては$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が基底となる. 最も基本的な基底は、
+\[\symbfit{e}_1 = \begin{bmatrix}
+    1 \\ 0 \\ 0
+\end{bmatrix},\quad
+\symbfit{e}_2 = \begin{bmatrix}
+    0 \\ 1 \\ 0
+\end{bmatrix},\quad
+\symbfit{e}_3 = \begin{bmatrix}
+    0 \\ 0 \\ 1
+\end{bmatrix}\]
+である。3次元空間上のすべてのベクトルは、この3つのベクトルの線形結合で表現できることは明らかであろう。このベクトルは$x$軸,$y$軸,$z$軸方向であり、直感通りに線形独立である。
+\begin{enumerate}[label=※]
+    \item 一応証明を下記に示す。
+\end{enumerate}
+\begin{framed}
+    直交するベクトル集合$S$に属するベクトルたちが線形独立でないと仮定する。これはつまり、$\symbfit{v}_k \in S$は別のベクトル$\symbfit{v}_1,\dots,\symbfit{v}_n \in S$を用いて線形結合で表現できることを意味する。
+    \[\symbfit{v}_k = \sum_{\substack{i=1\\ i\neq k}}^{n}c_i\symbfit{v}_i \]
+    $\symbfit{v}_k\neq \mathbf{0},\symbfit{v}_k^T\symbfit{v}_k=\|\symbfit{v}\|^2>0$なので、自身との内積が0となる結果と矛盾する。
+    \[\symbfit{v}_k^T\symbfit{v}_k =  \sum_{\substack{i=1\\ i\neq k}}^{n}c_i\symbfit{v}_k^T\symbfit{v}_i = 0\]
+\end{framed}
+前述したように任意のベクトルを線型結合で表現できる。例えば、
+\[\begin{bmatrix}
+    3 \\ -2 \\ 5
+\end{bmatrix}= 3\symbfit{e}_1 -2\symbfit{e}_2 + 5\symbfit{e}_3. \]
+
+これらのベクトルは線形独立である上、$\|\symbfit{e}_1\|=\|\symbfit{e}_2\|=\|\symbfit{e}_3\|=1$を満た
+す。つまり、ベクトルの長さが1である。このような基底を特に「\textbf{標準基底ベクトル}」という. 
+$n$次元でいうと、標準基底ベクトルは、
+\[\symbfit{e}_i = \begin{cases}
+    1\qquad(i\text{番目}) \\
+    0\qquad(\text{それ以外})
+\end{cases},\quad \symbfit{e}_i \in \mathbb{R}^n\]
+を満たす$n$個の\uline{ベクトル集合}であり、$1\leq i\leq n$となる。基底は「線形独立な...」とあるように、複数本ないと線形独立の話ができない。つまり、基底ベクトルは集合である。
+
+標準基底ベクトルは「\textbf{正規直交ベクトル}」の仲間であり、これを知る必要がある。正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である。
+\begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交ベクトル$_{\text{orthonormal vecotors}}$]
+    正規直交ベクトル$\symbfit{q}$は以下を満たす。
+    \begin{equation}
+    \symbfit{q}_i^T\symbfit{q}_j =\begin{cases}
+            0 \qquad(i \neq j) \\
+            1 \qquad(i = j)
+        \end{cases}\label{eq:def_orthnormal}
+    \end{equation}
+\end{tcolorbox}
+式\eqref{eq:def_orthnormal}の意味は必要であると考える。
+まず、異なるベクトル同士では内積が0. つまり、直交している。直交は線形独立であるため「基底」の定義を満たす。
+そして、同じベクトル同士の内積は式\eqref{eq:2-norm}よりベクトルの長さを示すため、正規直交基底ベクトルの長さが1であることを意味している。
+標準基底ベクトルの上記の条件を満たす。ただ、標準基底ベクトルでは1要素が1でそれ以外が0という制約があった。それが外れた形である。
+
+2次元空間における正規直交ベクトルは非常にシンプルである。
+式\eqref{eq:2-norm}を用いれば、
+\[\|\symbfit{q}\|^2 = x^2 + y^2 = 1\]
+ということになる。つまり、これは単位円上のベクトルとなる。長さが1のベクトルなので、単位円上に現れるのは当たり前ではある。この等式は$x=\cos\theta,\,y = \sin\theta$と置き直しても成り立つ。
+つまり、
+\[\symbfit{q}_1 = \begin{bmatrix}
+    \cos\theta \\ \sin\theta
+\end{bmatrix}
+\]は正規直交なベクトルは互いに直交しなければいけないので、$\symbfit{q}_2$は$\theta+\dfrac{\pi}{2}$となる。
+\[\symbfit{q}_2 = \begin{bmatrix}
+    \cos(\theta+\frac{\pi}{2}) \\ \sin(\theta+\frac{\pi}{2})
+\end{bmatrix} = \begin{bmatrix}
+    -\sin\theta \\ \cos\theta
+\end{bmatrix}\]
+    となる。もちろん三角関数なので$\|\symbfit{q}_2\|=1$を満たしている。$x,y$を用いてここまで来ているので、一般的な議論ができている。つまりこの2つの正規直交ベクトルが2次元空間上の全ての正規直交基底と\uline{なりうる}。
+\begin{align*}
+    \theta = 0 \qquad &\Longrightarrow \qquad 
+    \symbfit{q}_1 = \begin{bmatrix}
+    \cos0 \\ \sin0
+\end{bmatrix} =  \begin{bmatrix}
+    1 \\ 0
+\end{bmatrix},\quad
+\symbfit{q}_2 = \begin{bmatrix}
+    -\sin0 \\ \cos0
+\end{bmatrix} = 
+\begin{bmatrix} 0 \\ 1 \end{bmatrix} \\[2mm]
+\theta = \frac{\pi}{3} \qquad &\Longrightarrow \qquad 
+    \symbfit{q}_1 = \begin{bmatrix}
+    \cos\frac{\pi}{3} \\ \sin\frac{\pi}{3}
+\end{bmatrix} =  \begin{bmatrix}
+    \frac{1}{2} \\ \frac{\sqrt{3}}{2}
+\end{bmatrix},\quad
+\symbfit{q}_2 = \begin{bmatrix}
+    -\sin\frac{\pi}{3} \\ \cos\frac{\pi}{3}
+\end{bmatrix} = 
+\begin{bmatrix} -\frac{\sqrt{3}}{2} \\ \frac{1}{2} \end{bmatrix}
+\end{align*}
+言葉が紛らわしいが、\uline{正規直交ベクトルからあなたが自由に選んで、正規直交基底とする}。
+$\theta$に応じたそれぞれの2つのベクトルはどれを正規直交基底として採用してもいい。いずれも基底の条件を満たしているからである。これがグラムシュミットにつながってくる。
+\paragraph{基底展開}
+$n$次元ベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が基底であれば、その線形結合で任意のベクトルを表すせる話をしよう。これを確認するために、$n+1$個の$n$次元ベクトルを考える。$n$次元に対して$n+1$個なので線形従属である。したがって、係数はすべてが0ではない。
+\[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n + a_{n+1}\symbfit{x} = 0\]
+が成り立つ。この式から証明を始める。
+もし$a_{n+1}=0$ならば、
+\[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n = 0\]
+となる。$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立なので、$a_1 = a_2 =\cdots = a_n = 0$である。しかし、$a_i$のすべてが0ではないという仮定に矛盾する。したがって、$a_{n+1}\neq 0$ということになる。このことから、
+\[\symbfit{x} = \frac{-a_1}{a_{n+1}}\symbfit{v}_1 + \dots +  \frac{-a_n}{a_{n+1}}\symbfit{v}_n\]
+すはわち$symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた。
+
+次に線形独立なベクトルの線型結合は一意に表されることを示そう。仮に別の係数パターンで表現できると仮定することで、簡単に示せる。
+\[\symbfit{x} = 
+\begin{cases}
+a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n \\
+b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
+\end{cases}
+\]
+とする。ここから、
+\begin{align*}
+    a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n = b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n \\
+    (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbb{0}
+\end{align*}
+$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため、$a_i - b_i = 0$となる。$a_i=b_i$より一意となることが示せた。
+\paragraph{正規直交展開}
+基底展開とは任意のベクトルを基底との線形結合に表現し直すことである。特に基底とするベクトルを正規直交ベクトルとした線形結合の話をする。グラムシュミットの話は任意のベクトルを正規直交基底ベクトルでの線形結合で表現できることから始まると考えている。
+$\symbfit{x}\in \mathbb{R}^3$を例に挙げる。線形独立な3次元のベクトル集合に含まれるベクトルの数は、たかだか3個であるから、3つのベクトルからなる正規直交基底で$\symbfit{x}$を表現できることである。
+\[\symbfit{x} = a_1\symbfit{q}_1 +  a_2\symbfit{q}_2 +  a_3\symbfit{q}_3,\qquad a_i \in \mathbb{R}\]
+係数を求めよう。この式で$\symbfit{q}_1$との内積を計算する。式\eqref{eq:def_orthnormal}より、
+\begin{align*}
+\symbfit{q}_1^T\symbfit{x} &= a_1\symbfit{q}_1^T\symbfit{q}_1 +  a_2\symbfit{q}_1^T\symbfit{q}_2 +  a_3\symbfit{q}_1^T\symbfit{q}_3\\
+&= a_1\cdot 1 +  a_2\cdot 0 +  a_3\cdot 0\qquad \therefore\;a_1 = \symbfit{q}_1^T\symbfit{x} 
+\end{align*}
+同様にして、$a_2,a_3$を計算することができる。
+\begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交展開$_{\text{orthonomal expansion}}$]
+    $n$次元空間上の任意のベクトル$\symbfit{x}$は、$n$個の正規直交基底ベクトルの線形結合で表現できる。
+    \begin{equation}
+        x = (\symbfit{q}_1^T\symbfit{x})\symbfit{q}_1 + (\symbfit{q}_2^T\symbfit{x})\symbfit{q}_2 + \cdots + (\symbfit{q}_n^T\symbfit{x})\symbfit{q}_n \label{eq:orthonomal_expansion}
+    \end{equation}
+\end{tcolorbox}
+基底展開は基底ベクトルでの線形結合であり、任意のベクトルを表現できる。線形独立なベクトルなら基底となりうるので、
+正規直交ベクトルにこだわらなくてもいいのではと考えるひとがいるかもしれない。先程の$a_i$を求める過程が大事である。
+直交性により、1項を残して全て消える。そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる。
+この係数特定のしやすさが魅力的である。
 \newpage
 \section{射影}\label{sec:projection}
 \subsection{射影について}
@@ -779,7 +909,7 @@ $\symbfit{b}$について,$a_i$によって張られた空間へ射影し,$\symb
 b を a に対して,平行な方向を垂直な方向に分解する.平行な方向はもちろん$\symbfit{p}$となる.では垂直な方向は？答え
 は$\symbfit{b}-\symbfit{p}$である (図\ref{pro_line}を再度参照すること).列平面のときもそれは変わらないとなると,以下のとおりにまとめる
 ことができる.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=$A$に対して$\symbfit{b}$を垂直に分解する]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=$A$に対して$\symbfit{b}$を垂直に分解する]
 $A$に対して,$\symbfit{b}$を垂直に分解したとき,$A$に対する垂直ベクトルは
 \[\displaystyle
     \symbfit{b}-\symbfit{p}=\symbfit{b}-A(A^TA)^{-1}A^T\symbfit{b}
@@ -817,7 +947,7 @@ $A$に対して,$\symbfit{b}$を垂直に分解したとき,$A$に対する垂�
     \]
 \end{framed}
 \hypertarget{Gram}{}
-\begin{tcolorbox}[colframe=black!80,colback=white,title=射影からグラム--シュミットの正規直交化法(途中)へ]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=射影からグラム--シュミットの正規直交化法(途中)へ]
 \[\symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\]
 \[\symbfit{B}=\symbfit{b}-\displaystyle\frac{\symbfit{A}^T\symbfit{b}}{\symbfit{A}^T\symbfit{A}}\symbfit{A}\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{B}}{\|\symbfit{B}\|}\]
 \[\symbfit{C}=\symbfit{c}-
@@ -855,7 +985,7 @@ $\symbfit{C}$も同様に考えると,$\symbfit{C}=\symbfit{c}-\left(\symbfit{q}
 ここからさらに式変形を行う.これは実際に手計算する際でも計算がしやすい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
 これは反復法による数値誤差が安定しないため,後ほど改良版が作られる.
 
-\begin{tcolorbox}[colframe=black!80,colback=white,title={(重要)グラム--シュミットの正規直交化法}]
+\begin{tcolorbox}[colframe=black!75,colback=white,title={(重要)グラム--シュミットの正規直交化法}]
 \[\symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\]
 \[\symbfit{B}=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{B}}{\|\symbfit{B}\|}\]
 \[\symbfit{C}=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{C}}{\|\symbfit{C}\|}\]
@@ -958,7 +1088,7 @@ $\symbfit{C}$も同様に考えると,$\symbfit{C}=\symbfit{c}-\left(\symbfit{q}
     m_1x_1+m_2x_2+\dots+m_nx_n=0
 \]
 となる.まさしく,内積の定義である.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=モーメントにおける内積0]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=モーメントにおける内積0]
     正負の座標を$\symbfit{x}=[x_1\;x_2\;\dots\;x_n]^T$とし,質量を$\symbfit{m}=[m_1\;m_2\;\dots\;m_n]^T$と格納すると,
     モーメント0は
     \[
@@ -1045,7 +1175,7 @@ S_N(x)=\sum_{k=1}^{N}\displaystyle \frac{2(-1)^k(6-\pi^2k^2)}{k^3}\sin(kx) \qqua
 そのベクトルは射影$\symbfit{p}$であろう.\\
 $\symbfit{b}$と$\symbfit{p}$は上記の条件を満たす最も近いベクトルなので,$A\symbfit{x}=\symbfit{b}$と$A\hat{\symbfit{x}}=\symbfit{p}$において$\hat{\symbfit{x}}$が近似解となりそうだ.\\
 このように射影における解を近似とした解を「\textbf{最小2乗近似解}」という.線形代数学において最小二乗近似解の表現は非常に明快である.$\hat{x}$と$A$の関係式を考えればよい.これは既出である.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=最小二乗近似解$_{\text{least squares solution}}$を示す関係式]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=最小二乗近似解$_{\text{least squares solution}}$を示す関係式]
 \[
     A^TA\hat{\symbfit{x}}=A^T\symbfit{b}
 \]

@@ -6,7 +6,7 @@
 計算手法は次のSection.\ref{sub:Gauss_jordan}で行っているが,ここでは逆行列とはそもそもなんなのか見てみよう.
 
 行列$A$の逆行列は$A^{-1}$と書き,「Aの逆行列」と読んでもいいが,私は「エーインバース」と読んでいる.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=逆行列の重要性質]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=逆行列の重要性質]
 行列$A$に対する逆行列$A^{-1}$とは,
 \begin{equation}
     AA^{-1}=A^{-1}A = I  \label{eq:AinvA_is_I}
@@ -1737,17 +1737,32 @@ P=LDL^T \Leftrightarrow
 行列の計算では,AB なら A の第 1 行と B の第 1 列というように十字に計算する.行列の計算法則で内積の計算をするにはどうしたらいいだろうか？それは転置である.列ベクトル AB の内
 積を計算したい場合,A を転置させることで,縦に長い行列から横に長い行列に変わる.これが式(\ref{eq:inner2})である.このまま行列の積を取れ
 ば,実質今までの内積同様計算方法に帰着することができる.
-\begin{tcolorbox}[colframe=black!80,colback=white,title=転置表現での内積$_{\text{inner product}}$]
+\vspace{-2mm}
+\begin{tcolorbox}[colframe=black!75,colback=white,title=転置表現での内積$_{\text{inner product}}$]
 \[
 \symbfit{a}\cdot\symbfit{b} = \symbfit{a}^T \symbfit{b}
 \]
 \end{tcolorbox}
+\vspace{-2mm}
 転置表現のいいところは多数のデータで一気に内積を取れるところである.
 今までの書き方では行列(列ベクトルではない)のような平面的な数字の羅列に対する内積表現ができなかった.
 他にもメリットがある.\\式(\ref{eq:inner1})からわかるように,内積を表すドットは掛け算と似ている上,小さくて見えづらい.読者は積極的に転置表現を使って欲しい.
 
 特に内積 0 は重要な意味を果たす.
 これは工学や経済学など幅広い分野でつかわれている.Section.\ref{sec:ad_inner}で特集している.
+\vspace{-4mm}
+\paragraph{ベクトルの長さ}
+高校数学ではベクトルの長さを$|\vec{a}|$と表していただろうが、大学では$\|\symbfit{a}\|_2$と表記する。これを「\textbf{ノルム}$_{\text{norm}}$」といい、下付き文字の2は省略されることが多い。
+ノルムには複数定義があり、1-ノルム(マンハッタン距離、市街地距離),2-ノルム(ユークリッド距離)、$\infty$-ノルム(上限ノルム、チェビシェフノルム)が代表例であるが、本書では2-ノルムしか用いないので下付き文字は以降省略する。
+
+ベクトルの長さ(2-ノルム)は内積を用いて表現できる. 
+\begin{equation}
+\symbfit{a} = \begin{bmatrix}
+    x \\ y
+\end{bmatrix}\quad \longrightarrow\quad
+\|\symbfit{a}\|^2 = \symbfit{a}^T\symbfit{a} = x^2 + y^2 \label{eq:2-norm}
+\end{equation}
+\vspace{-8mm}
 \paragraph{行列積の内積表現}
 大学の授業で説明を受けたであろう行列積の計算方法は内積表現から来たものであると考えている.
 $\symbfit{a}^T_i$を行列$A$における第$i$行目の行ベクトルとすると,
@@ -1814,7 +1829,7 @@ $c_3$を削除するために,式\eqref{eq:outer_1}の両辺を$b_3$倍,式\eqre
 \[
     \symbfit{c}=\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
 \]
-\begin{tcolorbox}[colframe=black!80,colback=white,title=外積の定義]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=外積の定義]
     $\symbfit{a}=\begin{bmatrix}a_1 & a_2 & a_3\end{bmatrix}^T,\symbfit{b}=\begin{bmatrix}b_1 & b_2 & b_3\end{bmatrix}^T$の\textbf{外積}は,ベクトル
     \[
         \symbfit{a}\times \symbfit{b}=\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
@@ -1845,7 +1860,7 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる. 
 
 次は幾何学的に見てみよう. 外積の向きは「右手系」で定められる. 右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である. 
-\begin{tcolorbox}[colframe=black!80,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
+\begin{tcolorbox}[colframe=black!75,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
 $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める. このときその回転方向が右手の親指を除く他4本の方向のとき, $\symbfit{a} \times \symbfit{b}$は親指の方向となる. 
 
 さらに, $\symbfit{a}$と$\symbfit{b}$のなす角$\theta\;(0\leq \theta \leq \pi)$は, 
