@@ -198,9 +198,7 @@ A^{-1} = \begin{bmatrix}
         1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 1 & 1
     \end{bmatrix}$
 \end{tabular}
-\begin{flushright}
-    （自作）
-\end{flushright}
+
 \paragraph{演習4.2}
 次の逆行列を求めよ.\\(発展まで読んだ人向け.ガウス-ジョルダン法を使わずに解けるとなお良い.)\\
 \begin{tabular}{lll}
@@ -212,9 +210,7 @@ A^{-1} = \begin{bmatrix}
         &&3  \\ &2& \\ -1&&
     \end{bmatrix}$
 \end{tabular}
-\begin{flushright}
-    (自作)
-\end{flushright}
+
 \subsubsection*{解答}
 \paragraph{演習4.1}
 いずれもガウス-ジョルダン法を用いることで逆行列を求めることが可能である.\\
@@ -1195,7 +1191,9 @@ A^{-1} = \dfrac{1}{\det(A)}
     $\symbfit{a},\symbfit{b},\symbfit{c}$を列ベクトルとして並べた行列の行列式より,
     \[
         V_{\text{平行六面体}} = \left|\det\begin{bmatrix}
-            \symbfit{a} & \symbfit{b} & \symbfit{c}
+            | & | & | \\
+            \symbfit{a} & \symbfit{b} & \symbfit{c}\\
+            | & | & | 
         \end{bmatrix}\right|
     \]
 \end{tcolorbox}
@@ -1366,9 +1364,6 @@ A^{-1} = \dfrac{1}{ad-bc}
         \end{vmatrix}$
     \end{tabular}
 \end{table}
-\begin{flushright}
-    （自作）
-\end{flushright}
 \paragraph{演習5.2}
 行列式を計算せよ.
 \begin{table}[H]\centering
@@ -1393,9 +1388,6 @@ A^{-1} = \dfrac{1}{ad-bc}
         \end{vmatrix}$
     \end{tabular}
 \end{table}
-\begin{flushright}
-    （自作）
-\end{flushright}
 \paragraph{演習5.3}
 \begin{enumerate}[label=(\arabic*)]
     \item $Q^{-1}=Q^T$かつ$Q^{-1}Q=I$が成り立つ行列を直交行列という.直交行列$Q$に対して, $\det(Q)=\pm 1$になることを示せ. 
@@ -1415,9 +1407,6 @@ A^{-1} = \dfrac{1}{ad-bc}
     1 & b & b^2 \\
     1 & c & c^2
 \end{bmatrix}=(b-a)(c-a)(c-b)\]
-\begin{flushright}
-    (自作)
-\end{flushright}
 \paragraph{演習5.5}
 対称行列$P$は(pivotが順調にとれる場合)$P=LDL^T$と分解できるのであった(Section.\ref{subsub:LU_and_P}).次の対称行列$P$は
 \[
@@ -1439,9 +1428,6 @@ L=
     0 & 0 & 2
 \end{bmatrix}を用いて分解できる.\]
 $\det(P)$を求めよ.
-\begin{flushright}
-    (自作)
-\end{flushright}
 \paragraph{演習5.6}
 行列$A$の余因子行列$\tilde{A}$を求めよ. もし行列$A$が正則行列ならば, $A$の逆行列を余因子行列を用いて求めよ. 
 \begin{table}[H]\centering
@@ -1457,9 +1443,6 @@ $\det(P)$を求めよ.
         \end{bmatrix}$
     \end{tabular}
 \end{table}
-\begin{flushright}
-    （自作）
-\end{flushright}
 \paragraph{演習5.7}
 連立一次方程式をクラメルの公式を用いて解け. 
 \begin{enumerate}[label=(\arabic*)]
@@ -1479,18 +1462,12 @@ $\det(P)$を求めよ.
         4 \\ 7 \\ 2
     \end{bmatrix}\]
 \end{enumerate}
-\begin{flushright}
-    （自作）
-\end{flushright}
 \paragraph{演習5.8}
 以下の空欄を適切な数値で埋めよ.
 \begin{itemize}
     \item $xy$平面内の三点$A(0,1),\;B(4,3),\;C(1,4)$を頂点とする三角形の面積は\fbox{\makebox[1.2cm][c]{(ゆ)}}である.
     \item $xyz$空間内の四点$A(1,0,0),\;B(2,2,1),\;C(3,1,4),\;D(1,3,2)$を頂点とする四面体の体積は\fbox{\makebox[1.2cm][c]{(よ)}}である.
 \end{itemize}
-\begin{flushright}
-    （自作）
-\end{flushright}
 \subsubsection*{解答}
 \paragraph{演習5.1}
 サラスの公式に従って計算すると, 
@@ -2074,9 +2051,7 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \item
 3つの部品が同じ電力$p'$で動作しているとき, 温度$T\leq 85$℃に抑えるという条件の元で, $p'$はどのくらい大きくできるか？
 \end{enumerate}
-\begin{flushright}
-    (自作)
-\end{flushright}
+
 \paragraph{演習6.2}
 ある体力テストは, 前半10種目, 後半10種目の計20種目からなる.
 各種目の結果は「C」「B」「A」の3段階で判定される.
@@ -2085,17 +2060,13 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 前半の種目$1 \sim 10$では, 「B」の判定には2点, 「A」には4点をつけ,
 後半の種目$11 \sim 20$では3点と6点をつける
 (「C」は前半・後半ともに0点). 合計スコア$s$を$s = \symbfit{w}^T\symbfit{a}+v$として表せ.
-\begin{flushright}
-    (自作)
-\end{flushright}
+
 \begin{enumerate}[label=※]
     \item 選択した番号と点数の関係式をまず求める.
 \end{enumerate}
 \paragraph{演習6.3}
 3点$P(-1,2,4),\;Q(2,2,1),\;R(0,4,5)$を通る平面に直交するベクトルを1つ求めよ. 
-\begin{flushright}
-    (自作)
-\end{flushright}
+
 \subsubsection*{解答}
 \paragraph{演習6.1}
 \begin{enumerate}

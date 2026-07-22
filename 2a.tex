@@ -727,7 +727,9 @@ $ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現でき�
     \langle\symbfit{a}_1\rangle
 \]
 を満たす正規直交基底ベクトル$\symbfit{q}_1$を見つけることから考えよう。この空間にはベクトルが1本しかないので、直交するベクトル、ましては線形独立などの話は出てこない。つまり、$\symbfit{q}_1$に求められる条件は$\|\symbfit{q}_1\|=1$である。$\symbfit{a}_1$に対して同方向とするなら、
-\[\symbfit{q}_1 = \dfrac{\symbfit{a}_1}{\|\symbfit{a}_1\|}\]
+\begin{equation}
+\symbfit{q}_1 = \dfrac{\symbfit{a}_1}{\|\symbfit{a}_1\|} \label{eq:q_1}    
+\end{equation}
 となる。また、式\eqref{eq:def_orthnormal}より
 \[\symbfit{a}_1 = (\symbfit{q}_1^T\symbfit{a}_1)\symbfit{q}_1\]
 が成り立つことがわかる。
@@ -739,20 +741,33 @@ $ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現でき�
 ここで使用した$\symbfit{q}_1,\symbfit{a}_1$は同じベクトルである。$\symbfit{a}_2$は既知であるから、ここでは$\symbfit{q}_2$を求めることとなる。
 同様に式\eqref{eq:def_orthnormal}より、
 \[\symbfit{a}_2 = (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
-が成り立つはずである。さきほどの$\symbfit{q}_1$は$symbfit{a}_1$と同方向だったので、単項式であった。現在私達は、
+が成り立つはずである。さきほどの$\symbfit{q}_1$は$\symbfit{a}_1$と同方向だったので、単項式であった。現在私達は、
 $\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので、$\symbfit{a}_2$は基底となる2つのベクトルの線形結合で表現できるはずである。その基底が$\symbfit{q}_1,\symbfit{q}_2$である。
 
 既知の値を左辺に寄せると、既知な$\symbfit{a}_2$を未知のベクトルが\uline{1つだけ}になる。この計算過程はすでにグラムシュミットのアルゴリズムの過程を辿っている。
 \[\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
-
+しかし、$\symbfit{q}_2^T\symbfit{a}_2$は$\symbfit{q}_2$が未知なので計算できないことに気づく。
+そこで用いる性質は$\|\symbfit{q}_2\|=1$である。
 \begin{align*}
-    \symbfit{a}_1 &= r_{11}\symbfit{q}_1 \\
-    \symbfit{a}_2 &= r_{12}\symbfit{q}_1 + r_{22}\symbfit{q}_2 \\
-    \symbfit{a}_3 &= r_{13}\symbfit{q}_1 + r_{23}\symbfit{q}_2 + r_{33}\symbfit{q}_3 \\
-    &\:\vdots \\
-    \symbfit{a}_n &= r_{1n}\symbfit{q}_1 + r_{2n}\symbfit{q}_2 + \cdots + r_{nn}\symbfit{q}_n
+    \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\symbfit{q}_2^T\symbfit{a}_2} = \symbfit{q}_2 \\
+    \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\|} = \symbfit{q}_2 \\
 \end{align*}
+と計算しても良い。これは式\eqref{eq:q_1}から発想がくる。
 
+さらに続けて立体を考える。
+\[
+    \langle\symbfit{q}_1,\symbfit{q}_2,\symbfit{q}_3\rangle = 
+    \langle\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3\rangle
+\]
+これまでの話を繰り返せばいい。$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3,\symbfit{q}_1,\symbfit{q}_2$は既知で、$\symbfit{q}_3$のみが未知である。
+\begin{align*}
+\symbfit{a}_3 &= (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 + (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3\\
+\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 &= (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3
+\end{align*}
+式 \eqref{eq:def_orthnormal}より$\|\symbfit{q}_3\|=1$であることを用いて、
+\[\symbfit{q}_3 = \dfrac{\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2}{\|\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\|}\]
+と計算できる。これを繰り返すことで、$\symbfit{q}_n$まで計算できる。これがグラムシュミットの正規直交化法である。
+$\symbfit{q}_1$から順番に求めていくことで、n個の正規直交基底ベクトルを求める場合においても1つの未知ベクトルを求めることができる。以上で基底からのルートは終了である。実際の計算例はSection.で説明する。
 
 
 
