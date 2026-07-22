@@ -166,7 +166,7 @@ A\begin{bmatrix}
 \[
 A^{-1}AB = IB = B
 \]
-すなはちAによってBが4倍されたとしても,$A^{-1}$によって元の行列$B$に戻るのが逆行列となりそうである.
+すなわちAによってBが4倍されたとしても,$A^{-1}$によって元の行列$B$に戻るのが逆行列となりそうである.
 元に戻すにはBのすべての要素を$\frac{1}{4}$すればいいので,
 \[
 A^{-1} = \begin{bmatrix}
@@ -186,20 +186,20 @@ A^{-1} = \begin{bmatrix}
 次の逆行列を求めよ.\\
 \begin{tabular}{llll}
     (1)$\begin{bmatrix}
-        2 & -1 \\ 1 & -1
+        3 & 1 \\ 5 & 2
     \end{bmatrix}$ &
     (2)$\begin{bmatrix}
-        1 & 0 & -2 \\ 0 & 1 & 0 \\ -1 & 0 & 1
+        1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & 1
     \end{bmatrix}$ &
     (3)$\begin{bmatrix}
-        1 & 2 & -1 \\ 1 & 1 & 0 \\ 3 & 1 & -1
-    \end{bmatrix}$ & 
+        2 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 0 & 1
+    \end{bmatrix}$ &
     (4)$\begin{bmatrix}
-        2 & 0 & 1 & 0 \\ 0 & -1 & 1 & -2 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & -1 & 3
+        1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 1 & 1
     \end{bmatrix}$
 \end{tabular}
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p69）
+    （自作）
 \end{flushright}
 \paragraph{演習4.2}
 次の逆行列を求めよ.\\(発展まで読んだ人向け.ガウス-ジョルダン法を使わずに解けるとなお良い.)\\
@@ -220,16 +220,16 @@ A^{-1} = \begin{bmatrix}
 いずれもガウス-ジョルダン法を用いることで逆行列を求めることが可能である.\\
 \begin{tabular}{llll}
     (1)$\begin{bmatrix}
-        1 & -1 \\ 1 & -2
-    \end{bmatrix}$ & 
-    (2)$\begin{bmatrix}
-        -1 & 0 & -2 \\ 0 & 1 & 0 \\ -1 & 0 & -1
+        2 & -1 \\ -5 & 3
     \end{bmatrix}$ &
-    (3)$\dfrac{1}{3}\begin{bmatrix}
-        -1 & 1 & 1 \\ 1 & 2 & -1 \\ -2 & 5 & -1
-    \end{bmatrix}$ & 
+    (2)$\begin{bmatrix}
+        1 & -2 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1
+    \end{bmatrix}$ &
+    (3)$\begin{bmatrix}
+        1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 1 & 1
+    \end{bmatrix}$ &
     (4)$\begin{bmatrix}
-        1 & 0 & -1 & 0 \\ -1 & -3 & 2 & -2 \\ -1 & 0 & 2 & 0 \\ 0 & 1 & 0 & 1
+        1 & -1 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & -1 \\ 0 & 0 & -1 & 2
     \end{bmatrix}$
 \end{tabular}
 \paragraph{演習4.2}
@@ -243,7 +243,7 @@ A^{-1} = \begin{bmatrix}
         &1& \\ 1 && \\ &&1    
     \end{bmatrix}
     \]
-    ただし,すべての置換行列ではない.なぜなら行の交換によっては1回で達成できない場合がある.行列$P_1P_2$の逆行列は$P_1P_2$ではない.(何だと思う？)
+    ただし,「自分自身が逆行列になる」のはすべての置換行列で成り立つわけではない.1回の行交換では元に戻らない置換もあるからである.たとえば,行交換を表す2つの置換行列の積$P_1P_2$の逆行列は,一般には$P_1P_2$自身ではない.(何になると思う？答えは順番が逆の$P_2P_1$である)
     \item Section.\ref{subsub:I_and_P}の集大成となるような問題を考えてみた
     \[\begin{bmatrix}
         &&3 \\ &2& \\ -1&&
@@ -271,11 +271,11 @@ A^{-1} = \begin{bmatrix}
 \end{enumerate}
 \newpage
 \section{行列式}\label{sec:det}
-行列式は(1b)に出題される重要単元である.私現在では行列式を使用する頻度は少ないが,テスト範囲であるならしっかり勉強しなければならない.
+行列式は(1b)で扱う重要単元である.私自身,現在では行列式を直接使用する頻度は少ないが,以降の内容の土台になるためしっかり勉強してほしい.
 行列式は例に漏れず,線形代数学においてはこれまで習ってきた内容が関係するため決してつまらない単元ではない.
 
 \begin{itemize}
-    \item 行列式の大公式(Big Formula)
+    \item 行列式の完全展開式
     \item 余因子と余因子展開
     \item クラメルの定理と余因子行列
     \item 面積・体積
@@ -415,7 +415,7 @@ $n$次単位行列の行列式は必ず1である.
 \end{vmatrix}\label{eq:det_reduce}
 \end{equation}
 このように行列式のサイズを小さくすることができ, 計算量を減らすことができる. (まだ3次以上の行列式の計算方法を教えていないが...)
-$b,c$の要素は消えるので, 要素に依存しないのもポイントである. 同様に転置のしても行列式が一致するので, 
+$b,c$の要素は消えるので, 要素に依存しないのもポイントである. 同様に転置しても行列式が一致するので,
 \begin{align*}
 \begin{vmatrix}
     a & 0 & 0 \\ b & c & d \\ e & f & g
@@ -471,10 +471,17 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
 こちらも転置すれば一致することを考えれば, 列においても成り立つ. 
 \subsubsection{覚えていると有利}
 \paragraph{サラスの公式}
-サラスの公式は行列式の定義に従って計算しているだけなのに何故か名前がついている不思議な公式である. \\
-\url{https://www.akita-pu.ac.jp/system/elect/ins/kusakari/japanese/teaching/Old/LinearAlgebra/2005/note/6/Slide11.html}\\
-が示すように矢印に従って積をとると求まるという公式である. 
-なぜそうなるかはSection.\ref{subsub:dai_and_pivot}で紹介している. 
+3次正方行列の行列式には「サラスの公式」という覚え方がある. 左上から右下へ向かう斜めの積3本に$+$を, 右上から左下へ向かう斜めの積3本に$-$をつけて足し合わせる.
+\[\begin{vmatrix}
+    a_{11} & a_{12} & a_{13} \\
+    a_{21} & a_{22} & a_{23} \\
+    a_{31} & a_{32} & a_{33}
+\end{vmatrix} =
+\underbrace{a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}}_{\text{左上}\rightarrow\text{右下の3本}(+)}
+-\underbrace{(a_{13}a_{22}a_{31} + a_{11}a_{23}a_{32} + a_{12}a_{21}a_{33})}_{\text{右上}\rightarrow\text{左下の3本}(-)}\]
+行列の右隣に第1列と第2列をもう一度書き足して, 6本の斜め線を引くと視覚的に覚えやすい.
+注意点として, \uline{この「斜めに掛ける」覚え方が通用するのは2次と3次だけである}. 4次以上に同じノリを持ち込むと誤った値になるので絶対にやってはいけない.
+なぜこの公式が成り立つかはSection.\ref{subsub:dai_and_pivot}で紹介している.
 
 \paragraph{三角行列・対角行列の行列式}
 上三角行列もしくは下三角行列いずれにおいても行列式は対角成分の積になる.
@@ -506,20 +513,20 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
     \det(AA^{-1}) = \det(A)\det(A^{-1}) = \det(I) = 1\qquad\therefore\;\det(A^{-1}) = \dfrac{1}{\det(A)}
 \]
 で証明ができる. 
-\subsubsection{(発展)大公式とピボット公式}\label{subsub:dai_and_pivot}
-行列式は正方行列に対して行われ, $n$次正方行列の場合は, $n!$個の項から構成される. 例えば, サラスの公式では, 
+\subsubsection{(発展)行列式の完全展開式}\label{subsub:dai_and_pivot}
+$n$次正方行列の行列式は, 展開しきると$n!$個の項の和になる. 例えば, サラスの公式は$3!=6$項であった.
 \[\begin{vmatrix}
     a_{11} & a_{12} & a_{13} \\
     a_{21} & a_{22} & a_{23} \\
     a_{31} & a_{32} & a_{33}
 \end{vmatrix} = +a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]
-ここから$n$次正方行列の行列式はどのようになるかと一般式を求めていく. 
+この節では, なぜ$n!$個の項が現れるのか, そして各項の符号がどのように決まるのかを, これまでに確認した基本性質だけで導いていく. これができれば, サラスの公式は「覚える公式」から「導ける事実」へ変わる.
 
-この式の形を導くために$n=2$から式の変形を追っていこう. 
+まずは$n=2$で流れを掴もう.
 \[\begin{vmatrix}
     a & b \\ c & d
 \end{vmatrix} = ad - bc\]
-がゴールとなる. 各行を単純な2つの行に分解する. 式\eqref{eq:row_addition}を用いて, 
+がゴールとなる. 行列式は行ごとに分解できる(式\eqref{eq:row_addition})ので, 第1行を$[a\;\;0]+[0\;\;b]$に, 続けて第2行を$[c\;\;0]+[0\;\;d]$に分けると,
 \begin{align}
 \begin{vmatrix}
     a & b \\ c & d
@@ -549,9 +556,9 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
 &= ad - bc \notag
 \end{align}
 
-サラスの公式はSection.\ref{subsub:I_and_P}で紹介した置換行列を学ぶと, 説明できる. さらに, 次節ではより大きいサイズに対しても解くことができることを紹介する. 
+途中に現れた$\begin{vmatrix} a & 0 \\ c & 0 \end{vmatrix}$のような, 要素が同じ列に集中した行列式は0になる(それ以外の列がすべて零になるため). 生き残るのは, 「各行から1個ずつ, しかも互いに異なる列から」要素を選んだ項だけである.
 
-2次の行列式と同じ様に分解すると以下のようになる. 
+3次で同じ分解をすると$3^3=27$個の行列式が現れるが, 同様に生き残るのは列の選び方が重複しない$3!=6$個だけである.
 \begin{align}
     \begin{vmatrix}
         a_{11} & a_{12} & a_{13} \\
@@ -611,45 +618,43 @@ $b,c$の要素は消えるので, 要素に依存しないのもポイントで�
         0 & 0 & 1
     \end{vmatrix} \notag
 \end{align}
-ここで説明しなければいけないのは, 置換行列における行列式の値である. 式\eqref{eq:row_exchange}で行交換をしたとき, 行列式の符号が反転することを説明した. 加えて単位行列の行列式は$1$である. 
-置換行列に対して行の交換を行い単位行列を作ることを考えると, 置換行列における行列式は$\pm 1$となることがわかる. 例えば, 
-2回の行変換で単位行列になる置換行列の場合, マイナスが2回外に出て, プラスになる. 
-1回の行変換で単位行列になる置換行列の場合, マイナスが1回外に出て, マイナスになる. 
-つまり, 偶数回数の行変換(\textbf{偶置換})ならば行列式は$+1$, 奇数回数の行変換(\textbf{奇置換})ならば行列式は$-1$となる. 
+要素を括り出して残った行列は0と1のみからなり, 各行・各列に1がちょうど1個ずつ立っている. これはSection.\ref{subsub:I_and_P}で紹介した\textbf{置換行列}そのものである. つまり, 行列式は「要素の積」と「置換行列の行列式」の組み合わせに整理できた.
+残る問題は置換行列の行列式の値である. 置換行列は行交換を繰り返せば単位行列に戻せる. 行交換のたびに行列式の符号が反転し(式\eqref{eq:row_exchange}), $\det(I)=1$なので, 置換行列の行列式は$\pm1$のどちらかしかない.
+偶数回の行交換で単位行列に戻る置換(\textbf{偶置換})ならば行列式は$+1$, 奇数回で戻る置換(\textbf{奇置換})ならば$-1$となる.
 \[\det(P) = \begin{cases*}
     +1 \qquad(\text{偶置換}) \\
     -1 \qquad(\text{奇置換})
 \end{cases*}\]
-$i$行と$j$行を交換した置換行列を$P_{ij}$と表すと, 式\eqref{eq:3det}は, 
+$i$行と$j$行を交換した置換行列を$P_{ij}$と表すと, 式\eqref{eq:3det}は,
 \begin{align*}\det(A)=
-     a_{11}a_{22}a_{33}\det(P_{00})
+     a_{11}a_{22}a_{33}\det(I)
      + a_{12}a_{23}a_{31}
-     \det(P_{13}P_{12})
+     \det(P_{13}P_{23})
     + a_{13}a_{21}a_{32}
-    \det(P_{13}P_{23})\\
+    \det(P_{13}P_{12})\\
     \hspace{2cm}
     + a_{13}a_{22}a_{31}
-    \det(P_{23})
+    \det(P_{13})
     + a_{11}a_{23}a_{32}
     \det(P_{23})
      + a_{12}a_{21}a_{33}
      \det(P_{12})
 \end{align*}
-行の交換で単位行列$\det(I)=1$にしている. たとえば, $P_{13}P_{23}$であれば, 2行目と3行目を交換した後に1行目と3行目を交換すれば単位行列となる. 置換行列の個数がそのまま置換の個数となるため, 置換行列1個なら奇置換であり, 2個なら偶置換となる. これより, 
+と書き直せる. たとえば$P_{13}P_{23}$は2回の行交換で単位行列に戻る偶置換なので行列式は$+1$, 交換1回で戻る$P_{12},P_{23},P_{13}$は奇置換なので$-1$である. これより,
 \[\det(A)=+a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]
-で一致すると確認できた. 
+となり, サラスの公式と完全に一致した.
 
-ちなみに
-$n\times n$の場合, 行の並べ方は$n!$通りある. 行($1,2,...,n$)が$m$取りうるすべての順列($\alpha,\beta,...,\omega$)となる. 
-第1行から$a_{1\alpha}$, 第2行から$a_{2\beta}$, ..., 第$n$行から$a_{n\omega}$を取ると, 積$a_{1\alpha}a_{2\beta}\cdots a_{n\omega}$に$-1$か$+1$をかけたものが行列式に含まれる. 列の並べ方の半数の符号は$-1$となる. 
-\begin{tcolorbox}[colframe=black!75,colback=white,title=大公式(Big Formula)]
-    $\det(A) = n!$個の行の置換$P = (\alpha,\beta,...,\omega)$のすべての和
+一般の$n$次でも話は全く同じである. 「各行から1個ずつ, 互いに異なる列から選ぶ」という選び方は, 列番号$(1,2,\ldots,n)$の並べ替え(順列)$\sigma=(\sigma(1),\sigma(2),\ldots,\sigma(n))$と1対1に対応し, その総数は$n!$である.
+各項は積$a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}$に, 対応する置換行列の行列式($+1$か$-1$)を掛けたものになる. なお, $n!$個の順列のうち, ちょうど半数が偶置換, 半数が奇置換である.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列式の完全展開式(ライプニッツの公式)]
+    $n!$個ある列番号の順列$\sigma$のすべてについて和をとると,
     \begin{equation}
-        \det(A) = \sum (\det P)a_{1\alpha}a_{2\beta}\cdots a_{n\omega} \label{eq:big_formula}
+        \det(A) = \sum_{\sigma} \mathrm{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)} \label{eq:big_formula}
     \end{equation}
+    ここで$\mathrm{sgn}(\sigma)$は順列$\sigma$に対応する置換行列の行列式であり, 偶置換なら$+1$, 奇置換なら$-1$である.
 \end{tcolorbox}
 \subsection{(重要)余因子展開と余因子行列}
-式\eqref{eq:big_formula}を用いれば$n\leq4$以上の行列式も求めることができるが, 計算が大変である. 我々が行うべき正しい計算ステップは「\textbf{余因子展開}」をして$3$次の行列式まで小さくすることである. 
+式\eqref{eq:big_formula}を用いれば$n\geq4$の行列式も原理的には求めることができるが, 項が$n!$個もあり計算が大変である.我々が行うべき正しい計算ステップは「\textbf{余因子展開}」をして$3$次の行列式まで小さくすることである. 
 行列式を小さくすること自体は, 式\eqref{eq:det_reduce}で説明したが, 「一番左以外の要素を除き, ...」など制約があり使いづらい. これを使いやすくして活用する方法を説明する. 
 \subsubsection{余因子と余因子展開}
 \paragraph{余因子と新たな発見}
@@ -1294,8 +1299,8 @@ Section.\ref{subsec:what_is_Ainv}では「可逆」について説明してな�
   \bf  「pivot積」=$\: \det(A)$
 \end{center}
 である.つまり,$\det(A)= 2 \cdot \frac{3}{2} \cdot \frac{4}{3}=4$と求めることが可能である.\\
-ここから急速に点と点が結ばれていく.まず行や列の加減算をしても行列式の結果が変わらないことは, 式\eqref{eq:row_exchange}からわかる. では階段化(簡約化)してから行列式を求めてもする前の行列式の値と一致すると言える. 
-このとき, サラスの公式からわかるが, 対角要素に0を含むとその行列式の値は0となる. 対角要素に0があることは, 解が一意に定まらないことを意味しているのは言うまでもない.
+ここから急速に点と点が結ばれていく.まず,ある行の定数倍を別の行に加減しても行列式が変わらないことは,基本性質(「基本変形的な動き」)で確認した. では加減算のみで階段化してから行列式を求めても,する前の行列式の値と一致すると言える(ただし,行の入れ替えをした場合は符号が反転し,行を定数倍した場合はその分だけ値が変わることに注意).
+このとき, 三角行列の行列式は対角要素の積なので, 対角要素に0を含むとその行列式の値は0となる. 対角要素に0があることは, 解が一意に定まらないことを意味しているのは言うまでもない.
 
 では行列式ではなく$A\symbfit{x}=\symbfit{b}$を解いていると仮定してよう.\\
 可逆の場合$\symbfit{b}$の値によらず,下記のようになっていくと思う.
@@ -1348,48 +1353,48 @@ A^{-1} = \dfrac{1}{ad-bc}
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{vmatrix}
-            1 & 3 \\ 2 & 4
+            2 & 5 \\ 1 & 3
         \end{vmatrix}$ &(2)\:$\begin{vmatrix}
-            3 & -1 \\ -5 & 2
+            4 & -2 \\ -6 & 3
         \end{vmatrix}$ &(3)\:$\begin{vmatrix}
-            1 & 2 \\ 1 & 2
+            -1 & 3 \\ 2 & 5
         \end{vmatrix}$\\[1cm]
         (4)\:$\begin{vmatrix}
-            1 & 2 & 0 \\ 0 & -5 & 2 \\ 7 & 0 & 0
+            1 & 0 & 2 \\ 3 & 1 & 0 \\ 0 & 2 & 1
         \end{vmatrix}$ &(5)\:$\begin{vmatrix}
-            0 & 1 & -2 \\ 1 & 3 & 0 \\ 0 & -2 & 5
+            2 & 1 & 0 \\ 1 & -1 & 3 \\ 0 & 2 & 1
         \end{vmatrix}$
     \end{tabular}
 \end{table}
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p91）
+    （自作）
 \end{flushright}
 \paragraph{演習5.2}
 行列式を計算せよ.
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{vmatrix}
-            2 & 0 & -4 \\ 0 & 3 & 2 \\ 0 & -1 & -1
+            3 & 0 & 6 \\ 0 & 2 & 1 \\ 0 & -1 & 4
         \end{vmatrix}$ &
         (2)\:$\begin{vmatrix}
-            2 & 3 & 5 \\ 8 & 13 & -1 \\ 6 & -9 & 6
+            1 & 2 & 3 \\ 2 & 5 & 8 \\ 3 & 7 & 12
         \end{vmatrix}$ &
         (3)\:$\begin{vmatrix}
-            12 & 16 & 32 \\ -6 & 13 & 4 \\ 15 & 10 & -20
+            10 & 20 & 30 \\ 5 & 15 & 5 \\ 20 & 10 & 30
         \end{vmatrix}$\\[2cm]
         (4)\:$\begin{vmatrix}
-            -9 & 6 & 3 \\ -2 & 2 & 4 \\ 5 & -5 & -10
+            2 & -4 & 6 \\ -1 & 2 & -3 \\ 3 & 1 & 2
         \end{vmatrix}$ &
         (5)\:$\begin{vmatrix}
-            99 & 100 & 101 \\ 100 & 99 & 100 \\ 101 & 101 & 99
+            101 & 100 & 99 \\ 100 & 101 & 100 \\ 99 & 100 & 101
         \end{vmatrix}$ &
         (6)\:$\begin{vmatrix}
-            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0        
-        \end{vmatrix}$ 
+            1 & 0 & 0 & 2 & 1 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 2 \\ 1 & 2 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1
+        \end{vmatrix}$
     \end{tabular}
 \end{table}
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p91）
+    （自作）
 \end{flushright}
 \paragraph{演習5.3}
 \begin{enumerate}[label=(\arabic*)]
@@ -1403,19 +1408,18 @@ A^{-1} = \dfrac{1}{ad-bc}
     \end{bmatrix}\]
 \end{enumerate}
 \paragraph{演習5.4}
-行操作を用いて,$3\times 3$の「ヴァンデルモンド(ヴァンデルモンデ)行列式」が\\
+「ヴァンデルモンド(ヴァンデルモンデ)の行列式」と呼ばれる次の等式を,行に関する操作(行の加減算・共通因数の括り出し)と余因子展開を用いて示せ.
 \[\det
 \begin{bmatrix}
     1 & a & a^2 \\
     1 & b & b^2 \\
     1 & c & c^2
 \end{bmatrix}=(b-a)(c-a)(c-b)\]
-であることを示せ.
 \begin{flushright}
-    (ストラング：線形代数イントロダクションp268)
+    (自作)
 \end{flushright}
 \paragraph{演習5.5}
-正定値対称行列Pは$P=LDL^T$と対角化することが可能である.次の正定値対称行列Pを定義する.
+対称行列$P$は(pivotが順調にとれる場合)$P=LDL^T$と分解できるのであった(Section.\ref{subsub:LU_and_P}).次の対称行列$P$は
 \[
 P=
 \begin{bmatrix}
@@ -1433,7 +1437,7 @@ L=
     1 & 0 & 0 \\
     0 & 1 & 0 \\
     0 & 0 & 2
-\end{bmatrix}からなる行列で対角化できる.\]
+\end{bmatrix}を用いて分解できる.\]
 $\det(P)$を求めよ.
 \begin{flushright}
     (自作)
@@ -1443,49 +1447,49 @@ $\det(P)$を求めよ.
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{bmatrix}
-            1 & -2 & 2 \\ 4 & 1 & -1 \\ 2 & -1 & 3
-        \end{bmatrix}$ & 
+            1 & 2 & 0 \\ 2 & 3 & 1 \\ 0 & 1 & 2
+        \end{bmatrix}$ &
         (2)\:$\begin{bmatrix}
-            2 & 4 & 1 \\ 1 & -2 & 1 \\ 0 & 5 & -1
+            2 & 1 & 1 \\ 1 & 0 & 1 \\ 3 & 1 & 2
         \end{bmatrix}$ &
         (3)\:$\begin{bmatrix}
-            2 & -1 & -2 \\ -1 & 0 & 3 \\ 3 & -2 & 5
+            1 & -1 & 2 \\ 0 & 2 & 1 \\ 1 & 0 & 1
         \end{bmatrix}$
     \end{tabular}
 \end{table}
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p109）
+    （自作）
 \end{flushright}
 \paragraph{演習5.7}
 連立一次方程式をクラメルの公式を用いて解け. 
 \begin{enumerate}[label=(\arabic*)]
     \item \[\begin{bmatrix}
-        1 & -2 & 1 \\ 1 & 1 & -1 \\ 2 & -1 & 3
+        2 & 1 & -1 \\ 1 & -1 & 1 \\ 3 & 2 & 1
     \end{bmatrix}\begin{bmatrix}
         x_1 \\ x_2 \\ x_3
     \end{bmatrix} = \begin{bmatrix}
-        0 \\ 1 \\ 2
+        5 \\ -2 \\ 6
     \end{bmatrix}\]
-    \item 
+    \item
     \[\begin{bmatrix}
-        2 & -1 & -1 \\ 3 & 1 & 5 \\ 1 & 1 & 3
+        1 & 2 & 1 \\ 2 & 1 & 3 \\ 1 & -1 & 1
     \end{bmatrix}\begin{bmatrix}
         x_1 \\ x_2 \\ x_3
     \end{bmatrix} = \begin{bmatrix}
-        3 \\ 5 \\ 2
+        4 \\ 7 \\ 2
     \end{bmatrix}\]
 \end{enumerate}
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p109）
+    （自作）
 \end{flushright}
 \paragraph{演習5.8}
 以下の空欄を適切な数値で埋めよ.
 \begin{itemize}
-    \item $xy$平面内の三点$A(1,-2),\;B(5,0),\;C(2,4)$を頂点とする三角形の面積は\fbox{\makebox[1.2cm][c]{(ゆ)}}である.
-    \item $xyz$空間内の四点$A(1,1,1),\;B(2,2,3),\;C(4,2,1),\;D(2,4,3)$を頂点とする四面体の体積は\fbox{\makebox[1.2cm][c]{(よ)}}である.
+    \item $xy$平面内の三点$A(0,1),\;B(4,3),\;C(1,4)$を頂点とする三角形の面積は\fbox{\makebox[1.2cm][c]{(ゆ)}}である.
+    \item $xyz$空間内の四点$A(1,0,0),\;B(2,2,1),\;C(3,1,4),\;D(1,3,2)$を頂点とする四面体の体積は\fbox{\makebox[1.2cm][c]{(よ)}}である.
 \end{itemize}
 \begin{flushright}
-    （2025線形代数学1b）改
+    （自作）
 \end{flushright}
 \subsubsection*{解答}
 \paragraph{演習5.1}
@@ -1493,84 +1497,80 @@ $\det(P)$を求めよ.
 \begin{table}[H]\centering
     \begin{tabular}{*{3}{>{\raggedright\arraybackslash}m{5cm}}}
         (1)\:$\begin{vmatrix}
-            1 & 3 \\ 2 & 4
-        \end{vmatrix} = -2$ &(2)\:$\begin{vmatrix}
-            3 & -1 \\ -5 & 2
-        \end{vmatrix} = 1$ &(3)\:$\begin{vmatrix}
-            1 & 2 \\ 1 & 2
-        \end{vmatrix} = 0$\\[1cm]
+            2 & 5 \\ 1 & 3
+        \end{vmatrix} = 1$ &(2)\:$\begin{vmatrix}
+            4 & -2 \\ -6 & 3
+        \end{vmatrix} = 0$ &(3)\:$\begin{vmatrix}
+            -1 & 3 \\ 2 & 5
+        \end{vmatrix} = -11$\\[1cm]
         (4)\:$\begin{vmatrix}
-            1 & 2 & 0 \\ 0 & -5 & 2 \\ 7 & 0 & 0
-        \end{vmatrix} = 28$ &(5)\:$\begin{vmatrix}
-            0 & 1 & -2 \\ 1 & 3 & 0 \\ 0 & -2 & 5
-        \end{vmatrix} = -1$
+            1 & 0 & 2 \\ 3 & 1 & 0 \\ 0 & 2 & 1
+        \end{vmatrix} = 13$ &(5)\:$\begin{vmatrix}
+            2 & 1 & 0 \\ 1 & -1 & 3 \\ 0 & 2 & 1
+        \end{vmatrix} = -15$
     \end{tabular}
 \end{table}
-ちなみに(3)は式(\ref{eq:det_same})より, 0と一発でわかる.
+ちなみに(2)は第2行が第1行の$-\frac{3}{2}$倍,つまり2つの行が比例している.$-\frac{3}{2}$を行から括り出せば2つの行が同じ行列式となるので(式(\ref{eq:det_same})),計算せずとも0と一発でわかる.
 \paragraph{演習5.2}
 \begin{enumerate}[label=(\arabic*)]
-    \item 第1列で余因子展開すると, 
+    \item 第1列で余因子展開すると,
     \[\begin{vmatrix}
-            2 & 0 & -4 \\ 0 & 3 & 2 \\ 0 & -1 & -1
-        \end{vmatrix} = (-1)^{(1+1)}\cdot 2\begin{vmatrix}
-        3 & 2 \\ -1 & -1
-    \end{vmatrix} = 2(-3+2)=-2\]
-    \item 行の変換をしても行列式の値は変わらないので, 
+            3 & 0 & 6 \\ 0 & 2 & 1 \\ 0 & -1 & 4
+        \end{vmatrix} = (-1)^{(1+1)}\cdot 3\begin{vmatrix}
+        2 & 1 \\ -1 & 4
+    \end{vmatrix} = 3(8+1)=27\]
+    \item 行の変換をしても行列式の値は変わらないので,
     \[\begin{vmatrix}
-            2 & 3 & 5 \\ 8 & 13 & -1 \\ 6 & -9 & 6
+            1 & 2 & 3 \\ 2 & 5 & 8 \\ 3 & 7 & 12
         \end{vmatrix}=\begin{vmatrix}
-            2 & 3 & 5 \\ 0 & 1 & -21 \\ 0 & -18 & -9
+            1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 1 & 3
         \end{vmatrix}. \]
         よって
         \[\begin{vmatrix}
-            2 & 3 & 5 \\ 0 & 1 & -21 \\ 0 & -18 & -9
-        \end{vmatrix} = 2\begin{vmatrix}
-            1 & -21 \\ -18 & -9
-        \end{vmatrix} = -18\begin{vmatrix}
-            1 & -21 \\ 2 & 1
-        \end{vmatrix} = -18(1+42) = -774\]
-    \item 
+            1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 1 & 3
+        \end{vmatrix} = 1\begin{vmatrix}
+            1 & 2 \\ 1 & 3
+        \end{vmatrix} = 3-2 = 1\]
+    \item 第1行から10, 第2行から5, 第3行から10を括り出すと,
     \[\begin{vmatrix}
-            12 & 16 & 32 \\ -6 & 13 & 4 \\ 15 & 10 & -20
-        \end{vmatrix} = 4\begin{vmatrix}
-            3 & 4 & 8 \\ -6 & 13 & 4 \\ 15 & 10 & -20
-        \end{vmatrix} = 4\begin{vmatrix}
-            3 & 4 & 8 \\ 0 & 21 & 20 \\ 0 & -10 & -60
-        \end{vmatrix} = -40\begin{vmatrix}
-            3 & 4 & 8 \\ 0 & 21 & 20 \\ 0 & 1 & 6
-        \end{vmatrix} = -120\begin{vmatrix}
-            21 & 20 \\ 1 & 6
-        \end{vmatrix} = -12720\]
-    \item 
+            10 & 20 & 30 \\ 5 & 15 & 5 \\ 20 & 10 & 30
+        \end{vmatrix} = 10\cdot5\cdot10\begin{vmatrix}
+            1 & 2 & 3 \\ 1 & 3 & 1 \\ 2 & 1 & 3
+        \end{vmatrix} = 500\begin{vmatrix}
+            1 & 2 & 3 \\ 0 & 1 & -2 \\ 0 & -3 & -3
+        \end{vmatrix} = 500\begin{vmatrix}
+            1 & -2 \\ -3 & -3
+        \end{vmatrix} = 500(-3-6) = -4500\]
+    \item 第1行が第2行の$-2$倍,つまり2つの行が比例しているので,
         \[\begin{vmatrix}
-            -9 & 6 & 3 \\ -2 & 2 & 4 \\ 5 & -5 & -10
-        \end{vmatrix}=-3\cdot -2\cdot 5\begin{vmatrix}
-            3 & -2 & -1 \\ 1 & -1 & -2 \\ 1 & -1 & -2
+            2 & -4 & 6 \\ -1 & 2 & -3 \\ 3 & 1 & 2
+        \end{vmatrix}=-2\begin{vmatrix}
+            -1 & 2 & -3 \\ -1 & 2 & -3 \\ 3 & 1 & 2
         \end{vmatrix}=0\]
-    \item 第2行から第1行を, 第3行から第1行を引く. その後, 第1行から第2行の99倍を引き, 第3行から第2行の2倍を引くと,
+    \item 第2行から第1行を, 第3行から第1行を引く. その後, 第3行から第2行の2倍を引くと,
         \[\begin{vmatrix}
-            99 & 100 & 101 \\ 100 & 99 & 100 \\ 101 & 101 & 99
+            101 & 100 & 99 \\ 100 & 101 & 100 \\ 99 & 100 & 101
         \end{vmatrix} = \begin{vmatrix}
-            99 & 100 & 101 \\ 1 & -1 & -1 \\ 2 & 1 & -2
+            101 & 100 & 99 \\ -1 & 1 & 1 \\ -2 & 0 & 2
         \end{vmatrix} = \begin{vmatrix}
-            0 & 199 & 200 \\ 1 & -1 & -1 \\ 0 & 3 & 0
-        \end{vmatrix} = (-1)^{2+1}\begin{vmatrix}
-            199 & 200 \\ 3 & 0
-        \end{vmatrix} = 600\]
-        最後は第1列で余因子展開した.
+            101 & 100 & 99 \\ -1 & 1 & 1 \\ 0 & -2 & 0
+        \end{vmatrix} = (-1)^{3+2}(-2)\begin{vmatrix}
+            101 & 99 \\ -1 & 1
+        \end{vmatrix} = 2(101+99) = 400\]
+        最後は第3行で余因子展開した.
         \item 左上に単位行列が埋まっているので, 行の変換で第4,5行を先に消してしまう.
-        第4行から(第1行の2倍), (第2行), (第3行の3倍)を引き, 第5行から(第1行), (第2行)を引いて(第3行の2倍)を足すと,
+        第4行から(第1行), (第2行の2倍)を引き, 第5行から(第2行), (第3行)を引くと,
         \begin{align*}
         \begin{vmatrix}
-            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 2 & 1 & 3 & 1 & 0 \\ 1 & 1 & -2 & 0 & 0
+            1 & 0 & 0 & 2 & 1 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 2 \\ 1 & 2 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1
         \end{vmatrix} &= \begin{vmatrix}
-            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 1 & -4 \\ 0 & 0 & 0 & -4 & -3
+            1 & 0 & 0 & 2 & 1 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & -3 & -3 \\ 0 & 0 & 0 & -1 & -2
         \end{vmatrix}\\
             &= \begin{vmatrix}
-            1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 1 & -4 \\ 0 & 0 & 0 & 0 & -19
-        \end{vmatrix}\qquad(\text{第5行に第4行の4倍を足した})\\
-            &= 1\cdot1\cdot1\cdot1\cdot(-19)\\
-            &= -19
+            1 & 0 & 0 & 2 & 1 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & -3 & -3 \\ 0 & 0 & 0 & 0 & -1
+        \end{vmatrix}\qquad(\text{第5行から第4行の}\tfrac{1}{3}\text{倍を引いた})\\
+            &= 1\cdot1\cdot1\cdot(-3)\cdot(-1)\\
+            &= 3
         \end{align*}
         上三角行列に変形できたので, 行列式は対角要素の積で求まる.
 \end{enumerate}
@@ -1587,19 +1587,37 @@ $\det(P)$を求めよ.
     いずれも直交行列なので, 計算する前から(1)より$\pm1$のどちらかになると予想できる.
 \end{enumerate}
 \paragraph{演習5.4}
-一般式は見づらい.ヴァンデルモンド行列は特徴的な形をしている.構成する要素の総積が答えである.\\
-また総積とはとりうる組み合わせの差同士の積である.\\
-一般式を付す.\\
+第2行から第1行を,第3行から第1行を引くと,
+\[\begin{vmatrix}
+    1 & a & a^2 \\
+    1 & b & b^2 \\
+    1 & c & c^2
+\end{vmatrix}=
+\begin{vmatrix}
+    1 & a & a^2 \\
+    0 & b-a & b^2-a^2 \\
+    0 & c-a & c^2-a^2
+\end{vmatrix}\]
+第1列で余因子展開し,$b^2-a^2=(b-a)(b+a)$などと因数分解して,第1行から$(b-a)$,第2行から$(c-a)$を括り出すと,
+\[=\begin{vmatrix}
+    b-a & (b-a)(b+a) \\
+    c-a & (c-a)(c+a)
+\end{vmatrix}=(b-a)(c-a)\begin{vmatrix}
+    1 & b+a \\
+    1 & c+a
+\end{vmatrix}=(b-a)(c-a)\{(c+a)-(b+a)\}=(b-a)(c-a)(c-b)\]
+と示せた.\\
+一般の$n$次でも同様に,
 \[V \coloneq
 \begin{bmatrix}
     1 & x_1 & x_1^2 & \cdots & x_1^{n-1} \\
     1 & x_2 & x_2^2 & \cdots & x_2^{n-1} \\
     \vdots & \vdots & \vdots & \ddots & \vdots \\
     1 & x_n & x_n^2 & \cdots & x_n^{n-1} \\
-\end{bmatrix}のとき,\det(V)=\det(V^T)=\prod_{1 \leq i < j \leq n}^{}(x_j-x_i)\]
-常に「下の行の要素ー上の要素」であることに注意.
+\end{bmatrix}のとき,\det(V)=\prod_{1 \leq i < j \leq n}^{}(x_j-x_i)\]
+が成り立つ.つまり「変数からとりうるすべてのペアの差の積」である.常に「下の行の変数$-$上の行の変数」であることに注意.
 \paragraph{演習5.5}
-サラスの公式より三角行列は0を通らない対角要素のみが積算される.また対角行列Dは対角要素のみが積算になる.\\
+三角行列の行列式は対角要素の積であった.対角行列も同様に対角要素の積となる.\\
 \[
 P=LDL^T \Leftrightarrow
 \begin{bmatrix}
@@ -1613,107 +1631,106 @@ P=LDL^T \Leftrightarrow
 \]
 よって$\det(L)=\det(L^T)=1$, $\det(D)=2$であるから,
 \[\det(P)=\det(L)\cdot\det(D)\cdot\det(L^T)=1\cdot2\cdot1=2.\]
-線形代数学2bでは「対角化」について学ぶ.対角化がいかに計算に対して嬉しい前処理かがわかる一端が見える.
+(2b)では固有値を用いた「対角化」を学ぶ($LDL^T$分解とは別物なので注意).いずれにせよ,行列を扱いやすい形に分解しておくことが,いかに計算に対して嬉しい前処理かがわかる一端が見える.
 \paragraph{演習5.6}
 余因子$C_{ij}=(-1)^{i+j}M_{ij}$を9個計算し, その\textbf{転置}が余因子行列$\tilde{A}$となる. $\det(A)\neq0$ならば$A^{-1}=\tilde{A}/\det(A)$である.
 \begin{enumerate}[label=(\arabic*)]
     \item 余因子を書き出すと,
     \[
     \begin{array}{lll}
-        C_{11}=\begin{vmatrix}1 & -1 \\ -1 & 3\end{vmatrix}=2, &
-        C_{12}=-\begin{vmatrix}4 & -1 \\ 2 & 3\end{vmatrix}=-14, &
-        C_{13}=\begin{vmatrix}4 & 1 \\ 2 & -1\end{vmatrix}=-6, \\[4mm]
-        C_{21}=4, & C_{22}=-1, & C_{23}=-3, \\[1mm]
-        C_{31}=0, & C_{32}=9, & C_{33}=9
+        C_{11}=\begin{vmatrix}3 & 1 \\ 1 & 2\end{vmatrix}=5, &
+        C_{12}=-\begin{vmatrix}2 & 1 \\ 0 & 2\end{vmatrix}=-4, &
+        C_{13}=\begin{vmatrix}2 & 3 \\ 0 & 1\end{vmatrix}=2, \\[4mm]
+        C_{21}=-4, & C_{22}=2, & C_{23}=-1, \\[1mm]
+        C_{31}=2, & C_{32}=-1, & C_{33}=-1
     \end{array}
     \]
     また, 第1行の余因子が求まっているので, 余因子展開(式\eqref{eq:cofactor_sum})で行列式も済ませてしまう.
-    \[\det(A) = a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13} = 1\cdot2+(-2)(-14)+2\cdot(-6) = 18\]
+    \[\det(A) = a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13} = 1\cdot5+2\cdot(-4)+0\cdot2 = -3\]
     よって,
     \[
     \tilde{A} = C^T = \begin{bmatrix}
-        2 & 4 & 0 \\ -14 & -1 & 9 \\ -6 & -3 & 9
+        5 & -4 & 2 \\ -4 & 2 & -1 \\ 2 & -1 & -1
     \end{bmatrix},\qquad
-    A^{-1} = \dfrac{\tilde{A}}{\det(A)} = \dfrac{1}{18}\begin{bmatrix}
-        2 & 4 & 0 \\ -14 & -1 & 9 \\ -6 & -3 & 9
+    A^{-1} = \dfrac{\tilde{A}}{\det(A)} = -\dfrac{1}{3}\begin{bmatrix}
+        5 & -4 & 2 \\ -4 & 2 & -1 \\ 2 & -1 & -1
     \end{bmatrix}
     \]
-    \item 同様に$\det(A)=3$より,
+    ($A$が対称行列なので,$\tilde{A}$も対称になっている)
+    \item 同様に余因子行列を計算すると,
     \[
     \tilde{A} = \begin{bmatrix}
-        -3 & 9 & 6 \\ 1 & -2 & -1 \\ 5 & -10 & -8
-    \end{bmatrix},\qquad
-    A^{-1} = \dfrac{1}{3}\begin{bmatrix}
-        -3 & 9 & 6 \\ 1 & -2 & -1 \\ 5 & -10 & -8
+        -1 & -1 & 1 \\ 1 & 1 & -1 \\ 1 & 1 & -1
     \end{bmatrix}
     \]
-    \item 同様に$\det(A)=-6$より,
+    しかし,$\det(A)=2\cdot(-1)+1\cdot1+1\cdot1=0$である.つまりこの行列は\uline{正則ではなく,逆行列は存在しない}.
+    \item 同様に$\det(A)=-3$より,
     \[
     \tilde{A} = \begin{bmatrix}
-        6 & 9 & -3 \\ 14 & 16 & -4 \\ 2 & 1 & -1
+        2 & 1 & -5 \\ 1 & -1 & -1 \\ -2 & -1 & 2
     \end{bmatrix},\qquad
-    A^{-1} = -\dfrac{1}{6}\begin{bmatrix}
-        6 & 9 & -3 \\ 14 & 16 & -4 \\ 2 & 1 & -1
+    A^{-1} = -\dfrac{1}{3}\begin{bmatrix}
+        2 & 1 & -5 \\ 1 & -1 & -1 \\ -2 & -1 & 2
     \end{bmatrix}
     \]
 \end{enumerate}
 \fbox{コメント}
 
-いずれも$\det(A)\neq0$なので正則である. 余因子の計算はミスをしやすいので, $A\tilde{A}=\det(A)I$が成り立つかで検算すると良い. 逆行列の検算($AA^{-1}=I$)と同じことを分数が現れる前に行えるのが嬉しい.\\
+余因子行列$\tilde{A}$自体は$\det(A)=0$でも計算できるが,(2)のように$\det(A)=0$の場合は逆行列が作れないことに注意.余因子の計算はミスをしやすいので, $A\tilde{A}=\det(A)I$が成り立つかで検算すると良い. 逆行列の検算($AA^{-1}=I$)と同じことを分数が現れる前に行えるのが嬉しい.\\
 \paragraph{演習5.7}
 クラメルの定理より, $A$の第$i$列を$\symbfit{b}$に置き換えた行列$B_i$を用いて$x_i = \det(B_i)/\det(A)$と求まる.
 \begin{enumerate}[label=(\arabic*)]
-    \item $\det(A)=9$である. 各$B_i$の行列式を計算すると,
+    \item $\det(A)=-9$である. 各$B_i$の行列式を計算すると,
     \[
     \det(B_1)=\begin{vmatrix}
-        0 & -2 & 1 \\ 1 & 1 & -1 \\ 2 & -1 & 3
-    \end{vmatrix}=7,\quad
+        5 & 1 & -1 \\ -2 & -1 & 1 \\ 6 & 2 & 1
+    \end{vmatrix}=-9,\quad
     \det(B_2)=\begin{vmatrix}
-        1 & 0 & 1 \\ 1 & 1 & -1 \\ 2 & 2 & 3
-    \end{vmatrix}=5,\quad
+        2 & 5 & -1 \\ 1 & -2 & 1 \\ 3 & 6 & 1
+    \end{vmatrix}=-18,\quad
     \det(B_3)=\begin{vmatrix}
-        1 & -2 & 0 \\ 1 & 1 & 1 \\ 2 & -1 & 2
-    \end{vmatrix}=3
+        2 & 1 & 5 \\ 1 & -1 & -2 \\ 3 & 2 & 6
+    \end{vmatrix}=9
     \]
     \[
-    \therefore\;x_1 = \dfrac{7}{9},\quad x_2 = \dfrac{5}{9},\quad x_3 = \dfrac{3}{9} = \dfrac{1}{3}
+    \therefore\;x_1 = \dfrac{-9}{-9}=1,\quad x_2 = \dfrac{-18}{-9}=2,\quad x_3 = \dfrac{9}{-9} = -1
     \]
-    \item 同様に$\det(A)=-2$であり, $\det(B_1)=-4,\;\det(B_2)=-3,\;\det(B_3)=1$なので,
+    \item 同様に$\det(A)=3$であり, $\det(B_1)=5,\;\det(B_2)=2,\;\det(B_3)=3$なので,
     \[
-    \therefore\;x_1 = \dfrac{-4}{-2}=2,\quad x_2 = \dfrac{-3}{-2}=\dfrac{3}{2},\quad x_3 = \dfrac{1}{-2}=-\dfrac{1}{2}
+    \therefore\;x_1 = \dfrac{5}{3},\quad x_2 = \dfrac{2}{3},\quad x_3 = \dfrac{3}{3}=1
     \]
 \end{enumerate}
 \fbox{コメント}
 
-(1)のように解が汚い分数になっても, クラメルの定理なら\uline{他の要素の計算に誤差が波及しない}. 簡約化では分数が出た瞬間に計算が辛くなるので, 3次程度ならクラメルの定理も十分選択肢になる. 求めた解は元の方程式に代入して確かめてみよう.
+(2)のように解が汚い分数になっても, クラメルの定理なら\uline{他の要素の計算に誤差が波及しない}. 簡約化では分数が出た瞬間に計算が辛くなるので, 3次程度ならクラメルの定理も十分選択肢になる. 求めた解は元の方程式に代入して確かめてみよう.
 \paragraph{演習5.8}
 いずれもSection.\ref{subsec:area_volume}の内容そのままである.
 \begin{enumerate}[label=(\arabic*)]
     \item \uline{図形は平行移動しても面積が変わらない}ので, 点$A$が原点に重なるように3点を平行移動する. 2辺のベクトルは
     \[
         \overrightarrow{AB} = \begin{bmatrix} 4 \\ 2 \end{bmatrix},\qquad
-        \overrightarrow{AC} = \begin{bmatrix} 1 \\ 6 \end{bmatrix}
+        \overrightarrow{AC} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}
     \]
     となるので, 三角形の面積は平行四辺形(行列式)の半分より,
     \[
-        S = \dfrac{1}{2}\left|\det\begin{bmatrix} 4 & 1 \\ 2 & 6 \end{bmatrix}\right| = \dfrac{1}{2}|24-2| = 11 \qquad\therefore\;(\text{ゆ}) = 11
+        S = \dfrac{1}{2}\left|\det\begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}\right| = \dfrac{1}{2}|12-2| = 5 \qquad\therefore\;(\text{ゆ}) = 5
     \]
     \item 四面体も考え方は全く同じである. 点$A$が原点に重なるように4点を平行移動すると, 3辺のベクトルは
     \[
-        \overrightarrow{AB} = \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix},\qquad
-        \overrightarrow{AC} = \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix},\qquad
-        \overrightarrow{AD} = \begin{bmatrix} 1 \\ 3 \\ 2 \end{bmatrix}
+        \overrightarrow{AB} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix},\qquad
+        \overrightarrow{AC} = \begin{bmatrix} 2 \\ 1 \\ 4 \end{bmatrix},\qquad
+        \overrightarrow{AD} = \begin{bmatrix} 0 \\ 3 \\ 2 \end{bmatrix}
     \]
-    この3本が張る平行六面体の体積は行列式で求められ, 四面体はその$\dfrac{1}{6}$であった. 0がある第3行で余因子展開すると,
+    この3本が張る平行六面体の体積は行列式で求められ, 四面体はその$\dfrac{1}{6}$であった. 0がある第1行で余因子展開すると,
     \[
-        V = \dfrac{1}{6}\left|\det\begin{bmatrix} 1 & 3 & 1 \\ 1 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}\right|
-        = \dfrac{1}{6}\left|2\begin{vmatrix} 3 & 1 \\ 1 & 3 \end{vmatrix} + 2\begin{vmatrix} 1 & 3 \\ 1 & 1 \end{vmatrix}\right|
-        = \dfrac{1}{6}|16-4| = 2 \qquad\therefore\;(\text{よ}) = 2
+        V = \dfrac{1}{6}\left|\det\begin{bmatrix} 1 & 2 & 0 \\ 2 & 1 & 3 \\ 1 & 4 & 2 \end{bmatrix}\right|
+        = \dfrac{1}{6}\left|1\begin{vmatrix} 1 & 3 \\ 4 & 2 \end{vmatrix} - 2\begin{vmatrix} 2 & 3 \\ 1 & 2 \end{vmatrix}\right|
+        = \dfrac{1}{6}|-10-2| = 2 \qquad\therefore\;(\text{よ}) = 2
     \]
 \end{enumerate}
 \fbox{コメント}
 
-(1)は「1を並べた3次の行列式」$S = \dfrac{1}{2}\left|\det\begin{bmatrix} 1 & -2 & 1 \\ 5 & 0 & 1 \\ 2 & 4 & 1 \end{bmatrix}\right|$でも同じ11が出る. 別ルートで解けるということは, そのまま\uline{検算に使える}ということである.
+(1)は「1を並べた3次の行列式」$S = \dfrac{1}{2}\left|\det\begin{bmatrix} 0 & 1 & 1 \\ 4 & 3 & 1 \\ 1 & 4 & 1 \end{bmatrix}\right|$でも同じ5が出る. 別ルートで解けるということは, そのまま\uline{検算に使える}ということである.
 \newpage
 \section{外積と内積}\label{sec:inner_outer}
 ここでは「外積」と「内積」について説明する. テストに直接関わりがないかもしれないが, 一度目を通しおくことで今後の知識がより深く理解できるようになると思われる.
@@ -2028,7 +2045,7 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 いずれもベクトルを成分で表現して式変形することで証明することができる. 
 \subsection{演習問題}
 \paragraph{演習6.1}
-3つのプロセッサを搭載する電子機器の温度$T$は,各プロセッサで消費される電力$p_1,p_2,p_3$を用いて
+あるノートPCにはCPU,GPU,メモリの3つの発熱部品がある.本体の表面温度$T$は,各部品で消費される電力$p_1,p_2,p_3$を用いて
 \[ T = a_1p_1 + a_2p_2 + a_3p_3 + b\]
 と表現できる.
 \begin{enumerate}[label=(\arabic*)]
@@ -2038,38 +2055,38 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
         p_1 & p_2 & p_3
     \end{bmatrix}^T$として,これらと$b$で温度$T$を表現せよ.
 \end{enumerate}
-このとき, プロセッサが3つとも何も処理をしていない状態(アイドル状態)では$\symbfit{p}=\begin{bmatrix}
+このとき, 3つの部品とも何も処理をしていない状態(アイドル状態)では$\symbfit{p}=\begin{bmatrix}
     10 & 10 & 10
-\end{bmatrix}^T$であり, その時の温度は$T=30$℃であるとする. 
-それぞれがフルパワーのときの温度を示す. このとき, 他2つはアイドル状態である. 
+\end{bmatrix}^T$であり, その時の温度は$T=25$℃であるとする.
+それぞれがフルパワーのときの温度を示す. このとき, 他2つはアイドル状態である.
 \begin{itemize}
-    \item プロセッサ1がフルパワー：$\symbfit{p}=\begin{bmatrix}
-    100 & 10 & 10
-\end{bmatrix}^T$で$T=60$℃
-\item プロセッサ2がフルパワー：$\symbfit{p}=\begin{bmatrix}
-    10 & 100 & 10
-\end{bmatrix}^T$で$T=70$℃
-\item プロセッサ3がフルパワー：$\symbfit{p}=\begin{bmatrix}
-    10 & 10 & 100
+    \item CPUがフルパワー：$\symbfit{p}=\begin{bmatrix}
+    90 & 10 & 10
+\end{bmatrix}^T$で$T=45$℃
+\item GPUがフルパワー：$\symbfit{p}=\begin{bmatrix}
+    10 & 90 & 10
 \end{bmatrix}^T$で$T=65$℃
+\item メモリがフルパワー：$\symbfit{p}=\begin{bmatrix}
+    10 & 10 & 90
+\end{bmatrix}^T$で$T=45$℃
 \end{itemize}
 \begin{enumerate}[label=(\arabic*),start=2]
-    \item 
-3つのプロセッサが同じ電力$p'$で動作しているとき, 温度$T\leq 85$℃に抑えるという条件の元で, $p'$はどのくらい大きくできるか？
+    \item
+3つの部品が同じ電力$p'$で動作しているとき, 温度$T\leq 85$℃に抑えるという条件の元で, $p'$はどのくらい大きくできるか？
 \end{enumerate}
 \begin{flushright}
-    (最適化数学$^{\cite{optimizer}}$)改
+    (自作)
 \end{flushright}
 \paragraph{演習6.2}
-ある雑誌のアンケートは, 前半15問, 後半15問の計30項目からなる.
-各質問には「めったにない」「ときどき」「たいてい」の選択肢から回答する．
-回答は30次元ベクトル$\symbfit{a}$で記録され，その値$a_i$は選択肢の順に $a_i = 1, 2, 3$ である．
-記入されたアンケートの集計スコアを次のように計算する．
-前半の質問$1 \sim 15$では, 「ときどき」の回答には1点, 「たいてい」には2点をつけ, 
-後半の質問$16 \sim 30$では2点と4点をつける
-(「めったにない」は前半・後半ともに0点). 集計スコア$s$を$s = \symbfit{w}^T\symbfit{a}+v$として表せ.
+ある体力テストは, 前半10種目, 後半10種目の計20種目からなる.
+各種目の結果は「C」「B」「A」の3段階で判定される.
+判定は20次元ベクトル$\symbfit{a}$で記録され,その値$a_i$は判定C,B,Aの順に $a_i = 1, 2, 3$ である.
+このテストの合計スコアを次のように計算する.
+前半の種目$1 \sim 10$では, 「B」の判定には2点, 「A」には4点をつけ,
+後半の種目$11 \sim 20$では3点と6点をつける
+(「C」は前半・後半ともに0点). 合計スコア$s$を$s = \symbfit{w}^T\symbfit{a}+v$として表せ.
 \begin{flushright}
-    (最適化数学$^{\cite{optimizer}}$)改
+    (自作)
 \end{flushright}
 \begin{enumerate}[label=※]
     \item 選択した番号と点数の関係式をまず求める.
@@ -2085,69 +2102,69 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \item \[T = \symbfit{a}^T\symbfit{p} + b\]
     \item 条件より係数$\symbfit{a}$と$b$を求める連立方程式を立てると,
     \[\begin{cases}
-        30 &= 10a_1 + 10a_2 + 10a_3 + b \\
-        60 &= 100a_1 + 10a_2 + 10a_3 + b \\
-        70 &= 10a_1 + 100a_2 + 10a_3 + b \\
-        65 &= 10a_1 + 10a_2 + 100a_3 + b \\
+        25 &= 10a_1 + 10a_2 + 10a_3 + b \\
+        45 &= 90a_1 + 10a_2 + 10a_3 + b \\
+        65 &= 10a_1 + 90a_2 + 10a_3 + b \\
+        45 &= 10a_1 + 10a_2 + 90a_3 + b \\
     \end{cases}\quad\Longleftrightarrow\quad
     \begin{bmatrix}
         10 & 10 & 10 & 1 \\
-        100 & 10 & 10 & 1 \\
-        10 & 100 & 10 & 1 \\
-        10 & 10 & 100 & 1
+        90 & 10 & 10 & 1 \\
+        10 & 90 & 10 & 1 \\
+        10 & 10 & 90 & 1
     \end{bmatrix}\begin{bmatrix}
         a_1 \\ a_2 \\ a_3 \\ b
     \end{bmatrix} = \begin{bmatrix}
-        30 \\ 60 \\ 70 \\ 65
+        25 \\ 45 \\ 65 \\ 45
     \end{bmatrix}\quad(A\symbfit{x} = \symbfit{b})\]
-    ガウスの消去法で解くと, 
+    第2$\sim$4行から第1行を引くと,各部品の式が1変数ずつに分離する.
     \[\begin{bmatrix}
         A\:\symbfit{b}\;
     \end{bmatrix} =     \begin{bmatrix}
-        10 & 10 & 10 & 1 & 30 \\
-        100 & 10 & 10 & 1 & 60 \\
-        10 & 100 & 10 & 1 & 70 \\
-        10 & 10 & 100 & 1 & 65
+        10 & 10 & 10 & 1 & 25 \\
+        90 & 10 & 10 & 1 & 45 \\
+        10 & 90 & 10 & 1 & 65 \\
+        10 & 10 & 90 & 1 & 45
     \end{bmatrix}\quad \rightarrow\quad \begin{bmatrix}
-        10 & 10 & 10 & 1 & 30 \\
-        & 90 & 90 & 9 & 240 \\
-        && 90 & 9 & 200 \\
-        &&& -9 & -165
+        10 & 10 & 10 & 1 & 25 \\
+        80 & & & & 20 \\
+        & 80 & & & 40 \\
+        & & 80 & & 20
     \end{bmatrix}\qquad
     \therefore\;\begin{bmatrix}
         a_1 \\ a_2 \\ a_3 \\ b
     \end{bmatrix} = \begin{bmatrix}
-        1/3 \\ 4/9 \\ 7/18 \\ 55/3
+        1/4 \\ 1/2 \\ 1/4 \\ 15
     \end{bmatrix}\]
  $\symbfit{p} = \begin{bmatrix}
         p' & p' & p'
     \end{bmatrix}^T$とすると,
-    \[T = \frac{1}{3}p' + \frac{4}{9}p' + \frac{7}{18}p' + \frac{55}{3} \leq 85\qquad \therefore\;p' \leq \frac{400}{7}\]
-    つまり, 最大で$\dfrac{400}{7}\;(\approx 57.1)$まで大きくできる.
+    \[T = \frac{1}{4}p' + \frac{1}{2}p' + \frac{1}{4}p' + 15 = p' + 15 \leq 85\qquad \therefore\;p' \leq 70\]
+    つまり, 最大で$70$まで大きくできる.
 \end{enumerate}
 \paragraph{演習6.2}
-前半15問は選択した番号から1を引いたものがそのまま点数となっている. 
-後半15問は選択した番号から1を引いたものに2をかけたものが点数となっていることがわかる. 前半はすぐわかるが, 後半は$y=ax+b$として選択番号と点数の間で成り立つ関係式を連立して求めると良い. 
+前半10種目は判定の番号から1を引いたものに2をかけたものが点数となっている.
+後半10種目は判定の番号から1を引いたものに3をかけたものが点数となっていることがわかる. $y=ax+b$として判定番号と点数の間で成り立つ関係式を連立して求めると良い.
 
-以上より, 
+以上より,
 \begin{align*}
-    s &= \sum_{i=1}^{15}(a_i-1) + \sum_{i=16}^{30}2(a_i-1)\\
-     &= \sum_{i=1}^{15}a_i + 2\sum_{i=16}^{30}a_i - 45\\
+    s &= \sum_{i=1}^{10}2(a_i-1) + \sum_{i=11}^{20}3(a_i-1)\\
+     &= 2\sum_{i=1}^{10}a_i + 3\sum_{i=11}^{20}a_i - 50\\
      & = \begin{bmatrix}
-     1 \\ 1 \\ \vdots \\ 1
+     2 \\ 2 \\ \vdots \\ 2
      \end{bmatrix}^T
      \begin{bmatrix}
-        a_1 \\ a_2 \\ \vdots \\ a_{15}
+        a_1 \\ a_2 \\ \vdots \\ a_{10}
      \end{bmatrix} + \begin{bmatrix}
-        2 \\ 2 \\ \vdots \\ 2
+        3 \\ 3 \\ \vdots \\ 3
      \end{bmatrix}^T
      \begin{bmatrix}
-        a_{16} \\ a_{17} \\ \vdots \\ a_{30}
-     \end{bmatrix} -45
+        a_{11} \\ a_{12} \\ \vdots \\ a_{20}
+     \end{bmatrix} -50
 \end{align*}
-よって, $\symbfit{w}$を最初の15個の要素が1, 後半15個の要素が2の30次元ベクトル, $v=-45$とすれば, 集計スコア$s$は
+よって, $\symbfit{w}$を最初の10個の要素が2, 後半10個の要素が3の20次元ベクトル, $v=-50$とすれば, 合計スコア$s$は
 \[s = \symbfit{w}^T\symbfit{a}+v\]
-と表現できる. 
+と表現できる.
 \paragraph{演習6.3}
 3点を通る平面は, $P$を始点とする2本のベクトル$\overrightarrow{PQ},\;\overrightarrow{PR}$が張る平面である. 
 外積$\overrightarrow{PQ}\times\overrightarrow{PR}$はこの2本の両方に直交するので, \uline{そのまま平面に直交するベクトルとなる}. 

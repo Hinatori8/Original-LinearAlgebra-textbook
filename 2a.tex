@@ -554,13 +554,14 @@ $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmat
 正規直交基底ベクトルの価値は読み進めていけばわかると考えている. 
 また, アルゴリズムにおいては2つの活用方法があるので, それも述べていく. 
 \begin{itemize}
-    \item 正規直交基底を見つける
+    \item QR分解のための行列を作る
     \item 線形従属かの判定をする
 \end{itemize}
 \paragraph{説明の方針}
 私はこれから2通りの説明をする. 私が最初に学んだ時は, 「射影」から説明している参考書であった.実はグラムシュミット法を構成する式は2つの見方ができる. 射影に加え, 「正規直交展開」から説明することが可能であり, こちらの方が個人的には理解しやすいと考えている. 
 もちろんゴールとなる式は同じになる. 射影からのルートは興味があったり, Section.\ref{sec:least_square}(最小二乗法)を読む前に見ると良いかもしれない. 
-\subsection{基底と正規直交展開}\label{subsec:basis}
+\subsection{基底ルート}
+\subsubsection{基底と正規直交展開}\label{subsubsec:basis}
 \paragraph{線形独立と次元の不等式}
 $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形独立であれば, $k\leq n$である. つまり, 
 \begin{center}
@@ -710,6 +711,73 @@ $\symbfit{x}\in \mathbb{R}^3$を例に挙げる。線形独立な3次元のベ�
 正規直交ベクトルにこだわらなくてもいいのではと考えるひとがいるかもしれない。先程の$a_i$を求める過程が大事である。
 直交性により、1項を残して全て消える。そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる。
 この係数特定のしやすさが魅力的である。
+\subsubsection{部分空間からのステップ}
+$ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である。つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$ならrange($A)=\langle\symbfit{a}_1\rangle$となり、これは直線である。$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である。これは平面となる。このとき、この平面は最初の直線を含むことがわかる。よって包含関係は式\eqref{eq:span_a}となる。
+\begin{equation}
+    \langle\symbfit{a}_1\rangle \subseteq \langle\symbfit{a}_1,\symbfit{a}_2\rangle \subseteq\cdots \subseteq\langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_n\rangle\label{eq:span_a}
+\end{equation}
+グラムシュミットによる目的は、
+\begin{equation}
+    \langle\symbfit{q}_1,\symbfit{q}_2,\cdots,\symbfit{q}_j\rangle = 
+    \langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_j\rangle,\qquad j = 1,2,\cdots,n
+\end{equation}
+を満たす正規直交基底ベクトル$\symbfit{q}_1,\symbfit{q}_2,\cdots,\symbfit{q}_n$を見つけることである。いきなりこの式を示されていてもピンと来ないかもしれないので、1本のベクトルから始める。
+\[
+    \langle\symbfit{q}_1\rangle = 
+    \langle\symbfit{a}_1\rangle
+\]
+を満たす正規直交基底ベクトル$\symbfit{q}_1$を見つけることから考えよう。この空間にはベクトルが1本しかないので、直交するベクトル、ましては線形独立などの話は出てこない。つまり、$\symbfit{q}_1$に求められる条件は$\|\symbfit{q}_1\|=1$である。$\symbfit{a}_1$に対して同方向とするなら、
+\[\symbfit{q}_1 = \dfrac{\symbfit{a}_1}{\|\symbfit{a}_1\|}\]
+となる。また、式\eqref{eq:def_orthnormal}より
+\[\symbfit{a}_1 = (\symbfit{q}_1^T\symbfit{a}_1)\symbfit{q}_1\]
+が成り立つことがわかる。
+続けて平面を考える。
+\[
+    \langle\symbfit{q}_1,\symbfit{q}_2\rangle = 
+    \langle\symbfit{a}_1,\symbfit{a}_2\rangle
+\]
+ここで使用した$\symbfit{q}_1,\symbfit{a}_1$は同じベクトルである。$\symbfit{a}_2$は既知であるから、ここでは$\symbfit{q}_2$を求めることとなる。
+同様に式\eqref{eq:def_orthnormal}より、
+\[\symbfit{a}_2 = (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
+が成り立つはずである。さきほどの$\symbfit{q}_1$は$symbfit{a}_1$と同方向だったので、単項式であった。現在私達は、
+$\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので、$\symbfit{a}_2$は基底となる2つのベクトルの線形結合で表現できるはずである。その基底が$\symbfit{q}_1,\symbfit{q}_2$である。
+
+既知の値を左辺に寄せると、既知な$\symbfit{a}_2$を未知のベクトルが\uline{1つだけ}になる。この計算過程はすでにグラムシュミットのアルゴリズムの過程を辿っている。
+\[\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
+
+\begin{align*}
+    \symbfit{a}_1 &= r_{11}\symbfit{q}_1 \\
+    \symbfit{a}_2 &= r_{12}\symbfit{q}_1 + r_{22}\symbfit{q}_2 \\
+    \symbfit{a}_3 &= r_{13}\symbfit{q}_1 + r_{23}\symbfit{q}_2 + r_{33}\symbfit{q}_3 \\
+    &\:\vdots \\
+    \symbfit{a}_n &= r_{1n}\symbfit{q}_1 + r_{2n}\symbfit{q}_2 + \cdots + r_{nn}\symbfit{q}_n
+\end{align*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \newpage
 \section{射影}\label{sec:projection}
 \subsection{射影について}

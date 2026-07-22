@@ -181,7 +181,7 @@ c\symbfit{u}+d\symbfit{v}+e\symbfit{w},\qquad(\symbfit{u},\symbfit{v},\symbfit{w
 \end{equation}
 \end{tcolorbox}
 上の定義とじっくり照らし合わせてほしい.各ベクトルが縦書きを保ったままぎゅっと1つの[ \quad ]にまとまった形をしている.
-これを一般的に「\textbf{行列}(matrix)」と呼ばれる.イメージは「行を成す数字の羅列」を略して「行列」であろう(多分).線形結合から行列に書き直すのは慣れればどうってことないが,
+これは一般的に「\textbf{行列}(matrix)」と呼ばれる.名前の通り,数字を「行」と「列」の形に並べたものである.線形結合から行列に書き直すのは慣れればどうってことないが,
 初学者にはこの独特な掛け合わせが行列を難しく感じさせる.最初の見慣れた連立方程式から線形結合を経て行列への数字の動きを書いてみるといい.
 私も最初は難しく感じた.というのも線形結合を飛ばして行列をみると$3\times 3$の数字が何を表しているのかすぐにはわからないからだ.
 \uline{行列から線形結合.線形結合から行列を繰り返し考えたり書いたりして慣れてみ}\\\uline{よう.}
@@ -210,7 +210,7 @@ c\symbfit{u}+d\symbfit{v}+e\symbfit{w},\qquad(\symbfit{u},\symbfit{v},\symbfit{w
 \end{itemize}
 
 \textbf{単位行列}は対角線上の要素(対角要素)が1でそれ以外がすべて0となる正方行列を指す.
-Strangの一連の本では単位行列は$I$が用いられるが,テストでは$E$が用いられている.例えば,3次単位行列の場合,
+単位行列は本によって$I$と書かれたり$E$と書かれたりする(いずれも同じ意味である).本テキストでは$I$を用いる.例えば,3次単位行列の場合,
 \[
     I_3 = \begin{bmatrix}
         1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1
@@ -252,7 +252,7 @@ Strangの一連の本では単位行列は$I$が用いられるが,テストで�
 \subsection{演習問題}
 \subsubsection*{問題}
 \paragraph{演習1.1}
-高校数学でのベクトルの問題$^{\cite{FG2}}$を線形代数学の記法に従って解いてみましょう.\\$\vec{p}=(0,1,-1)$を2つのベクトル$\vec{a}=(-2,3,1),\;\vec{b}=(-3,4,2)$と適当な実数$s,t$を用いて,\;$\vec{p}=s\vec{a}+t\vec{b}$の形に表せ.
+高校数学スタイルで書かれた次のベクトルの問題を,線形代数学の記法に従って解いてみましょう.\\$\vec{p}=(1,4,1)$を2つのベクトル$\vec{a}=(1,1,0),\;\vec{b}=(-1,2,1)$と適当な実数$s,t$を用いて,\;$\vec{p}=s\vec{a}+t\vec{b}$の形に表せ.
 \begin{enumerate}[label=(\arabic*)]
     \item 3次元ベクトルを[\;]で表現しましょう
     \item 線形結合の式をベクトルを意味するアルファベットで表現しましょう
@@ -273,44 +273,44 @@ Strangの一連の本では単位行列は$I$が用いられるが,テストで�
     \item 高校数学でのベクトルの書き方を紹介した書き方に変換すると,
 \[
     \symbfit{p} = \begin{bmatrix}
-        0 \\ 1 \\ -1
+        1 \\ 4 \\ 1
     \end{bmatrix},\qquad
     \symbfit{a} = \begin{bmatrix}
-        -2 \\ 3 \\ 1
+        1 \\ 1 \\ 0
     \end{bmatrix},\qquad
     \symbfit{b} = \begin{bmatrix}
-        -3 \\ 4 \\ 2
+        -1 \\ 2 \\ 1
     \end{bmatrix}.
 \]
 
 \item $\symbfit{p},\symbfit{a},\symbfit{b}\in \mathbb{R}^3,\;s,t \in \mathbb{R}$とすると,
 \[\symbfit{p} = s\symbfit{a} + t\symbfit{b}. \]
 
-\item 
+\item
 \begin{align*}
     \symbfit{p} &= s\symbfit{a} + t\symbfit{b}\\
     \begin{bmatrix}
-        0 \\ 1 \\ -1
+        1 \\ 4 \\ 1
     \end{bmatrix}
     &= s\begin{bmatrix}
-        -2 \\ 3 \\ 1
+        1 \\ 1 \\ 0
     \end{bmatrix}+t
     \begin{bmatrix}
-        -3 \\ 4 \\ 2
+        -1 \\ 2 \\ 1
     \end{bmatrix}\\
     =&
     \begin{bmatrix}
-        -2s-3t \\ 3s +4t \\ s+2t
+        s-t \\ s +2t \\ t
     \end{bmatrix}.
 \end{align*}
 \item (3)より各行の要素を比較する.
 \[
 \begin{cases}
-    -2s-3t &= 0 \\ 3s+4t &= 1 \\ s+2t &= -1
-\end{cases}\qquad s=3,t=-2.
+    s-t &= 1 \\ s+2t &= 4 \\ t &= 1
+\end{cases}\qquad s=2,t=1.
 \]
 またこれにより,\;$\symbfit{p}$は以下のような線形結合で表現できることがわかる.
-\[\symbfit{p} = 3\symbfit{a} -2\symbfit{b} \]
+\[\symbfit{p} = 2\symbfit{a} +\symbfit{b} \]
 \end{enumerate}
 \paragraph{演習1.2}
 \begin{enumerate}[label=(\arabic*)]
@@ -477,7 +477,7 @@ Aの対角成分が1でそれ以外が0となった.これが簡約化である.
 \begin{itemize}
     \item 大学の講義では書き方が違うがそちらを推奨する.これは解説用に書き方を変えている.
     \item 今回の簡約化は整数のみとなるが,途中や簡約化後の第4列に分数が現れる方が多い.
-    \item 簡約化はRREF行列になるように,\textbf{任意の操作をしても簡約化後の行列は一意になる}.初心者向けに対角成分を1にすることから始めているが,慣れればそうしない方が早い時があることに気づく.
+    \item 簡約化はRREF行列になるように,\textbf{行基本変形(行の定数倍・行同士の加減算・行の入れ替え)をどの順番で行っても,簡約化後の行列は一意になる}.初心者向けに対角成分を1にすることから始めているが,慣れればそうしない方が早い時があることに気づく.
     今回の問題でいうなら,第1行を最初に2で割る前に,第1行を−2倍して第2行へ足す.第1行を1倍して第3行に足す.
     これを先に行った方が素早く0が現れるし,計算ミスが少なくなる.
 \end{itemize}
@@ -516,7 +516,7 @@ B=
 \therefore \;\text{rank}(B) = 2
 \]
 rankの説明で
-「簡約化後の各行で左から右へ見ると,最初に現れる非零が存在する行がある.」とあるが,この非零の数をpivot(ピボット)という.非零と言っているが簡約化しているので,ほぼ1のことを言っている.情科の学生なら必ずいつか聞くことになる言葉.
+「簡約化後の各行で左から右へ見ると,最初に現れる非零が存在する行がある.」とあるが,この各行で最初に現れる非零の要素をpivot(ピボット)という.非零と言っているが,簡約化後の行列ではpivotは必ず1になっている.今後何度も登場する重要な言葉である.
 \end{framed}
 \end{tcolorbox}
 \subsection{(重要)一意に解が定まらない方程式の求解}
@@ -597,7 +597,7 @@ $\begin{cases}
 $となる.\\
 結論としてはこれはパラメータ(媒介変数)付きの解となる.(試してみるとよい)\medskip\\
 この違いはなんだろうか？\\
-答えは求める解の個数に対して,\uline{方程式の個数が足りない}ということである.\\
+答えは未知数の個数に対して,\uline{pivotの個数(rank)が足りない}ということである.見かけ上は方程式が3本あっても,簡約化すると1本は他の式から作れる実質空の式だったことがわかる.\\
 この例では,未知数3個に対してpivotが2個しかないため,1つの変数を自由に動かせる.その結果,解は1つに定まらない.\\
 この場合,$x,y,z$のどれかに対してパラメータにすることで解を表現できることになるが,どれをパラメータにすれば良いのだろうか？
 $x=1$にして$y$を考える？実は簡約後の拡大係数行列のpivotに注目するとこの問題は比較的容易に解決することができる.
@@ -668,7 +668,7 @@ $
     \hspace{1cm}$\Longrightarrow\:$\textbf{全ての列にpivotがある場合,解が一意に定まる.(パラメータが存在しない)}
 \end{tcolorbox}
 特に
-正方行列においてすべての列にpivotがある行列を「\textbf{非退化}な行列」という.これはSection.\ref{sub:nondegenerate}で扱うため,読んだ後に振り返るとより理解が深まるかもしれない.
+正方行列においてすべての列にpivotがある行列を「\textbf{正則}な行列」(「\textbf{非退化}な行列」ともいう)という.これはSection.\ref{sub:nondegenerate}で扱うため,読んだ後に振り返るとより理解が深まるかもしれない.
 \subsection{(発展)ガウスの消去法と列空間}\label{subsec:Gaussian}
 \subsubsection{行列であることのメリット(前進消去と後退代入)}\label{subsub:Gaussian}
 テストでは「簡約化せよ」と出題されるので,簡約化されてから,式(\ref{eq:solableByRREF})が示すように線形方程式の解が求められる.加えて,rankも求められた.しかし,簡約化は手間がかかるし,
@@ -815,8 +815,8 @@ Lower triangular matとUpper triangularの頭文字から来ており,下三角�
     \end{bmatrix}    
 \end{align*}
 このように要素が上三角形と下三角形からなるように見えるからである.LU分解では三角形の上下は0となるため,3行目のように書かないことが多い.
-LU分解の利点は\uline{優れた行列に対してはデータを半分で格納できる}点である.例えば4次正方行列なら,$4^2$個の数字を記憶しておく必要がある.
-数千次元の行列レベルになると,10％でもデータを削れればかなりの容量を減らせる.
+LU分解の利点は,一度分解してしまえば\uline{同じ$A$に対する$A\symbfit{x}=\symbfit{b}$を,$\symbfit{b}$を変えながら何度でも高速に解ける}点である.
+また,$L$の対角要素は必ず1なので,$L$の下三角部分と$U$を$n\times n$の1枚の枠に重ねて格納でき,元の$A$と同じ容量で収まる.さらに後述する対称行列のような都合の良い行列では,格納すべきデータをほぼ半分にできる.
 \paragraph{対称パスカル行列に対するLU分解}
 パスカルの三角形を要素とした行列を「パスカル行列」という.ここでは4次の対称パスカル行列$\mathrm{pascal}(4)$を考える.
 \[
@@ -865,7 +865,7 @@ LU分解の利点は\uline{優れた行列に対してはデータを半分で�
 ならパソコンの記憶内に覚えておく必要はない.このスペースを有効活用しよう.
 それは行列$D$の要素を格納しておくことだ.
 図\ref{fig:LtoA}のような行列である(0は略して記載しない).
-これが個人的には面白い.行列の積はこの先習うが,$n$次正方行列同士の積であればの場合は$2n^3-n^2$回四則演算する.つまり計算が大変なのだが,
+これが個人的には面白い.行列の積はこの先習うが,$n$次正方行列同士の積の場合は$2n^3-n^2$回四則演算する.つまり計算が大変なのだが,
 行列をまるで収納箱のように使い,
 LU分解における行列$U$から$LDL^T$における行列$D$と行列$L$ができてしまう.
 \begin{figure}[H]\centering
@@ -956,211 +956,203 @@ $\begin{bmatrix}1 \\ 2\\ 3\end{bmatrix}$と$\begin{bmatrix}2 \\ 1\\ 1\end{bmatri
 \begin{tabular}{llll}
     (1) rank
     $\begin{pmatrix}
-        2 & 3 & 1 & 7 \\
-        1 & 1 & 1 & 2 \\
-        3 & 2 & 4 & 5
-    \end{pmatrix}$ 
+        1 & 2 & 1 & 3 \\
+        2 & 5 & 0 & 8 \\
+        3 & 7 & 1 & 11
+    \end{pmatrix}$
 &(2) rank
     $\begin{pmatrix}
-        2 & 1 & 1 & 3 \\
-        3 & 2 & 1 & 2 \\
-        1 & 1 & 2 & 1 \\
-        2 & 1 & 3 & a
+        1 & 2 & 0 & 1 \\
+        0 & 1 & 1 & 2 \\
+        1 & 3 & 1 & a \\
+        2 & 5 & 1 & 4
     \end{pmatrix}$
-&(3) rank$\;E_5$
+&(3) rank$\;I_5$
 &(4)$_{\text{難}}$\;rank$\;R(\theta)$
 \end{tabular}
 \begin{flushright}
-    （2025線形代数学1a）改
+    （自作）
 \end{flushright}
 \paragraph{演習2.2}
 階数が1となるように,以下の行列の空いているところを埋めよ：
 \[
 A=
 \begin{bmatrix}
-    1 & 2 & 4 \\
-    2 & & \\
-    4 & & 
+    2 & 4 & 6 \\
+    1 & & \\
+    3 & &
 \end{bmatrix} \qquad
 B=
 \begin{bmatrix}
-    & 9 &  \\
-    1 & & \\
-    2 & 6 & -3
+    & 8 &  \\
+    2 & 4 & -2 \\
+    3 & & -3
 \end{bmatrix}
 \]
 \begin{flushright}
-    （「ストラング：線形代数イントロダクション」p161）
+    （自作）
 \end{flushright}
 \paragraph{演習2.3}
-以下の空欄を適切な数式または数値で埋めよ.パラメーターを要する場合は,文字s,t,u,...をこの順に使用し,「標準的なパラメーターの置き方」に従うこと.\\
-(1)連立一次方程式
+次の連立一次方程式を解け.解が1つに定まらない場合は,pivotのない列に対応する変数を左から順にパラメーター$s,t,\dots$とおくこと.\\
+(1)
 $\begin{cases*}
-    4x+8y=12\\
-    7x+14y=21
-\end{cases*}$の解は$x=\;$\fbox{\makebox[1.0cm][c]{1}}\;,$y=\;$\fbox{\makebox[1.0cm][c]{2}}\;である.\\
-(2)連立一次方程式
+    3x+6y=9\\
+    2x+4y=6
+\end{cases*}$\qquad
+(2)
 $\begin{cases*}
-    3x_1+4x_2+x_3+10x_4=15 \\
-    2x_1+3x_2+7x_4=11
-\end{cases*}$の解は$x_k=\;$\fbox{\makebox[1.0cm][c]{$k$}}\;(k=1,2,3,4)である.
+    2x_1+3x_2+x_3+5x_4=8 \\
+    x_1+2x_2+3x_4=4
+\end{cases*}$
 \begin{flushright}
-    （2025線形代数学1a）
+    （自作）
 \end{flushright}
 \paragraph{演習2.4}
 同次形の連立1次方程式を解け.$\symbfit{x}$を線形結合で表現せよ.\\
 \[\begin{pmatrix}
-    1 & -2 & 0 & 0 & 1 & 2 \\
-    1 & -1 & 1 & 0 & 1 & 0 \\
-    2 & -5 & -1 & 0 & 3 & 3 
+    1 & 2 & 0 & 1 & 3 \\
+    2 & 4 & 1 & 3 & 8 \\
+    -1 & -2 & 1 & 0 & -1
 \end{pmatrix}
 \begin{pmatrix}
-    x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \\ x_6 
+    x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5
 \end{pmatrix}=
 \begin{pmatrix}
     0 \\ 0 \\ 0
 \end{pmatrix}\]
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p62）
+    （自作）
 \end{flushright}
 \paragraph{演習2.5}
 連立一次方程式
 \[\begin{cases*}
-    kx+(k^2-3k)z=3k-2 \\
-    -2x-y+4z=-7 \hspace*{1.3cm}(k\text{は定数})\\
-    x+y-3z=5
+    x+y+kz=1 \\
+    x+ky+z=1 \hspace*{1.3cm}(k\text{は定数})\\
+    kx+y+z=1
 \end{cases*}\]
-について,以下の空欄を適切な数式または数値で埋めよ.パラメーターを要する場合は,文字s,t,u,...をこの順に使用し,「標準的なパラメーターの置き方」に従うこと.
+について,以下の問いに答えよ.パラメーターを要する場合は,pivotのない列に対応する変数を左から順に$s,t,\dots$とおくこと.
 \begin{itemize}
-    \item 解が存在しないならば$k=\;$\fbox{\makebox[1.0cm][c]{1}}\;である.
-    \item 解が無数にあるならば$k=\;$\fbox{\makebox[1.0cm][c]{2}}\;で,このとき$x=\;$\fbox{\makebox[1.0cm][c]{3}}\;である.
-    \item 解がただ一つならば$z=\;$\fbox{\makebox[1.0cm][c]{4}}\;である.
+    \item 解が存在しない$k$を求めよ.
+    \item 解が無数にある$k$を求めよ.また,このときの解をパラメーターを用いて表せ.
+    \item 解がただ一つのとき,その解を$k$を用いて表せ.
 \end{itemize}
 \begin{flushright}
-    （2025線形代数学1a）
+    （自作）
 \end{flushright}
 \paragraph{演習2.6}
 連立一次方程式が解を持つように,$a,b$を定めよ.\\
 \[\begin{pmatrix}
-    2 & 1 & 3 \\
-    0 & -1 & 1 \\
-    1 & 1 & 1
+    1 & 2 & -1 \\
+    2 & 3 & 1 \\
+    3 & 5 & 0
 \end{pmatrix}
 \begin{pmatrix}
     x_1 \\ x_2 \\ x_3
 \end{pmatrix}=
 \begin{pmatrix}
-    1 \\ a \\ b
+    2 \\ a \\ b
 \end{pmatrix}\]
 \begin{flushright}
-    （三宅敏恒「線形代数概論」p64）
+    （自作）
 \end{flushright}
 \subsubsection*{解答}
 \paragraph{演習2.1}
 \begin{enumerate}[label=(\arabic*)]
-    \item 
+    \item
 rank
 $\begin{pmatrix}
-    2 & 3 & 1 & 7 \\
-    1 & 1 & 1 & 2 \\
-    3 & 2 & 4 & 5
-\end{pmatrix}\rightarrow$
+    1 & 2 & 1 & 3 \\
+    2 & 5 & 0 & 8 \\
+    3 & 7 & 1 & 11
+\end{pmatrix}=$
 rank
 $\begin{pmatrix}
-    0 & 1 & -1 & 3 \\
-    1 & 1 & 1 & 2 \\
-    0 & -1 & 1 & -1
-\end{pmatrix}\rightarrow$rank
+    1 & 2 & 1 & 3 \\
+    0 & 1 & -2 & 2 \\
+    0 & 1 & -2 & 2
+\end{pmatrix}=$rank
 $\begin{pmatrix}
-    1 & 0 & 2 & 1 \\
-    0 & 1 & -1 & 1 \\
-    0 & 0 & 0 & 2
-\end{pmatrix}=3$
-\item 
+    1 & 2 & 1 & 3 \\
+    0 & 1 & -2 & 2 \\
+    0 & 0 & 0 & 0
+\end{pmatrix}=2$
+\item
 rank
 $\begin{pmatrix}
-    2 & 1 & 1 & 3 \\
-    3 & 2 & 1 & 2 \\
-    1 & 1 & 2 & 1 \\
-    2 & 1 & 3 & a
-\end{pmatrix}\rightarrow$rank
+    1 & 2 & 0 & 1 \\
+    0 & 1 & 1 & 2 \\
+    1 & 3 & 1 & a \\
+    2 & 5 & 1 & 4
+\end{pmatrix}=$rank
 $\begin{pmatrix}
-    2 & 1 & 1 & 3 \\
-    1 & 1 & 0 & -1 \\
-    1 & 1 & 2 & 1 \\
-    0 & 0 & 2 & a-3
-\end{pmatrix}\rightarrow$rank
+    1 & 2 & 0 & 1 \\
+    0 & 1 & 1 & 2 \\
+    0 & 1 & 1 & a-1 \\
+    0 & 1 & 1 & 2
+\end{pmatrix}=$rank
 $\begin{pmatrix}
-    0 & -1 & 1 & 5 \\
-    1 & 1 & 0 & -1 \\
-    0 & 0 & 2 & 2 \\
-    0 & 0 & 2 & a-3
-\end{pmatrix}$\\ 
+    1 & 2 & 0 & 1 \\
+    0 & 1 & 1 & 2 \\
+    0 & 0 & 0 & a-3 \\
+    0 & 0 & 0 & 0
+\end{pmatrix}$\\
 \begin{flushright}
-\rightarrow rank $\begin{pmatrix}
-    1 & 1 & 0 & -1 \\
-    0 & 1 & -1 & -5 \\
-    0 & 0 & 1 & 1 \\
-    0 & 0 & 0 & a-5
-\end{pmatrix}
-\quad \therefore
+$\therefore
 \begin{cases*}
-    3 \quad (a=5) \\
-    4 \quad (a \neq 5)
+    2 \quad (a=3) \\
+    3 \quad (a \neq 3)
 \end{cases*}$
 \end{flushright}
 \item 単位行列はRREF行列であることがわかる.つまり5次の単位行列であるから,rankは5となる.
 \item $\cos\theta\neq 0$のとき,2行目から$\dfrac{\sin\theta}{\cos\theta}\times$1行目を引く.\medskip\\
 rank $\begin{bmatrix}
     \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta
-\end{bmatrix}$\rightarrow rank 
+\end{bmatrix}$ $\rightarrow$ rank
 $\begin{bmatrix}
     \cos\theta & -\sin\theta \\ 0 & \cos\theta +\frac{\sin^2\theta}{\cos\theta}
-\end{bmatrix}=$ rank 
+\end{bmatrix}=$ rank
 $\begin{bmatrix}
     \cos\theta & -\sin\theta \\ 0 & \frac{1}{\cos\theta}
 \end{bmatrix}$\medskip\\
 rankを調べるのであればREF行列までで十分である.よってrankは2である.
-また,$\cos\theta=0$のとき,\medskip\\
+また,$\cos\theta=0$のとき,$\sin\theta=\pm1$であるから,\medskip\\
 rank $\begin{bmatrix}
     \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta
-\end{bmatrix}=\begin{bmatrix}
-    \cos\theta & -\sqrt{1-\cos^2\theta} \\ \sqrt{1-\cos^2\theta} & \cos\theta
-\end{bmatrix}=$ rank 
+\end{bmatrix}=$ rank
 $\begin{bmatrix}
-    0 & -1\\ 1 & 0
+    0 & \mp1\\ \pm1 & 0
 \end{bmatrix}$\medskip\\
 いずれもrankは2である.
 \end{enumerate}
 \paragraph{演習2.2}
 行列のサイズによらず,第1列にのみpivotがあれば良い.\\
-Aは第2行,第3行が[1 2 4]の倍数になれば消える.\\
+Aは第2行,第3行が[2 4 6]の倍数になれば消える.\\
 よって
 \[A=
 \begin{bmatrix}
-    1 & 2 & 4 \\
-    2 & 4 & 8 \\
-    4 & 8 & 16
+    2 & 4 & 6 \\
+    1 & 2 & 3 \\
+    3 & 6 & 9
 \end{bmatrix}\]
-第2列の1を活かしたい.\\
+Bは第2行[2 4 -2]を基準にすると見通しが良い.この半分の[1 2 -1]の倍数で各行を作れば良い.\\
 \[B=
 \begin{bmatrix}
-    & 9 & \\
-    1 & 3 & -3/2 \\
-    2 & 6 & -3    
+    & 8 & \\
+    2 & 4 & -2 \\
+    3 & 6 & -3
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    3 & 9 & -9/2 \\
-    1 & 3 & -3/2 \\
-    2 & 6 & -3  
+    4 & 8 & -4 \\
+    2 & 4 & -2 \\
+    3 & 6 & -3
 \end{bmatrix}\]
 \paragraph{演習2.3}
 \begin{enumerate}[label=(\arabic*)]
     \item 拡大係数行列より\\
 $[A|\symbfit{b}]=
 \begin{bmatrix}
-    4 & 8 & 12 \\
-    7 & 14 & 21
+    3 & 6 & 9 \\
+    2 & 4 & 6
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
     1 & 2 & 3 \\
@@ -1181,29 +1173,29 @@ $[A|\symbfit{b}]=
 \item 拡大係数行列より\\
 $[A|\symbfit{b}]=
 \begin{bmatrix}
-    3 & 4 & 1 & 10 & 15 \\
-    2 & 3 & 0 & 7 & 11
+    2 & 3 & 1 & 5 & 8 \\
+    1 & 2 & 0 & 3 & 4
 \end{bmatrix} \rightarrow
 \begin{bmatrix}
-    1 & 1 & 1 & 3 & 4 \\
-    2 & 3 & 0 & 7 & 11
+    1 & 2 & 0 & 3 & 4 \\
+    2 & 3 & 1 & 5 & 8
 \end{bmatrix} \rightarrow
 \begin{bmatrix}
-    1 & 1 & 1 & 3 & 4 \\
-    0 & 1 & -2 & 1 & 3 
+    1 & 2 & 0 & 3 & 4 \\
+    0 & 1 & -1 & 1 & 0
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    1 & 0 & 3 & 2 & 1 \\
-    0 & 1 & -2 & 1 & 3 
+    1 & 0 & 2 & 1 & 4 \\
+    0 & 1 & -1 & 1 & 0
 \end{bmatrix}$\\\\
 \hspace{2cm}
 $\therefore \begin{cases}
-    x_1 +3s+2t=1 \\
-    x_2 -2s+t=3
+    x_1 +2s+t=4 \\
+    x_2 -s+t=0
 \end{cases}\quad \rightarrow \quad
 \begin{cases}
-    x_1 = -3s-2t+1 \\
-    x_2 = 2s-t+3 \\
+    x_1 = -2s-t+4 \\
+    x_2 = s-t \\
     x_3 = s \\
     x_4 = t
 \end{cases}$
@@ -1214,99 +1206,91 @@ $\therefore \begin{cases}
 この程度の行列ならRREF行列まで変形させてしまうのも手である.\\
 
 \paragraph{演習2.4}
-拡大係数行列より\\
-$[A|\symbfit{b}]=
+同次形なので右辺の零ベクトルは省略し,係数行列のみを簡約化する.\\
+$A=
 \begin{bmatrix}
-    1 & -2 & 0 & 0 & 1 & 2 \\
-    1 & -1 & 1 & 0 & 1 & 0 \\
-    2 & -5 & -1 & 0 & 3 & 3 
+    1 & 2 & 0 & 1 & 3 \\
+    2 & 4 & 1 & 3 & 8 \\
+    -1 & -2 & 1 & 0 & -1
 \end{bmatrix} \rightarrow
 \begin{bmatrix}
-    1 & -2 & 0 & 0 & 1 & 2 \\
-    0 & 1 & 1 & 0 & 0 & -2 \\
-    0 & -1 & -1 & 0 & 1 & -1 
+    1 & 2 & 0 & 1 & 3 \\
+    0 & 0 & 1 & 1 & 2 \\
+    0 & 0 & 1 & 1 & 2
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    1 & -2 & 0 & 0 & 1 & 2 \\
-    0 & 1 & 1 & 0 & 0 & -2 \\
-    0 & 0 & 0 & 0 & 1 & -3
-\end{bmatrix}\\ \hspace{1cm}\rightarrow
-\begin{bmatrix}
-    1 & 0 & 2 & 0 & 0 & 1 \\
-    0 & 1 & 1 & 0 & 0 & -2 \\
-    0 & 0 & 0 & 0 & 1 & -3
-\end{bmatrix}\quad \therefore
+    1 & 2 & 0 & 1 & 3 \\
+    0 & 0 & 1 & 1 & 2 \\
+    0 & 0 & 0 & 0 & 0
+\end{bmatrix}\\ \hspace{1cm}\therefore
 \begin{cases*}
-    x_1+2x_3+x_6=0\\
-    x_2+x_3-2x_6=0 \\
-    x_5-3x_6=0
+    x_1+2x_2+x_4+3x_5=0\\
+    x_3+x_4+2x_5=0
 \end{cases*}$\\
+pivotは第1列と第3列にあるので,自由変数は$x_2,x_4,x_5$である.\\
 \qquad$\symbfit{x}=c_1
 \begin{pmatrix}
-    -2 \\ -1 \\ 1 \\ 0 \\ 0 \\ 0
+    -2 \\ 1 \\ 0 \\ 0 \\ 0
 \end{pmatrix}+c_2
 \begin{pmatrix}
-    0 \\ 0 \\ 0 \\ 1 \\ 0 \\ 0
+    -1 \\ 0 \\ -1 \\ 1 \\ 0
 \end{pmatrix}+c_3
 \begin{pmatrix}
-    -1 \\ 2 \\ 0 \\ 0 \\ 3 \\ 1
+    -3 \\ 0 \\ -2 \\ 0 \\ 1
 \end{pmatrix} \quad (c_1,c_2,c_3 \in \mathbb{R})$\\
 \paragraph{演習2.5}
 拡大係数行列より\\
 $[A|\symbfit{b}]=
 \begin{bmatrix}
-    k & 0 & k^2-3k & 3k-2 \\
-    -2 & -1 & 4 & -7 \\
-    1 & 1& -3 & 5
+    1 & 1 & k & 1 \\
+    1 & k & 1 & 1 \\
+    k & 1 & 1 & 1
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    k & 0 & k^2-3k & 3k-2 \\
-    0 & 1 & -2 & 3 \\
-    1 & 1 & -3 & 5
+    1 & 1 & k & 1 \\
+    0 & k-1 & 1-k & 0 \\
+    0 & 1-k & 1-k^2 & 1-k
+\end{bmatrix}$\\
+第2行,第3行は$k=1$のときすべて0になるので,まず$k\neq1$として第2行を$k-1$で,第3行を$1-k$で割ると,\\
+$\rightarrow
+\begin{bmatrix}
+    1 & 1 & k & 1 \\
+    0 & 1 & -1 & 0 \\
+    0 & 1 & 1+k & 1
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    k & 0 & k^2-3k & 3k-2 \\
-    0 & 1 & -2 & 3 \\
-    1 & 0 & -1 & 2
-\end{bmatrix}\\ \hspace{3cm}\rightarrow
-\begin{bmatrix}
-    1 & 0 & -1 & 2 \\
-    0 & 1 & -2 & 3 \\
-    0 & 0 & k(k-2) & k-2
+    1 & 1 & k & 1 \\
+    0 & 1 & -1 & 0 \\
+    0 & 0 & k+2 & 1
 \end{bmatrix}$
 \begin{enumerate}[label=(\arabic*)]
-    \item 解が存在しない時
+    \item 解が存在しない時,第3行が
 $\begin{bmatrix}
     0 & 0 & 0 & \text{実数}(\neq 0)
-\end{bmatrix}$となる.つまり$k=0$このとき,
+\end{bmatrix}$となる.つまり$k=-2$.このとき第3行は
+$\begin{bmatrix}
+    0 & 0 & 0 & 1
+\end{bmatrix}$となり,$0z=1$を満たす$z$は存在しない.
+\item 解が無数にあるのは,先ほど除外した$k=1$のときである.このとき3本の式はすべて$x+y+z=1$となり,実質1本しかない.
+pivotは第1列のみなので,$y=s,\;z=t$とおくと,
 \[
-[A|\symbfit{b}] =
 \begin{bmatrix}
-    1 & 0 & -1 & 2 \\
-    0 & 1 & -2 & 3 \\
-    0 & 0 & 0 & -2
-\end{bmatrix}\]
-\item 解が無数にある時rank($[A|\symbfit{b}]) < $列数の時であるから第3行がすべて0となる$k$を考える.つまり$k=2$このとき
-\[
-[A|\symbfit{b}] =
+    x \\ y \\ z
+\end{bmatrix}=s
 \begin{bmatrix}
-    1 & 0 & -1 & 2 \\
-    0 & 1 & -2 & 3 \\
-    0 & 0 & 0 & 0
+    -1 \\ 1 \\ 0
+\end{bmatrix}+t
+\begin{bmatrix}
+    -1 \\ 0 \\ 1
+\end{bmatrix}+
+\begin{bmatrix}
+    1 \\ 0 \\ 0
 \end{bmatrix}
 \]
-より$x=s+2$
-\item 線形方程式の解は3パターンで解なし,無数解,唯一解である.前2つはk=0,2の時なので,$k \neq 0,2$を考えるのが妥当である.
-唯一解の時3行3列が1となればいいので,第3行を$k(k-2)$で割ると,
+\item $k\neq1,-2$のとき,解はただ一つに定まる.第3行より$\displaystyle z=\frac{1}{k+2}$.後退代入すると$\displaystyle y=z=\frac{1}{k+2}$,さらに$\displaystyle x=1-y-kz=\frac{1}{k+2}$.つまり,
 \[
-[A|\symbfit{b}] =
-\begin{bmatrix}
-    1 & 0 & -1 & 2 \\
-    0 & 1 & -2 & 3 \\
-    0 & 0 & 1 & \frac{1}{k}
-\end{bmatrix}.
+x=y=z=\frac{1}{k+2}
 \]
-後退代入より$\displaystyle z=\frac{1}{k}$
 \end{enumerate}
 \fbox{コメント}
 
@@ -1315,21 +1299,21 @@ rankが絡む問題はREF行列を活用すべき.REF行列から解を求める
 拡大係数行列より\\
 $[A|\symbfit{b}]=
 \begin{bmatrix}
-    2 & 1 & 3 & 1\\
-    0 & -1 & 1 & a\\
-    1 & 1 & 1 & b
+    1 & 2 & -1 & 2\\
+    2 & 3 & 1 & a\\
+    3 & 5 & 0 & b
 \end{bmatrix}\rightarrow
 \begin{bmatrix}
-    0 & -1 & 1 & 1-2b \\
-    0 & -1 & 1 & a \\
-    1 & 1 & 1 & b
+    1 & 2 & -1 & 2 \\
+    0 & -1 & 3 & a-4 \\
+    0 & -1 & 3 & b-6
 \end{bmatrix} \rightarrow
 \begin{bmatrix}
-    1 & 1 & 1 & b \\
-    0 & -1 & 1 & a \\
-    0 & 0 & 0 & 1-2b-a
+    1 & 2 & -1 & 2 \\
+    0 & -1 & 3 & a-4 \\
+    0 & 0 & 0 & b-a-2
 \end{bmatrix}$\\
-解を持つので$1-2b-a=0.$
+解を持つので$b-a-2=0.$つまり$b=a+2$を満たせば良い.
 \newpage
 \section{(重要)行列操作のルール}\label{sec:matrixRule}
 \subsection{和と差とスカラー倍の法則}
@@ -1541,7 +1525,7 @@ i行j列にある要素は$a_{ij}$また$A(i,j)$と書くのが一般的であ�
 \]
 \paragraph{行列同士の掛け合わせ手順}
 上でその行列同士の積が取れるかどうかはサイズによると説明した.そのため,今までやってきたような$3\times4=12$のような掛け算で行えた手法が使えなくなる.このセクションではそれについて説明する.短い内容だが,\textbf{行列同士の計算の根底となるため非常に重要である}.
-行列$A,B,C$において,
+行列$A,B,C,D$において,
 \[
     AB=CD
 \]
@@ -1680,7 +1664,7 @@ DA = \begin{bmatrix}
     \item $A_{1j}$は第1行は固定で列番号が変わるので,行列$A$第1行ベクトルという意味となる.
 \end{enumerate}
 つまり\uline{対角行列は各行に対して要素を施している}ことがわかる.
-ここで式(\ref{eq:ex_LDL})を見ると,見え方が劇的に変わって面白い.対角行列$D$は行列$L^T$における各行の最大公約数であることがわかる.
+ここで式(\ref{eq:ex_LDL})を見ると,見え方が劇的に変わって面白い.対角行列$D$は,行列$L^T$の各行から括り出された共通の係数(pivot)を対角に並べたものであることがわかる.
 
 行列積における要素の組み合わせは比較的複雑だが,対角行列に関してはシンプルで単位行列から進めていくと意外と奥が深いことがわかる.
 これらを知っていると行列をより自由に操作出来るようになるだろう.
@@ -2115,9 +2099,9 @@ B = \begin{bmatrix}
 \paragraph{演習3.4$_{\,難}$}
 初学者には難しいと思われるので「難」とした. 
 
-$P$種類の製品が$M$種類の原材料から$L$箇所の工場で製造される. 原材料のコストは各工場で異なる. $l=1,\cdots,L$と$m=1,\cdots,M$について, $C_{lm}$を工場$l$での原材料$m$のコストとする. $m=1,\cdots,M$と$p=1,\cdots,P$について, $Q_{mp}$を製品$p$を1単位だけ製造するために必要な原材料$m$の量とする. $p=1,\cdots,P$と$l=1,\cdots,L$について, $T_{pl}$を工場$l$で製品$p$を製造するための総コストとする. 行列$T$を式で表せ. 
+あるカフェチェーンでは, $P$種類のドリンクが$M$種類の材料から$L$店舗で作られている. 材料の仕入れ価格は店舗ごとに異なる. $l=1,\cdots,L$と$m=1,\cdots,M$について, $C_{lm}$を店舗$l$での材料$m$の1単位あたりの仕入れ価格とする. $m=1,\cdots,M$と$p=1,\cdots,P$について, $Q_{mp}$をドリンク$p$を1杯作るために必要な材料$m$の量とする. $p=1,\cdots,P$と$l=1,\cdots,L$について, $T_{pl}$を店舗$l$でドリンク$p$を1杯作るための材料費の合計とする. 行列$T$を式で表せ.
 \begin{flushright}
-    (最適化数学$^{\cite{optimizer}}$)
+    (自作)
 \end{flushright}
 \begin{enumerate}[label=hint]
     \item 私が解いたときは, 式\eqref{eq:sum_AB}から考えたら秒殺できたので, この式におけるsumと「総コスト」を紐付けると良いかもしれない.
@@ -2133,7 +2117,7 @@ $P$種類の製品が$M$種類の原材料から$L$箇所の工場で製造さ�
 前年度の比率（または支出額）と比較することで,トータルの経費が達成されるために,各支出をどの程度調整（縮小・増加）されるかが分かる.\\
 (ヒント)\;$\theta_i$の和は全てが1のベクトルとの内積をとって$\textbf{1}^T\symbfit{\theta}=1$と表現できる.
 \begin{flushright}
-    (最適化数学$^{\cite{optimizer}}$)問8.10 「原油の混合」より作成
+    (最適化数学$^{\cite{optimizer}}$の問題設定を参考に作成)
 \end{flushright}
 \subsubsection*{解答}
 \paragraph{演習3.1}
@@ -2282,9 +2266,9 @@ $P$種類の製品が$M$種類の原材料から$L$箇所の工場で製造さ�
         \end{bmatrix}. \]
 \end{enumerate}
 \paragraph{演習3.4}
-総コストは$m=1,\cdots,M$についての和となる. 行列積の各要素はシグマを用いて表現できるため(式\eqref{eq:sum_AB}), そこに$m$が来るようにすれば良い. 
+材料費の合計は$m=1,\cdots,M$についての和となる. 行列積の各要素はシグマを用いて表現できるため(式\eqref{eq:sum_AB}), そこに$m$が来るようにすれば良い.
 \[(CQ)_{lp} = \sum_{m=1}^{M}C_{lm}Q_{mp}\]
-これは工場$l$で製品$p$を製造する総コストを表すが, 求めたい$T$は$(p,l)$要素にこの値が入る. つまり添え字の順番がひっくり返っているので, 
+これは店舗$l$でドリンク$p$を1杯作る材料費の合計を表すが, 求めたい$T$は$(p,l)$要素にこの値が入る. つまり添え字の順番がひっくり返っているので,
 \[T^T = CQ\qquad\therefore\;T = (CQ)^T = Q^TC^T.\]
 \paragraph{演習3.5}
 立式は2つである
