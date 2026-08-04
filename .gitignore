@@ -1,0 +1,29 @@
+# LaTeX ビルド中間生成物
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# minted (-shell-escape のキャッシュ)
+_minted*/
+*.pyg
+
+# macOS
+.DS_Store
+
+# 成果物の PDF は README が参照しているため追跡を続ける
+# （Integration_linear.pdf は意図的に ignore しない）
