@@ -373,9 +373,12 @@ $[A|\symbfit{b}]=
 この列空間は冗長である.もうお分かりだと思うが,$\begin{bmatrix}2 \\ 4 \\ 6\end{bmatrix}$は$\begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$のスカラー倍で表現することができる.
 つまり,\eqref{colmun_A}を表現する3つの列ベクトルは\textbf{線形従属}であることがわかる.この列空間のrankは2である.では列ベクトルが2つとななるまで,冗長なベクトルを除外していこう.残ったベクトルはどんなベクトルになるのだろうか？
 これは\textbf{線形独立}に決まっている.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=基底の定義]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=基底の役割]
 \hspace{1em}ベクトル空間の\textbf{基底}とは,次の2つの性質を持つようなベクトルの列である.\\
 \textbf{基底ベクトルは,線形独立であり,空間を張る.}
+\begin{enumerate}[label=※]
+    \item 定義についてはSection.\ref{subsubsec:basis}で述べる.
+\end{enumerate}
 \end{tcolorbox}
 そのため,基底ベクトルを求めよ.と言われたら簡約化を行い,pivot列を書いてやればいい.しかし,理解の質が違う.
 $A\symbfit{x}=\mathbf{0}$を簡約化し,pivotがない列を基底ベクトルとして書けば良いとしか考えていない状態から抜け出せる. 
@@ -712,7 +715,7 @@ $\symbfit{x}\in \mathbb{R}^3$を例に挙げる。線形独立な3次元のベ�
 直交性により、1項を残して全て消える。そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる。
 この係数特定のしやすさが魅力的である。
 \subsubsection{部分空間からのステップ}
-$ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である。つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$ならrange($A)=\langle\symbfit{a}_1\rangle$となり、これは直線である。$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である。これは平面となる。このとき、この平面は最初の直線を含むことがわかる。よって包含関係は式\eqref{eq:span_a}となる。
+$ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である。つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$ならC($A)=\langle\symbfit{a}_1\rangle$となり、これは直線である。$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である。これは平面となる。このとき、この平面は最初の直線を含むことがわかる。よって包含関係は式\eqref{eq:span_a}となる。
 \begin{equation}
     \langle\symbfit{a}_1\rangle \subseteq \langle\symbfit{a}_1,\symbfit{a}_2\rangle \subseteq\cdots \subseteq\langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_n\rangle\label{eq:span_a}
 \end{equation}
