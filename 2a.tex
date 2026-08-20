@@ -56,7 +56,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 また, 引き算を行うことができる. なざなら, $-\symbfit{v}$が部分空間に含まれ, それと$\symbfit{w}$との和$\symbfit{w}-\symbfit{v}$が部分空間に含まれるから. つまり, \textbf{すべての線形結合が部分空間内にある}ということである. 
 ちなみにだが, これらの操作は8つの要求条件を自動的に満たすので, やっぱり気にしなくていい. 
 
-定義内で「$\mathbf{0}$を含む」と記述した. 例えば部分空間が平面であるなら, その平面は原点を含まなければいけないことになる. 原点がなければ, $-\symbfit{v}(\mathbb{0}-\symbfit{v})$や$0\symbfit{v}$が部分空間に含まれないため, 部分空間の定義を満たさない. 
+定義内で「$\mathbf{0}$を含む」と記述した. 例えば部分空間が平面であるなら, その平面は原点を含まなければいけないことになる. 原点がなければ, $-\symbfit{v}(\mathbf{0}-\symbfit{v})$や$0\symbfit{v}$が部分空間に含まれないため, 部分空間の定義を満たさない. 
 つまり, \uuline{部分集合であるかまずは$\mathbf{0}$ベクトルを含んでいるかを確認する}のが良いとわかる. 
 ここで注意したいの, \textbf{ベクトル空間自身が部分空間であることである}. 
 \begin{framed}
@@ -693,7 +693,7 @@ b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
 とする。ここから、
 \begin{align*}
     a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n = b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n \\
-    (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbb{0}
+    (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため、$a_i - b_i = 0$となる。$a_i=b_i$より一意となることが示せた。
 \paragraph{正規直交展開}
@@ -933,8 +933,29 @@ P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefor
 \mathcal{range}(I-P) = \mathcal{null}(P) \label{eq:range_eq_null}
 \end{equation}
 が成り立つ。
+また、$\mathcal{range}(P)\cap \mathcal{null}(P)$を満たす。つまり、両方の部分空間に属するベクトルを探してみよう。これは同時にこのベクトルで2つの部分空間が交わっているともいえる。
+\[P\symbfit{v} \in \mathcal{range}(P),\qquad P\symbfit{v}-\symbfit{v} \in \mathcal{null}(P)\]
+より、
+\[P\symbfit{v} = P\symbfit{v}-\symbfit{v}\qquad \therefore\;\symbfit{v}=\mathbf{0}\]
+以上より、
+\begin{equation}
+    \mathcal{range}(P)\cap \mathcal{null}(P) = \{\mathbf{0}\} \label{eq:range_cor_null}
+\end{equation}
+つまり、零ベクトルでのみ2つの部分空間が交わることがわかる。
+
+ここでまでの長い話で話はそろった。ポイントは3つである。
+\begin{enumerate}[label=\textbf{\arabic* つ目：},leftmargin=*]
+    \item 
+    \[\symbfit{v} = P\symbfit{v} + (\symbfit{v} - P\symbfit{v})\]
+    より、右辺のように\textbf{一意}に分解できる。
+    \item 
+    $P\symbfit{v}$は$\mathcal{range}(P)$に属し、$\symbfit{v} - P\symbfit{v}$は$\mathcal{null}(P)$に属する。
+    \item $\mathcal{range}(P)$と$\mathcal{null}(P)$を共有するベクトルは零ベクトルのみである。
+\end{enumerate}
+以上より、2つの部分空間の関係は図のようになる。
 \paragraph{直交射影行列}
-直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。
+直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$\mathcal{range}(P)$と$\mathcal{null}(P)$は直交する。
+
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
