@@ -563,6 +563,8 @@ $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmat
 \paragraph{説明の方針}
 私はこれから2通りの説明をする. 私が最初に学んだ時は, 「射影」から説明している参考書であった.実はグラムシュミット法を構成する式は2つの見方ができる. 射影に加え, 「正規直交展開」から説明することが可能であり, こちらの方が個人的には理解しやすいと考えている. 
 もちろんゴールとなる式は同じになる. 射影からのルートは興味があったり, Section.\ref{sec:least_square}(最小二乗法)を読む前に見ると良いかもしれない. 
+\paragraph{まずはイメージを掴む}
+\href{https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process}{Wikipedeia}ではグラム--シュミットの正規直交化法の過程が動画で示されている。まずはこれを見てみると良いかもしれない。ベクトルの引き算を行って1本ずつ直交になるようにしている。まずはイメージを掴むだけでよく、理論的な話を理解する必要はない。
 \subsection{基底ルート}
 \subsubsection{基底と正規直交展開}\label{subsubsec:basis}
 \paragraph{線形独立と次元の不等式}
@@ -679,7 +681,7 @@ $n$次元ベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が基底�
 \[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n = 0\]
 となる。$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立なので、$a_1 = a_2 =\cdots = a_n = 0$である。しかし、$a_i$のすべてが0ではないという仮定に矛盾する。したがって、$a_{n+1}\neq 0$ということになる。このことから、
 \[\symbfit{x} = \frac{-a_1}{a_{n+1}}\symbfit{v}_1 + \dots +  \frac{-a_n}{a_{n+1}}\symbfit{v}_n\]
-すはわち$symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた。
+すはわち$\symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた。
 
 次に線形独立なベクトルの線型結合は一意に表されることを示そう。仮に別の係数パターンで表現できると仮定することで、簡単に示せる。
 \[\symbfit{x} = 
@@ -770,54 +772,33 @@ $\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので、$\
 式 \eqref{eq:def_orthnormal}より$\|\symbfit{q}_3\|=1$であることを用いて、
 \[\symbfit{q}_3 = \dfrac{\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2}{\|\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\|}\]
 と計算できる。これを繰り返すことで、$\symbfit{q}_n$まで計算できる。これがグラムシュミットの正規直交化法である。
-$\symbfit{q}_1$から順番に求めていくことで、n個の正規直交基底ベクトルを求める場合においても1つの未知ベクトルを求めることができる。以上で基底からのルートは終了である。実際の計算例はSection.で説明する。
+$\symbfit{q}_1$から順番に求めていくことで、n個の正規直交基底ベクトルを求める場合においても1つの未知ベクトルを求めることができる。以上で基底からのルートは終了である。
+Wikiでは対象のベクトルに対してベクトルの引き算を行っている工程がある。これが$\symbfit{q}_i$の分子の減算の幾何学的な表現となっている。さいごサイズを縮めているが、それは正規化であり、長さを1にしている。
+実際の計算例はSection.で説明する.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\newpage
-\section{射影}\label{sec:projection}
-\subsection{射影について}
-これから射影に入る.しばらくはグラム--シュミットの正規直交化法とは一見何の関係もないことのように感じる
-かもしれないが,脱線はほぼしていない.グラム--シュミットの正規直交化法に必要な知識である.
-\subsubsection{射影とは}
-\textbf{射影$_{\text{Projection}}$}とは,あるベクトルを別のベクトルに「投影」する操作である.特に,直線や平面にベクトルを投影するこ
+\subsection{射影}\label{subsec:projection}
+\subsubsection{射影について}
+\paragraph{セクションの意味}
+ここでは射影とはどのようなものかから始まり、式\eqref{eq:orthonomal_expansion}の見方を変えることで、グラムシュミットの過程は射影による部分空間への投影によって成り立っているという考え方もできることを説明したいと思う。基底ルートより理解しづらいが丁寧に説明していくつもりである。
+\paragraph{射影とは}
+\textbf{射影$_{\text{Projection}}$}とは,あるベクトルを別のベクトルに「投影」する操作である.特に, 平面や直線など(部分空間と以降呼ぶ)にベクトルを投影するこ
 とが多い.
 高校物理を少しでもやった人は「力の分解」をやったことがあるだろう.平面に限れば,力の分解はある力を 2 つの成分に分け
 ることである.これを座標軸を置くと,x,y 軸に分解することになる.言い換えれば,斜めの力を x,y 軸に投影し
 ていることになる.これは射影と言える.
 \subsubsection{射影行列}
-もちろん射影は行列で表現することができる.「\textbf{射影行列}$_{\text{Projector}}$」と呼ばれ$P$で表される.単位行列の対角
-要素を全て$n$にすると,かけられる行列の全ての要素を$n$倍することができる.これを射影行列は活用している例えば,
-3 次元のベクトルにおいて,xy 平面に射影したい場合,これは z のみを 0 にすれば良い.\\つまり (a, b, c) → (a, b, 0)
-である.これを行列で表現すると
+\paragraph{シンプルな例}
+もちろん射影は行列で表現することができる.「\textbf{射影行列}$_{\text{Projector}}$」と呼ばれ$P$で表される. シンプルな例として3次元空間上にある座標を$xy$平面に射影する行列を示す. 
+3 次元のベクトルにおいて,$xy$平面に射影したい場合,これは$z$のみを$0$にすれば良い.\\つまり $(a, b, c) \mapsto (a, b, 0)$
+である.これを達成する射影行列$P$は
 \[
 P=\begin{pmatrix}
     1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0
 \end{pmatrix}
 \]
-となる.これをベクトルにかけると,射影ができる.(実際に計算した方が理解できる)
+となる. これをベクトルにかけると,射影ができる.(実際に計算した方が理解できる)
 \[
 P
 \begin{pmatrix}
@@ -826,8 +807,13 @@ P
 \begin{pmatrix}
     a \\ b \\ 0
 \end{pmatrix}\]
-\begin{tabularx}{\linewidth}{XX}
-    \hspace{1cm}$\symbfit{p}_1=P_1\symbfit{b}=
+今回はとても単位行列に似ている。これまでの学習で対角行列がベクトルにどう作用するか見てきた読者にはこの結果は驚くべきものではないと考えている。また、$xy$平面へ射影した行列$P$を$P_2$と言い直し、$z$軸上へ射影する行列を$P_1$として$\symbfit{b}(\in \mathbb{R}^3)$をそれぞれに射影することを考える。
+\begin{align*}
+    \symbfit{b} = I\symbfit{b} = (P_1 + P_2)\symbfit{b} = P_1\symbfit{b} + P_2\symbfit{b} = \symbfit{p}_1 + \symbfit{p}_2 
+\end{align*}
+このとき、$\symbfit{p}_1,\symbfit{p}_2 $は以下となり、図でも示す。
+\[
+    \symbfit{p}_1=P_1\symbfit{b}=
     \begin{bmatrix}
         0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1
     \end{bmatrix}
@@ -836,9 +822,8 @@ P
     \end{bmatrix}=
     \begin{bmatrix}
         0 \\ 0 \\ z
-    \end{bmatrix}$, 
-    & 
-    $\symbfit{p}_2=P_2\symbfit{b}=
+    \end{bmatrix}, \qquad
+    \symbfit{p}_2=P_2\symbfit{b}=
     \begin{bmatrix}
         1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0
     \end{bmatrix}
@@ -847,8 +832,7 @@ P
     \end{bmatrix}=
     \begin{bmatrix}
         x \\ y \\ 0
-    \end{bmatrix}$ 
-\end{tabularx}
+    \end{bmatrix}\]
 \begin{figure}[H]
     \centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
@@ -867,12 +851,63 @@ P
 \end{tikzpicture}
     \caption{z軸への射影$\symbfit{p}_1=P_1\symbfit{b}$とxy平面への射影$\symbfit{p}_2=P_2\symbfit{b}$}
 \end{figure}
-当たり前だが$\symbfit{p}_1 + \symbfit{p}_2 = \symbfit{b}$である.盲点だが $P_1 + P_2 = I $である.
-テスト範囲に限れば射影行列を覚えて欲しいわけではない.射影したい行列に射影できる行列 P をかけることで射
-影できることをおさえて欲しい.これは座標軸への射影なので単位行列のようなシンプルなものだが,射影したい
-対象によっては複雑な行列になることもある.大丈夫,グラム--シュミットの正規直交化法の話からはそれていない.
+当たり前だが$\symbfit{p}_1 + \symbfit{p}_2 = \symbfit{b}$である.
 それは wiki でのイメージ動画でのベクトルの動きを見ればもう射影をしているとわかるだろう.
+
 次に私たちは直線への射影を考える.徐々にベクトルの次元を上げていくのでついてきて欲しい.
+\subsubsection{(発展)射影の細かい理論}
+ここでは射影行列の話を詳しく説明する。ここを読まなくてもついては行ける。なぜここで取り上げるかというと、射影という行為が、ベクトルを影のように落とすイメージはみんな持つのだが、垂直に落とすものとイメージしていそうだからである。射影は部分空間へ影を落とすような投影であるイメージは正しいが、その影を落とす「光源」は毎回垂直になるような位置なのか？
+\paragraph{射影行列の定義}
+まずは定義を示す.
+\begin{tcolorbox}[colframe=black!75,title=射影行列$_{\text{Projector}}$の定義]
+    射影行列は冪等性(idempotent)を持つ行列である.
+    \[P^2 = P\]
+    再帰的に任意の自然数の指数で成り立つことがわかる.
+\end{tcolorbox}
+この定義には「直交射影行列」と「非直交射影行列」の両方を含んでおり、加えてある条件を行列がもつと、「直交射影行列」となる。
+
+あるベクトル$\symbfit{v}$の射影結果$P\symbfit{v}$は$C(P)$の要素となることは良いと考える。
+これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の要素であり、列の線形結合で表現できる話と同じである。言い換えるなら、「$P\symbfit{v}$は$C(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる。
+このときの、光源はどの方向からでも良い。
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % 光源
+    \begin{scope}[shift={(-1.6,4.2)}]
+        \fill[yellow!80!orange] (0,0) circle (0.22);
+        \foreach \ang in {0,45,90,135,180,225,270,315}{
+            \draw[yellow!70!orange,thick] (\ang:0.3) -- (\ang:0.52);
+        }
+    \end{scope}
+    \node[above] at (-2.5,4.2) {\footnotesize 光源};
+
+    % 平行な光線(背景)
+    \foreach \x in {-2.4,-1.4,-0.4,0.6,1.6,2.6,3.6}{
+        \draw[gray!45,densely dotted] (\x,3.4) -- (\x+2.035,-0.4);
+    }
+
+    % 部分空間 C(P) (斜めから見た円=楕円で立体的に表現)
+    \fill[blue!8] (0,0) ellipse (2.8 and 1.0);
+    \draw[blue!55!black,thick] (0,0) ellipse (2.8 and 1.0);
+    \node[blue!55!black] at (2.8,-0.9) {$C(P)$};
+
+    % 原点
+    \fill (0,0) circle (1.6pt);
+    \node[below left] at (-0.05,-0.05) {$O$};
+
+    % ベクトルv(部分空間の外,上空にある)
+    \draw[line width=1.6pt,->] (0,0) -- (0.75,2.65) node[above]{$\symbfit{v}$};
+
+    % vの先端からできる影(光線)
+    \draw[orange!80!black,densely dashed,thick] (0.75,2.65) -- (2.05,0.35);
+
+    % 射影ベクトルPv(C(P)内の影)
+    \draw[very thick,->] (0,0) -- (2.05,0.35) node[below right]{$P\symbfit{v}$};
+    \fill[black!40] (2.05,0.35) circle (1.8pt);
+\end{tikzpicture}
+    \caption{射影のイメージ}
+    \label{fig:projection_shadow}
+\end{figure}
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
