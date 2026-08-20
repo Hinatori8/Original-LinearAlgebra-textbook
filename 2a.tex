@@ -954,8 +954,14 @@ P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefor
 \end{enumerate}
 以上より、2つの部分空間の関係は図のようになる。
 \paragraph{直交射影行列}
-直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$\mathcal{range}(P)$と$\mathcal{null}(P)$は直交する。
-
+直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$\mathcal{range}(P)$と$\mathcal{null}(P)$は直交する。直交なので$P\symbfit{v}$と$\symbfit{v}-P\symbfit{v}$の内積が0になれば証明完了である。
+\begin{align*}
+    (P\symbfit{v})^T(\symbfit{v}-P\symbfit{v}) &= \symbfit{v}^TP^T(\symbfit{v}-P\symbfit{v}) \\
+    &= \symbfit{v}^TP(\symbfit{v}-P\symbfit{v}) \\
+    &= \symbfit{v}^TP\symbfit{v} - \symbfit{v}^TP^2\symbfit{v} \\
+    &= \symbfit{v}^TP\symbfit{v} - \symbfit{v}^TP\symbfit{v} \\
+    &= 0
+\end{align*}
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
