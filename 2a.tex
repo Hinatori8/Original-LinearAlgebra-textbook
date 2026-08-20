@@ -867,7 +867,8 @@ P
 この定義には「直交射影行列」と「非直交射影行列」の両方を含んでおり、加えてある条件を行列がもつと、「直交射影行列」となる。
 
 あるベクトル$\symbfit{v}$の射影結果$P\symbfit{v}$は$C(P)$の要素となることは良いと考える。
-これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の要素であり、列の線形結合で表現できる話と同じである。言い換えるなら、「$P\symbfit{v}$は$C(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる。
+これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の要素であり、列の線形結合で表現できる話と同じである。
+言い換えるなら、「$P\symbfit{v}$は$C(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる。
 このときの、光源はどの方向からでも良い。
 \begin{figure}[H]
     \centering
@@ -908,6 +909,31 @@ P
     \caption{射影のイメージ}
     \label{fig:projection_shadow}
 \end{figure}
+また、$\symbfit{v}\in C(P)$なら、$P\symbfit{v}=\symbfit{v}$が成り立つことを示すことは容易である。
+\begin{framed}
+    $\symbfit{v}\in C(P)$のとき、$P\symbfit{x}=\symbfit{v}$が成り立つ$\symbfit{x}$が存在する。
+    \[P\symbfit{v} = P\cdot P\symbfit{x} = P^2\symbfit{x} = P\symbfit{x} = v\qquad\therefore\;P\symbfit{v}=\symbfit{v}\]
+\end{framed}
+$P\symbfit{v}$が光源の位置関係に依存することがわかった。ではこの光源から伸びる光の方向がどのようなものか見ていく。
+光の指す方向は$v-P\symbfit{v}$と一致することがわかる。$P\symbfit{v}-\symbfit{v}$でもいい。
+\begin{equation}
+P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefore\;P\symbfit{v} - \symbfit{v} \in \mathcal{null}(P)
+\label{eq:null_P}
+\end{equation}
+つまり、$P\symbfit{v} - \symbfit{v} $が$P$の零空間に属する方向から光が来たように投影されることがわかる。
+\paragraph{相補な射影}
+これも知っておくと理解が深まる。結論から言うと射影行列$P$に対して$I-P$も射影行列である。
+    \[(I-P)^2 = I-2P+P^2 = I-P\]
+と、射影行列の定義である冪等性を満たしているからである。
+射影行列$P$に対して$I-P$を「\textbf{相補な射影行列}$_{\textbf{Complementary Projectors}}$」という。
+
+「\textbf{相補な射影行列における列空間と射影行列の零空間が一致する}」という事実がグラム--シュミットの話の理解を深める。
+もし$P\symbfit{v}=\mathbf{0}$ならば、$(I-P)\symbfit{v}=\symbfit{v}$となるため、$\mathcal{range}(I-P) \supseteq \mathcal{null}(P)$となる。逆に、任意の$\symbfit{v}$に対して、$(I-P)\symbfit{v} = \symbfit{v} - P\symbfit{v}$であるから、式\eqref{eq:null_P}より$(I-P)\symbfit{v}\in \mathcal{null}(P)$となる。よって、$\mathcal{range}(I-P) \subseteq \mathcal{null}(P)$となる。以上より、
+\begin{equation}
+\mathcal{range}(I-P) = \mathcal{null}(P) \label{eq:range_eq_null}
+\end{equation}
+が成り立つ。
+\paragraph{直交射影行列}
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
