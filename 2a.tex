@@ -394,7 +394,7 @@ $A\symbfit{x}=\mathbf{0}$を簡約化し,pivotがない列を基底ベクトル�
 \end{enumerate}
 「列空間を張るのに最低何個のベクトルが必要かを考えたときに,その個数をrankというのであった.」の理由がわかったのではないだろうか？
 \begin{center}
-rank\;=\;pivot列の個数\;=\;線形独立な列ベクトル\;=\;基底ベクトルの個数
+rank\;=\;pivot列の個数\;=\;線形独立な列ベクトル\;=\;基底ベクトルの個数\;=\;その空間の次元
 \end{center}
 と繋がっていく.\\
 \textbf{例}\\
@@ -583,7 +583,13 @@ $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形
 Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗長なベクトルを除き, 残ったベクトルが基底ベクトルであるという説明をした. ここでは, 列空間という枠組みを超えて, より一般的な話をしよう. 
 基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする。
 \begin{tcolorbox}[colback=white,colframe=black!75,title=基底$_{\text{basis}}$]
-    $n$個の線形独立な$n$次元のベクトルの集合(つまり, 線形独立なベクトルの集合としては最大のもの)を\textbf{基底}$_{\text{basis}}$という. 
+    ベクトル空間$V$に対して, $V$に属するベクトルの集合$\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_k\}$が
+    \begin{enumerate}[label=(\roman*),leftmargin=*,topsep=2pt,itemsep=0pt]
+        \item 線形独立であり, 
+        \item $V$を張る
+    \end{enumerate}
+    という2つの性質をもつとき, これを$V$の\textbf{基底}$_{\text{basis}}$という. またこのときの個数$k$を$V$の\textbf{次元}$_{\text{dimension}}$という. \medskip\\
+    \hspace{1em}特に$V=\mathbb{R}^n$のときは$k=n$となり, 「$n$個の線形独立な$n$次元のベクトルの集合(つまり, $\mathbb{R}^n$の中で線形独立なベクトルの集合としては最大のもの)」が基底である. 
 \end{tcolorbox}
 図\ref{fig:colspace}においては$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が基底となる. 最も基本的な基底は、
 \[\symbfit{e}_1 = \begin{bmatrix}
@@ -869,7 +875,7 @@ P
 あるベクトル$\symbfit{v}$の射影結果$P\symbfit{v}$は$C(P)$の要素となることは良いと考える。
 これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の要素であり、列の線形結合で表現できる話と同じである。
 言い換えるなら、「$P\symbfit{v}$は$C(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる。
-このときの、光源はどの方向からでも良い。
+このとき、影がどちらの向きに落ちるかは$P$の選び方で決まる。同じ部分空間へ影を落とす射影でも、$P$を取り替えれば光の向きは変わる。つまり「光源をどこに置くか」は$P$を選ぶことにあたる。逆に$P$を1つ決めてしまえば、光の向きはもう動かせない。次にその向きを調べよう。
 \begin{figure}[H]
     \centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
@@ -912,12 +918,15 @@ P
 また、$\symbfit{v}\in C(P)$なら、$P\symbfit{v}=\symbfit{v}$が成り立つことを示すことは容易である。
 \begin{framed}
     $\symbfit{v}\in C(P)$のとき、$P\symbfit{x}=\symbfit{v}$が成り立つ$\symbfit{x}$が存在する。
-    \[P\symbfit{v} = P\cdot P\symbfit{x} = P^2\symbfit{x} = P\symbfit{x} = v\qquad\therefore\;P\symbfit{v}=\symbfit{v}\]
+    \begin{equation}
+        P\symbfit{v} = P\cdot P\symbfit{x} = P^2\symbfit{x} = P\symbfit{x} = \symbfit{v}\qquad\therefore\;P\symbfit{v}=\symbfit{v}
+        \label{eq:P_fix_colspace}
+    \end{equation}
 \end{framed}
-$P\symbfit{v}$が光源の位置関係に依存することがわかった。ではこの光源から伸びる光の方向がどのようなものか見ていく。
-光の指す方向は$v-P\symbfit{v}$と一致することがわかる。$P\symbfit{v}-\symbfit{v}$でもいい。
+部分空間$C(P)$の中にあるベクトルは、光を当てても動かない($P\symbfit{v}=\symbfit{v}$)ことが分かった。では部分空間の外にあるベクトルは、どの向きに落ちるのだろうか。
+光の指す方向は$\symbfit{v}-P\symbfit{v}$と一致することがわかる。$P\symbfit{v}-\symbfit{v}$でもいい。
 \begin{equation}
-P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefore\;P\symbfit{v} - \symbfit{v} \in \mathcal{null}(P)
+P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v}=\mathbf{0}\qquad \therefore\;P\symbfit{v} - \symbfit{v} \in \mathrm{null}(P)
 \label{eq:null_P}
 \end{equation}
 つまり、$P\symbfit{v} - \symbfit{v} $が$P$の零空間に属する方向から光が来たように投影されることがわかる。
@@ -928,18 +937,22 @@ P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefor
 射影行列$P$に対して$I-P$を「\textbf{相補な射影行列}$_{\textbf{Complementary Projectors}}$」という。
 
 「\textbf{相補な射影行列における列空間と射影行列の零空間が一致する}」という事実がグラム--シュミットの話の理解を深める。
-もし$P\symbfit{v}=\mathbf{0}$ならば、$(I-P)\symbfit{v}=\symbfit{v}$となるため、$\mathcal{range}(I-P) \supseteq \mathcal{null}(P)$となる。逆に、任意の$\symbfit{v}$に対して、$(I-P)\symbfit{v} = \symbfit{v} - P\symbfit{v}$であるから、式\eqref{eq:null_P}より$(I-P)\symbfit{v}\in \mathcal{null}(P)$となる。よって、$\mathcal{range}(I-P) \subseteq \mathcal{null}(P)$となる。以上より、
+もし$P\symbfit{v}=\mathbf{0}$ならば、$(I-P)\symbfit{v}=\symbfit{v}$となるため、$C(I-P) \supseteq \mathrm{null}(P)$となる。逆に、任意の$\symbfit{v}$に対して、$(I-P)\symbfit{v} = \symbfit{v} - P\symbfit{v}$であるから、式\eqref{eq:null_P}より$(I-P)\symbfit{v}\in \mathrm{null}(P)$となる。よって、$C(I-P) \subseteq \mathrm{null}(P)$となる。以上より、
 \begin{equation}
-\mathcal{range}(I-P) = \mathcal{null}(P) \label{eq:range_eq_null}
+C(I-P) = \mathrm{null}(P) \label{eq:range_eq_null}
 \end{equation}
 が成り立つ。
-また、$\mathcal{range}(P)\cap \mathcal{null}(P)$を満たす。つまり、両方の部分空間に属するベクトルを探してみよう。これは同時にこのベクトルで2つの部分空間が交わっているともいえる。
-\[P\symbfit{v} \in \mathcal{range}(P),\qquad P\symbfit{v}-\symbfit{v} \in \mathcal{null}(P)\]
-より、
-\[P\symbfit{v} = P\symbfit{v}-\symbfit{v}\qquad \therefore\;\symbfit{v}=\mathbf{0}\]
-以上より、
+次に、$C(P)$と$\mathrm{null}(P)$が\textbf{どこで交わるか}を調べよう。結論を先に言うと、交わるのは零ベクトルだけである。
+両方の部分空間に属するベクトルを$\symbfit{w}$とおく。
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=0pt]
+    \item $\symbfit{w}\in C(P)$なので、式\eqref{eq:P_fix_colspace}より$P\symbfit{w}=\symbfit{w}$である。
+    \item $\symbfit{w}\in \mathrm{null}(P)$なので、零空間の定義より$P\symbfit{w}=\mathbf{0}$である。
+\end{itemize}
+同じ$P\symbfit{w}$を2通りに書いたのだから、
+\[\symbfit{w} = P\symbfit{w} = \mathbf{0}\]
+である。以上より、
 \begin{equation}
-    \mathcal{range}(P)\cap \mathcal{null}(P) = \{\mathbf{0}\} \label{eq:range_cor_null}
+    C(P)\cap \mathrm{null}(P) = \{\mathbf{0}\} \label{eq:range_cor_null}
 \end{equation}
 つまり、零ベクトルでのみ2つの部分空間が交わることがわかる。
 
@@ -949,19 +962,22 @@ P(v-P\symbfit{v})=Pv-P^2v=Pv-Pv=0\:(P\symbfit{v}\neq\symbfit{v})\qquad \therefor
     \[\symbfit{v} = P\symbfit{v} + (\symbfit{v} - P\symbfit{v})\]
     より、右辺のように\textbf{一意}に分解できる。
     \item 
-    $P\symbfit{v}$は$\mathcal{range}(P)$に属し、$\symbfit{v} - P\symbfit{v}$は$\mathcal{null}(P)$に属する。
-    \item $\mathcal{range}(P)$と$\mathcal{null}(P)$を共有するベクトルは零ベクトルのみである。
+    $P\symbfit{v}$は$C(P)$に属し、$\symbfit{v} - P\symbfit{v}$は$\mathrm{null}(P)$に属する。
+    \item $C(P)$と$\mathrm{null}(P)$を共有するベクトルは零ベクトルのみである。
 \end{enumerate}
 以上より、2つの部分空間の関係は図のようになる。
 \paragraph{直交射影行列}
-直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$\mathcal{range}(P)$と$\mathcal{null}(P)$は直交する。直交なので$P\symbfit{v}$と$\symbfit{v}-P\symbfit{v}$の内積が0になれば証明完了である。
+直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$C(P)$と$\mathrm{null}(P)$は直交する。2つの部分空間が直交するとは、\textbf{一方の任意の元と他方の任意の元}の内積が0になることである。そこで$\symbfit{x}\in C(P)$と$\symbfit{y}\in \mathrm{null}(P)$を\textbf{それぞれ勝手に}とる。$\symbfit{x}\in C(P)$より$\symbfit{x}=P\symbfit{u}$と書ける$\symbfit{u}$が存在し、$\symbfit{y}\in \mathrm{null}(P)$より$P\symbfit{y}=\mathbf{0}$である。よって、
 \begin{align*}
-    (P\symbfit{v})^T(\symbfit{v}-P\symbfit{v}) &= \symbfit{v}^TP^T(\symbfit{v}-P\symbfit{v}) \\
-    &= \symbfit{v}^TP(\symbfit{v}-P\symbfit{v}) \\
-    &= \symbfit{v}^TP\symbfit{v} - \symbfit{v}^TP^2\symbfit{v} \\
-    &= \symbfit{v}^TP\symbfit{v} - \symbfit{v}^TP\symbfit{v} \\
+    \symbfit{x}^T\symbfit{y} &= (P\symbfit{u})^T\symbfit{y} \\
+    &= \symbfit{u}^TP^T\symbfit{y} \\
+    &= \symbfit{u}^TP\symbfit{y} \\
+    &= \symbfit{u}^T\mathbf{0} \\
     &= 0
 \end{align*}
+となり、内積は0である。使ったのは$P^T=P$と$P\symbfit{y}=\mathbf{0}$の2つだけである。
+
+これで、この節のはじめに立てた「影を落とす光源は毎回垂直になるような位置なのか？」という問いに答えられる。射影行列というだけでは光は斜めから来てよく、$P^T=P$という条件が付いたとき(直交射影行列)に限って、光は部分空間に垂直な向きから来る。私たちがふだん「射影」と呼んで思い浮かべているのは、この直交射影のほうである。
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
