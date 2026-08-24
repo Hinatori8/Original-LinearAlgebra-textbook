@@ -820,9 +820,9 @@ P
     a \\ b \\ 0
 \end{pmatrix}\]
 今回はとても単位行列に似ている.これまでの学習で対角行列がベクトルにどう作用するか見てきた読者にはこの結果は驚くべきものではないと考えている.また, $xy$平面へ射影した行列$P$を$P_2$と言い直し, $z$軸上へ射影する行列を$P_1$として$\symbfit{b}(\in \mathbb{R}^3)$をそれぞれに射影することを考える.
-\begin{align*}
-    \symbfit{b} = I\symbfit{b} = (P_1 + P_2)\symbfit{b} = P_1\symbfit{b} + P_2\symbfit{b} = \symbfit{p}_1 + \symbfit{p}_2 
-\end{align*}
+\begin{equation}
+    \symbfit{b} = I\symbfit{b} = (P_1 + P_2)\symbfit{b} = P_1\symbfit{b} + P_2\symbfit{b} = \symbfit{p}_1 + \symbfit{p}_2 \notag
+\end{equation}
 このとき, $\symbfit{p}_1,\symbfit{p}_2 $は以下となり, 図でも示す.
 \[
     \symbfit{p}_1=P_1\symbfit{b}=
@@ -862,6 +862,7 @@ P
     \node[below left] at (0,0) {$O$};
 \end{tikzpicture}
     \caption{z軸への射影$\symbfit{p}_1=P_1\symbfit{b}$とxy平面への射影$\symbfit{p}_2=P_2\symbfit{b}$}
+    \label{fig:projection}
 \end{figure}
 当たり前だが$\symbfit{p}_1 + \symbfit{p}_2 = \symbfit{b}$である.
 それは wiki でのイメージ動画でのベクトルの動きを見ればもう射影をしているとわかるだろう.
@@ -971,7 +972,64 @@ P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v
     $P\symbfit{v}$は$\operatorname{range}(P)$に属し, $\symbfit{v} - P\symbfit{v}$は$\operatorname{null}(P)$に属する.
     \item $\operatorname{range}(P)$と$\operatorname{null}(P)$を共有するベクトルは零ベクトルのみである.
 \end{enumerate}
-以上より, 2つの部分空間の関係は図のようになる.
+以上より, 2つの部分空間の関係は図\ref{fig:range_null_decomp}のようになる.
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % --- 部分空間 range(P)(斜めの直線) ---
+    \draw[blue!55!black,thick] (-1.5,-0.45) -- (4.5,1.35);
+    \node[blue!55!black,below] at (4.3,1.20) {$\operatorname{range}(P)$};
+
+    % --- 部分空間 null(P)(もう1本の斜めの直線,一般には直交しない) ---
+    \draw[red!60!black,thick] (0.65,-1.3) -- (-1.35,2.7);
+    \node[red!60!black,left] at (-1.25,2.55) {$\operatorname{null}(P)$};
+
+    % --- 平行四辺形の補助線(分解の様子) ---
+    \draw[gray!60,densely dashed] (-0.75,1.5) -- (2.15,2.37);
+    \draw[gray!60,densely dashed] (2.9,0.87) -- (2.15,2.37);
+
+    % --- ベクトル v ---
+    \draw[line width=1.6pt,->] (0,0) -- (2.15,2.37) node[above right]{$\symbfit{v}$};
+
+    % --- Pv (range(P) 成分) ---
+    \draw[blue!55!black,very thick,->] (0,0) -- (2.9,0.87);
+    \node[blue!55!black,below right] at (2.75,0.80) {$P\symbfit{v}$};
+
+    % --- v-Pv (null(P) 成分) ---
+    \draw[red!60!black,very thick,->] (0,0) -- (-0.75,1.5);
+    \node[red!60!black,left] at (-0.88,1.70) {$\symbfit{v}-P\symbfit{v}$};
+
+    % --- 平行移動した v-Pv (Pv の先端から v へ) ---
+    \draw[red!60!black,very thick,->,densely dashed] (2.9,0.87) -- (2.15,2.37);
+    \node[red!60!black,right] at (2.60,1.72) {$\symbfit{v}-P\symbfit{v}$};
+
+    % --- 原点(2つの部分空間の唯一の共有点) ---
+    \fill (0,0) circle (1.8pt);
+    \node[below left] at (-0.05,-0.10) {$O$};
+    \node[below] at (2.9,-1.15)
+      {\footnotesize $\operatorname{range}(P)\cap\operatorname{null}(P)=\{\mathbf{0}\}$};
+\end{tikzpicture}
+    \caption{$\operatorname{range}(P)$と$\operatorname{null}(P)$による$\symbfit{v}=P\symbfit{v}+(\symbfit{v}-P\symbfit{v})$の一意分解}
+    \label{fig:range_null_decomp}
+\end{figure}
+つまり、
+\[\symbfit{v} = \symbfit{v}_1 + \symbfit{v}_2,\qquad \symbfit{v}_1 \in \operatorname{range}(P),\ \symbfit{v}_2 \in \operatorname{null}(P)\]
+と綺麗に2つの部分空間に要素を分解できることがわかる。繰り返しになるが、この分解は一意である。
+$\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき、部分空間が定義される全空間を$S$として, 最後に「直和」の話をしてお終いにする. 
+\begin{tcolorbox}[colframe=black!75,title=直和$_{\text{Direct Sum}}$の定義]
+    2つの部分空間$S_1,S_2$に対して, 
+    \[S_1\oplus S_2 = \{\symbfit{v}=\symbfit{v}_1+\symbfit{v}_2\mid \symbfit{v}_1\in S_1,\ \symbfit{v}_2\in S_2\}\]
+    と定義する.このとき, $S_1\oplus S_2$を$S_1$と$S_2$の直和と呼ぶ.
+
+    また、$S_1\oplus S_2 = S$と同値な表現を2つ示す。
+    \begin{enumerate}
+        \item 
+    $S = S_1 + S_2$かつ$S_1 \cap S_2 = \{\mathbf{0}\}$が成り立つ.
+        \item
+    $S = S_1 + S_2$かつ$\dim(S) = \dim(S_1) + \dim(S_2)$が成り立つ.
+    \end{enumerate}
+\end{tcolorbox}
+    この2つの部分空間は互いに「\textbf{相補部分空間}$_{\text{Complementary Subspaces}}$」です. 相補な射影と呼ばれる理由がわかりましたか？
 \paragraph{直交射影行列}
 直交射影行列は射影行列の定義を満たすことに加え, $P^T = P$を満たすときに限り, 「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ. 
 直交射影行列$P$においては2つの部分空間$\operatorname{range}(P)$と$\operatorname{null}(P)$は直交する.2つの部分空間が直交するとは, \textbf{一方の任意の元と他方の任意の元}の内積が0になることである.そこで$\symbfit{x}\in \operatorname{range}(P)$と$\symbfit{y}\in \operatorname{null}(P)$をとる. この時$\symbfit{x}\in \operatorname{range}(P)$より$\symbfit{x}=P\symbfit{u}$と書ける$\symbfit{u}$が存在し, $\symbfit{y}\in \operatorname{null}(P)$より$P\symbfit{y}=\mathbf{0}$である. よって, 
@@ -982,10 +1040,64 @@ P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v
     &= \symbfit{u}^T\mathbf{0} \\
     &= 0
 \end{align*}
-となり, 内積は0である.使ったのは$P^T=P$と$P\symbfit{y}=\mathbf{0}$の2つだけである.
+となり、$\operatorname{range}(P)$と$\operatorname{null}(P)$は直交することが示せた. 
+\begin{equation}
+    \operatorname{range}(P)\perp\operatorname{null}(P) \label{eq:range_perp_null}
+\end{equation}
+図\ref{fig:range_null_decomp}と同じ分解を直交射影行列で描くと図\ref{fig:orth_null_decomp}のようになる.違いは2つの部分空間が直角に交わっている点だけである.
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    % --- 部分空間 range(P)(斜めの直線) ---
+    \draw[blue!55!black,thick] (-1.5,-0.45) -- (4.5,1.35);
+    \node[blue!55!black,below] at (4.3,1.20) {$\operatorname{range}(P)$};
 
-これで, この節のはじめに立てた「影を落とす光源は毎回垂直になるような位置なのか？」という問いに答えられる.射影行列というだけでは光は斜めから来てよく, $P^T=P$という条件が付いたとき(直交射影行列)に限って, 光は部分空間に垂直な向きから来る.私たちがふだん「射影」と呼んで思い浮かべているのは, この直交射影のほうである.
-\subsection{直線への射影}
+    % --- 部分空間 null(P)(range(P)と直交する直線) ---
+    \draw[red!60!black,thick] (0.39,-1.3) -- (-0.81,2.7);
+    \node[red!60!black,above] at (-0.81,2.7) {$\operatorname{null}(P)$};
+
+    % --- 原点での直角マーク(2つの部分空間が直交) ---
+    \draw[black!70] (0.364,0.109) -- (0.255,0.473) -- (-0.109,0.364);
+
+    % --- 平行四辺形の補助線(分解の様子) ---
+    \draw[gray!60,densely dashed] (-0.45,1.5) -- (2.45,2.37);
+    \draw[gray!60,densely dashed] (2.9,0.87) -- (2.45,2.37);
+
+    % --- ベクトル v ---
+    \draw[line width=1.6pt,->] (0,0) -- (2.45,2.37) node[above right]{$\symbfit{v}$};
+
+    % --- Pv (range(P) 成分) ---
+    \draw[blue!55!black,very thick,->] (0,0) -- (2.9,0.87);
+    \node[blue!55!black,below right] at (2.80,0.80) {$P\symbfit{v}$};
+
+    % --- v-Pv (null(P) 成分) ---
+    \draw[red!60!black,very thick,->] (0,0) -- (-0.45,1.5);
+    \node[red!60!black,left] at (-0.65,1.75) {$\symbfit{v}-P\symbfit{v}$};
+
+    % --- 平行移動した v-Pv (Pv の先端から v へ, range(P)に垂直) ---
+    \draw[red!60!black,very thick,->,densely dashed] (2.9,0.87) -- (2.45,2.37);
+    \node[red!60!black,right] at (2.78,1.66) {$\symbfit{v}-P\symbfit{v}$};
+    % 影の落ちる先での直角マーク
+    \draw[black!70] (2.613,0.784) -- (2.527,1.071) -- (2.814,1.157);
+
+    % --- 原点(2つの部分空間の唯一の共有点) ---
+    \fill (0,0) circle (1.8pt);
+    \node[below left] at (-0.05,-0.10) {$O$};
+    \node[below] at (2.9,-0.75)
+      {\footnotesize $\operatorname{range}(P)\perp\operatorname{null}(P)$};
+\end{tikzpicture}
+    \caption{直交射影行列$P$による部分空間の直交関係}
+    \label{fig:orth_null_decomp}
+\end{figure}
+
+図\ref{fig:projection}に戻ろう。$P_1$は射影行列の定義を満たす。また、転置しても同じ行列になるので、直交射影行列である。$P_2$も同様に直交射影行列である。さらに、$P_1$と$P_2$は相補な射影行列である. 
+\[P_2 = I - P_1\qquad \therefore\; \operatorname{range}(P_1) = \operatorname{null}(P_2)\]
+直交射影行列は直交する2つの部分空間に分解できるので、
+\[\operatorname{range}(P_1) \perp \operatorname{null}(P_1) \qquad \Longleftrightarrow \qquad
+\operatorname{range}(P_1) \perp \operatorname{range}(P_2)
+\]
+が成り立つ. 図が示す$z$軸と$xy$平面の部分空間が直交していることを再確認できた. 
+\paragraph{直線への射影で直交射影行列を見る}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
 今置いた点と最も近い直線上の点を考えてみてほしい.その点と今置いた点を結んでほしい.
