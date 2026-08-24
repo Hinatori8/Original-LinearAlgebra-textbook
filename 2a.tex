@@ -25,6 +25,12 @@
 \paragraph{後期の特徴}
 後期の内容はより「応用的に」なってくる.これは数学がより実際に使われる内容に近づいてきていることを意味する.グラムシュミット法やアルゴリズムとして使われる(現在はもっと良い手法が存在する).
 前期に引き続き,理解できるよう丁寧な誘導をするとともに,実用的に使われていることがわかるような内容にもしようと考えている.
+\paragraph{記法の変更}
+後期内容で使用される新しい用語と記法について触れておく.
+\begin{itemize}
+    \item ベクトル空間上のベクトルを「\textbf{元}」と呼ぶ.これは集合論における「元」と同じ意味である.
+    \item 行列$A$における列空間を$C(A)$と表していたが, $\operatorname{range}(A)$と記載する.これは零空間を$\operatorname{null}(A)$と表すことに合わせたものである.
+\end{itemize}
 \newpage
 \section{ベクトル空間と部分空間}
 Section.\ref{subsub:colspace}では「列空間」について述べた. 2aでは「部分空間」が出題されたため, 私達は「空間」というものをどの道理解しなければならない. 
@@ -77,7 +83,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
 \paragraph{列空間}
 列空間はこれまでの内容で触れてきたので, 最も重要な部分空間かもしれない. 行列$A$が実数を要素とする3次正方行列であるなら, この行列が作る部分空間(列空間)は空間$\mathbb{R}^3$のベクトルからなることから, 空間$\mathbb{R}^3$の部分空間と言える. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=列空間の定義]
-    \textbf{列空間}は, 列ベクトルの線形結合で表現されるベクトルの全てからなる. その線形結合は, $A\symbfit{x}$として取りうるもの全てであり, 列空間$C(A)$を張る. 
+    \textbf{列空間}は, 列ベクトルの線形結合で表現されるベクトルの全てからなる. その線形結合は, $A\symbfit{x}$として取りうるもの全てであり, 列空間$\operatorname{range}(A)$を張る. 
 \end{tcolorbox}
 
 例えば, 
@@ -88,7 +94,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
     % 列空間(平面)のパッチ
     \fill[black!10] (-1.4,-0.9) -- (3.8,-0.2) -- (5.6,1.5) -- (0.4,0.8) -- cycle;
     \draw[black!50] (-1.4,-0.9) -- (3.8,-0.2) -- (5.6,1.5) -- (0.4,0.8) -- cycle;
-    \node[black!60] at (4.7,0.35) {$C(A)$};
+    \node[black!60] at (4.7,0.35) {$\operatorname{range}(A)$};
     % 平面内の列ベクトルとb
     \draw[very thick,->] (0.5,0.2) -- (3.03,0.53) node[below]{$\symbfit{a}_1$};
     \draw[very thick,->] (0.5,0.2) -- (1.94,1.55) node[above left]{$\symbfit{a}_2$};
@@ -101,9 +107,9 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 2aで�
     \caption{$\symbfit{b}$が列空間上にあれば, 解をもつ. そのとき, $\symbfit{b}$は列ベクトルの線形結合}
     \label{fig:colspace}
 \end{figure}
-これまで私達が解いてきた$A\symbfit{x}=\symbfit{b}$が成り立つならば, $\symbfit{b}$は, 列空間$C(A)$のベクトルであることである. 列空間$C(A)$に属するベクトルの線形結合で表現でき, そのときに使う係数$\symbfit{x}$が存在するということである. 
+これまで私達が解いてきた$A\symbfit{x}=\symbfit{b}$が成り立つならば, $\symbfit{b}$は, 列空間$\operatorname{range}(A)$のベクトルであることである. 列空間$\operatorname{range}(A)$に属するベクトルの線形結合で表現でき, そのときに使う係数$\symbfit{x}$が存在するということである. 
 \begin{quote}
-    $A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$C(A)$のベクトルであるときであり, そのときに限る. (図\ref{fig:colspace})
+    $A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$\operatorname{range}(A)$のベクトルであるときであり, そのときに限る. (図\ref{fig:colspace})
 \end{quote}
 \subsubsection{解空間と零空間}
 \subsubsection{代数的な見方}
@@ -165,10 +171,10 @@ A = \begin{bmatrix}
 \[A\begin{bmatrix}
     0 \\ x_2 
 \end{bmatrix}=\mathbf{0}\]
-となり列空間$C(A)$と同じ様に零空間を$\mathrm{null}(A)$とすると, 
+となり列空間$\operatorname{range}(A)$と同じ様に零空間を$\operatorname{null}(A)$とすると, 
 \[\begin{bmatrix}
     0 \\ x_2
-\end{bmatrix}\in \mathrm{null}(A),\qquad x_2 \in \mathbb{R}\]
+\end{bmatrix}\in \operatorname{null}(A),\qquad x_2 \in \mathbb{R}\]
 となる. 
 \section{(重要)線形従属と線形独立}\label{sec:depends}
 前期テキストの発展である列空間においてrankの値の意味について触れた.最後に「独立と従属」が繋がると言って終わりにしていた.では続きをここで書いていこうと思う.
@@ -365,7 +371,7 @@ $[A|\symbfit{b}]=
 前期では「列空間」について触れた.文の最後にpivotとrankと「独立と従属」が完全に繋がる.と述べて締めた.
 列ベクトルが骨組みのように空間を作ることを,「\textbf{張る}」という.列空間を張るのに最低何個のベクトルが必要かを考えたときに,その個数がrankとなる.という説明を行った.これについて説明することが可能となる.「独立と従属」の話と繋げるために,再度列空間を用意しよう.
 \begin{equation}\label{colmun_A}
-    C(A)=
+    \operatorname{range}(A)=
     x\begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}+
     y\begin{bmatrix}2 \\ 4 \\ 6\end{bmatrix}+
     z\begin{bmatrix}2 \\ 1 \\ 1\end{bmatrix}
@@ -414,7 +420,7 @@ A\symbfit{x}=x
         5 \\ 12 \\13
     \end{bmatrix}\;\text{となる.}
 \end{equation}
-これは列空間$C(A)$が表現する空間としては正しい.ただし,冗長であるので,基底となるベクトルのみで表現することを試みる.
+これは列空間$\operatorname{range}(A)$が表現する空間としては正しい.ただし,冗長であるので,基底となるベクトルのみで表現することを試みる.
 \textbf{階段化}した行列を$U$としたら,
 \[
     A=\begin{bmatrix}1 & 2 & 3 & 5 \\ 2 & 4 & 8 & 12 \\ 3 & 6 & 7 & 13\end{bmatrix}
@@ -426,7 +432,7 @@ A\symbfit{x}=x
 前期ではrankを求めるときは,階段化で十分という話をした.そのため,今回も階段化までの処理で,pivotの有無がわかるため,簡約化は不要である.
 pivot列は第1列と第3列なので,
 $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmatrix}3 \\ 8 \\ 7\end{bmatrix}$となることがわかる.
-よって基底ベクトルのみで表した列空間$C(A)$は
+よって基底ベクトルのみで表した列空間$\operatorname{range}(A)$は
 \begin{equation}\label{colmun_A_short}
     A\symbfit{x}=x
     \begin{bmatrix}
@@ -564,7 +570,7 @@ $A$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{bmatrix},\;\begin{bmat
 私はこれから2通りの説明をする. 私が最初に学んだ時は, 「射影」から説明している参考書であった.実はグラムシュミット法を構成する式は2つの見方ができる. 射影に加え, 「正規直交展開」から説明することが可能であり, こちらの方が個人的には理解しやすいと考えている. 
 もちろんゴールとなる式は同じになる. 射影からのルートは興味があったり, Section.\ref{sec:least_square}(最小二乗法)を読む前に見ると良いかもしれない. 
 \paragraph{まずはイメージを掴む}
-\href{https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process}{Wikipedeia}ではグラム--シュミットの正規直交化法の過程が動画で示されている。まずはこれを見てみると良いかもしれない。ベクトルの引き算を行って1本ずつ直交になるようにしている。まずはイメージを掴むだけでよく、理論的な話を理解する必要はない。
+\href{https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process}{Wikipedeia}ではグラム--シュミットの正規直交化法の過程が動画で示されている.まずはこれを見てみると良いかもしれない.ベクトルの引き算を行って1本ずつ直交になるようにしている.まずはイメージを掴むだけでよく, 理論的な話を理解する必要はない.
 \subsection{基底ルート}
 \subsubsection{基底と正規直交展開}\label{subsubsec:basis}
 \paragraph{線形独立と次元の不等式}
@@ -581,7 +587,7 @@ $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形
 ということを主張しているだけで, ベクトル同士が独立かどうかは別問題である. 
 \paragraph{基底}
 Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗長なベクトルを除き, 残ったベクトルが基底ベクトルであるという説明をした. ここでは, 列空間という枠組みを超えて, より一般的な話をしよう. 
-基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする。
+基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=基底$_{\text{basis}}$]
     ベクトル空間$V$に対して, $V$に属するベクトルの集合$\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_k\}$が
     \begin{enumerate}[label=(\roman*),leftmargin=*,topsep=2pt,itemsep=0pt]
@@ -591,7 +597,7 @@ Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗�
     という2つの性質をもつとき, これを$V$の\textbf{基底}$_{\text{basis}}$という. またこのときの個数$k$を$V$の\textbf{次元}$_{\text{dimension}}$という. \medskip\\
     \hspace{1em}特に$V=\mathbb{R}^n$のときは$k=n$となり, 「$n$個の線形独立な$n$次元のベクトルの集合(つまり, $\mathbb{R}^n$の中で線形独立なベクトルの集合としては最大のもの)」が基底である. 
 \end{tcolorbox}
-図\ref{fig:colspace}においては$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が基底となる. 最も基本的な基底は、
+図\ref{fig:colspace}においては$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が基底となる. 最も基本的な基底は, 
 \[\symbfit{e}_1 = \begin{bmatrix}
     1 \\ 0 \\ 0
 \end{bmatrix},\quad
@@ -601,33 +607,33 @@ Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗�
 \symbfit{e}_3 = \begin{bmatrix}
     0 \\ 0 \\ 1
 \end{bmatrix}\]
-である。3次元空間上のすべてのベクトルは、この3つのベクトルの線形結合で表現できることは明らかであろう。このベクトルは$x$軸,$y$軸,$z$軸方向であり、直感通りに線形独立である。
+である.3次元空間上のすべてのベクトルは, この3つのベクトルの線形結合で表現できることは明らかであろう.このベクトルは$x$軸,$y$軸,$z$軸方向であり, 直感通りに線形独立である.
 \begin{enumerate}[label=※]
-    \item 一応証明を下記に示す。
+    \item 一応証明を下記に示す.
 \end{enumerate}
 \begin{framed}
-    直交するベクトル集合$S$に属するベクトルたちが線形独立でないと仮定する。これはつまり、$\symbfit{v}_k \in S$は別のベクトル$\symbfit{v}_1,\dots,\symbfit{v}_n \in S$を用いて線形結合で表現できることを意味する。
+    直交するベクトル集合$S$に属するベクトルたちが線形独立でないと仮定する.これはつまり, $\symbfit{v}_k \in S$は別のベクトル$\symbfit{v}_1,\dots,\symbfit{v}_n \in S$を用いて線形結合で表現できることを意味する.
     \[\symbfit{v}_k = \sum_{\substack{i=1\\ i\neq k}}^{n}c_i\symbfit{v}_i \]
-    $\symbfit{v}_k\neq \mathbf{0},\symbfit{v}_k^T\symbfit{v}_k=\|\symbfit{v}\|^2>0$なので、自身との内積が0となる結果と矛盾する。
+    $\symbfit{v}_k\neq \mathbf{0},\symbfit{v}_k^T\symbfit{v}_k=\|\symbfit{v}\|^2>0$なので, 自身との内積が0となる結果と矛盾する.
     \[\symbfit{v}_k^T\symbfit{v}_k =  \sum_{\substack{i=1\\ i\neq k}}^{n}c_i\symbfit{v}_k^T\symbfit{v}_i = 0\]
 \end{framed}
-前述したように任意のベクトルを線型結合で表現できる。例えば、
+前述したように任意のベクトルを線型結合で表現できる.例えば, 
 \[\begin{bmatrix}
     3 \\ -2 \\ 5
 \end{bmatrix}= 3\symbfit{e}_1 -2\symbfit{e}_2 + 5\symbfit{e}_3. \]
 
-これらのベクトルは線形独立である上、$\|\symbfit{e}_1\|=\|\symbfit{e}_2\|=\|\symbfit{e}_3\|=1$を満た
-す。つまり、ベクトルの長さが1である。このような基底を特に「\textbf{標準基底ベクトル}」という. 
-$n$次元でいうと、標準基底ベクトルは、
+これらのベクトルは線形独立である上, $\|\symbfit{e}_1\|=\|\symbfit{e}_2\|=\|\symbfit{e}_3\|=1$を満た
+す.つまり, ベクトルの長さが1である.このような基底を特に「\textbf{標準基底ベクトル}」という. 
+$n$次元でいうと, 標準基底ベクトルは, 
 \[\symbfit{e}_i = \begin{cases}
     1\qquad(i\text{番目}) \\
     0\qquad(\text{それ以外})
 \end{cases},\quad \symbfit{e}_i \in \mathbb{R}^n\]
-を満たす$n$個の\uline{ベクトル集合}であり、$1\leq i\leq n$となる。基底は「線形独立な...」とあるように、複数本ないと線形独立の話ができない。つまり、基底ベクトルは集合である。
+を満たす$n$個の\uline{ベクトル集合}であり, $1\leq i\leq n$となる.基底は「線形独立な...」とあるように, 複数本ないと線形独立の話ができない.つまり, 基底ベクトルは集合である.
 
-標準基底ベクトルは「\textbf{正規直交ベクトル}」の仲間であり、これを知る必要がある。正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である。
+標準基底ベクトルは「\textbf{正規直交ベクトル}」の仲間であり, これを知る必要がある.正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交ベクトル$_{\text{orthonormal vecotors}}$]
-    正規直交ベクトル$\symbfit{q}$は以下を満たす。
+    正規直交ベクトル$\symbfit{q}$は以下を満たす.
     \begin{equation}
     \symbfit{q}_i^T\symbfit{q}_j =\begin{cases}
             0 \qquad(i \neq j) \\
@@ -635,26 +641,26 @@ $n$次元でいうと、標準基底ベクトルは、
         \end{cases}\label{eq:def_orthnormal}
     \end{equation}
 \end{tcolorbox}
-式\eqref{eq:def_orthnormal}の意味は必要であると考える。
-まず、異なるベクトル同士では内積が0. つまり、直交している。直交は線形独立であるため「基底」の定義を満たす。
-そして、同じベクトル同士の内積は式\eqref{eq:2-norm}よりベクトルの長さを示すため、正規直交基底ベクトルの長さが1であることを意味している。
-標準基底ベクトルの上記の条件を満たす。ただ、標準基底ベクトルでは1要素が1でそれ以外が0という制約があった。それが外れた形である。
+式\eqref{eq:def_orthnormal}の意味は必要であると考える.
+まず, 異なるベクトル同士では内積が0. つまり, 直交している.直交は線形独立であるため「基底」の定義を満たす.
+そして, 同じベクトル同士の内積は式\eqref{eq:2-norm}よりベクトルの長さを示すため, 正規直交基底ベクトルの長さが1であることを意味している.
+標準基底ベクトルの上記の条件を満たす.ただ, 標準基底ベクトルでは1要素が1でそれ以外が0という制約があった.それが外れた形である.
 
-2次元空間における正規直交ベクトルは非常にシンプルである。
-式\eqref{eq:2-norm}を用いれば、
+2次元空間における正規直交ベクトルは非常にシンプルである.
+式\eqref{eq:2-norm}を用いれば, 
 \[\|\symbfit{q}\|^2 = x^2 + y^2 = 1\]
-ということになる。つまり、これは単位円上のベクトルとなる。長さが1のベクトルなので、単位円上に現れるのは当たり前ではある。この等式は$x=\cos\theta,\,y = \sin\theta$と置き直しても成り立つ。
-つまり、
+ということになる.つまり, これは単位円上のベクトルとなる.長さが1のベクトルなので, 単位円上に現れるのは当たり前ではある.この等式は$x=\cos\theta,\,y = \sin\theta$と置き直しても成り立つ.
+つまり, 
 \[\symbfit{q}_1 = \begin{bmatrix}
     \cos\theta \\ \sin\theta
 \end{bmatrix}
-\]は正規直交なベクトルは互いに直交しなければいけないので、$\symbfit{q}_2$は$\theta+\dfrac{\pi}{2}$となる。
+\]は正規直交なベクトルは互いに直交しなければいけないので, $\symbfit{q}_2$は$\theta+\dfrac{\pi}{2}$となる.
 \[\symbfit{q}_2 = \begin{bmatrix}
     \cos(\theta+\frac{\pi}{2}) \\ \sin(\theta+\frac{\pi}{2})
 \end{bmatrix} = \begin{bmatrix}
     -\sin\theta \\ \cos\theta
 \end{bmatrix}\]
-    となる。もちろん三角関数なので$\|\symbfit{q}_2\|=1$を満たしている。$x,y$を用いてここまで来ているので、一般的な議論ができている。つまりこの2つの正規直交ベクトルが2次元空間上の全ての正規直交基底と\uline{なりうる}。
+    となる.もちろん三角関数なので$\|\symbfit{q}_2\|=1$を満たしている.$x,y$を用いてここまで来ているので, 一般的な議論ができている.つまりこの2つの正規直交ベクトルが2次元空間上の全ての正規直交基底と\uline{なりうる}.
 \begin{align*}
     \theta = 0 \qquad &\Longrightarrow \qquad 
     \symbfit{q}_1 = \begin{bmatrix}
@@ -677,109 +683,109 @@ $n$次元でいうと、標準基底ベクトルは、
 \end{bmatrix} = 
 \begin{bmatrix} -\frac{\sqrt{3}}{2} \\ \frac{1}{2} \end{bmatrix}
 \end{align*}
-言葉が紛らわしいが、\uline{正規直交ベクトルからあなたが自由に選んで、正規直交基底とする}。
-$\theta$に応じたそれぞれの2つのベクトルはどれを正規直交基底として採用してもいい。いずれも基底の条件を満たしているからである。これがグラムシュミットにつながってくる。
+言葉が紛らわしいが, \uline{正規直交ベクトルからあなたが自由に選んで, 正規直交基底とする}.
+$\theta$に応じたそれぞれの2つのベクトルはどれを正規直交基底として採用してもいい.いずれも基底の条件を満たしているからである.これがグラムシュミットにつながってくる.
 \paragraph{基底展開}
-$n$次元ベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が基底であれば、その線形結合で任意のベクトルを表すせる話をしよう。これを確認するために、$n+1$個の$n$次元ベクトルを考える。$n$次元に対して$n+1$個なので線形従属である。したがって、係数はすべてが0ではない。
+$n$次元ベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が基底であれば, その線形結合で任意のベクトルを表すせる話をしよう.これを確認するために, $n+1$個の$n$次元ベクトルを考える.$n$次元に対して$n+1$個なので線形従属である.したがって, 係数はすべてが0ではない.
 \[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n + a_{n+1}\symbfit{x} = 0\]
-が成り立つ。この式から証明を始める。
-もし$a_{n+1}=0$ならば、
+が成り立つ.この式から証明を始める.
+もし$a_{n+1}=0$ならば, 
 \[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n = 0\]
-となる。$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立なので、$a_1 = a_2 =\cdots = a_n = 0$である。しかし、$a_i$のすべてが0ではないという仮定に矛盾する。したがって、$a_{n+1}\neq 0$ということになる。このことから、
+となる.$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立なので, $a_1 = a_2 =\cdots = a_n = 0$である.しかし, $a_i$のすべてが0ではないという仮定に矛盾する.したがって, $a_{n+1}\neq 0$ということになる.このことから, 
 \[\symbfit{x} = \frac{-a_1}{a_{n+1}}\symbfit{v}_1 + \dots +  \frac{-a_n}{a_{n+1}}\symbfit{v}_n\]
-すはわち$\symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた。
+すはわち$\symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた.
 
-次に線形独立なベクトルの線型結合は一意に表されることを示そう。仮に別の係数パターンで表現できると仮定することで、簡単に示せる。
+次に線形独立なベクトルの線型結合は一意に表されることを示そう.仮に別の係数パターンで表現できると仮定することで, 簡単に示せる.
 \[\symbfit{x} = 
 \begin{cases}
 a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n \\
 b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
 \end{cases}
 \]
-とする。ここから、
+とする.ここから, 
 \begin{align*}
     a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n = b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n \\
     (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
-$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため、$a_i - b_i = 0$となる。$a_i=b_i$より一意となることが示せた。
+$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた.
 \paragraph{正規直交展開}
-基底展開とは任意のベクトルを基底との線形結合に表現し直すことである。特に基底とするベクトルを正規直交ベクトルとした線形結合の話をする。グラムシュミットの話は任意のベクトルを正規直交基底ベクトルでの線形結合で表現できることから始まると考えている。
-$\symbfit{x}\in \mathbb{R}^3$を例に挙げる。線形独立な3次元のベクトル集合に含まれるベクトルの数は、たかだか3個であるから、3つのベクトルからなる正規直交基底で$\symbfit{x}$を表現できることである。
+基底展開とは任意のベクトルを基底との線形結合に表現し直すことである.特に基底とするベクトルを正規直交ベクトルとした線形結合の話をする.グラムシュミットの話は任意のベクトルを正規直交基底ベクトルでの線形結合で表現できることから始まると考えている.
+$\symbfit{x}\in \mathbb{R}^3$を例に挙げる.線形独立な3次元のベクトル集合に含まれるベクトルの数は, たかだか3個であるから, 3つのベクトルからなる正規直交基底で$\symbfit{x}$を表現できることである.
 \[\symbfit{x} = a_1\symbfit{q}_1 +  a_2\symbfit{q}_2 +  a_3\symbfit{q}_3,\qquad a_i \in \mathbb{R}\]
-係数を求めよう。この式で$\symbfit{q}_1$との内積を計算する。式\eqref{eq:def_orthnormal}より、
+係数を求めよう.この式で$\symbfit{q}_1$との内積を計算する.式\eqref{eq:def_orthnormal}より, 
 \begin{align*}
 \symbfit{q}_1^T\symbfit{x} &= a_1\symbfit{q}_1^T\symbfit{q}_1 +  a_2\symbfit{q}_1^T\symbfit{q}_2 +  a_3\symbfit{q}_1^T\symbfit{q}_3\\
 &= a_1\cdot 1 +  a_2\cdot 0 +  a_3\cdot 0\qquad \therefore\;a_1 = \symbfit{q}_1^T\symbfit{x} 
 \end{align*}
-同様にして、$a_2,a_3$を計算することができる。
+同様にして, $a_2,a_3$を計算することができる.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交展開$_{\text{orthonomal expansion}}$]
-    $n$次元空間上の任意のベクトル$\symbfit{x}$は、$n$個の正規直交基底ベクトルの線形結合で表現できる。
+    $n$次元空間上の任意のベクトル$\symbfit{x}$は, $n$個の正規直交基底ベクトルの線形結合で表現できる.
     \begin{equation}
         x = (\symbfit{q}_1^T\symbfit{x})\symbfit{q}_1 + (\symbfit{q}_2^T\symbfit{x})\symbfit{q}_2 + \cdots + (\symbfit{q}_n^T\symbfit{x})\symbfit{q}_n \label{eq:orthonomal_expansion}
     \end{equation}
 \end{tcolorbox}
-基底展開は基底ベクトルでの線形結合であり、任意のベクトルを表現できる。線形独立なベクトルなら基底となりうるので、
-正規直交ベクトルにこだわらなくてもいいのではと考えるひとがいるかもしれない。先程の$a_i$を求める過程が大事である。
-直交性により、1項を残して全て消える。そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる。
-この係数特定のしやすさが魅力的である。
+基底展開は基底ベクトルでの線形結合であり, 任意のベクトルを表現できる.線形独立なベクトルなら基底となりうるので, 
+正規直交ベクトルにこだわらなくてもいいのではと考えるひとがいるかもしれない.先程の$a_i$を求める過程が大事である.
+直交性により, 1項を残して全て消える.そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる.
+この係数特定のしやすさが魅力的である.
 \subsubsection{部分空間からのステップ}
-$ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である。つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$ならC($A)=\langle\symbfit{a}_1\rangle$となり、これは直線である。$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である。これは平面となる。このとき、この平面は最初の直線を含むことがわかる。よって包含関係は式\eqref{eq:span_a}となる。
+$ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である.つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$なら$\operatorname{range}(A)=\langle\symbfit{a}_1\rangle$となり, これは直線である.$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である.これは平面となる.このとき, この平面は最初の直線を含むことがわかる.よって包含関係は式\eqref{eq:span_a}となる.
 \begin{equation}
     \langle\symbfit{a}_1\rangle \subseteq \langle\symbfit{a}_1,\symbfit{a}_2\rangle \subseteq\cdots \subseteq\langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_n\rangle\label{eq:span_a}
 \end{equation}
-グラムシュミットによる目的は、
+グラムシュミットによる目的は, 
 \begin{equation}
     \langle\symbfit{q}_1,\symbfit{q}_2,\cdots,\symbfit{q}_j\rangle = 
     \langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_j\rangle,\qquad j = 1,2,\cdots,n
 \end{equation}
-を満たす正規直交基底ベクトル$\symbfit{q}_1,\symbfit{q}_2,\cdots,\symbfit{q}_n$を見つけることである。いきなりこの式を示されていてもピンと来ないかもしれないので、1本のベクトルから始める。
+を満たす正規直交基底ベクトル$\symbfit{q}_1,\symbfit{q}_2,\cdots,\symbfit{q}_n$を見つけることである.いきなりこの式を示されていてもピンと来ないかもしれないので, 1本のベクトルから始める.
 \[
     \langle\symbfit{q}_1\rangle = 
     \langle\symbfit{a}_1\rangle
 \]
-を満たす正規直交基底ベクトル$\symbfit{q}_1$を見つけることから考えよう。この空間にはベクトルが1本しかないので、直交するベクトル、ましては線形独立などの話は出てこない。つまり、$\symbfit{q}_1$に求められる条件は$\|\symbfit{q}_1\|=1$である。$\symbfit{a}_1$に対して同方向とするなら、
+を満たす正規直交基底ベクトル$\symbfit{q}_1$を見つけることから考えよう.この空間にはベクトルが1本しかないので, 直交するベクトル, ましては線形独立などの話は出てこない.つまり, $\symbfit{q}_1$に求められる条件は$\|\symbfit{q}_1\|=1$である.$\symbfit{a}_1$に対して同方向とするなら, 
 \begin{equation}
 \symbfit{q}_1 = \dfrac{\symbfit{a}_1}{\|\symbfit{a}_1\|} \label{eq:q_1}    
 \end{equation}
-となる。また、式\eqref{eq:def_orthnormal}より
+となる.また, 式\eqref{eq:def_orthnormal}より
 \[\symbfit{a}_1 = (\symbfit{q}_1^T\symbfit{a}_1)\symbfit{q}_1\]
-が成り立つことがわかる。
-続けて平面を考える。
+が成り立つことがわかる.
+続けて平面を考える.
 \[
     \langle\symbfit{q}_1,\symbfit{q}_2\rangle = 
     \langle\symbfit{a}_1,\symbfit{a}_2\rangle
 \]
-ここで使用した$\symbfit{q}_1,\symbfit{a}_1$は同じベクトルである。$\symbfit{a}_2$は既知であるから、ここでは$\symbfit{q}_2$を求めることとなる。
-同様に式\eqref{eq:def_orthnormal}より、
+ここで使用した$\symbfit{q}_1,\symbfit{a}_1$は同じベクトルである.$\symbfit{a}_2$は既知であるから, ここでは$\symbfit{q}_2$を求めることとなる.
+同様に式\eqref{eq:def_orthnormal}より, 
 \[\symbfit{a}_2 = (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
-が成り立つはずである。さきほどの$\symbfit{q}_1$は$\symbfit{a}_1$と同方向だったので、単項式であった。現在私達は、
-$\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので、$\symbfit{a}_2$は基底となる2つのベクトルの線形結合で表現できるはずである。その基底が$\symbfit{q}_1,\symbfit{q}_2$である。
+が成り立つはずである.さきほどの$\symbfit{q}_1$は$\symbfit{a}_1$と同方向だったので, 単項式であった.現在私達は, 
+$\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので, $\symbfit{a}_2$は基底となる2つのベクトルの線形結合で表現できるはずである.その基底が$\symbfit{q}_1,\symbfit{q}_2$である.
 
-既知の値を左辺に寄せると、既知な$\symbfit{a}_2$を未知のベクトルが\uline{1つだけ}になる。この計算過程はすでにグラムシュミットのアルゴリズムの過程を辿っている。
+既知の値を左辺に寄せると, 既知な$\symbfit{a}_2$を未知のベクトルが\uline{1つだけ}になる.この計算過程はすでにグラムシュミットのアルゴリズムの過程を辿っている.
 \[\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
-しかし、$\symbfit{q}_2^T\symbfit{a}_2$は$\symbfit{q}_2$が未知なので計算できないことに気づく。
-そこで用いる性質は$\|\symbfit{q}_2\|=1$である。
+しかし, $\symbfit{q}_2^T\symbfit{a}_2$は$\symbfit{q}_2$が未知なので計算できないことに気づく.
+そこで用いる性質は$\|\symbfit{q}_2\|=1$である.
 \begin{align*}
     \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\symbfit{q}_2^T\symbfit{a}_2} = \symbfit{q}_2 \\
     \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\|} = \symbfit{q}_2 \\
 \end{align*}
-と計算しても良い。これは式\eqref{eq:q_1}から発想がくる。
+と計算しても良い.これは式\eqref{eq:q_1}から発想がくる.
 
-さらに続けて立体を考える。
+さらに続けて立体を考える.
 \[
     \langle\symbfit{q}_1,\symbfit{q}_2,\symbfit{q}_3\rangle = 
     \langle\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3\rangle
 \]
-これまでの話を繰り返せばいい。$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3,\symbfit{q}_1,\symbfit{q}_2$は既知で、$\symbfit{q}_3$のみが未知である。
+これまでの話を繰り返せばいい.$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3,\symbfit{q}_1,\symbfit{q}_2$は既知で, $\symbfit{q}_3$のみが未知である.
 \begin{align*}
 \symbfit{a}_3 &= (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 + (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3\\
 \symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 &= (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3
 \end{align*}
-式 \eqref{eq:def_orthnormal}より$\|\symbfit{q}_3\|=1$であることを用いて、
+式 \eqref{eq:def_orthnormal}より$\|\symbfit{q}_3\|=1$であることを用いて, 
 \[\symbfit{q}_3 = \dfrac{\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2}{\|\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\|}\]
-と計算できる。これを繰り返すことで、$\symbfit{q}_n$まで計算できる。これがグラムシュミットの正規直交化法である。
-$\symbfit{q}_1$から順番に求めていくことで、n個の正規直交基底ベクトルを求める場合においても1つの未知ベクトルを求めることができる。以上で基底からのルートは終了である。
-Wikiでは対象のベクトルに対してベクトルの引き算を行っている工程がある。これが$\symbfit{q}_i$の分子の減算の幾何学的な表現となっている。さいごサイズを縮めているが、それは正規化であり、長さを1にしている。
+と計算できる.これを繰り返すことで, $\symbfit{q}_n$まで計算できる.これがグラムシュミットの正規直交化法である.
+$\symbfit{q}_1$から順番に求めていくことで, n個の正規直交基底ベクトルを求める場合においても1つの未知ベクトルを求めることができる.以上で基底からのルートは終了である.
+Wikiでは対象のベクトルに対してベクトルの引き算を行っている工程がある.これが$\symbfit{q}_i$の分子の減算の幾何学的な表現となっている.さいごサイズを縮めているが, それは正規化であり, 長さを1にしている.
 実際の計算例はSection.で説明する.
 
 
@@ -787,7 +793,7 @@ Wikiでは対象のベクトルに対してベクトルの引き算を行って�
 \subsection{射影}\label{subsec:projection}
 \subsubsection{射影について}
 \paragraph{セクションの意味}
-ここでは射影とはどのようなものかから始まり、式\eqref{eq:orthonomal_expansion}の見方を変えることで、グラムシュミットの過程は射影による部分空間への投影によって成り立っているという考え方もできることを説明したいと思う。基底ルートより理解しづらいが丁寧に説明していくつもりである。
+ここでは射影とはどのようなものかから始まり, 式\eqref{eq:orthonomal_expansion}の見方を変えることで, グラムシュミットの過程は射影による部分空間への投影によって成り立っているという考え方もできることを説明したいと思う.基底ルートより理解しづらいが丁寧に説明していくつもりである.
 \paragraph{射影とは}
 \textbf{射影$_{\text{Projection}}$}とは,あるベクトルを別のベクトルに「投影」する操作である.特に, 平面や直線など(部分空間と以降呼ぶ)にベクトルを投影するこ
 とが多い.
@@ -813,11 +819,11 @@ P
 \begin{pmatrix}
     a \\ b \\ 0
 \end{pmatrix}\]
-今回はとても単位行列に似ている。これまでの学習で対角行列がベクトルにどう作用するか見てきた読者にはこの結果は驚くべきものではないと考えている。また、$xy$平面へ射影した行列$P$を$P_2$と言い直し、$z$軸上へ射影する行列を$P_1$として$\symbfit{b}(\in \mathbb{R}^3)$をそれぞれに射影することを考える。
+今回はとても単位行列に似ている.これまでの学習で対角行列がベクトルにどう作用するか見てきた読者にはこの結果は驚くべきものではないと考えている.また, $xy$平面へ射影した行列$P$を$P_2$と言い直し, $z$軸上へ射影する行列を$P_1$として$\symbfit{b}(\in \mathbb{R}^3)$をそれぞれに射影することを考える.
 \begin{align*}
     \symbfit{b} = I\symbfit{b} = (P_1 + P_2)\symbfit{b} = P_1\symbfit{b} + P_2\symbfit{b} = \symbfit{p}_1 + \symbfit{p}_2 
 \end{align*}
-このとき、$\symbfit{p}_1,\symbfit{p}_2 $は以下となり、図でも示す。
+このとき, $\symbfit{p}_1,\symbfit{p}_2 $は以下となり, 図でも示す.
 \[
     \symbfit{p}_1=P_1\symbfit{b}=
     \begin{bmatrix}
@@ -862,7 +868,7 @@ P
 
 次に私たちは直線への射影を考える.徐々にベクトルの次元を上げていくのでついてきて欲しい.
 \subsubsection{(発展)射影の細かい理論}
-ここでは射影行列の話を詳しく説明する。ここを読まなくてもついては行ける。なぜここで取り上げるかというと、射影という行為が、ベクトルを影のように落とすイメージはみんな持つのだが、垂直に落とすものとイメージしていそうだからである。射影は部分空間へ影を落とすような投影であるイメージは正しいが、その影を落とす「光源」は毎回垂直になるような位置なのか？
+ここでは射影行列の話を詳しく説明する.ここを読まなくてもついては行ける.なぜここで取り上げるかというと, 射影という行為が, ベクトルを影のように落とすイメージはみんな持つのだが, 垂直に落とすものとイメージしていそうだからである.射影は部分空間へ影を落とすような投影であるイメージは正しいが, その影を落とす「光源」は毎回垂直になるような位置なのか？
 \paragraph{射影行列の定義}
 まずは定義を示す.
 \begin{tcolorbox}[colframe=black!75,title=射影行列$_{\text{Projector}}$の定義]
@@ -870,12 +876,12 @@ P
     \[P^2 = P\]
     再帰的に任意の自然数の指数で成り立つことがわかる.
 \end{tcolorbox}
-この定義には「直交射影行列」と「非直交射影行列」の両方を含んでおり、加えてある条件を行列がもつと、「直交射影行列」となる。
+この定義には「直交射影行列」と「非直交射影行列」の両方を含んでおり, 加えてある条件を行列がもつと, 「直交射影行列」となる.
 
-あるベクトル$\symbfit{v}$の射影結果$P\symbfit{v}$は$C(P)$の要素となることは良いと考える。
-これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の要素であり、列の線形結合で表現できる話と同じである。
-言い換えるなら、「$P\symbfit{v}$は$C(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる。
-このとき、影がどちらの向きに落ちるかは$P$の選び方で決まる。同じ部分空間へ影を落とす射影でも、$P$を取り替えれば光の向きは変わる。つまり「光源をどこに置くか」は$P$を選ぶことにあたる。逆に$P$を1つ決めてしまえば、光の向きはもう動かせない。次にその向きを調べよう。
+あるベクトル$\symbfit{v}$の射影結果$P\symbfit{v}$は$\operatorname{range}(P)$の元となることは良いと考える.
+これは$A\symbfit{x}=\symbfit{b}$において$\symbfit{b}$が$A$の列空間の元であり, 列の線形結合で表現できる話と同じである.
+言い換えるなら, 「$P\symbfit{v}$は$\operatorname{range}(P)$に光を当てたときの$\symbfit{v}$の影のイメージ」といえる.
+このとき, 影がどちらの向きに落ちるかは$P$の選び方で決まる.同じ部分空間へ影を落とす射影でも, $P$を取り替えれば光の向きは変わる.つまり「光源をどこに置くか」は$P$を選ぶことにあたる.逆に$P$を1つ決めてしまえば, 光の向きはもう動かせない.次にその向きを調べよう.
 \begin{figure}[H]
     \centering
 \begin{tikzpicture}[scale=1.0,>=stealth]
@@ -893,10 +899,10 @@ P
         \draw[gray!45,densely dotted] (\x,3.4) -- (\x+2.035,-0.4);
     }
 
-    % 部分空間 C(P) (斜めから見た円=楕円で立体的に表現)
+    % 部分空間 \operatorname{range}(P) (斜めから見た円=楕円で立体的に表現)
     \fill[blue!8] (0,0) ellipse (2.8 and 1.0);
     \draw[blue!55!black,thick] (0,0) ellipse (2.8 and 1.0);
-    \node[blue!55!black] at (2.8,-0.9) {$C(P)$};
+    \node[blue!55!black] at (2.8,-0.9) {$\operatorname{range}(P)$};
 
     % 原点
     \fill (0,0) circle (1.6pt);
@@ -908,66 +914,66 @@ P
     % vの先端からできる影(光線)
     \draw[orange!80!black,densely dashed,thick] (0.75,2.65) -- (2.05,0.35);
 
-    % 射影ベクトルPv(C(P)内の影)
+    % 射影ベクトルPv(\operatorname{range}(P)内の影)
     \draw[very thick,->] (0,0) -- (2.05,0.35) node[below right]{$P\symbfit{v}$};
     \fill[black!40] (2.05,0.35) circle (1.8pt);
 \end{tikzpicture}
     \caption{射影のイメージ}
     \label{fig:projection_shadow}
 \end{figure}
-また、$\symbfit{v}\in C(P)$なら、$P\symbfit{v}=\symbfit{v}$が成り立つことを示すことは容易である。
+また, $\symbfit{v}\in \operatorname{range}(P)$なら, $P\symbfit{v}=\symbfit{v}$が成り立つことを示すことは容易である.
 \begin{framed}
-    $\symbfit{v}\in C(P)$のとき、$P\symbfit{x}=\symbfit{v}$が成り立つ$\symbfit{x}$が存在する。
+    $\symbfit{v}\in \operatorname{range}(P)$のとき, $P\symbfit{x}=\symbfit{v}$が成り立つ$\symbfit{x}$が存在する.
     \begin{equation}
         P\symbfit{v} = P\cdot P\symbfit{x} = P^2\symbfit{x} = P\symbfit{x} = \symbfit{v}\qquad\therefore\;P\symbfit{v}=\symbfit{v}
         \label{eq:P_fix_colspace}
     \end{equation}
 \end{framed}
-部分空間$C(P)$の中にあるベクトルは、光を当てても動かない($P\symbfit{v}=\symbfit{v}$)ことが分かった。では部分空間の外にあるベクトルは、どの向きに落ちるのだろうか。
-光の指す方向は$\symbfit{v}-P\symbfit{v}$と一致することがわかる。$P\symbfit{v}-\symbfit{v}$でもいい。
+部分空間$\operatorname{range}(P)$の中にあるベクトルは, 光を当てても動かない($P\symbfit{v}=\symbfit{v}$)ことが分かった.では部分空間の外にあるベクトルは, どの向きに落ちるのだろうか.
+光の指す方向は$\symbfit{v}-P\symbfit{v}$と一致することがわかる.$P\symbfit{v}-\symbfit{v}$でもいい.
 \begin{equation}
-P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v}=\mathbf{0}\qquad \therefore\;P\symbfit{v} - \symbfit{v} \in \mathrm{null}(P)
+P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v}=\mathbf{0}\qquad \therefore\;P\symbfit{v} - \symbfit{v} \in \operatorname{null}(P)
 \label{eq:null_P}
 \end{equation}
-つまり、$P\symbfit{v} - \symbfit{v} $が$P$の零空間に属する方向から光が来たように投影されることがわかる。
+つまり, $P\symbfit{v} - \symbfit{v} $が$P$の零空間に属する方向から光が来たように投影されることがわかる.
 \paragraph{相補な射影}
-これも知っておくと理解が深まる。結論から言うと射影行列$P$に対して$I-P$も射影行列である。
+これも知っておくと理解が深まる.結論から言うと射影行列$P$に対して$I-P$も射影行列である.
     \[(I-P)^2 = I-2P+P^2 = I-P\]
-と、射影行列の定義である冪等性を満たしているからである。
-射影行列$P$に対して$I-P$を「\textbf{相補な射影行列}$_{\textbf{Complementary Projectors}}$」という。
+と, 射影行列の定義である冪等性を満たしているからである.
+射影行列$P$に対して$I-P$を「\textbf{相補な射影行列}$_{\textbf{Complementary Projectors}}$」という.
 
-「\textbf{相補な射影行列における列空間と射影行列の零空間が一致する}」という事実がグラム--シュミットの話の理解を深める。
-もし$P\symbfit{v}=\mathbf{0}$ならば、$(I-P)\symbfit{v}=\symbfit{v}$となるため、$C(I-P) \supseteq \mathrm{null}(P)$となる。逆に、任意の$\symbfit{v}$に対して、$(I-P)\symbfit{v} = \symbfit{v} - P\symbfit{v}$であるから、式\eqref{eq:null_P}より$(I-P)\symbfit{v}\in \mathrm{null}(P)$となる。よって、$C(I-P) \subseteq \mathrm{null}(P)$となる。以上より、
+「\textbf{相補な射影行列における列空間と射影行列の零空間が一致する}」という事実がグラム--シュミットの話の理解を深める.
+もし$P\symbfit{v}=\mathbf{0}$ならば, $(I-P)\symbfit{v}=\symbfit{v}$となるため, $\operatorname{range}(I-P) \supseteq \operatorname{null}(P)$となる.逆に, 任意の$\symbfit{v}$に対して, $(I-P)\symbfit{v} = \symbfit{v} - P\symbfit{v}$であるから, 式\eqref{eq:null_P}より$(I-P)\symbfit{v}\in \operatorname{null}(P)$となる.よって, $\operatorname{range}(I-P) \subseteq \operatorname{null}(P)$となる.以上より, 
 \begin{equation}
-C(I-P) = \mathrm{null}(P) \label{eq:range_eq_null}
+\operatorname{range}(I-P) = \operatorname{null}(P) \label{eq:range_eq_null}
 \end{equation}
-が成り立つ。
-次に、$C(P)$と$\mathrm{null}(P)$が\textbf{どこで交わるか}を調べよう。結論を先に言うと、交わるのは零ベクトルだけである。
-両方の部分空間に属するベクトルを$\symbfit{w}$とおく。
+が成り立つ.
+次に, $\operatorname{range}(P)$と$\operatorname{null}(P)$が\textbf{どこで交わるか}を調べよう.結論を先に言うと, 交わるのは零ベクトルだけである.
+両方の部分空間に属するベクトルを$\symbfit{w}$とおく.
 \begin{itemize}[leftmargin=*,topsep=2pt,itemsep=0pt]
-    \item $\symbfit{w}\in C(P)$なので、式\eqref{eq:P_fix_colspace}より$P\symbfit{w}=\symbfit{w}$である。
-    \item $\symbfit{w}\in \mathrm{null}(P)$なので、零空間の定義より$P\symbfit{w}=\mathbf{0}$である。
+    \item $\symbfit{w}\in \operatorname{range}(P)$なので, 式\eqref{eq:P_fix_colspace}より$P\symbfit{w}=\symbfit{w}$である.
+    \item $\symbfit{w}\in \operatorname{null}(P)$なので, 零空間の定義より$P\symbfit{w}=\mathbf{0}$である.
 \end{itemize}
-同じ$P\symbfit{w}$を2通りに書いたのだから、
+同じ$P\symbfit{w}$を2通りに書いたのだから, 
 \[\symbfit{w} = P\symbfit{w} = \mathbf{0}\]
-である。以上より、
+である.以上より, 
 \begin{equation}
-    C(P)\cap \mathrm{null}(P) = \{\mathbf{0}\} \label{eq:range_cor_null}
+    \operatorname{range}(P)\cap \operatorname{null}(P) = \{\mathbf{0}\} \label{eq:range_cor_null}
 \end{equation}
-つまり、零ベクトルでのみ2つの部分空間が交わることがわかる。
+つまり, 零ベクトルでのみ2つの部分空間が交わることがわかる.
 
-ここでまでの長い話で話はそろった。ポイントは3つである。
+ここでまでの長い話で話はそろった.ポイントは3つである.
 \begin{enumerate}[label=\textbf{\arabic* つ目：},leftmargin=*]
     \item 
     \[\symbfit{v} = P\symbfit{v} + (\symbfit{v} - P\symbfit{v})\]
-    より、右辺のように\textbf{一意}に分解できる。
+    より, 右辺のように\textbf{一意}に分解できる.
     \item 
-    $P\symbfit{v}$は$C(P)$に属し、$\symbfit{v} - P\symbfit{v}$は$\mathrm{null}(P)$に属する。
-    \item $C(P)$と$\mathrm{null}(P)$を共有するベクトルは零ベクトルのみである。
+    $P\symbfit{v}$は$\operatorname{range}(P)$に属し, $\symbfit{v} - P\symbfit{v}$は$\operatorname{null}(P)$に属する.
+    \item $\operatorname{range}(P)$と$\operatorname{null}(P)$を共有するベクトルは零ベクトルのみである.
 \end{enumerate}
-以上より、2つの部分空間の関係は図のようになる。
+以上より, 2つの部分空間の関係は図のようになる.
 \paragraph{直交射影行列}
-直交射影行列は射影行列の定義を満たすことに加え、$P^T = P$を満たすときに限り、「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ。直交射影行列$P$においては2つの部分空間$C(P)$と$\mathrm{null}(P)$は直交する。2つの部分空間が直交するとは、\textbf{一方の任意の元と他方の任意の元}の内積が0になることである。そこで$\symbfit{x}\in C(P)$と$\symbfit{y}\in \mathrm{null}(P)$を\textbf{それぞれ勝手に}とる。$\symbfit{x}\in C(P)$より$\symbfit{x}=P\symbfit{u}$と書ける$\symbfit{u}$が存在し、$\symbfit{y}\in \mathrm{null}(P)$より$P\symbfit{y}=\mathbf{0}$である。よって、
+直交射影行列は射影行列の定義を満たすことに加え, $P^T = P$を満たすときに限り, 「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ.直交射影行列$P$においては2つの部分空間$\operatorname{range}(P)$と$\operatorname{null}(P)$は直交する.2つの部分空間が直交するとは, \textbf{一方の任意の元と他方の任意の元}の内積が0になることである.そこで$\symbfit{x}\in \operatorname{range}(P)$と$\symbfit{y}\in \operatorname{null}(P)$を\textbf{それぞれ勝手に}とる.$\symbfit{x}\in \operatorname{range}(P)$より$\symbfit{x}=P\symbfit{u}$と書ける$\symbfit{u}$が存在し, $\symbfit{y}\in \operatorname{null}(P)$より$P\symbfit{y}=\mathbf{0}$である.よって, 
 \begin{align*}
     \symbfit{x}^T\symbfit{y} &= (P\symbfit{u})^T\symbfit{y} \\
     &= \symbfit{u}^TP^T\symbfit{y} \\
@@ -975,9 +981,9 @@ C(I-P) = \mathrm{null}(P) \label{eq:range_eq_null}
     &= \symbfit{u}^T\mathbf{0} \\
     &= 0
 \end{align*}
-となり、内積は0である。使ったのは$P^T=P$と$P\symbfit{y}=\mathbf{0}$の2つだけである。
+となり, 内積は0である.使ったのは$P^T=P$と$P\symbfit{y}=\mathbf{0}$の2つだけである.
 
-これで、この節のはじめに立てた「影を落とす光源は毎回垂直になるような位置なのか？」という問いに答えられる。射影行列というだけでは光は斜めから来てよく、$P^T=P$という条件が付いたとき(直交射影行列)に限って、光は部分空間に垂直な向きから来る。私たちがふだん「射影」と呼んで思い浮かべているのは、この直交射影のほうである。
+これで, この節のはじめに立てた「影を落とす光源は毎回垂直になるような位置なのか？」という問いに答えられる.射影行列というだけでは光は斜めから来てよく, $P^T=P$という条件が付いたとき(直交射影行列)に限って, 光は部分空間に垂直な向きから来る.私たちがふだん「射影」と呼んで思い浮かべているのは, この直交射影のほうである.
 \subsection{直線への射影}
 直線への射影は実は高校数学で触れている内容である.
 実際に紙に書いてみよう.座標軸をとり,原点を通る直線を引き,その直線から上へ 2cm あたりに点を置く.では
@@ -1086,7 +1092,7 @@ n 個のベクトルを $\symbfit{a}_1,\;\symbfit{a}_2,\dots,\;\symbfit{a}_n$と
 \end{center}
 $\symbfit{b}$について,$a_i$によって張られた空間へ射影し,$\symbfit{p}$を求める.
 この線形結合を行列表現すると,$\symbfit{p}=A\hat{\symbfit{x}}$となる.皆さんは前期のテキストによって列空間を知っている.$\symbfit{a}_i$によって張られる空間を列空間といい,列空間$\dot{内}$のベクトル$\symbfit{b}$は$A\symbfit{x}$となる.そして,列空間$\dot{外}$のベクトル$\symbfit{b}$に最も近い線形結合$\symbfit{p}(=A\hat{\symbfit{x}})$を求
-めようとしているといえる.$\symbfit{p}$は列空間$A$の要素であり,適切なスカラー倍の$\hat{\symbfit{x}}$で表現できることを意味してい
+めようとしているといえる.$\symbfit{p}$は列空間$\operatorname{range}(A)$の元であり,適切なスカラー倍の$\hat{\symbfit{x}}$で表現できることを意味してい
 る.また空間になっても$\symbfit{p}$は点であり,$\symbfit{b}$と直交する.すなわち,誤差は$\symbfit{b}-\symbfit{p}$で変わらない.同様に求められる
 ことを意味するので,内積0より,
 \begin{align*}\displaystyle
