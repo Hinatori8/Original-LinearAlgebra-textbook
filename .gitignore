@@ -22,6 +22,12 @@
 _minted*/
 *.pyg
 
+# TikZ 外部化（tikzexternalize）の生成物・残骸
+*.auxlock
+*-figure*.md5
+*-figure*.pdf
+*-figure*.dpth
+
 # macOS
 .DS_Store
 
