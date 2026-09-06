@@ -94,13 +94,13 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
 「方向が変わらない」より,元のベクトルから,「長さが変わる」ことを許せば,
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
 と表現できる.右辺は$\symbfit{x}$の$\lambda$倍ということである.これはまさしく式\eqref{eq:def_eig}である.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{}}$]
-    \begin{itemize}
-        \item 正方行列$A$より,$\symbfit{x}$では,$A\symbfit{x}$が同じ方向となる.そのようなベクトルを行列$A$の「\textbf{固有ベクトル}」
-        \item $A\symbfit{x}=\lambda\symbfit{x}$における$\lambda$を「\textbf{固有値}」という.
-    \end{itemize}
+\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
+$\lambda$が行列$A$の固有値であるとは、非零ベクトル$\symbfit{x}$が存在して
+\[A\symbfit{x} = \lambda\symbfit{x}\]
+を満たすことである。
 \end{tcolorbox}
-例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解ということ}である.
+例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解の中に存在する}ということである.
+ただし、固有ベクトルは非零であるため、零空間に非零ベクトルが存在する場合に限る。
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
 
@@ -131,11 +131,11 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
 行列 A に対する固有値と固有ベクトルには$A\symbfit{x}=\lambda\symbfit{x}$が成り立っていた.これを解くためにそこから以下のような
 ステップを踏む.
 \begin{enumerate}[label=※]
-    \item 上記の式を「基本方程式」と以降呼ぶ.
+    \item 上記の式を「固有方程式」と以降呼ぶ.
 \end{enumerate}
 \begin{align*}
     A\symbfit{x} &=\lambda\symbfit{x}\\
-    (A-\lambda I)\symbfit{x}&=\symbfit{0}
+    (A-\lambda I)\symbfit{x}&=\mathbf{0}
 \end{align*}
 ポイントは$A-\lambda I$である.
 単に, 単位行列は何も変えないので, 
@@ -154,17 +154,21 @@ $\lambda$を$\symbfit{x}$の各行に掛けるので, 対角行列を使うと�
 \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \lambda I \symbfit{x}
 \]
 
-$(A-\lambda I)\symbfit{x}=\mathbf{0}$より, 行列$(A-\lambda I)$の固有値は0となる.
-$(A-\lambda I)=A'$とすれば, 私たちは$A'\symbfit{x}=\mathbf{0}$の解を求めることが固有ベクトルを求めることとなることがわかる.
-これは先ほどの説明の繰り返しと言える.$\symbfit{x}=\mathbf{0}$はどうでも良いので, 非零の解を求めたい.
-そうなると, 行列$(A-\lambda I)$は\textbf{逆行列を持ってはいけない}.
-これは復習となるが, 
+
+$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零出なければならないため、$A-\lambda I$は可逆ではない。
+これは復習となるが, $A' = A - \lambda I$とおくと、
 \[(A')^{-1}A'\symbfit{x} = (A')^{-1}\mathbf{0} \qquad \therefore\;\symbfit{x} = \mathbf{0}\]
+より逆行列を持つとゼロベクトルしか解がないことがわかる.逆に, 逆行列を持たない場合は非零の解が存在するのであった. 
 逆行列を持たない条件はまさしく, 
 \[\det (A-\lambda I) = 0\]
-を満たすことである.
+を満たすことであり、これを解くことで固有値が求まることがわかる。
 \begin{enumerate}[label=※]
-    \item \textbf{非自明解}：$A\symbfit{x}=\symbfit{0}$を満たす非零の解
+    \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ。逆行列を持たない行列は特異な行列である。
+    \item 特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より、解けない場合が存在する。
+    高校数学で解いたような$x^5-1=0$のような特例は存在するが、一般的には解の公式的なものは存在しないことが上記の定理より証明されている。
+    また、行列式の計算自体が実際の数値計算では避けられる。
+    多数の固有値を求める場合は、QR法という反復法(実際はそれの改良版)が用いられている。QR法の説明は逸脱しすぎると考えている。
+    また、実際に使用されるアルゴリズムはMGS法より安定な手法(Householder法やGivens回転)の説明が必要なため、丸ごと割愛する。
 \end{enumerate}
 \hypertarget{eig}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値の等式$g_{A}(\lambda)$]
@@ -206,7 +210,7 @@ $\begin{bmatrix}
     &=(\lambda -1)(\lambda-3)=0 \qquad \therefore \lambda=1,3
 \end{align*}
 これで固有値が求まった.このまま固有ベクトルの求め方に入る.
-固有ベクトルは基本方程式を見るように,固有値によって,対応する固有ベクトルが存在する.つまり,固有値によって場合分けが必要である.\\
+固有ベクトルは固有方程式を見るように,固有値によって,対応する固有ベクトルが存在する.つまり,固有値によって場合分けが必要である.\\
 固有ベクトルを求めるのに使う式はもちろん$(A-\lambda I)\symbfit{x}=\mathbf{0}$である.
 \paragraph{$\lambda=1$のとき}$\\$
 \begin{align*}
