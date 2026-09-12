@@ -831,7 +831,7 @@ LU分解の利点は,一度分解してしまえば\uline{同じ$A$に対する$
     \end{bmatrix}
     \qquad(=LU = LL^T)
 \]
-行列の右上にある$T$は「転置」というものでSection.\ref{subsec:transpose}参照である.
+行列の右上にある$T$は「転置」というものでSection.\ref{subsec:trans}参照である.
 行列$L$が有名な「パスカルの三角形」からなるため,パスカル行列である.その積は対称な行列となるため,対称パスカル行列と呼ばれている.
 \paragraph{対称行列に対するLU分解}
 「\textbf{対称行列}」とは対角要素を対称の軸として,要素が対称に並んだ行列を指す.対称行列はかなり重要な行列であり,(2b)で大々的に扱う行列である.また,機械学習や統計,パターン認識でも対称行列は山ほど出現する.
@@ -1568,6 +1568,159 @@ BA = \begin{bmatrix}
             A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n
         \end{bmatrix}\label{eq:Ab_k}
 \end{equation}
+\subsubsection{(発展)行列積の解釈}
+ここでは行列積$AB$の計算方法を複数の方法から見る。行列のサイズより計算可能な行列$A,B$の積$AB$においてその要素$(AB)_{ij}$の計算方法を見てみよう.
+なお、このセクションでは転置を用いているため、転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい。
+3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい。
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の要素の計算方法]
+$A$のサイズを$m\times p$, $B$のサイズを$p\times n$とする. このとき, 行列積$AB$の要素$(AB)_{ij}$は
+\begin{equation}
+    (AB)_{ij} = \sum_{k=1}^p A_{ik}B_{kj} \label{eq:sum_AB}
+\end{equation}
+となる。
+\end{tcolorbox}
+これから式\eqref{eq:sum_AB}から4つの解釈を導く。今後の行列積の解釈の手助けになると考えている。
+以降は見やすいように$A_{ij}=a_{ij}$と表現する。
+\[A = \begin{bmatrix}
+    a_{11} & a_{12} & \cdots & a_{1p} \\
+    a_{21} & a_{22} & \cdots & a_{2p} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{m1} & a_{m2} & \cdots & a_{mp}
+\end{bmatrix} = \begin{bmatrix}
+    | & | & & | \\
+    \symbfit{a}_1 & \symbfit{a}_2 & \cdots & \symbfit{a}_n \\
+    | & | & & | 
+\end{bmatrix}\]
+\paragraph{列の意味の解釈}
+式\eqref{eq:sum_AB}において$j=1$のみを考えてみる。この結果は$AB$の第1\textbf{列}のベクトルの要素を意味している。
+$i=1,2,\ldots,m$において、
+\[\begin{bmatrix}
+    \sum_{k=1}^{p}a_{1k}b_{k1} \\[0.4em]
+    \sum_{k=1}^{p}a_{2k}b_{k1} \\[0.4em]
+    \vdots \\[0.4em]
+    \sum_{k=1}^{p}a_{mk}b_{k1}
+\end{bmatrix} = \begin{bmatrix}
+    a_{11}b_{11}+a_{12}b_{21}+\cdots+a_{1p}b_{p1} \\[0.4em]
+    a_{21}b_{11}+a_{22}b_{21}+\cdots+a_{2p}b_{p1} \\[0.4em]
+    \vdots \\[0.4em]
+    a_{m1}b_{11}+a_{m2}b_{21}+\cdots+a_{mp}b_{p1}
+\end{bmatrix} = \begin{bmatrix}
+    a_{11} & a_{12} & \cdots & a_{1p} \\
+    a_{21} & a_{22} & \cdots & a_{2p} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{m1} & a_{m2} & \cdots & a_{mp}
+\end{bmatrix}\begin{bmatrix}
+    b_{11} \\[0.4em]
+    b_{21} \\[0.4em]
+    \vdots \\[0.4em]
+    b_{p1}
+\end{bmatrix} = A\symbfit{b}_1\]
+以上より、
+\[AB = A\begin{bmatrix}
+    | & | & & | \\
+    \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n \\
+    | & | & & | 
+\end{bmatrix} = \begin{bmatrix}
+    | & | & & | \\
+    A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n \\
+    | & | & & |
+\end{bmatrix}\]
+\paragraph{行の意味の解釈}
+同様に式\eqref{eq:sum_AB}において$i=1$のみを考えてみる。この結果は$AB$の第1\textbf{行}のベクトルの要素を意味している。
+本当は第１行がずらっと並ぶが、入りきらないので行全体を転置して縦ベクトルにして収める。
+\begin{align*}
+\begin{bmatrix}
+    \sum_{k=1}^{p}a_{1k}b_{k1} \\[0.4em]
+     \sum_{k=1}^{p}a_{1k}b_{k2} \\[0.4em]
+      \vdots \\[0.4em]
+       \sum_{k=1}^{p}a_{1k}b_{kn}
+\end{bmatrix}^T &= \begin{bmatrix}
+    a_{11}b_{11}+a_{12}b_{21}+\cdots+a_{1p}b_{p1} \\[0.4em]
+    a_{11}b_{12}+a_{12}b_{22}+\cdots+a_{1p}b_{p2} \\[0.4em]
+     \vdots \\[0.4em]
+     a_{11}b_{1n}+a_{12}b_{2n}+\cdots+a_{1p}b_{pn}
+\end{bmatrix}^T \\ &= \left(
+\begin{bmatrix}
+    a_{11} & a_{12} & \cdots & a_{1p}
+\end{bmatrix}^T\begin{bmatrix}
+    b_{11} & b_{12} & \cdots & b_{1n} \\[0.4em]
+    b_{21} & b_{22} & \cdots & b_{2n} \\[0.4em]
+    \vdots & \vdots & \ddots & \vdots \\[0.4em]
+    b_{p1} & b_{p2} & \cdots & b_{pn}
+\end{bmatrix}\right)^T = \left(\symbfit{a}_1^T B\right)^T
+\end{align*}
+以上より、
+\[AB = \begin{bmatrix}
+    - & \symbfit{a}_1^T B & - \\[0.4em]
+    - & \symbfit{a}_2^T B & - \\[0.4em]
+    & \vdots &\\[0.4em]
+    - & \symbfit{a}_m^T B & -
+\end{bmatrix} = \begin{bmatrix}
+    - & (B^T\symbfit{a}_1)^T & - \\[0.4em]
+    - & (B^T\symbfit{a}_2)^T & - \\[0.4em]
+    & \vdots &\\[0.4em]
+    - & (B^T\symbfit{a}_m)^T & -
+\end{bmatrix}\]
+\paragraph{内積表現}
+式\eqref{eq:sum_AB}より、行列積$AB$の要素$(AB)_{ij}$は、
+\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a^T_{ki}b_{kj} = \symbfit{a}_i^T \symbfit{b}_j\]
+以上より、
+\[AB = \begin{bmatrix}
+    \symbfit{a}_1^T \symbfit{b}_1 & \symbfit{a}_1^T \symbfit{b}_2 & \cdots & \symbfit{a}_1^T \symbfit{b}_n \\[0.4em]
+    \symbfit{a}_2^T \symbfit{b}_1 & \symbfit{a}_2^T \symbfit{b}_2 & \cdots & \symbfit{a}_2^T \symbfit{b}_n \\[0.4em]
+    \vdots & \vdots & \ddots & \vdots \\[0.4em]
+    \symbfit{a}_m^T \symbfit{b}_1 & \symbfit{a}_m^T \symbfit{b}_2 & \cdots & \symbfit{a}_m^T \symbfit{b}_n
+\end{bmatrix}\]
+\paragraph{直積表現}
+内積表現では$\symbfit{a}$を転置していましたが、$\symbfit{b}$を転置するとどうなるか。
+\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a_{ik}b^T_{jk} = a_{i1}b^T_{j1} + a_{i2}b^T_{j2} + \cdots + a_{ip}b^T_{jp}\]
+つまり、
+\begin{align*}
+AB & = \begin{bmatrix}
+    a_{11}b^T_{11} & a_{11}b^T_{21} & \cdots & a_{11}b^T_{n1} \\
+    a_{21}b^T_{11} & a_{21}b^T_{21} & \cdots & a_{21}b^T_{n1} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{m1}b^T_{11} & a_{m1}^Tb_{21} & \cdots & a_{m1}b^T_{n1}
+\end{bmatrix}+ \:\cdots \:+
+\begin{bmatrix}
+    a_{1p}b^T_{1p} & a_{1p}b^T_{2p} & \cdots & a_{1p}b^T_{np} \\
+    a_{2p}b^T_{1p} & a_{2p}b^T_{2p} & \cdots & a_{2p}b^T_{np} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{mp}b^T_{1p} & a_{mp}^Tb_{2p} & \cdots & a_{mp}b^T_{np}
+\end{bmatrix} \\[2mm]
+& = \symbfit{a}_1\symbfit{b}_1^T + \symbfit{a}_2\symbfit{b}_2^T + \cdots + \symbfit{a}_p\symbfit{b}_p^T
+\\[1mm]
+& = \sum_{k=1}^{p}\symbfit{a}_k\symbfit{b}_k^T
+\end{align*}
+これまでの式をまとめる。
+\begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の解釈まとめ]
+\begin{itemize}
+    \item 列の意味の解釈：\[AB = \begin{bmatrix}
+    | & | & & | \\
+    A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n \\
+    | & | & & |
+\end{bmatrix}\]
+    \item 行の意味の解釈：\[
+AB = \begin{bmatrix}
+    - & \symbfit{a}_1^T B & - \\[0.4em]
+    - & \symbfit{a}_2^T B & - \\[0.4em]
+    & \vdots &\\[0.4em]
+    - & \symbfit{a}_m^T B & -
+\end{bmatrix} = \begin{bmatrix}
+    - & (B^T\symbfit{a}_1)^T & - \\[0.4em]
+    - & (B^T\symbfit{a}_2)^T & - \\[0.4em]
+    & \vdots &\\[0.4em]
+    - & (B^T\symbfit{a}_m)^T & -
+\end{bmatrix}\]
+    \item 内積表現：\[AB = \begin{bmatrix}
+    \symbfit{a}_1^T \symbfit{b}_1 & \symbfit{a}_1^T \symbfit{b}_2 & \cdots & \symbfit{a}_1^T \symbfit{b}_n \\[0.4em]
+    \symbfit{a}_2^T \symbfit{b}_1 & \symbfit{a}_2^T \symbfit{b}_2 & \cdots & \symbfit{a}_2^T \symbfit{b}_n \\[0.4em]
+    \vdots & \vdots & \ddots & \vdots \\[0.4em] 
+    \symbfit{a}_m^T \symbfit{b}_1 & \symbfit{a}_m^T \symbfit{b}_2 & \cdots & \symbfit{a}_m^T \symbfit{b}_n
+\end{bmatrix}\]
+    \item 直積表現：\[AB = \sum_{k=1}^{p}\symbfit{a}_k\symbfit{b}_k^T\]
+\end{itemize}
+\end{tcolorbox}
 \subsubsection{(発展)単位行列と置換行列の融合}\label{subsub:I_and_P}
 個人的には発展といいつつ,\uline{関連する内容の見え方が大きく変わり感動した内容}ため,ぜひ読んで欲しい内容である.
 \paragraph{スカラー倍の単位行列}
@@ -1582,17 +1735,7 @@ BA = \begin{bmatrix}
         0 \qquad(i\neq j)
     \end{cases}\label{eq:I}
 \end{equation}
-同様に行列$A$の要素を$A_{ij}$とし,行列積後の行列$IA$の要素を$(IA)_{ij}$とする.
-式(\ref{eq:ex_col_times_row})における1行1列は
-\begin{itemize}
-    \item 行列$A$の1行1列と行列$B$の1行1列の積
-    \item 行列$A$の1行2列と行列$B$の2行1列の積
-\end{itemize}
-の和から成り立っている.他の要素も調べていくと結果として,
-\begin{equation}
-    (AB)_{ij} = \sum_k A_{ik}B_{kj} \label{eq:sum_AB}
-\end{equation}
-であることがわかる.今回の場合,
+式(\ref{eq:sum_AB})における行列積の要素の計算方法を用いると,
 \[
     (IA)_{ij} = \sum_k I_{ik}A_{kj}
 \]
@@ -1969,7 +2112,7 @@ R\symbfit{a} - P\symbfit{b} &= 0\\
     AE + BG & AF + BH \\ CE + DG & CF + DH
 \end{bmatrix}
 \]
-\subsection{転置(transpose)}\label{subsec:transpose}
+\subsection{転置(transpose)}\label{subsec:trans}
 転置とは\textbf{行と列の位置関係を交換すること}である.本によって行列に対して「転置」をしたことを示す書き方が異なる.
 \begin{enumerate}
     \item ${}^t\!A$\;( \LaTeX では\verb|{}^t\!A|と書く)
