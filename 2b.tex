@@ -1143,7 +1143,7 @@ H_{i\,j}=\frac{\partial^2 f}{\partial u_i\;\partial u_j}=\frac{\partial^2 f}{\pa
 \end{enumerate}
 \section{(独学)Gram--Schmidtのアルゴリズム実装}\label{sec:GS_ALG}
 \subsection{理論からアルゴリズムへ}
-このセクションではSection.\ref{sec:gram}のアルゴリズム実装を考えていこう.ここでは2つのアルゴリズムを紹介する.
+このセクションではSection.\ref{subsec:gram}のアルゴリズム実装を考えていこう.ここでは2つのアルゴリズムを紹介する.
 \begin{itemize}
     \item Classical Gram--Schmidt Algorithm(CGS法)
     \item Modified Gram--Schmidt Algorithm(MGS法)
@@ -1156,7 +1156,7 @@ Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シ
 正規化前のベクトルを$\symbfit{v}_j$とする.つまり,
 $
     \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
-$である.Section.\ref{sec:gram}で紹介したアルゴリズムでは$A,B,C,a,b,c$を用いていたが,より一般化するために,($a,b,c$)を($a_1,a_2,a_3$)とし($A,B,C$)を($v_1,v_2,v_3$)で拡張可能にする.
+$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは$A,B,C,a,b,c$を用いていたが,より一般化するために,($a,b,c$)を($a_1,a_2,a_3$)とし($A,B,C$)を($v_1,v_2,v_3$)で拡張可能にする.
 演習演習13.4より, 
 \begin{align*}
         P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}

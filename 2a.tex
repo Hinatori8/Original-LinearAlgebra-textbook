@@ -1132,7 +1132,7 @@ $\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき、部分
 $\symbfit{b}$に対して射影した点を$\symbfit{p}$ とする$\symbfit{p}$は$\symbfit{a}$のスカラー倍と見れるので,$\symbfit{p}=\hat{x}\symbfit{a}\;(\hat{x}は係数)$と表現できる.\\
 $\symbfit{b}$と$\symbfit{p}$との差を差$\symbfit{e}$とすると,$\symbfit{e} = \symbfit{b} - \symbfit{p}$となる.
 
-$\symbfit{a}$と$\symbfit{e}$は直交するので,内積が 0 を満たす.(Section.\ref{sub:inner_outer_i}を先に読むこと)
+$\symbfit{a}$と$\symbfit{e}$は直交するので,内積が 0 を満たす.
 \begin{align*}
     \symbfit{a}^T\symbfit{e} &= \symbfit{a}^T(\symbfit{b}-\symbfit{p}) \\
                             &= \symbfit{a}^T\symbfit{b} - \symbfit{a}^T\symbfit{p} \\
@@ -1144,7 +1144,7 @@ $\symbfit{a}$と$\symbfit{e}$は直交するので,内積が 0 を満たす.(Sec
 よって,射影$\displaystyle \symbfit{p}=\hat{x}\symbfit{a}=\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}\symbfit{a}$と求めることができた.
 
 導出はシンプルだが本当に正しいだろうか？\\
-$\symbfit{a}^T\symbfit{a}=\|\symbfit{a}\|^2,\;\symbfit{a}^T\symbfit{b}=\|\symbfit{a}\|\|\symbfit{b}\|\cos\theta$より,$\displaystyle \|\symbfit{p}\|=\frac{\|\symbfit{a}\|\|\symbfit{b}\|\cos\theta}{\|\symbfit{a}\|^2}=\|\symbfit{b}\|\cos\theta$となる.\\
+$\symbfit{a}^T\symbfit{a}=\|\symbfit{a}\|^2,\;\symbfit{a}^T\symbfit{b}=\|\symbfit{a}\|\|\symbfit{b}\|\cos\theta$より,$\displaystyle \|\symbfit{p}\|=\frac{\|\symbfit{a}\|^2\|\symbfit{b}\|\cos\theta}{\|\symbfit{a}\|^2}=\|\symbfit{b}\|\cos\theta$となる.\\
 図\ref{pro_line}を見ると,確かに$\symbfit{p}$と$\symbfit{b}$は「なす角$\theta$」との関係が成り立つことがわかる.これは今求めた式と一致する.\\
 (以下枠内は読み飛ばしてOK!)
 \begin{framed}
@@ -1152,6 +1152,7 @@ $\symbfit{a}^T\symbfit{a}=\|\symbfit{a}\|^2,\;\symbfit{a}^T\symbfit{b}=\|\symbfi
 \[\displaystyle
     \symbfit{p}=\symbfit{a}\hat{x}=\symbfit{a}\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}=P\symbfit{b}\;\text{より行列は}P=\frac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}
 \]
+この射影行列は$\mathcal{range}(\symbfit{p})$へ直交射影した。計算すると$P^T=P$が成り立っている。\\
 \textbf{例題}:
 $\symbfit{a}=
 \begin{bmatrix}1 & 2 & 2\end{bmatrix}^T$を通る直線において,$\symbfit{b}=\begin{bmatrix}1 & 1 & 1\end{bmatrix}^T$への射影を求めてみよう.\\
@@ -1183,7 +1184,7 @@ $\symbfit{a}=
      \end{bmatrix}$と求まった.行列なので,プログラミング向きの計算ではある.
 \end{framed}
 
-\section{グラム–シュミットの正規直交化法}\label{sec:gram}
+\subsection{グラム–シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する.
 グラム--シュミットでは3つのベクトルが互いに直交しているのがポイントであった.まず2点を考える.2点では
 もう一方のベクトルと直交していればよい.\\
@@ -1284,74 +1285,6 @@ $\symbfit{a}=
 これで 2a の範囲を終えることができた.どうだっただろうか？グラム--シュミットがちょっとでも直感的であり,
 難しくないものであり,有用であることが伝わったら嬉しい.以降は発展内容であるが,時間的余裕がある人はぜ
 ひ読んでほしい.
-\section{(発展) 転置による内積の活用例}\label{sec:ad_inner}
-例えば,店舗の在庫数に応じて,売上個数や単価などを表にすると,あっという間に数万行になる.これは行列
-における数万次元の行列ということとおなじである.エクセルなどで普段何気なく計算していることの中で,意識
-外で内積0を考えていることに着目してみる.
-\subsection{モーメント}
-高校物理において,モーメントとして挙げられる例として「モーメント0」である.任意の位置を0とし,正負
-の座標と質量の積の和が0になるとき,静止する,釣り合うといえる.これらのデータを2ベクトルに適切に格納
-することで,内積0と表現することができる.\\
-座標を$x_1,\;x_2,\dots,\;x_n$とし,質量を$m_1,\;m_2,\dots,\;m_n$とすると,モーメントの定義とモーメント0は
-\[
-    m_1x_1+m_2x_2+\dots+m_nx_n=0
-\]
-となる.まさしく,内積の定義である.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=モーメントにおける内積0]
-    正負の座標を$\symbfit{x}=[x_1\;x_2\;\dots\;x_n]^T$とし,質量を$\symbfit{m}=[m_1\;m_2\;\dots\;m_n]^T$と格納すると,
-    モーメント0は
-    \[
-    \symbfit{x}^T\symbfit{m}=0
-    \]
-\end{tcolorbox}
-このように,積の和はすべて内積といえるので,「これは内積」と無理矢理にでも言える.
-\subsection{関数空間の直交(フーリエ級数)}
-どこまで書こうか迷ったが,このテキストに故意に微分積分学を導入した方が面白そうなので,これだけ追加で紹介する.
-関数はベクトルである.というのもベクトルは足し算ができる(加法性)とスカラー倍ができること条件である.関数も$f(x)+g(x)$や,$4f(x)$という計算が可能なため,関数はベクトルのグループに属する.
-\begin{enumerate}[label=※]
-    \item ベクトルの定義としてはかなり不十分である.イメージの理解として読んでほしい.
-\end{enumerate}
-$0\leqq x \leqq 2\pi$で定義される関数$f(x),g(x)$において,\textbf{$f(x),g(x)$の内積はどのようなものか？$f(x)$の長さはどのようなものか？}\\
-連続の場合,\textbf{和が積分に置き換わる}.内積は,$v_j\times w_j$の和ではなく,$f(x)\times g(x)$の積分となる.\\
-例えば$f(x)=\sin{x}$の長さは,それ自身の内積により得られる.
-\[(f,f)=\int_{0}^{2\pi}(\sin{x})^2\;dx=\pi. \qquad\sin{x}\text{の長さは}\;\sqrt{\pi}\;\text{である.}\]
-では以下の計算はどうなるだろうか？そして,何を意味するだろうか？\\
-$f(x)=\sin{x},g(x)=\cos{x}$において
-\[\displaystyle
-(f,g)=\int_{0}^{2\pi}\sin{x}\cos{x}\;dx=\frac{1}{2}\int_{0}^{2\pi}\sin{2x}\;dx=-\frac{1}{4}\left[\cos{2x}\right]^{2\pi}_0=0.
-\]
-これは内積の計算であるから,$\sin{x}$と$\cos{x}$は\textbf{関数空間において直交することを意味する}.\\
-実際に2つの波形の交点を見ると,直交している.
-\begin{enumerate}[label=※]
-    \item 視覚的に分かりやすいのが交点であって,厳密には全体を通して平均的にお互いを打ち消しあっているため0である.
-\end{enumerate}
-直交しているということは,信号処理などの適切な応用において,干渉を避けて独立に扱うことができることを意味する.
-さらに,${\sin(nx), \cos(nx)}_{n=1}^{\infty}$ という無限個の直交関数を用いれば,連続関数の多くを(関数を関数ベクトルと捉えると)線形結合として近似または完全に表現することができる.
-これは非常に強力な性質であり,後に登場する\textbf{フーリエ級数}$_{\text{Fourier series}}$に繋がっていく.\\
-試しに$f(x)=x^3$に対してフーリエ(正弦)級数で近似してみた.\\
-ここではフーリエ級数がどのように求まり,どうしてそうなるのかは説明しない.
-\[
-S_N(x)=\sum_{k=1}^{N}\displaystyle \frac{2(-1)^k(6-\pi^2k^2)}{k^3}\sin(kx) \qquad \quad\Big(\lim_{N\to\infty}=f(x)\Big)\]
-ポイントは$\sin(kx)$とその係数の和のみで$f(x)$を表現しているということである.
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}{0.3\linewidth}
-        \includegraphics[width=1.1\textwidth]{Fourier(N=5).png}
-        \caption{N=5}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.3\linewidth}
-        \includegraphics[width=1.1\textwidth]{Fourier(N=20).png}
-        \caption{N=20}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.3\linewidth}
-        \includegraphics[width=1.1\textwidth]{Fourier(N=100).png}
-        \caption{N=100}
-    \end{subfigure}
-    \caption{フーリエ(正弦)級数による$f(x)=x^3$の近似と$N$による近似精度の比較}
-\end{figure}
-
 \section{(発展) 最小2乗近似}\label{sec:least_square}
 \begin{center}
 \begin{tikzpicture}[scale=1.0,>=stealth]
