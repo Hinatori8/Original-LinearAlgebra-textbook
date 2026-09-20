@@ -1187,12 +1187,12 @@ $\symbfit{a}=
 \subsection{グラム–シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
 ここからさらに式変形を行う.これは実際に手計算する際でも計算がしやすい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
-これは反復法による数値誤差が安定しないため,後ほど改良版が作られる.
+これは数値誤差の伝搬をさせてしまうため, 改良版が作られる. これも発展で紹介する. 
 
 \begin{tcolorbox}[colframe=black!75,colback=white,title={(重要)グラム--シュミットの正規直交化法}]
-\[\symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\]
-\[\symbfit{B}=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{B}}{\|\symbfit{B}\|}\]
-\[\symbfit{C}=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{C}}{\|\symbfit{C}\|}\]
+\[\symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{a}'}{\|\symbfit{a}''\|}\]
+\[\symbfit{b}'=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{b}'}{\|\symbfit{b}'\|}\]
+\[\symbfit{c}'=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{c}'}{\|\symbfit{c}'\|}\]
 \end{tcolorbox}
 \noindent
 \textbf{例題}\\
@@ -1210,20 +1210,20 @@ $\symbfit{a}=
 \textbf{解答}\\
 \paragraph{1. $\symbfit{q}_1$ の計算}
     \[
-    \symbfit{a} = \symbfit{A} \quad \rightarrow \quad
-    \symbfit{q}_1 = \frac{\symbfit{A}}{\|\symbfit{A}\|}
+    \symbfit{a}' = \symbfit{a}' \quad \rightarrow \quad
+    \symbfit{q}_1 = \frac{\symbfit{a}'}{\|\symbfit{a}'\|}
         = \frac{1}{\sqrt{1^2+1^2+0^2}}\,\symbfit{a}
         = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\\0\end{pmatrix}.
     \]
 
     \paragraph{2. $\symbfit{q}_2$ の計算}
     \[
-        \symbfit{B} = \symbfit{b} - (\symbfit{q}_1^T \symbfit{b})\,\symbfit{q}_1,
+        \symbfit{b}' = \symbfit{b} - (\symbfit{q}_1^T \symbfit{b})\,\symbfit{q}_1,
         \qquad
         \symbfit{q}_1^T \symbfit{b} = \frac{1}{\sqrt2}(2+1+0)=\frac{3}{\sqrt2},
     \]
     \[
-    \symbfit{B}
+    \symbfit{b}'
         = \begin{pmatrix}2\\1\\2\end{pmatrix}
          - \frac{3}{\sqrt2}\cdot\frac{1}{\sqrt2}
         \begin{pmatrix}1\\1\\0\end{pmatrix}
@@ -1234,7 +1234,7 @@ $\symbfit{a}=
         \begin{pmatrix} 1 \\ -1 \\ 4 \end{pmatrix},
     \]
     \[
-    \symbfit{q}_2 = \frac{\symbfit{B}}{\|\symbfit{B}\|}
+    \symbfit{q}_2 = \frac{\symbfit{b}'}{\|\symbfit{b}'\|}
         = \frac{\cancel{\frac{1}{2}}}{\cancel{\frac{1}{2}}\sqrt{1^2+(-1)^2+4^2}}
         \begin{pmatrix}1 \\ -1 \\ 4\end{pmatrix}
         = \frac{1}{3\sqrt{2}}
@@ -1243,7 +1243,7 @@ $\symbfit{a}=
 
     \paragraph{3. $\symbfit{q}_3$ の計算}
     \[
-        \symbfit{C} = \symbfit{c} - (\symbfit{q}_1^T \symbfit{c})\,\symbfit{q}_1 - (\symbfit{q}_2^T \symbfit{c})\,\symbfit{q}_2,
+        \symbfit{c}' = \symbfit{c} - (\symbfit{q}_1^T \symbfit{c})\,\symbfit{q}_1 - (\symbfit{q}_2^T \symbfit{c})\,\symbfit{q}_2,
     \]
     \[
         \symbfit{q}_1^T \symbfit{c} = \frac{1}{\sqrt2}(1+2+0)=\frac{3}{\sqrt2},\qquad
@@ -1253,7 +1253,7 @@ $\symbfit{a}=
         = \frac{1}{\sqrt2},
     \]
     \[
-        \symbfit{C}
+        \symbfit{c}'
         = \begin{pmatrix}1\\2\\1\end{pmatrix}
         - \frac{3}{\sqrt2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix}
         - \frac{1}{\sqrt2}\cdot\frac{1}{3\sqrt{2}}\begin{pmatrix}1\\-1\\4\end{pmatrix}
@@ -1266,7 +1266,7 @@ $\symbfit{a}=
     \]
     \[
         \symbfit{q}_3
-        = \frac{\symbfit{C}}{\|\symbfit{C}\|}
+        = \frac{\symbfit{c}'}{\|\symbfit{c}'\|}
         = \frac{\cancel{\frac{1}{3}}}{\cancel{\frac{1}{3}}\sqrt{(-2)^2+2^2+1^2}}\begin{pmatrix} -2 \\ 2 \\1 \end{pmatrix}
         = \frac{1}{3}\begin{pmatrix} -2 \\ 2 \\1 \end{pmatrix}.
     \]
@@ -1276,6 +1276,8 @@ $\symbfit{a}=
 \symbfit{q}_2=\frac{1}{3\sqrt{2}}\begin{pmatrix}1\\-1\\4\end{pmatrix},\;
 \symbfit{q}_3=\frac{1}{3}\begin{pmatrix} -2 \\ 2 \\1 \end{pmatrix}
 \]
+これらのベクトルは互いに直交していることが内積を計算することで確認することができる. また, それぞれのベクトルの長さが1であり, 検算に使用して良いと考える. 
+
 これで 2a の範囲を終えることができた.どうだっただろうか？グラム--シュミットがちょっとでも直感的であり,
 難しくないものであり,有用であることが伝わったら嬉しい.以降は発展内容であるが,時間的余裕がある人はぜ
 ひ読んでほしい.

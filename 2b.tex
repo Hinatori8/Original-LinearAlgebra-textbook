@@ -902,10 +902,10 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 \paragraph{演習13.4}
 グラムシュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
 再掲すると, 
-\[\symbfit{a} = \symbfit{A}\quad \rightarrow \quad \symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{A}}{\|\symbfit{A}\|}\]
-\[\symbfit{B}=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{B}}{\|\symbfit{B}\|}\]
-\[\symbfit{C}=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{C}}{\|\symbfit{C}\|}\]
-文字の置き方をミスったせいでわかりづらいが, $\symbfit{A},\symbfit{B},\symbfit{C}$は列ベクトルである. 
+\[\symbfit{a} = \symbfit{a}'\quad \rightarrow \quad \symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{a}'}{\|\symbfit{a}'\|}\]
+\[\symbfit{b}'=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{b}'}{\|\symbfit{b}'\|}\]
+\[\symbfit{c}'=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{c}'}{\|\symbfit{c}'\|}\]
+文字の置き方をミスったせいでわかりづらいが, $\symbfit{a}',\symbfit{b}',\symbfit{c}'$は列ベクトルである. 
 この時, \uline{$\|\symbfit{q}_i\|=1$を満たす}. 
 とある行列
 \[
@@ -1074,30 +1074,30 @@ $\lambda=\frac{1}{2}$のとき
 \begin{enumerate}[label=(\arabic*)]
     \item 
     \begin{align*}
-        \symbfit{a} &= \|\symbfit{A}\|\symbfit{q}_1 \\
-        \|\symbfit{B}\|\symbfit{q}_2&=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\\
-        \|\symbfit{C}\|\symbfit{q}_3&=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2
+        \symbfit{a} &= \|\symbfit{a}'\|\symbfit{q}_1 \\
+        \|\symbfit{b}'\|\symbfit{q}_2&=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\\
+        \|\symbfit{c}'\|\symbfit{q}_3&=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2
     \end{align*}
     \item 
     \begin{align*}
-        \symbfit{b} &= (\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1 + \|\symbfit{B}\|\symbfit{q}_2\\[2mm]
+        \symbfit{b} &= (\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1 + \|\symbfit{b}'\|\symbfit{q}_2\\[2mm]
                     &= \begin{bmatrix}\symbfit{q}_1 & \symbfit{q}_2 \end{bmatrix}
-                        \begin{bmatrix}\symbfit{q}_1^T\symbfit{b} \\[2mm] \|\symbfit{B}\|\end{bmatrix}\\[3mm]
-        \symbfit{c} &= (\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1+(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2 + \|\symbfit{C}\|\symbfit{q}_3\\
+                        \begin{bmatrix}\symbfit{q}_1^T\symbfit{b} \\[2mm] \|\symbfit{b}'\|\end{bmatrix}\\[3mm]
+        \symbfit{c} &= (\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1+(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2 + \|\symbfit{c}'\|\symbfit{q}_3\\
                     &= \begin{bmatrix}
                         \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3
                     \end{bmatrix}
                     \begin{bmatrix}
-                        \symbfit{q}_1^T\symbfit{c} \\[2mm] \symbfit{q}_2^T\symbfit{c} \\[2mm] \|\symbfit{C}\|
+                        \symbfit{q}_1^T\symbfit{c} \\[2mm] \symbfit{q}_2^T\symbfit{c} \\[2mm] \|\symbfit{c}'\|
                     \end{bmatrix}
     \end{align*}
     \item (2)より, 
     \begin{align*}
         P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}
-                \|\symbfit{A}\| & \symbfit{q}_1^T\symbfit{b} & \symbfit{q}_1^T\symbfit{c} \\
-                & \|\symbfit{B}\| & \symbfit{q}_2^T\symbfit{c} \\
-                && \|\symbfit{C}\|
+                \|\symbfit{a}'\| & \symbfit{q}_1^T\symbfit{b} & \symbfit{q}_1^T\symbfit{c} \\
+                & \|\symbfit{b}'\| & \symbfit{q}_2^T\symbfit{c} \\
+                && \|\symbfit{c}'\|
             \end{bmatrix}=QR
     \end{align*}
     これがいわゆる「\textbf{QR分解}$_{\textbf{QR factorization}}$」である. 
@@ -1234,7 +1234,7 @@ QR分解について, 後に触れる. ここでは引き続き, 安定したグ
 \end{tcolorbox}
 これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
 しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
-\subsubsection{MGS法の実装}
+\subsubsection{MGS法の実装}\label{susbub:MGS}
 MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
 \begin{align}
     \symbfit{v}_j &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \notag\\
