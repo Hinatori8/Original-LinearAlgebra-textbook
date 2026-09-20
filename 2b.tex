@@ -95,12 +95,12 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
 と表現できる.右辺は$\symbfit{x}$の$\lambda$倍ということである.これはまさしく式\eqref{eq:def_eig}である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
-$\lambda$が行列$A$の固有値であるとは、非零ベクトル$\symbfit{x}$が存在して
+$\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
 \[A\symbfit{x} = \lambda\symbfit{x}\]
-を満たすことである。
+を満たすことである. 
 \end{tcolorbox}
 例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解の中に存在する}ということである.
-ただし、固有ベクトルは非零であるため、零空間に非零ベクトルが存在する場合に限る。
+ただし, 固有ベクトルは非零であるため, 零空間に非零ベクトルが存在する場合に限る. 
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
 
@@ -155,20 +155,20 @@ $\lambda$を$\symbfit{x}$の各行に掛けるので, 対角行列を使うと�
 \]
 
 
-$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零出なければならないため、$A-\lambda I$は可逆ではない。
-これは復習となるが, $A' = A - \lambda I$とおくと、
+$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零出なければならないため, $A-\lambda I$は可逆ではない. 
+これは復習となるが, $A' = A - \lambda I$とおくと, 
 \[(A')^{-1}A'\symbfit{x} = (A')^{-1}\mathbf{0} \qquad \therefore\;\symbfit{x} = \mathbf{0}\]
 より逆行列を持つとゼロベクトルしか解がないことがわかる.逆に, 逆行列を持たない場合は非零の解が存在するのであった. 
 逆行列を持たない条件はまさしく, 
 \[\det (A-\lambda I) = 0\]
-を満たすことであり、これを解くことで固有値が求まることがわかる。
+を満たすことであり, これを解くことで固有値が求まることがわかる. 
 \begin{enumerate}[label=※]
-    \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ。逆行列を持たない行列は特異な行列である。
-    \item 特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より、解けない場合が存在する。
-    高校数学で解いたような$x^5-1=0$のような特例は存在するが、一般的には解の公式的なものは存在しないことが上記の定理より証明されている。
-    また、行列式の計算自体が実際の数値計算では避けられる。
-    多数の固有値を求める場合は、QR法という反復法(実際はそれの改良版)が用いられている。QR法の説明は逸脱しすぎると考えている。
-    また、実際に使用されるアルゴリズムはMGS法より安定な手法(Householder法やGivens回転)の説明が必要なため、丸ごと割愛する。
+    \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ. 逆行列を持たない行列は特異な行列である. 
+    \item 特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より, 解けない場合が存在する. 
+    高校数学で解いたような$x^5-1=0$のような特例は存在するが, 一般的には解の公式的なものは存在しないことが上記の定理より証明されている. 
+    また, 行列式の計算自体が実際の数値計算では避けられる. 
+    多数の固有値を求める場合は, QR法という反復法(実際はそれの改良版)が用いられている. QR法の説明は逸脱しすぎると考えている. 
+    また, 実際に使用されるアルゴリズムはMGS法より安定な手法(Householder法やGivens回転)の説明が必要なため, 丸ごと割愛する. 
 \end{enumerate}
 \hypertarget{eig}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値の等式$g_{A}(\lambda)$]

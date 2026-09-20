@@ -1569,18 +1569,18 @@ BA = \begin{bmatrix}
         \end{bmatrix}\label{eq:Ab_k}
 \end{equation}
 \subsubsection{(発展)行列積の解釈}
-ここでは行列積$AB$の計算方法を複数の方法から見る。行列のサイズより計算可能な行列$A,B$の積$AB$においてその要素$(AB)_{ij}$の計算方法を見てみよう.
-なお、このセクションでは転置を用いているため、転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい。
-3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい。
+ここでは行列積$AB$の計算方法を複数の方法から見る. 行列のサイズより計算可能な行列$A,B$の積$AB$においてその要素$(AB)_{ij}$の計算方法を見てみよう.
+なお, このセクションでは転置を用いているため, 転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい. 
+3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の要素の計算方法]
 $A$のサイズを$m\times p$, $B$のサイズを$p\times n$とする. このとき, 行列積$AB$の要素$(AB)_{ij}$は
 \begin{equation}
     (AB)_{ij} = \sum_{k=1}^p A_{ik}B_{kj} \label{eq:sum_AB}
 \end{equation}
-となる。
+となる. 
 \end{tcolorbox}
-これから式\eqref{eq:sum_AB}から4つの解釈を導く。今後の行列積の解釈の手助けになると考えている。
-以降は見やすいように$A_{ij}=a_{ij}$と表現する。
+これから式\eqref{eq:sum_AB}から4つの解釈を導く. 今後の行列積の解釈の手助けになると考えている. 
+以降は見やすいように$A_{ij}=a_{ij}$と表現する. 
 \[A = \begin{bmatrix}
     a_{11} & a_{12} & \cdots & a_{1p} \\
     a_{21} & a_{22} & \cdots & a_{2p} \\
@@ -1592,8 +1592,8 @@ $A$のサイズを$m\times p$, $B$のサイズを$p\times n$とする. このと
     | & | & & | 
 \end{bmatrix}\]
 \paragraph{列の意味の解釈}
-式\eqref{eq:sum_AB}において$j=1$のみを考えてみる。この結果は$AB$の第1\textbf{列}のベクトルの要素を意味している。
-$i=1,2,\ldots,m$において、
+式\eqref{eq:sum_AB}において$j=1$のみを考えてみる. この結果は$AB$の第1\textbf{列}のベクトルの要素を意味している. 
+$i=1,2,\ldots,m$において, 
 \[\begin{bmatrix}
     \sum_{k=1}^{p}a_{1k}b_{k1} \\[0.4em]
     \sum_{k=1}^{p}a_{2k}b_{k1} \\[0.4em]
@@ -1615,7 +1615,7 @@ $i=1,2,\ldots,m$において、
     \vdots \\[0.4em]
     b_{p1}
 \end{bmatrix} = A\symbfit{b}_1\]
-以上より、
+以上より, 
 \[AB = A\begin{bmatrix}
     | & | & & | \\
     \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n \\
@@ -1626,8 +1626,8 @@ $i=1,2,\ldots,m$において、
     | & | & & |
 \end{bmatrix}\]
 \paragraph{行の意味の解釈}
-同様に式\eqref{eq:sum_AB}において$i=1$のみを考えてみる。この結果は$AB$の第1\textbf{行}のベクトルの要素を意味している。
-本当は第１行がずらっと並ぶが、入りきらないので行全体を転置して縦ベクトルにして収める。
+同様に式\eqref{eq:sum_AB}において$i=1$のみを考えてみる. この結果は$AB$の第1\textbf{行}のベクトルの要素を意味している. 
+本当は第１行がずらっと並ぶが, 入りきらないので行全体を転置して縦ベクトルにして収める. 
 \begin{align*}
 \begin{bmatrix}
     \sum_{k=1}^{p}a_{1k}b_{k1} \\[0.4em]
@@ -1649,7 +1649,7 @@ $i=1,2,\ldots,m$において、
     b_{p1} & b_{p2} & \cdots & b_{pn}
 \end{bmatrix}\right)^T = \left(\symbfit{a}_1^T B\right)^T
 \end{align*}
-以上より、
+以上より, 
 \[AB = \begin{bmatrix}
     - & \symbfit{a}_1^T B & - \\[0.4em]
     - & \symbfit{a}_2^T B & - \\[0.4em]
@@ -1662,9 +1662,9 @@ $i=1,2,\ldots,m$において、
     - & (B^T\symbfit{a}_m)^T & -
 \end{bmatrix}\]
 \paragraph{内積表現}
-式\eqref{eq:sum_AB}より、行列積$AB$の要素$(AB)_{ij}$は、
+式\eqref{eq:sum_AB}より, 行列積$AB$の要素$(AB)_{ij}$は, 
 \[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a^T_{ki}b_{kj} = \symbfit{a}_i^T \symbfit{b}_j\]
-以上より、
+以上より, 
 \[AB = \begin{bmatrix}
     \symbfit{a}_1^T \symbfit{b}_1 & \symbfit{a}_1^T \symbfit{b}_2 & \cdots & \symbfit{a}_1^T \symbfit{b}_n \\[0.4em]
     \symbfit{a}_2^T \symbfit{b}_1 & \symbfit{a}_2^T \symbfit{b}_2 & \cdots & \symbfit{a}_2^T \symbfit{b}_n \\[0.4em]
@@ -1672,9 +1672,9 @@ $i=1,2,\ldots,m$において、
     \symbfit{a}_m^T \symbfit{b}_1 & \symbfit{a}_m^T \symbfit{b}_2 & \cdots & \symbfit{a}_m^T \symbfit{b}_n
 \end{bmatrix}\]
 \paragraph{直積表現}
-内積表現では$\symbfit{a}$を転置していましたが、$\symbfit{b}$を転置するとどうなるか。
+内積表現では$\symbfit{a}$を転置していましたが, $\symbfit{b}$を転置するとどうなるか. 
 \[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a_{ik}b^T_{jk} = a_{i1}b^T_{j1} + a_{i2}b^T_{j2} + \cdots + a_{ip}b^T_{jp}\]
-つまり、
+つまり, 
 \begin{align*}
 AB & = \begin{bmatrix}
     a_{11}b^T_{11} & a_{11}b^T_{21} & \cdots & a_{11}b^T_{n1} \\
@@ -1692,7 +1692,7 @@ AB & = \begin{bmatrix}
 \\[1mm]
 & = \sum_{k=1}^{p}\symbfit{a}_k\symbfit{b}_k^T
 \end{align*}
-これまでの式をまとめる。
+これまでの式をまとめる. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の解釈まとめ]
 \begin{itemize}
     \item 列の意味の解釈：\[AB = \begin{bmatrix}

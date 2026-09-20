@@ -728,7 +728,7 @@ $\symbfit{x}\in \mathbb{R}^3$を例に挙げる.線形独立な3次元のベク�
 正規直交ベクトルにこだわらなくてもいいのではと考えるひとがいるかもしれない.先程の$a_i$を求める過程が大事である.
 直交性により, 1項を残して全て消える.そして正規直交ベクトルの長さが1なので自身との内積の結果が確定で1となる.
 この係数特定のしやすさが魅力的である.
-\subsubsection{部分空間からのステップ}
+\subsubsection{部分空間からのステップ}\label{subsubsec:step_subspace}
 $ \langle\symbfit{a}_1\rangle$は$\symbfit{a}_1$の線形結合で表現できるベクトルの集合である.つまり$A=\begin{bmatrix} \symbfit{a}_1 \end{bmatrix}$なら$\operatorname{range}(A)=\langle\symbfit{a}_1\rangle$となり, これは直線である.$\langle\symbfit{a}_1,\symbfit{a}_2\rangle$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表現できるベクトルの集合である.これは平面となる.このとき, この平面は最初の直線を含むことがわかる.よって包含関係は式\eqref{eq:span_a}となる.
 \begin{equation}
     \langle\symbfit{a}_1\rangle \subseteq \langle\symbfit{a}_1,\symbfit{a}_2\rangle \subseteq\cdots \subseteq\langle\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_n\rangle\label{eq:span_a}
@@ -1012,16 +1012,16 @@ P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v
     \caption{$\operatorname{range}(P)$と$\operatorname{null}(P)$による$\symbfit{v}=P\symbfit{v}+(\symbfit{v}-P\symbfit{v})$の一意分解}
     \label{fig:range_null_decomp}
 \end{figure}
-つまり、
+つまり, 
 \[\symbfit{v} = \symbfit{v}_1 + \symbfit{v}_2,\qquad \symbfit{v}_1 \in \operatorname{range}(P),\ \symbfit{v}_2 \in \operatorname{null}(P)\]
-と綺麗に2つの部分空間に要素を分解できることがわかる。繰り返しになるが、この分解は一意である。
-$\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき、部分空間が定義される全空間を$S$として, 最後に「直和」の話をしてお終いにする. 
+と綺麗に2つの部分空間に要素を分解できることがわかる. 繰り返しになるが, この分解は一意である. 
+$\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき, 部分空間が定義される全空間を$S$として, 最後に「直和」の話をしてお終いにする. 
 \begin{tcolorbox}[colframe=black!75,title=直和$_{\text{Direct Sum}}$の定義]
     2つの部分空間$S_1,S_2$に対して, 
     \[S_1\oplus S_2 = \{\symbfit{v}=\symbfit{v}_1+\symbfit{v}_2\mid \symbfit{v}_1\in S_1,\ \symbfit{v}_2\in S_2\}\]
     と定義する.このとき, $S_1\oplus S_2$を$S_1$と$S_2$の直和と呼ぶ.
 
-    また、$S_1\oplus S_2 = S$と同値な表現を2つ示す。
+    また, $S_1\oplus S_2 = S$と同値な表現を2つ示す. 
     \begin{enumerate}
         \item 
     $S = S_1 + S_2$かつ$S_1 \cap S_2 = \{\mathbf{0}\}$が成り立つ.
@@ -1040,7 +1040,7 @@ $\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき、部分
     &= \symbfit{u}^T\mathbf{0} \\
     &= 0
 \end{align*}
-となり、$\operatorname{range}(P)$と$\operatorname{null}(P)$は直交することが示せた. 
+となり, $\operatorname{range}(P)$と$\operatorname{null}(P)$は直交することが示せた. 
 \begin{equation}
     \operatorname{range}(P)\perp\operatorname{null}(P) \label{eq:range_perp_null}
 \end{equation}
@@ -1090,9 +1090,9 @@ $\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき、部分
     \label{fig:orth_null_decomp}
 \end{figure}
 
-図\ref{fig:projection}に戻ろう。$P_1$は射影行列の定義を満たす。また、転置しても同じ行列になるので、直交射影行列である。$P_2$も同様に直交射影行列である。さらに、$P_1$と$P_2$は相補な射影行列である. 
+図\ref{fig:projection}に戻ろう. $P_1$は射影行列の定義を満たす. また, 転置しても同じ行列になるので, 直交射影行列である. $P_2$も同様に直交射影行列である. さらに, $P_1$と$P_2$は相補な射影行列である. 
 \[P_2 = I - P_1\qquad \therefore\; \operatorname{range}(P_1) = \operatorname{null}(P_2)\]
-直交射影行列は直交する2つの部分空間に分解できるので、
+直交射影行列は直交する2つの部分空間に分解できるので, 
 \[\operatorname{range}(P_1) \perp \operatorname{null}(P_1) \qquad \Longleftrightarrow \qquad
 \operatorname{range}(P_1) \perp \operatorname{range}(P_2)
 \]
@@ -1152,7 +1152,7 @@ $\symbfit{a}^T\symbfit{a}=\|\symbfit{a}\|^2,\;\symbfit{a}^T\symbfit{b}=\|\symbfi
 \[\displaystyle
     \symbfit{p}=\symbfit{a}\hat{x}=\symbfit{a}\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}=P\symbfit{b}\;\text{より行列は}P=\frac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}
 \]
-この射影行列は$\mathcal{range}(\symbfit{p})$へ直交射影した。計算すると$P^T=P$が成り立っている。\\
+この射影行列は$\mathcal{range}(\symbfit{p})$へ直交射影した. 計算すると$P^T=P$が成り立っている. \\
 \textbf{例題}:
 $\symbfit{a}=
 \begin{bmatrix}1 & 2 & 2\end{bmatrix}^T$を通る直線において,$\symbfit{b}=\begin{bmatrix}1 & 1 & 1\end{bmatrix}^T$への射影を求めてみよう.\\
@@ -1185,13 +1185,7 @@ $\symbfit{a}=
 \end{framed}
 
 \subsection{グラム–シュミットの正規直交化法の計算方法}\label{subsec:gram}
-テストでは3次元までしかでないので,それを前提に説明する.
-グラム--シュミットでは3つのベクトルが互いに直交しているのがポイントであった.まず2点を考える.2点では
-もう一方のベクトルと直交していればよい.\\
-3点ではどうだろうか？\\
-まず2点で互いのベクトルと直交させる.そして,残りの1点が直交した2点の両方に直交すれば良い.\\
-では4点は？と,2点を直交,それに対して3点目を直交.それらに対して4点目を\dots と増えていく.
-
+テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
 ここからさらに式変形を行う.これは実際に手計算する際でも計算がしやすい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
 これは反復法による数値誤差が安定しないため,後ほど改良版が作られる.
 

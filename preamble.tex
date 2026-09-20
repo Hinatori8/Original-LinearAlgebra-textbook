@@ -1,14 +1,14 @@
 % ================= ビルド速度スイッチ =================
-% 編集中だけ有効にする下書き用の設定。最終ビルド前には必ずコメントへ戻すこと。
+% 編集中だけ有効にする下書き用の設定. 最終ビルド前には必ずコメントへ戻すこと. 
 %
-% [1] 画像を枠線だけにして読み込みを飛ばす（\includegraphics 22 枚ぶん）。
-%     1 パス 9.5 秒 -> 8.8 秒。それ以上に PDF が 12MB -> 1MB になるので、
-%     ビューア（LaTeX Workshop など）の再読み込みが体感でかなり軽くなる。
+% [1] 画像を枠線だけにして読み込みを飛ばす（\includegraphics 22 枚ぶん）. 
+%     1 パス 9.5 秒 -> 8.8 秒. それ以上に PDF が 12MB -> 1MB になるので, 
+%     ビューア（LaTeX Workshop など）の再読み込みが体感でかなり軽くなる. 
 %\def\draftfigures{}
 %
-% [2] minted は plus.tex（現在は master でコメントアウト中）でしか使っていない。
-%     読み込むだけで 1 パスあたり約 0.6 秒かかるので、既定では読み込まない。
-%     plus.tex を有効にするときだけ次の行のコメントを外す（-shell-escape が必要）。
+% [2] minted は plus.tex（現在は master でコメントアウト中）でしか使っていない. 
+%     読み込むだけで 1 パスあたり約 0.6 秒かかるので, 既定では読み込まない. 
+%     plus.tex を有効にするときだけ次の行のコメントを外す（-shell-escape が必要）. 
 %\def\useminted{}
 % =====================================================
 
@@ -37,7 +37,7 @@
   \usepackage[newfloat]{minted}
   %\usemintedstyle{xcode} %colorful
 \else
-  % minted 未読み込み時も listing フロート／\thelisting を生かすための代替定義。
+  % minted 未読み込み時も listing フロート／\thelisting を生かすための代替定義. 
   % （下の \thelisting・\counterwithin{listing}{section} がこれに依存している）
   \usepackage{newfloat}
   \DeclareFloatingEnvironment[fileext=lol,name=Listing,placement=htbp]{listing}
