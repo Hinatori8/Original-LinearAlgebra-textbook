@@ -135,9 +135,9 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
 \end{enumerate}
 \begin{align*}
     A\symbfit{x} &=\lambda\symbfit{x}\\
-    (A-\lambda I)\symbfit{x}&=\mathbf{0}
+    (\lambda I - A)\symbfit{x}&=\mathbf{0}
 \end{align*}
-ポイントは$A-\lambda I$である.
+ポイントは$\lambda I - A$である.
 単に, 単位行列は何も変えないので, 
 \[ \symbfit{x} = I\symbfit{x}\]で説明できるし, 
 Section.\ref{subsub:I_and_P}(発展)を読んだ人は, 
@@ -171,20 +171,22 @@ $(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$
     また, 実際に使用されるアルゴリズムはMGS法より安定な手法(Householder法やGivens回転)の説明が必要なため, 丸ごと割愛する. 
 \end{enumerate}
 \hypertarget{eig}{}
-\begin{tcolorbox}[colframe=black!75,colback=white,title=固有値の等式$g_{A}(\lambda)$]
-    $A-\lambda I$が非可逆行列である時, かつその時に限り, 数$\lambda$は「固有値」である.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=特性多項式$_{\text{characteristic polynomial}}$：$g_{A}(x)$]
+    $p_A(x) = \det(xI - A)$を\textbf{特性多項式}$_{\text{characteristic polynomial}}$と呼ぶ.
+    $\lambda$が行列$A$の固有値であるための必要十分条件は、$g_{A}(\lambda)=0$が成り立つことである.
     \begin{equation}
-       g_{A}(\lambda)\:： \det (A-\lambda I) = 0 \label{eq:system_of_eig} 
+       g_{A}(\lambda)=0\quad \therefore\; \det (\lambda I - A) = 0 \label{eq:system_of_eig} 
     \end{equation}
+    これは$A-\lambda I$が非可逆行列である時, かつその時に限り, 数$\lambda$は「固有値」ともいえる.
     \begin{enumerate}[label=※]
         \item 授業では恐らく$t$を用いているため,$g_A(t) = \det(A - tE)$ ($E$は単位行列)で教わるかもしれない.        
     \end{enumerate}
 \end{tcolorbox}
-\uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}.行列$A$が$n$次正方行列である場合, 重複を許して, $n$個の固有値が存在する.
+\uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}. つまり, 特性多項式からは固有ベクトルは求められない. 
 \begin{enumerate}[label=※]
-    \item 重複を許すので, 厳密には$n$個以下と言える. 
-    \item 固有値は実数の範囲では存在しない行列は存在する. 虚数になりえると言うことである. 
-    虚数の範囲まで許すと, 行列は必ず固有値を持つ. これは「デジタル信号処理」のような虚数を扱う分野でなければ気にしなくて良い. 
+    \item 特性多項式は$g_A(\lambda)=\det(\lambda I - A)$でも良い。
+    \item 固有値は実数の範囲では存在しない行列は存在する. 複素数の範囲では必ず固有値は存在し、$m$次正方行列であれば重複を許して$m$個の固有値が存在する. 
+    高校数学では複素数の範囲まで解を求めると、判別式$D<0$の時でも解を求められた。$g_A(\lambda)$は多項式であるため、同じく解を求められるため、固有値が必ず現れる。
 \end{enumerate}
 \begin{enumerate}
     \item $g_A(t)$を満たす$\lambda$を求める.
