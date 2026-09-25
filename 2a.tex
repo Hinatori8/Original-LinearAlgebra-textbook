@@ -1306,13 +1306,22 @@ $\symbfit{a}=
 習などには必ず触れる内容である.これを線形代数学の側面から学習していこう.
 \subsection{列空間上にない解をいかに近似できるか？}
 私達がこれまで解いてきた問題である $A\symbfit{x}=\symbfit{b}$には解が存在しないという場合もあった.これはすなわち,線形
-結合によって張られた列空間 $A\symbfit{x}$のなかに$\symbfit{b}$が存在しないことを意味する.この場合は「解なし」で終わらせてし
-まっても良い気がするが,ここでは無理にでも解を作ることを考える.解は列空間上のベクトルであることが前提
-である.しかし,$\symbfit{b}$は列空間上にない.解とみなすベクトルは列空間上にない$\symbfit{b}$にできるだけ近い列空間内のベク
-トルがふさわしいだろう.\\
-そのベクトルは射影$\symbfit{p}$であろう.\\
-$\symbfit{b}$と$\symbfit{p}$は上記の条件を満たす最も近いベクトルなので,$A\symbfit{x}=\symbfit{b}$と$A\hat{\symbfit{x}}=\symbfit{p}$において$\hat{\symbfit{x}}$が近似解となりそうだ.\\
-このように射影における解を近似とした解を「\textbf{最小2乗近似解}」という.線形代数学において最小二乗近似解の表現は非常に明快である.$\hat{x}$と$A$の関係式を考えればよい.これは既出である.
+結合によって張られた列空間 $A\symbfit{x}$のなかに$\symbfit{b}$が存在しないことを意味し、$A\symbfit{x} =\symbfit{b}$を満たす$\symbfit{x}$が存在しないと言える. この場合は「解なし」で終わらせてし
+まっても良い気がするが, ここでは無理にでも解を作ることを考える. 解は列空間上のベクトルであることが前提
+である.しかし,$\symbfit{b}$は列空間上にない. 解とみなすベクトルは列空間上にない$\symbfit{b}$にできるだけ近い列空間内のベク
+トルがふさわしいだろう.
+そのベクトルは$\symbfit{b}$から列空間上のベクトルに対する\textbf{直交}射影先のベクトル$\symbfit{p}$であろう.
+
+次に直交射影行列$P$を求めて$P\symbfit{b} = \symbfit{p}$で$\symbfit{p}$が求められる方針を考えるが, 直交射影行列を求めるからより「$\symbfit{b}$と$\symbfit{p}$の距離が最小になるとき直交する」という事実を使うのが求めやすい. これから導出していく.
+
+$\symbfit{p}$は行列$A$の列空間上のベクトルであるから,
+\begin{equation}
+    A\symbfit{x} = \symbfit{p} \label{eq:p_in_A}
+\end{equation}
+を満たす$\symbfit{x}$が存在する. $\symbfit{b}$と$\symbfit{p}$の距離を最小
+\begin{equation}
+    \|\symbfit{b}-\symbfit{p}\| = 
+\end{equation}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=最小二乗近似解$_{\text{least squares solution}}$を示す関係式]
 \[
     A^TA\hat{\symbfit{x}}=A^T\symbfit{b}
