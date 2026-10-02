@@ -1306,64 +1306,64 @@ $\symbfit{a}=
 習などには必ず触れる内容である.これを線形代数学の側面から学習していこう.
 \subsection{列空間上にない解をいかに近似できるか？}
 私達がこれまで解いてきた問題である $A\symbfit{x}=\symbfit{b}$には解が存在しないという場合もあった.これはすなわち,線形
-結合によって張られた列空間 $A\symbfit{x}$のなかに$\symbfit{b}$が存在しないことを意味し、$A\symbfit{x} =\symbfit{b}$を満たす$\symbfit{x}$が存在しないと言える. この場合は「解なし」で終わらせてし
+結合によって張られた列空間 $A\symbfit{x}$のなかに$\symbfit{b}$が存在しないことを意味し, $A\symbfit{x} =\symbfit{b}$を満たす$\symbfit{x}$が存在しないと言える. この場合は「解なし」で終わらせてし
 まっても良い気がするが, ここでは無理にでも解を作ることを考える. 解は列空間上のベクトルであることが前提
 である.しかし,$\symbfit{b}$は列空間上にない. 解とみなすベクトルは列空間上にない$\symbfit{b}$にできるだけ近い列空間内のベク
 トルがふさわしいだろう.
 そのベクトルは$\symbfit{b}$から列空間上のベクトルに対する\textbf{直交}射影先のベクトル$\symbfit{p}$であろう.
 
-次に直交射影行列$P$を求めて$P\symbfit{b} = \symbfit{p}$で$\symbfit{p}$が求められる方針を考えるが, 直交射影行列を求めにいくより以下の方が自然なアプローチである。
+次に直交射影行列$P$を求めて$P\symbfit{b} = \symbfit{p}$で$\symbfit{p}$が求められる方針を考えるが, 直交射影行列を求めにいくより以下の方が自然なアプローチである. 
 
 $\symbfit{p}$は行列$A$の列空間上のベクトルであるから,
 \begin{equation}
     A\hat{\symbfit{x}} = \symbfit{p} \label{eq:p_in_A}
 \end{equation}
-を満たす$\hat{\symbfit{x}}$が存在する. これは式\eqref{eq:norm_min}を満たす。
+を満たす$\hat{\symbfit{x}}$が存在する. これは式\eqref{eq:norm_min}を満たす. 
 \begin{equation}
     \min \|\symbfit{b}-A\symbfit{x}\| = \|\symbfit{b}-A\hat{\symbfit{x}}\| 
     \qquad(\: = \|A\hat{\symbfit{x}}-\symbfit{b}\| \:)\label{eq:norm_min}
 \end{equation}
-このような$\tilde{\symbfit{x}}$を求める問題を\textbf{最小二乗問題}と呼ぶ。
-ここで用いられる行列には制約が存在するが、後述する。
+このような$\tilde{\symbfit{x}}$を求める問題を\textbf{最小二乗問題}と呼ぶ. 
+ここで用いられる行列には制約が存在するが, 後述する. 
 
-式\eqref{eq:norm_min}が最小値を取るとき、2乗しても最小値をとるので、
+式\eqref{eq:norm_min}が最小値を取るとき, 2乗しても最小値をとるので, 
 \[f(\symbfit{x}) =  \|A\symbfit{x}-\symbfit{b}\|^2\]
-において最小値を取る解$\hat{\symbfit{x}}$を見つける。例えば$\symbfit{x}$が$n$次元であるならば、$\hat{\symbfit{x}}$は式\eqref{eq:partial0}を満たす。
+において最小値を取る解$\hat{\symbfit{x}}$を見つける. 例えば$\symbfit{x}$が$n$次元であるならば, $\hat{\symbfit{x}}$は式\eqref{eq:partial0}を満たす. 
 \begin{equation}
 \dfrac{\partial }{\partial \symbfit{x}_i}f(\hat{\symbfit{x}}) = 0,\qquad i = 1,2,\cdots,n
 \label{eq:partial0}
 \end{equation}
-これを$\nabla f(\symbfit{x})=0$と表す。
+これを$\nabla f(\symbfit{x})=0$と表す. 
 
-例えば$m \times n$の行列$A$において$f$を$k$番目の$\symbfit{x}$で微分した結果を$\nabla f(\symbfit{x})_k$を考えるとする。
+例えば$m \times n$の行列$A$において$f$を$k$番目の$\symbfit{x}$で微分した結果を$\nabla f(\symbfit{x})_k$を考えるとする. 
 \[f(\symbfit{x}) = \|A\symbfit{x}-\symbfit{b}\|^2 = \sum_{i=1}^{m}\left(\sum_{j=1}^{n}A_{ij}\symbfit{x}_j-\symbfit{b}_i\right)^2\]
-であるから、
+であるから, 
 \begin{align*}
     \nabla f(\symbfit{x})_k = \dfrac{\partial}{\partial \symbfit{x}_k} f(\symbfit{x}) &= \sum_{i=1}^{m} 2\left(\sum_{j=1}^{n}A_{ij}\symbfit{x}_j-\symbfit{b}_i\right)\cdot A_{ik}\\ &= \sum_{i=1}^{m} 2(A^T)_{ki}(A\symbfit{x}-\symbfit{b})_i\\
     & = (2A^T(A\symbfit{x}-\symbfit{b}))_k
 \end{align*}
-よって、
+よって, 
 \[\nabla f(\symbfit{x}) = \begin{bmatrix}
      \nabla f(\symbfit{x})_1 \\ \vdots \\
       \nabla f(\symbfit{x})_n
 \end{bmatrix} = 2A^T(A\symbfit{x}-\symbfit{b}) \]
-この式において$\nabla f(\symbfit{x})=0$となる$\symbfit{x}$は、$\hat{\symbfit{x}}$のときである。
+この式において$\nabla f(\symbfit{x})=0$となる$\symbfit{x}$は, $\hat{\symbfit{x}}$のときである. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=最小二乗近似解$_{\text{least squares solution}}$を示す関係式]
 \begin{equation}
     A^TA\hat{\symbfit{x}}=A^T\symbfit{b} \label{eq:normal_eq}
 \end{equation}
 また,この式を\textbf{正規方程式}$_{\text{normal equations}}$と呼ぶ.
 \end{tcolorbox}
-この$\hat{\symbfit{x}}$が唯一解(一意)にしたいとき、$A^TA$が逆行列をもたなければならない。そのため、$A$は「\textbf{縦長な行列}」かつ「\textbf{正則である}」ことを仮定する。まず、前提として、$A$が正則なとき、$A^TA$も正則である。これまで扱っていた正方行列では正則であれば解が一意になることから後者の条件は理解できるだろう。
-仮に横長な行列な場合。
+この$\hat{\symbfit{x}}$が唯一解(一意)にしたいとき, $A^TA$が逆行列をもたなければならない. そのため, $A$は「\textbf{縦長な行列}」かつ「\textbf{正則である}」ことを仮定する. まず, 前提として, $A$が正則なとき, $A^TA$も正則である. これまで扱っていた正方行列では正則であれば解が一意になることから後者の条件は理解できるだろう. 
+仮に横長な行列な場合. 
 \[\begin{bmatrix}
     1 & 0 & 0 & 0 \\
     0 & 1 & 0 & 0 
 \end{bmatrix}\]
-のように必ずパラメータ付きの行列となってしまうため、縦長であることを仮定すべきである。
-よって、一意解は、
+のように必ずパラメータ付きの行列となってしまうため, 縦長であることを仮定すべきである. 
+よって, 一意解は, 
 \[\hat{\symbfit{x}} = (A^TA)^{-1}A^T\symbfit{b} = A^\dag\symbfit{b}\qquad(A^\dag = (A^TA)^{-1}A^T)\]
-となる。
+となる. 
 \subsection{フィッティング}
 ここでは回帰直線,回帰曲線の導出を用いて活用例を紹介する.この2つは数値解析でも用いるが,とくに統計
 的学習に用いられる.統計的学習のなかでは複数の x に対応する y の値から関数を特定することがある.関数を特
