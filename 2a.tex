@@ -377,7 +377,8 @@ $[A|\symbfit{b}]=
     z\begin{bmatrix}2 \\ 1 \\ 1\end{bmatrix}
 \end{equation}
 この列空間は冗長である.もうお分かりだと思うが,$\begin{bmatrix}2 \\ 4 \\ 6\end{bmatrix}$は$\begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$のスカラー倍で表現することができる.
-つまり,\eqref{colmun_A}を表現する3つの列ベクトルは\textbf{線形従属}であることがわかる.この列空間のrankは2である.では列ベクトルが2つとななるまで,冗長なベクトルを除外していこう.残ったベクトルはどんなベクトルになるのだろうか？
+つまり,\eqref{colmun_A}を表現する3つの列ベクトルは\textbf{線形従属}であることがわかる.この列空間のrankは2である. 従属なベクトルを除外してみる.
+この場合残ったベクトルはどんなベクトルになるのだろうか？
 これは\textbf{線形独立}に決まっている.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=基底の役割]
 \hspace{1em}ベクトル空間の\textbf{基底}とは,次の2つの性質を持つようなベクトルの列である.\\
@@ -404,7 +405,7 @@ rank\;=\;pivot列の個数\;=\;線形独立な列ベクトル\;=\;基底ベク�
 \end{center}
 と繋がっていく.\\
 \textbf{例}\\
-$A=\begin{bmatrix}1 & 2 & 3 & 5 \\ 2 & 4 & 8 & 12 \\ 3 & 6 & 7 & 13\end{bmatrix}$において,$A$の張る空間は,
+$A=\begin{bmatrix}1 & 2 & 3 & 5 \\ 2 & 4 & 8 & 12 \\ 3 & 6 & 7 & 13\end{bmatrix}$において, $A$の張る空間は,
 \begin{equation}\label{colmun_A_over}
 A\symbfit{x}=x
     \begin{bmatrix}
@@ -583,11 +584,11 @@ $n$次元ベクトル$\symbfit{a}_1,\symbfit{a}_2,\cdots,\symbfit{a}_k$が線形
     \begin{center}「$n+1$個以上の$n$次元のベクトル集合は, 線形従属である」\end{center}
 \end{tcolorbox}
 これまで私たちは線形独立の条件や判別方法を数学的に見てきたが, ここまで読んできた読者には「確かに, 言われてみればそうだわ」と思えるかもしれない. 
-実はこれで従属かの判定ができてしまう. しかし, 注意したいのは$n+1$個より少ない個数であるから線形独立だと思わないことである. $n$次元では$n$個より個数を多く持つと, どれかのベクトルの線型結合で表現できてしまう. 
+実はこれで従属かの判定ができてしまう. しかし, 注意したいのは$n+1$個より少ない個数であるから線形独立だと思わないことである. $n$次元では$n$個より個数を多く持つと, どれかのベクトルの線形結合で表現できてしまう. 
 ということを主張しているだけで, ベクトル同士が独立かどうかは別問題である. 
 \paragraph{基底}
 Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗長なベクトルを除き, 残ったベクトルが基底ベクトルであるという説明をした. ここでは, 列空間という枠組みを超えて, より一般的な話をしよう. 
-基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線型結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする.
+基底ベクトルの線形結合が列空間を張るように, 基底ベクトルの線形結合は\textbf{任意のベクトル}を表現する. これは基底の説明の後にする.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=基底$_{\text{basis}}$]
     ベクトル空間$V$に対して, $V$に属するベクトルの集合$\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_k\}$が
     \begin{enumerate}[label=(\roman*),leftmargin=*,topsep=2pt,itemsep=0pt]
@@ -607,7 +608,7 @@ Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗�
 \symbfit{e}_3 = \begin{bmatrix}
     0 \\ 0 \\ 1
 \end{bmatrix}\]
-である.3次元空間上のすべてのベクトルは, この3つのベクトルの線形結合で表現できることは明らかであろう.このベクトルは$x$軸,$y$軸,$z$軸方向であり, 直感通りに線形独立である.
+である.3次元空間上のすべてのベクトルは, この3つのベクトルの線形結合で表現できることは明らかであろう.このベクトルは$x$軸,$y$軸,$z$軸方向であり, 直感通りに線形独立である. 
 \begin{enumerate}[label=※]
     \item 一応証明を下記に示す.
 \end{enumerate}
@@ -617,7 +618,7 @@ Section.\ref{sub:space_base}では列空間を張るベクトルに対して冗�
     $\symbfit{v}_k\neq \mathbf{0},\symbfit{v}_k^T\symbfit{v}_k=\|\symbfit{v}\|^2>0$なので, 自身との内積が0となる結果と矛盾する.
     \[\symbfit{v}_k^T\symbfit{v}_k =  \sum_{\substack{i=1\\ i\neq k}}^{n}c_i\symbfit{v}_k^T\symbfit{v}_i = 0\]
 \end{framed}
-前述したように任意のベクトルを線型結合で表現できる.例えば, 
+前述したように任意のベクトルを線形結合で表現できる.例えば, 
 \[\begin{bmatrix}
     3 \\ -2 \\ 5
 \end{bmatrix}= 3\symbfit{e}_1 -2\symbfit{e}_2 + 5\symbfit{e}_3. \]
@@ -631,7 +632,7 @@ $n$次元でいうと, 標準基底ベクトルは,
 \end{cases},\quad \symbfit{e}_i \in \mathbb{R}^n\]
 を満たす$n$個の\uline{ベクトル集合}であり, $1\leq i\leq n$となる.基底は「線形独立な...」とあるように, 複数本ないと線形独立の話ができない.つまり, 基底ベクトルは集合である.
 
-標準基底ベクトルは「\textbf{正規直交ベクトル}」の仲間であり, これを知る必要がある.正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である.
+標準基底ベクトルは「\textbf{正規直交基底ベクトル}」の仲間であり, これを知る必要がある.正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交ベクトル$_{\text{orthonormal vecotors}}$]
     正規直交ベクトル$\symbfit{q}$は以下を満たす.
     \begin{equation}
@@ -695,7 +696,7 @@ $n$次元ベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が基底�
 \[\symbfit{x} = \frac{-a_1}{a_{n+1}}\symbfit{v}_1 + \dots +  \frac{-a_n}{a_{n+1}}\symbfit{v}_n\]
 すはわち$\symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であることが導かれた.
 
-次に線形独立なベクトルの線型結合は一意に表されることを示そう.仮に別の係数パターンで表現できると仮定することで, 簡単に示せる.
+次に(正規)基底展開における各係数は一意に表されることを示そう.仮に別の係数パターンで表現できると仮定することで, 簡単に示せる.
 \[\symbfit{x} = 
 \begin{cases}
 a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n \\
@@ -707,7 +708,7 @@ b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
     a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n = b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n \\
     (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
-$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた.
+$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた. 前述したとおり、基底のとり方自体は一意ではなく、どの線形独立なベクトルたちを基底として採用するかは自由である。私達が最初に習った基底の見つけ方は階段化である。あれのメリットは機械的に求めることができる点である。それ以外の基底を自分で選んだとしても問題ないが、その展開における各係数は変わっていく。
 \paragraph{正規直交展開}
 基底展開とは任意のベクトルを基底との線形結合に表現し直すことである.特に基底とするベクトルを正規直交ベクトルとした線形結合の話をする.グラムシュミットの話は任意のベクトルを正規直交基底ベクトルでの線形結合で表現できることから始まると考えている.
 $\symbfit{x}\in \mathbb{R}^3$を例に挙げる.線形独立な3次元のベクトル集合に含まれるベクトルの数は, たかだか3個であるから, 3つのベクトルからなる正規直交基底で$\symbfit{x}$を表現できることである.
@@ -948,7 +949,15 @@ P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v
 \begin{equation}
 \operatorname{range}(I-P) = \operatorname{null}(P) \label{eq:range_eq_null}
 \end{equation}
-が成り立つ.
+が成り立つ. ここで$P=I-(I-P)$と式変形をする.
+\[\operatorname{range}(P)=\operatorname{range}(I-(I-P))=\operatorname{null}(I-P)\]
+つまり、
+\[\begin{cases}
+    \operatorname{range}(I-P) &= \operatorname{null}(P)\\
+    \operatorname{range}(P) &= \operatorname{null}(I-P)
+\end{cases}\]
+と面白い関係が見える.
+
 次に, $\operatorname{range}(P)$と$\operatorname{null}(P)$が\textbf{どこで交わるか}を調べよう.結論を先に言うと, 交わるのは零ベクトルだけである.
 両方の部分空間に属するベクトルを$\symbfit{w}$とおく.
 \begin{itemize}[leftmargin=*,topsep=2pt,itemsep=0pt]
@@ -1359,7 +1368,7 @@ $\symbfit{p}$は行列$A$の列空間上のベクトルであるから,
 \[\begin{bmatrix}
     1 & 0 & 0 & 0 \\
     0 & 1 & 0 & 0 
-\end{bmatrix}\]
+\end{bmatrix}\symbfit{x} = \symbfit{b}\]
 のように必ずパラメータ付きの行列となってしまうため, 縦長であることを仮定すべきである. 
 よって, 一意解は, 
 \[\hat{\symbfit{x}} = (A^TA)^{-1}A^T\symbfit{b} = A^\dag\symbfit{b}\qquad(A^\dag = (A^TA)^{-1}A^T)\]
