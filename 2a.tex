@@ -708,7 +708,7 @@ b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
     a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n = b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n \\
     (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
-$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた. 前述したとおり、基底のとり方自体は一意ではなく、どの線形独立なベクトルたちを基底として採用するかは自由である。私達が最初に習った基底の見つけ方は階段化である。あれのメリットは機械的に求めることができる点である。それ以外の基底を自分で選んだとしても問題ないが、その展開における各係数は変わっていく。
+$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた. 前述したとおり, 基底のとり方自体は一意ではなく, どの線形独立なベクトルたちを基底として採用するかは自由である. 私達が最初に習った基底の見つけ方は階段化である. あれのメリットは機械的に求めることができる点である. それ以外の基底を自分で選んだとしても問題ないが, その展開における各係数は変わっていく. 
 \paragraph{正規直交展開}
 基底展開とは任意のベクトルを基底との線形結合に表現し直すことである.特に基底とするベクトルを正規直交ベクトルとした線形結合の話をする.グラムシュミットの話は任意のベクトルを正規直交基底ベクトルでの線形結合で表現できることから始まると考えている.
 $\symbfit{x}\in \mathbb{R}^3$を例に挙げる.線形独立な3次元のベクトル集合に含まれるベクトルの数は, たかだか3個であるから, 3つのベクトルからなる正規直交基底で$\symbfit{x}$を表現できることである.
@@ -718,11 +718,11 @@ $\symbfit{x}\in \mathbb{R}^3$を例に挙げる.線形独立な3次元のベク�
 \symbfit{q}_1^T\symbfit{x} &= a_1\symbfit{q}_1^T\symbfit{q}_1 +  a_2\symbfit{q}_1^T\symbfit{q}_2 +  a_3\symbfit{q}_1^T\symbfit{q}_3\\
 &= a_1\cdot 1 +  a_2\cdot 0 +  a_3\cdot 0\qquad \therefore\;a_1 = \symbfit{q}_1^T\symbfit{x} 
 \end{align*}
-同様にして, $a_2,a_3$を計算することができる.
+同様にして, $a_2,a_3$を計算することができる. $a_i$は$\symbfit{q}_i$との内積から求められる.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交展開$_{\text{orthonomal expansion}}$]
     $n$次元空間上の任意のベクトル$\symbfit{x}$は, $n$個の正規直交基底ベクトルの線形結合で表現できる.
     \begin{equation}
-        x = (\symbfit{q}_1^T\symbfit{x})\symbfit{q}_1 + (\symbfit{q}_2^T\symbfit{x})\symbfit{q}_2 + \cdots + (\symbfit{q}_n^T\symbfit{x})\symbfit{q}_n \label{eq:orthonomal_expansion}
+        \symbfit{x} = (\symbfit{q}_1^T\symbfit{x})\symbfit{q}_1 + (\symbfit{q}_2^T\symbfit{x})\symbfit{q}_2 + \cdots + (\symbfit{q}_n^T\symbfit{x})\symbfit{q}_n \label{eq:orthonomal_expansion}
     \end{equation}
 \end{tcolorbox}
 基底展開は基底ベクトルでの線形結合であり, 任意のベクトルを表現できる.線形独立なベクトルなら基底となりうるので, 
@@ -951,7 +951,7 @@ P(\symbfit{v}-P\symbfit{v})=P\symbfit{v}-P^2\symbfit{v}=P\symbfit{v}-P\symbfit{v
 \end{equation}
 が成り立つ. ここで$P=I-(I-P)$と式変形をする.
 \[\operatorname{range}(P)=\operatorname{range}(I-(I-P))=\operatorname{null}(I-P)\]
-つまり、
+つまり, 
 \[\begin{cases}
     \operatorname{range}(I-P) &= \operatorname{null}(P)\\
     \operatorname{range}(P) &= \operatorname{null}(I-P)
@@ -1192,7 +1192,21 @@ $\symbfit{a}=
         5 \\ 10 \\ 10
      \end{bmatrix}$と求まった.行列なので,プログラミング向きの計算ではある.
 \end{framed}
-
+\subsubsection{正規直交展開を射影から見る}
+式\eqref{eq:orthonomal_expansion}の式順序を変える. 
+\begin{align}
+    \symbfit{x} &= \symbfit{q}_1\symbfit{q}^T_1\symbfit{x} + \symbfit{q}    _2\symbfit{q}^T_2\symbfit{x} + \cdots + \symbfit{q}_n\symbfit{q}^T_n\symbfit{x} \label{eq:orthonomal-expansion_withP}\\
+    & = P_1\symbfit{x} + P_2\symbfit{x} + \cdots + P_n\symbfit{x}\qquad(P_i =\symbfit{q}_i\symbfit{q}^T_i)
+\end{align}
+この$P_i$は射影行列であり, $\symbfit{q}_i$が張る空間(1本のベクトルなので直線)上に射影する行列である. これは実際に計算するとわかる. 式\eqref{eq:orthonomal-expansion_withP}に$P_i$をかけることを考える. 
+\begin{align*}
+    P_i\sum_{k=1}^{n}\symbfit{q}_k\symbfit{q}^T_k\symbfit{x} = P_i\left(\symbfit{q}_i\symbfit{q}^T_i+\sum_{\substack{k=1\\k\neq i}}^{n}\symbfit{q}_k\symbfit{q}^T_k\symbfit{x}\right) = P_i\symbfit{x}
+\end{align*}
+したがって, $P_i$ を式\eqref{eq:orthonomal-expansion_withP}の両辺にかけると, 
+右辺では $\symbfit{q}_i$ 方向の成分だけが残り, $\symbfit{x}$ のうち $\symbfit{q}_i$ が張る直線上の成分
+$P_i\symbfit{x}$ が取り出される. 
+他の $k\neq i$ の項は $\symbfit{q}_i^T\symbfit{q}_k=0$ により消える. 
+これが, $P_i$ が $\symbfit{q}_i$ の張る直線への射影行列であるということである. 
 \subsection{グラム–シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
 ここからさらに式変形を行う.これは実際に手計算する際でも計算がしやすい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
