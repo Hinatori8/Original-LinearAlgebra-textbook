@@ -283,8 +283,8 @@ pivotが存在しない列があるほどパラメータが必要であった.�
 $A$の列ベクトルが線形独立であるのは,その階数rank=n(列数)のときである.pivotがn個あり,自由変数がない.$\symbfit{x}=\mathbf{0}$のみが零空間にある(解である).\\
 \end{tcolorbox}
 pivotがないとパラメータが現れてしまう.このとき,解は\uline{自由}に変わってしまう.\\
-自由変数とパラメータは同じ意味でないので注意.
-例えば$y=ax$でいうと,$a$がパラメータであり,関数の程度を決める.そして,$x$が自由変数であり,任意の値を取る.
+自由変数とは任意の値をとれる変数のことであり,その任意の値を$s,t$などの文字で表したものがパラメータである.
+前期で「pivotがない列に対応する変数を$s$とおく」としていたのは,自由変数にパラメータを割り当てていたということである.
 
 ここから知っておくと便利な知識を紹介できる.\\
 横長な行列は全ての列にpivotが立つ前に簡約化の工程が最後の行まで行ってしまう.つまり,行列の形で自由列の存在が確定するので,線形従属であることが確定する.\\
@@ -441,13 +441,16 @@ $A\symbfit{x}=\mathbf{0}$を簡約化し,pivot列を基底ベクトルとして�
 
 思考ルールは以下のようである.
 \begin{enumerate}[label=phase \arabic*,leftmargin=*]
-    \item 基底ベクトルとは,その空間を張り,かつ線形独立である最小個数の列ベクトルの集合である.
-    \item もとの列ベクトル集合が空間を張っているなら,冗長な列を除き,線形独立なものを選べばよい.
+    \item 基底とは,その空間を張り,かつ線形独立である最小個数の列ベクトルの集合である.
+    \item もとの列ベクトル集合は列空間を張っているので,冗長な列を除き,線形独立なものを選べばよい.
     \item 線形独立の判定のため,$A\symbfit{x}=\mathbf{0}$が自明解のみをもつかを調べる.
-    \item 行基本変形後においてpivotをもつ列は線形独立である.
-    \item pivot列を調べるために行基本変形（簡約化）を行う.
-    \item 得られたpivot列に対応する簡約化前の列ベクトルを基底として答える.
+    \item そのために行基本変形(簡約化)を行い,pivotの位置を調べる.
+    \item pivot列だけを並べた行列には自由変数がないので,pivot列は線形独立である.pivotのない列はpivot列の線形結合で表せる.
+    \item 得られたpivot列に対応する\uline{行基本変形前の}列ベクトルを基底として答える.
 \end{enumerate}
+phase 6で変形「前」の列を答える理由を述べておく.行基本変形は$A\symbfit{x}=\mathbf{0}$の解を変えない.$A\symbfit{x}=\mathbf{0}$の解とは「列どうしの線形関係$x_1\symbfit{a}_1+\cdots+x_n\symbfit{a}_n=\mathbf{0}$」そのものであるから,\textbf{列どうしの線形関係は変形の前後で保たれる}.
+一方で,列ベクトルそのものは変わってしまうので,\textbf{列空間は変わる}.例えば下の例で階段化した行列$U$の列はどれも第3成分が0であるが,$A$の列空間に含まれる$[1,2,3]^T$は第3成分が0でない.
+したがって,「どの列が線形独立か」という情報だけを変形後の行列から読み取り,答えるベクトルはもとの$A$からとる.
 「列空間を張るのに最低何個のベクトルが必要かを考えたときに,その個数をrankというのであった.」の理由がわかったのではないだろうか？
 \begin{center}
 rank\;=\;pivot列の個数\;=\;線形独立な列ベクトルの最大個数\;=\;基底ベクトルの個数\;=\;その空間の次元
@@ -647,9 +650,9 @@ $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立であるため,
 \subsection{基底ルート}
 \subsubsection{正規直交基底と正規直交展開}
 基底と次元の一般論はSection.\ref{sub:space_base}で述べた.ここではその中でも特に扱いやすい,正規直交基底を考える.
-Section.\ref{sub:space_base}で見た標準基底ベクトルは「\textbf{正規直交基底ベクトル}」の仲間であり, これを知る必要がある.正規直交基底ベクトルとは「\textbf{正規直交ベクトル}」からなる集合である.
+Section.\ref{sub:space_base}で見た標準基底ベクトルは「\textbf{正規直交基底ベクトル}」の仲間であり, これを知る必要がある.正規直交基底とは「\textbf{正規直交ベクトル}」からなる基底(集合)であり, その元を正規直交基底ベクトルと呼ぶ.
 \begin{tcolorbox}[colback=white,colframe=black!75,title=正規直交ベクトル$_{\text{orthonormal vectors}}$]
-    正規直交ベクトル$\symbfit{q}$は以下を満たす.
+    以下を満たすベクトルの組$\symbfit{q}_1,\dots,\symbfit{q}_n$を正規直交ベクトルという.
     \begin{equation}
     \symbfit{q}_i^T\symbfit{q}_j =\begin{cases}
             0 \qquad(i \neq j) \\
@@ -756,13 +759,14 @@ $\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので, $\s
 
 既知の項を左辺に寄せると, 右辺は未知のベクトル$\symbfit{q}_2$を含む項\uline{1つだけ}になる.この計算過程はすでにグラムシュミットのアルゴリズムの過程を辿っている.
 \[\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = (\symbfit{q}_2^T\symbfit{a}_2)\symbfit{q}_2\]
-しかし, $\symbfit{q}_2^T\symbfit{a}_2$は$\symbfit{q}_2$が未知なので計算できないことに気づく.
-そこで用いる性質は$\|\symbfit{q}_2\|=1$である.
-\begin{align*}
-    \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\symbfit{q}_2^T\symbfit{a}_2} = \symbfit{q}_2 \\
-    \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\|} = \symbfit{q}_2
-\end{align*}
-と計算しても良い.これは式\eqref{eq:q_1}から発想がくる.
+両辺を$\symbfit{q}_2^T\symbfit{a}_2$で割れば
+\[\symbfit{q}_2 = \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\symbfit{q}_2^T\symbfit{a}_2}\]
+となるが, 分母の$\symbfit{q}_2^T\symbfit{a}_2$は$\symbfit{q}_2$が未知なので計算できないことに気づく.
+そこで用いる性質は$\|\symbfit{q}_2\|=1$である.上の式の両辺のノルムをとると,
+\[\|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\| = |\symbfit{q}_2^T\symbfit{a}_2|\,\|\symbfit{q}_2\| = |\symbfit{q}_2^T\symbfit{a}_2|\]
+となり, 分母の大きさは既知のベクトルだけで計算できる.残るのは符号だが, $\symbfit{q}_2$の向き(符号)は2次元の例で$\theta\pm\dfrac{\pi}{2}$のどちらでも良かったように自由に選べるので, $\symbfit{q}_2^T\symbfit{a}_2>0$となる向きを採用する.すると$\symbfit{q}_2^T\symbfit{a}_2 = \|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\|$であるから,
+\[\symbfit{q}_2 = \dfrac{\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1}{\|\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\|}\]
+と計算できる.これは式\eqref{eq:q_1}と同じく「ベクトルをその長さで割る」形である.なお, $\symbfit{a}_1,\symbfit{a}_2$が線形独立であれば分子は$\mathbf{0}$にならないので, 割り算は必ずできる.
 
 さらに続けて立体を考える.
 \[
@@ -774,7 +778,7 @@ $\symbfit{a}_1$と$\symbfit{a}_2$が張る平面で話をしているので, $\s
 \symbfit{a}_3 &= (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1+ (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 + (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3\\
 \symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 &= (\symbfit{q}_3^T\symbfit{a}_3)\symbfit{q}_3
 \end{align*}
-式 \eqref{eq:def_orthnormal}より$\|\symbfit{q}_3\|=1$であることを用いて, 
+$\symbfit{q}_2$と同様に, $\|\symbfit{q}_3\|=1$を用いて両辺のノルムをとり, $\symbfit{q}_3^T\symbfit{a}_3>0$となる向きを採用すると,
 \[\symbfit{q}_3 = \dfrac{\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2}{\|\symbfit{a}_3 - (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1- (\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\|}\]
 と計算できる.これを繰り返すことで, $\symbfit{q}_n$まで計算できる.これがグラムシュミットの正規直交化法である.
 $\symbfit{q}_1$から順番に求めていくことで, n個の正規直交基底ベクトルを求める場合においても, 各ステップで未知ベクトルは1つだけであり求めることができる.以上で基底からのルートは終了である.
@@ -1190,7 +1194,12 @@ $\symbfit{a}=
     \symbfit{x} &= \symbfit{q}_1\symbfit{q}^T_1\symbfit{x} + \symbfit{q}_2\symbfit{q}^T_2\symbfit{x} + \cdots + \symbfit{q}_n\symbfit{q}^T_n\symbfit{x} \label{eq:orthonomal-expansion_withP}\\
     & = P_1\symbfit{x} + P_2\symbfit{x} + \cdots + P_n\symbfit{x}\qquad(P_i =\symbfit{q}_i\symbfit{q}^T_i)
 \end{align}
-この$P_i$は射影行列であり, $\symbfit{q}_i$が張る空間(1本のベクトルなので直線)上に射影する行列である. これは実際に計算するとわかる. 式\eqref{eq:orthonomal-expansion_withP}に$P_i$をかけることを考える. 
+この$P_i$は射影行列であり, $\symbfit{q}_i$が張る空間(1本のベクトルなので直線)上に射影する行列である. これは実際に計算するとわかる. $\symbfit{q}_i^T\symbfit{q}_i=1$より,
+\[P_i^2 = \symbfit{q}_i(\symbfit{q}_i^T\symbfit{q}_i)\symbfit{q}_i^T = \symbfit{q}_i\symbfit{q}_i^T = P_i,\qquad P_i^T = (\symbfit{q}_i\symbfit{q}_i^T)^T = \symbfit{q}_i\symbfit{q}_i^T = P_i\]
+であるから, $P_i$は冪等かつ対称, つまり直交射影行列である. また$P_i\symbfit{y} = (\symbfit{q}_i^T\symbfit{y})\symbfit{q}_i$は常に$\symbfit{q}_i$のスカラー倍なので, $\operatorname{range}(P_i)=\langle\symbfit{q}_i\rangle$である.
+これは直線への射影行列$P=\dfrac{\symbfit{a}\symbfit{a}^T}{\symbfit{a}^T\symbfit{a}}$において, $\symbfit{a}=\symbfit{q}_i$(長さ1なので分母は1)としたものに他ならない.
+
+次に, 式\eqref{eq:orthonomal-expansion_withP}に$P_i$をかけて, 各項がどうなるかを見てみる.
 \begin{align*}
     P_i\sum_{k=1}^{n}\symbfit{q}_k\symbfit{q}^T_k\symbfit{x} = P_i\left(\symbfit{q}_i\symbfit{q}^T_i\symbfit{x}+\sum_{\substack{k=1\\k\neq i}}^{n}\symbfit{q}_k\symbfit{q}^T_k\symbfit{x}\right) = \symbfit{q}_i(\symbfit{q}_i^T\symbfit{q}_i)\symbfit{q}^T_i\symbfit{x}+\sum_{\substack{k=1\\k\neq i}}^{n}\symbfit{q}_i(\symbfit{q}_i^T\symbfit{q}_k)\symbfit{q}^T_k\symbfit{x} = P_i\symbfit{x}
 \end{align*}
@@ -1198,7 +1207,20 @@ $\symbfit{a}=
 右辺では $\symbfit{q}_i$ 方向の成分だけが残り, $\symbfit{x}$ のうち $\symbfit{q}_i$ が張る直線上の成分
 $P_i\symbfit{x}$ が取り出される. 
 他の $k\neq i$ の項は $\symbfit{q}_i^T\symbfit{q}_k=0$ により消える. 
-これが, $P_i$ が $\symbfit{q}_i$ の張る直線への射影行列であるということである. 
+つまり正規直交展開とは, $\symbfit{x}$を各$\symbfit{q}_i$が張る直線へ射影した「影」$P_i\symbfit{x}$の和に分解することである.
+\paragraph{グラム--シュミットを射影から見る}
+いよいよ基底ルートで導いた式を射影の言葉で読み直す. $\symbfit{q}_2$の分子は, $(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = \symbfit{q}_1\symbfit{q}_1^T\symbfit{a}_2 = P_1\symbfit{a}_2$より,
+\[\symbfit{a}_2 - (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 = \symbfit{a}_2 - P_1\symbfit{a}_2 = (I-P_1)\symbfit{a}_2\]
+と書ける. $I-P_1$は$P_1$の相補な射影行列であり, 式\eqref{eq:range_eq_null}より$\operatorname{range}(I-P_1)=\operatorname{null}(P_1)$である. さらに$P_1$は直交射影行列なので, 式\eqref{eq:range_perp_null}より$\operatorname{null}(P_1)$は$\operatorname{range}(P_1)=\langle\symbfit{q}_1\rangle$と直交する.
+つまり, \textbf{$\symbfit{a}_2$から$\symbfit{q}_1$方向の影を引いた残り$(I-P_1)\symbfit{a}_2$は, 自動的に$\symbfit{q}_1$と直交する}. これを正規化したものが$\symbfit{q}_2$である.
+
+$\symbfit{q}_3$の分子も同様に
+\[\symbfit{a}_3 - P_1\symbfit{a}_3 - P_2\symbfit{a}_3 = \bigl(I-(P_1+P_2)\bigr)\symbfit{a}_3\]
+と書ける. $k\neq i$のとき$P_iP_k=\symbfit{q}_i(\symbfit{q}_i^T\symbfit{q}_k)\symbfit{q}_k^T=O$であるから$(P_1+P_2)^2=P_1+P_2$となり, $P_1+P_2$も($\langle\symbfit{q}_1,\symbfit{q}_2\rangle$への)直交射影行列である. よって$\symbfit{q}_3$の分子は, $\symbfit{a}_3$から平面$\langle\symbfit{q}_1,\symbfit{q}_2\rangle$への影を引いた残りであり, その平面と直交する.
+\begin{quote}
+    グラム--シュミットの正規直交化法とは, 「\textbf{これまでに作った$\symbfit{q}$たちが張る部分空間への影を引き, 残った直交成分を正規化する}」操作の繰り返しである.
+\end{quote}
+Wikipediaの動画でベクトルを引き算していた工程は, まさにこの「影を引く」操作である.
 \subsection{グラム--シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
 ここからさらに式変形を行う.これは実際に手計算する際でも計算がしやすい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
