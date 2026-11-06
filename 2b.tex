@@ -904,23 +904,23 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
 \paragraph{演習13.4}
 グラムシュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
 再掲すると, 
-\[\symbfit{a} = \symbfit{a}'\quad \rightarrow \quad \symbfit{\symbfit{q}_1}=\displaystyle\frac{\symbfit{a}'}{\|\symbfit{a}'\|}\]
-\[\symbfit{b}'=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\quad \rightarrow \quad \symbfit{\symbfit{q}_2}=\displaystyle\frac{\symbfit{b}'}{\|\symbfit{b}'\|}\]
-\[\symbfit{c}'=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2\quad \rightarrow \quad \symbfit{\symbfit{q}_3}=\displaystyle\frac{\symbfit{c}'}{\|\symbfit{c}'\|}\]
-文字の置き方をミスったせいでわかりづらいが, $\symbfit{a}',\symbfit{b}',\symbfit{c}'$は列ベクトルである. 
+\[\symbfit{a}_1' = \symbfit{a}_1\quad \rightarrow \quad \symbfit{q}_1=\displaystyle\frac{\symbfit{a}_1'}{\|\symbfit{a}_1'\|}\]
+\[\symbfit{a}_2'=\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\quad \rightarrow \quad \symbfit{q}_2=\displaystyle\frac{\symbfit{a}_2'}{\|\symbfit{a}_2'\|}\]
+\[\symbfit{a}_3'=\symbfit{a}_3-(\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\quad \rightarrow \quad \symbfit{q}_3=\displaystyle\frac{\symbfit{a}_3'}{\|\symbfit{a}_3'\|}\]
+$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである. 
 この時, \uline{$\|\symbfit{q}_i\|=1$を満たす}. 
 とある行列
 \[
     P = \begin{bmatrix}
         |&|&| \\
-        \symbfit{a} & \symbfit{b} & \symbfit{c} \\
+        \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
         |&|&| 
     \end{bmatrix}
 \]
 を考える. それぞれ列ベクトルである. この行列を直交行列$Q$と上三角形行列$R$の積に変形させたい.
 \begin{enumerate}[label=(\arabic*)]
     \item $\rightarrow$の左右の式を代入により, 1つの式にまとめる作業を3つの列ベクトル全てで行いましょう. 
-    \item $\symbfit{b}$を$\symbfit{q}_i$からなる列ベクトルとそれ以外からなる要素からなる行ベクトルの積で表現しましょう. これを$\symbfit{c}$でも行う. 
+    \item $\symbfit{a}_2$を$\symbfit{q}_i$からなる列ベクトルとそれ以外からなる要素からなる行ベクトルの積で表現しましょう. これを$\symbfit{a}_3$でも行う. 
     \item $P=QR$を作れ. 
 \end{enumerate}
 \paragraph{演習13.5$_{難}$}
@@ -1076,30 +1076,30 @@ $\lambda=\frac{1}{2}$のとき
 \begin{enumerate}[label=(\arabic*)]
     \item 
     \begin{align*}
-        \symbfit{a} &= \|\symbfit{a}'\|\symbfit{q}_1 \\
-        \|\symbfit{b}'\|\symbfit{q}_2&=\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1\\
-        \|\symbfit{c}'\|\symbfit{q}_3&=\symbfit{c}-(\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2
+        \symbfit{a}_1 &= \|\symbfit{a}_1'\|\symbfit{q}_1 \\
+        \|\symbfit{a}_2'\|\symbfit{q}_2&=\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\\
+        \|\symbfit{a}_3'\|\symbfit{q}_3&=\symbfit{a}_3-(\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1-(\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2
     \end{align*}
     \item 
     \begin{align*}
-        \symbfit{b} &= (\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1 + \|\symbfit{b}'\|\symbfit{q}_2\\[2mm]
+        \symbfit{a}_2 &= (\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1 + \|\symbfit{a}_2'\|\symbfit{q}_2\\[2mm]
                     &= \begin{bmatrix}\symbfit{q}_1 & \symbfit{q}_2 \end{bmatrix}
-                        \begin{bmatrix}\symbfit{q}_1^T\symbfit{b} \\[2mm] \|\symbfit{b}'\|\end{bmatrix}\\[3mm]
-        \symbfit{c} &= (\symbfit{q}_1^T\symbfit{c})\symbfit{q}_1+(\symbfit{q}_2^T\symbfit{c})\symbfit{q}_2 + \|\symbfit{c}'\|\symbfit{q}_3\\
+                        \begin{bmatrix}\symbfit{q}_1^T\symbfit{a}_2 \\[2mm] \|\symbfit{a}_2'\|\end{bmatrix}\\[3mm]
+        \symbfit{a}_3 &= (\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1+(\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2 + \|\symbfit{a}_3'\|\symbfit{q}_3\\
                     &= \begin{bmatrix}
                         \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3
                     \end{bmatrix}
                     \begin{bmatrix}
-                        \symbfit{q}_1^T\symbfit{c} \\[2mm] \symbfit{q}_2^T\symbfit{c} \\[2mm] \|\symbfit{c}'\|
+                        \symbfit{q}_1^T\symbfit{a}_3 \\[2mm] \symbfit{q}_2^T\symbfit{a}_3 \\[2mm] \|\symbfit{a}_3'\|
                     \end{bmatrix}
     \end{align*}
     \item (2)より, 
     \begin{align*}
         P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}
-                \|\symbfit{a}'\| & \symbfit{q}_1^T\symbfit{b} & \symbfit{q}_1^T\symbfit{c} \\
-                & \|\symbfit{b}'\| & \symbfit{q}_2^T\symbfit{c} \\
-                && \|\symbfit{c}'\|
+                \|\symbfit{a}_1'\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
+                & \|\symbfit{a}_2'\| & \symbfit{q}_2^T\symbfit{a}_3 \\
+                && \|\symbfit{a}_3'\|
             \end{bmatrix}=QR
     \end{align*}
     これがいわゆる「\textbf{QR分解}$_{\textbf{QR factorization}}$」である. 
@@ -1158,13 +1158,13 @@ Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シ
 正規化前のベクトルを$\symbfit{v}_j$とする.つまり,
 $
     \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
-$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは$A,B,C,a,b,c$を用いていたが,より一般化するために,($a,b,c$)を($a_1,a_2,a_3$)とし($A,B,C$)を($v_1,v_2,v_3$)で拡張可能にする.
-演習演習13.4より, 
+$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた.ここでは本数を$n$本に増やしたいので, 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す.
+演習13.4より, 
 \begin{align*}
         P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}
-                \|\symbfit{v}_1\| & \symbfit{q}_1^T\symbfit{b} & \symbfit{q}_1^T\symbfit{c} \\
-                & \|\symbfit{v}_2\| & \symbfit{q}_2^T\symbfit{c} \\
+                \|\symbfit{v}_1\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
+                & \|\symbfit{v}_2\| & \symbfit{q}_2^T\symbfit{a}_3 \\
                 && \|\symbfit{v}_3\|
             \end{bmatrix}
 \end{align*}
@@ -1175,7 +1175,7 @@ $である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは$A,B,
 \]
 となる. 
 同様に
-\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{b}-(\symbfit{q}_1^T\symbfit{b})\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{b}\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
+\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
 これを繰り返していくと, 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=グラムシュミットからQR分解]
 \[
@@ -1191,9 +1191,9 @@ A=QR \qquad \Leftrightarrow \qquad
     && 
 \end{bmatrix}
 \begin{bmatrix}
-    \symbfit{q}_1^T\symbfit{a} & \symbfit{q}_1^T\symbfit{b} & \symbfit{q}_1^T\symbfit{c} \\
-    & \symbfit{q}_2^T\symbfit{b} & \symbfit{q}_2^T\symbfit{c} \\
-    & & \symbfit{q}_3^T\symbfit{c}
+    \symbfit{q}_1^T\symbfit{a}_1 & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
+    & \symbfit{q}_2^T\symbfit{a}_2 & \symbfit{q}_2^T\symbfit{a}_3 \\
+    & & \symbfit{q}_3^T\symbfit{a}_3
 \end{bmatrix}
 \]
 \end{tcolorbox}
