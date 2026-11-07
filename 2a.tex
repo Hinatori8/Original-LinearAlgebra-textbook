@@ -389,6 +389,7 @@ x_2=\frac{2}{3}s,\qquad x_1 = x_2 - x_3 = \frac{2}{3}s - s = -\frac{1}{3}s
 問題は\uline{整数係数}を求めているので, 分母の3を払うために$s=3$とするのが相応しい.よって$x_1=-1,x_2=2,x_3=3$であり,
 \[-\symbfit{a}+2\symbfit{b}+3\symbfit{c}=\mathbf{0}\qquad\therefore\; \symbfit{a}-2\symbfit{b}-3\symbfit{c}=\mathbf{0}\]
 と求めることができた.実際にベクトルの値を代入して成り立つか確認してみても良いだろう.
+\newpage
 \section{(重要)基底と次元}\label{sub:space_base}
 「基底」に関して話をしよう.
 前期では「列空間」について触れた.文の最後にpivotとrankと「独立と従属」が完全に繋がる.と述べて締めた.
@@ -435,7 +436,7 @@ x_2=\frac{2}{3}s,\qquad x_1 = x_2 - x_3 = \frac{2}{3}s - s = -\frac{1}{3}s
 \[x_1\symbfit{e}_1+x_2\symbfit{e}_2+x_3\symbfit{e}_3 = \begin{bmatrix}
     x_1 \\ x_2 \\ x_3
 \end{bmatrix}\]
-であり, これが$\mathbf{0}$になるのは$x_1=x_2=x_3=0$のときだけである.よって$\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3$は線形独立である($n$次元でも全く同様).
+であり, これが$\mathbf{0}$になるのは$x_1=x_2=x_3=0$のときだけである. ここでの$A$は単位行列になるので, $I\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$のみである. よって$\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3$は線形独立である($n$次元でも全く同様).
 \begin{enumerate}[label=※]
     \item より一般に「互いに直交する(零でない)ベクトルは線形独立である」ことも成り立つ.こちらは内積とノルムを使うので, 証明はグラム--シュミット(Section.\ref{subsubsec:orthonormal})で扱う.
 \end{enumerate}
@@ -588,7 +589,8 @@ $\operatorname{range}(A)$の基底ベクトルは$\begin{bmatrix}1 \\ 2 \\3\end{
 $c_1=x_1+2x_2+2x_4,\;c_2=x_3+x_4$とおけば, これは式\eqref{column_A_short}の形である.
 式変形の結果2つのベクトルで表現できることがわかった.これはズバリ基底となるベクトルと一致する.
 \subsection{基底展開}\label{subsec:basis_expansion}
-$\mathbb{R}^n$のベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が\textbf{線形独立}であれば, $\mathbb{R}^n$の任意のベクトルはその線形結合で表せる話をしよう.つまり, $n$本の線形独立なベクトルは, 張ることを別に確かめなくても$\mathbb{R}^n$の基底である.これを確認するために, 任意の$\symbfit{x}$を加えた$n+1$個の$n$次元ベクトルを考える.$n$次元に対して$n+1$個なので線形従属である.したがって, 少なくとも1つは0でない係数$a_1,\dots,a_{n+1}$で
+$\mathbb{R}^n$のベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$が\textbf{線形独立}であれば, $\mathbb{R}^n$の任意のベクトルはその線形結合で表せる話をしよう. 基底の定義では線形独立であり, 空間を張ればその空間の基底となった. そして次元が基底となるベクトルの個数だった. 
+視点を変えれば, $n$本の線形独立なベクトルは, 張ることを別に確かめなくても$\mathbb{R}^n$の基底である.これを確認するために, 任意の$\symbfit{x}$を加えた$n+1$個の$n$次元ベクトルを考える.$n$次元に対して$n+1$個なので線形従属である.したがって, 少なくとも1つは0でない係数$a_1,\dots,a_{n+1}$で
 \[a_1\symbfit{v}_1 + a_2\symbfit{v}_2 + \cdots + a_n\symbfit{v}_n + a_{n+1}\symbfit{x} = \mathbf{0}\]
 が成り立つ.この式から証明を始める.
 もし$a_{n+1}=0$ならば, 
@@ -597,7 +599,7 @@ $\mathbb{R}^n$のベクトル$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$�
 \[\symbfit{x} = \frac{-a_1}{a_{n+1}}\symbfit{v}_1 + \dots +  \frac{-a_n}{a_{n+1}}\symbfit{v}_n\]
 すなわち$\symbfit{x}$は$\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$の線形結合で表されることが導かれた.よってこの$n$本は$\mathbb{R}^n$を張り, 基底の定義(i)(ii)をともに満たすので基底である.
 
-次に基底展開における各係数は一意に表されることを示そう.仮に別の係数パターンで表現できると仮定することで, 簡単に示せる.
+次に\uline{基底展開における各係数は一意に表される}ことを示そう.仮に別の係数パターンで表現できると仮定することで, 簡単に示せる.
 \[\symbfit{x} = 
 \begin{cases}
 a_1\symbfit{v}_1 + \dots +  a_n\symbfit{v}_n \\
@@ -610,7 +612,7 @@ b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
     (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた. ただし, 一意なのは「基底を1つ決めたときの係数」であり, 基底のとり方自体は一意ではなく, どの線形独立なベクトルたちを基底として採用するかは自由である. 私達が最初に習った基底の見つけ方は階段化である. あれのメリットは機械的に求めることができる点である. それ以外の基底を自分で選んだとしても問題ないが, その展開における各係数は変わっていく. 
-
+\newpage
 \section{グラム--シュミットの正規直交化法}\label{sec:startGram}
 \subsection{概要と目的}
 \paragraph{概要}
@@ -680,9 +682,9 @@ Section.\ref{subsec:std_basis}で見た標準基底ベクトルは「\textbf{正
 \end{tcolorbox}
 式\eqref{eq:def_orthnormal}の意味は必要であると考える.
 まず, 異なるベクトル同士では内積が0. つまり, 直交している.
-そして, 同じベクトル同士の内積は式\eqref{eq:2-norm}よりベクトルの長さを示すため, 正規直交基底ベクトルの長さが1であることを意味している.
+そして, 同じベクトル同士の内積は式\eqref{eq:2-norm}よりベクトルの長さを示すため, 正規直交基底ベクトルの長さが1であることを意味している.長さが1なのだから, 正規直交ベクトルはどれも零ベクトルではない.
 
-長さが1なのだから, 正規直交ベクトルはどれも零ベクトルではない.ここで「\uline{互いに直交する零でないベクトルは線形独立である}」ことを示しておく.これが言えれば, 正規直交ベクトルは「基底」の条件(i)(線形独立)を自動的に満たすことになる.
+ここで「\uline{互いに直交する零でないベクトルは線形独立である}」ことを示しておく.これが言えれば, 正規直交ベクトルは「基底」の条件(i)(線形独立)を自動的に満たすことになる.
 \begin{framed}
     互いに直交する零でないベクトルの集合$S=\{\symbfit{v}_1,\dots,\symbfit{v}_n\}$を考える(直交とは, $i\neq j$のとき内積$\symbfit{v}_i^T\symbfit{v}_j=0$となることである).
     $S$が線形独立でないと仮定する.これはつまり, ある$\symbfit{v}_k \in S$が残りのベクトルの線形結合で表現できることを意味する.
@@ -1176,7 +1178,7 @@ $\operatorname{range}(P)= S_1$, $\operatorname{null}(P)= S_2$ とおき, 部分�
     $S = S_1 + S_2$かつ$\dim(S) = \dim(S_1) + \dim(S_2)$が成り立つ.
     \end{enumerate}
 \end{tcolorbox}
-    この2つの部分空間は互いに「\textbf{相補部分空間}$_{\text{Complementary Subspaces}}$」である. 相補な射影と呼ばれる理由がわかっただろうか？
+    この2つの部分空間は互いに「\textbf{相補な部分空間}$_{\text{Complementary Subspaces}}$」である. 相補な射影と呼ばれる理由がわかっただろうか？
 \paragraph{直交射影行列}
 射影行列の定義を満たすことに加え, $P^T = P$を満たす行列を「\textbf{直交射影行列}$_{\text{Orthogonal Projector}}$」と呼ぶ. 
 直交射影行列$P$においては2つの部分空間$\operatorname{range}(P)$と$\operatorname{null}(P)$は直交する.2つの部分空間が直交するとは, \textbf{一方の任意の元と他方の任意の元}の内積が0になることである.そこで$\symbfit{x}\in \operatorname{range}(P)$と$\symbfit{y}\in \operatorname{null}(P)$をとる. この時$\symbfit{x}\in \operatorname{range}(P)$より$\symbfit{x}=P\symbfit{u}$と書ける$\symbfit{u}$が存在し, $\symbfit{y}\in \operatorname{null}(P)$より$P\symbfit{y}=\mathbf{0}$である. よって, 
@@ -1279,7 +1281,7 @@ $\symbfit{q}_3$の分子も同様に
     グラム--シュミットの正規直交化法とは, 「\textbf{これまでに作った$\symbfit{q}$たちが張る部分空間への影を引き, 残った直交成分を正規化する}」操作の繰り返しである.
 \end{quote}
 Wikipediaの動画でベクトルを引き算していた工程は, まさにこの「影を引く」操作である.
-\subsection{グラム--シュミットの正規直交化法の計算方法}\label{subsec:gram}
+\subsection{(重要)グラム--シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
 新しい式変形は必要ない.記号も導出と同じ$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$を使い, 各ステップの分子(直交化の途中のベクトル)を$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と名付けて, 計算を2段に分けて書くだけである.こうすると手計算でも見通しがよい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
 これは数値誤差の伝搬をさせてしまうため, 改良版が作られる. これも発展で紹介する. 
@@ -1376,6 +1378,7 @@ Wikipediaの動画でベクトルを引き算していた工程は, まさにこ
 これで 2a の範囲を終えることができた.どうだっただろうか？グラム--シュミットがちょっとでも直感的であり,
 難しくないものであり,有用であることが伝わったら嬉しい.以降は発展内容であるが,時間的余裕がある人はぜ
 ひ読んでほしい.
+\newpage
 \section{(発展) 最小二乗近似}\label{sec:least_square}
 \begin{center}
 \begin{tikzpicture}[scale=1.0,>=stealth]
@@ -1434,7 +1437,7 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
 \paragraph{(発展)微分から確かめる}
 上では「列空間の中で$\symbfit{b}$に最も近い点は直交射影$\symbfit{p}$である」(式\eqref{eq:closest_is_proj})を使って正規方程式を出した.
 ここでは\uline{直交を一度も使わず}, $f(\symbfit{x})=\|A\symbfit{x}-\symbfit{b}\|^2$を直接最小化して, 同じ式\eqref{eq:normal_eq}に着くことを確かめる.
-2つの別の道が同じ式に着くことが, 上の議論の裏取りになる.ただし偏微分や勾配を知っている人向けなので, 初読では飛ばしてよい(飛ばした場合は, この裏取りを省いたことになる).
+2つの別の道が同じ式に着くことが, 上の議論の裏取りになる.ただし偏微分や勾配を知っている人向け.
 式\eqref{eq:norm_min}が最小値を取るとき, 2乗しても最小値をとるので,
 \[f(\symbfit{x}) =  \|A\symbfit{x}-\symbfit{b}\|^2\]
 において最小値を取る解$\hat{\symbfit{x}}$を見つける. 例えば$\symbfit{x}$が$n$次元であるならば, $\hat{\symbfit{x}}$は式\eqref{eq:partial0}を満たす. 
@@ -1646,5 +1649,6 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
     f(x)=1.48522\,x^{4} - 2.06041\,x^{2}+ 0.65522
 \]
 補間多項式のような激しい振動はなく, 元の関数$g(x)$の山なりの形に近づいた.問題点を一つ挙げるなら,最高次数である.補間多項式では最高次数は補間点の個数で決まってしまうが,最小二乗法では(データ点の個数$-1$以下の範囲で)自由に決めることができる.多い次数にすることもできれば,少ない次数にすることもできる.
-この判断基準は実験して決める.明確な決定基準がないため,それはそれで困った問題ではある.最小二乗法は「パターン認識」や「統計的学習」にも用いられる.次数の数に対するメリットデメリットは存在するが,別分野なのでここではここで終わりにする.
+意外にも1次関数で十分かもしれないし、そうでもないかもしれない. 座標点が少ない場合は、変に次数をあげない方が良いとされる。そもそも多項式の形が最適かもわからない。
+もし、興味が湧いたらJames, Witten, Hastie, Tibshirani, Taylor著の『An Introduction to Statistical Learning with Applications in Python』を読んでみると面白いと思う。
 私の学習範囲のせいなのかもしれないが,最小二乗法は後程また出現する.そこでは,複数のアルゴリズムを紹介しようと思っている.
