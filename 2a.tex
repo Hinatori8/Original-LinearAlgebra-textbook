@@ -81,7 +81,7 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 列空�
 列空間の定義に入る前に, 用語を1つ用意しておく.
 ベクトル$\symbfit{a}_1,\dots,\symbfit{a}_k$の線形結合で表現できるベクトルを全部集めた集合は,係数を全部0にすれば$\mathbf{0}$が得られるので$\mathbf{0}$を含み,和もスカラー倍も線形結合のままなので部分空間になる.
 これを「$\symbfit{a}_1,\dots,\symbfit{a}_k$が\textbf{張る}部分空間」と呼び,$\langle\symbfit{a}_1,\dots,\symbfit{a}_k\rangle$と書く.
-1本なら直線,(同じ向き・逆向きでない)2本なら平面を張る.
+1本なら直線,(平行でない)2本なら平面を張る.
 \paragraph{列空間}
 列空間はこれまでの内容で触れてきたので, 最も重要な部分空間かもしれない. 行列$A$が実数を要素とする3次正方行列であるなら, この行列が作る部分空間(列空間)は空間$\mathbb{R}^3$のベクトルからなることから, 空間$\mathbb{R}^3$の部分空間と言える.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=列空間の定義]
@@ -93,7 +93,11 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 列空�
 例えば, 
 \[A\symbfit{x} = \begin{bmatrix}1 & 0 \\ 4 & 3 \\ 2 & 3\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} = x_1\begin{bmatrix}1 \\ 4 \\ 2\end{bmatrix}+x_2\begin{bmatrix}0 \\ 3 \\ 3\end{bmatrix}\]
 である. つまり, 2つの列ベクトルの線形結合すべてからなる列空間は, $\mathbb{R}^3$内で平面を張ることを意味していることがわかる. 
-\begin{figure}[H]\centering
+これまで私達が解いてきた$A\symbfit{x}=\symbfit{b}$が成り立つならば, $\symbfit{b}$は, 列空間$\operatorname{range}(A)$のベクトルであることである. つまり$\symbfit{b}$は$A$の列ベクトルの線形結合で表現でき,そのときに使う係数$\symbfit{x}$が存在するということである. 
+\begin{tcolorbox}[colframe=black!75,colback=white,title={$A\symbfit{x}=\symbfit{b}$の解の存在条件と一意性}]
+\textbf{解の存在条件(必要十分条件)}\quad
+$A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$\operatorname{range}(A)$のベクトルであるときであり, そのときに限る. (図\ref{fig:colspace})
+\begin{center}
 \begin{tikzpicture}[scale=1.0,>=stealth]
     % 列空間(平面)のパッチ
     \fill[black!10] (-1.4,-0.9) -- (3.8,-0.2) -- (5.6,1.5) -- (0.4,0.8) -- cycle;
@@ -108,14 +112,13 @@ Section.\ref{subsub:colspace}では「列空間」について述べた. 列空�
     \draw[dotted] (1.2,2.7) -- (1.2,0.85);
     \node[below left] at (0.5,0.2) {$O$};
 \end{tikzpicture}
-    \caption{$\symbfit{b}$が列空間上にあれば, 解をもつ. そのとき, $\symbfit{b}$は列ベクトルの線形結合}
-    \label{fig:colspace}
-\end{figure}
-これまで私達が解いてきた$A\symbfit{x}=\symbfit{b}$が成り立つならば, $\symbfit{b}$は, 列空間$\operatorname{range}(A)$のベクトルであることである. つまり$\symbfit{b}$は$A$の列ベクトルの線形結合で表現でき,そのときに使う係数$\symbfit{x}$が存在するということである. 
-\begin{quote}
-    $A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$\operatorname{range}(A)$のベクトルであるときであり, そのときに限る. (図\ref{fig:colspace})
-\end{quote}
-\subsection{解集合と零空間}
+\captionof{figure}{$\symbfit{b}$が列空間上にあれば, 解をもつ. そのとき, $\symbfit{b}$は列ベクトルの線形結合}
+\label{fig:colspace}
+\end{center}
+\textbf{解の一意性の条件}\quad
+解が存在するとき, その解が一意であるのは, $A\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$だけのときである。一意のとき, $A$は正則であり、逆行列を持つ話から理解できる。これは零空間が$\operatorname{null}(A)=\{\mathbf{0}\}$のときであり, そのときに限る. (零空間は\ref{subsec:nullspace}節で扱う)
+\end{tcolorbox}
+\subsection{解集合と零空間}\label{subsec:nullspace}
 \subsubsection{代数的な見方}
 \paragraph{解集合}
 前期で解いてきた$A\symbfit{x}=\symbfit{b}$についてさらに新しい見方を与える. $A\symbfit{x}$全体(列空間)が部分空間であることはすでに述べたが, その解の集まりにも図形としての形があることに気づいただろうか？
@@ -138,11 +141,19 @@ A\symbfit{x}=\symbfit{b}\]
     2 \\ 1 \\ 0
 \end{bmatrix}
 \]
-これを単なるパラメータ付きの解と考えず, 高校数学で学んだ「ベクトル方程式」だと捉えると, \uline{直線となる}ことがわかる. ただし, この直線は$t$によらず点$(2,1,0)$を通る一方で原点を通らない. つまり$\symbfit{b}\neq\mathbf{0}$のときの解の集合は\textbf{部分空間ではない}($\mathbf{0}$を含まない).
+これを単なるパラメータ付きの解と考えず, 高校数学で学んだ「ベクトル方程式」だと捉えると, \uline{直線となる}ことがわかる. ただし, この直線は$t$によらず点$(2,1,0)$を通る一方で原点を通らない. つまり$\symbfit{b}\neq\mathbf{0}$のときの解の集合は\textbf{部分空間ではない}(定義上$\mathbf{0}$を含まなければならないから).
 これは原点を通る直線$t\,[4,-3,1]^T$(後述する零空間)を$[2,1,0]^T$だけ平行移動したものになっている.
 
 また, 行列$A$が正則であるとき$\symbfit{x}=A^{-1}\symbfit{b}$という一意な解が存在する. この解の集合は1点からなる.
-つまり, \textbf{解集合}とは「$A\symbfit{x}=\symbfit{b}$を満たす入力ベクトルの集合」である. これが部分空間となるのは$\symbfit{b}=\mathbf{0}$のときに限る.
+つまり, \textbf{解集合}とは「$A\symbfit{x}=\symbfit{b}$を満たす入力ベクトルの集合」である. 
+\paragraph{解集合と解空間の違い}
+$\symbfit{b}=\mathbf{0}$のとき, すなわち同次方程式$A\symbfit{x}=\mathbf{0}$の解集合は部分空間になるので, これを\textbf{解空間}と呼ぶ. 解空間は, 次に述べる零空間$\operatorname{null}(A)$と同じものである(行列$A$に注目すれば「零空間」, 方程式に注目すれば「解空間」と呼ぶ). 
+一方, $\symbfit{b}\neq\mathbf{0}$のときの解集合は$\mathbf{0}$を含まないので部分空間ではなく, 「空間」とは呼べない. 解が存在するとき, 両者は特殊解$\symbfit{x}_0$を用いて
+\[
+\underbrace{\{\symbfit{x}\mid A\symbfit{x}=\symbfit{b}\}}_{\text{解集合}}
+=\symbfit{x}_0+\underbrace{\{\symbfit{x}\mid A\symbfit{x}=\mathbf{0}\}}_{\text{解空間}}
+\]
+と結びつく. 上の例でいえば, 解集合の直線は解空間$t\,[4,-3,1]^T$を$\symbfit{x}_0=[2,1,0]^T$だけ平行移動したものである. 
 \paragraph{零空間}
 解集合のうち特に$A\symbfit{x}=\mathbf{0}$を満たす入力ベクトルの集合を「\textbf{零空間}」という. こちらは$\mathbf{0}$を含み, 和とスカラー倍について閉じている($A(\symbfit{x}+\symbfit{y})=A\symbfit{x}+A\symbfit{y}=\mathbf{0},\;A(c\symbfit{x})=cA\symbfit{x}=\mathbf{0}$)ので部分空間であり, 「空間」と呼んでよい. 
 \subsubsection{(発展)幾何学的な見方}
