@@ -99,7 +99,7 @@ $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}
 \[A\symbfit{x} = \lambda\symbfit{x}\]
 を満たすことである. 
 \end{tcolorbox}
-例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\symbfit{0}$の解の中に存在する}ということである.
+例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\mathbf{0}$の解の中に存在する}ということである.
 ただし, 固有ベクトルは非零であるため, 零空間に非零ベクトルが存在する場合に限る. 
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
@@ -155,7 +155,7 @@ $\lambda$を$\symbfit{x}$の各行に掛けるので, 対角行列を使うと�
 \]
 
 
-$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零出なければならないため, $A-\lambda I$は可逆ではない. 
+$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零でなければならないため, $A-\lambda I$は可逆ではない. 
 これは復習となるが, $A' = A - \lambda I$とおくと, 
 \[(A')^{-1}A'\symbfit{x} = (A')^{-1}\mathbf{0} \qquad \therefore\;\symbfit{x} = \mathbf{0}\]
 より逆行列を持つとゼロベクトルしか解がないことがわかる.逆に, 逆行列を持たない場合は非零の解が存在するのであった. 
@@ -216,19 +216,19 @@ $\begin{bmatrix}
 固有ベクトルを求めるのに使う式はもちろん$(A-\lambda I)\symbfit{x}=\mathbf{0}$である.
 \paragraph{$\lambda=1$のとき}$\\$
 \begin{align*}
-    (A- 1 \cdot I)\symbfit{x} &= \symbfit{0} \\
+    (A- 1 \cdot I)\symbfit{x} &= \mathbf{0} \\
     \begin{bmatrix}
         2-1 & -1 \\ -1 & 2-1
-    \end{bmatrix}\symbfit{x}&=\symbfit{0}\\
+    \end{bmatrix}\symbfit{x}&=\mathbf{0}\\
         \begin{bmatrix}
         1 & -1 \\ -1 & 1
-    \end{bmatrix}\symbfit{x}&=\symbfit{0}
+    \end{bmatrix}\symbfit{x}&=\mathbf{0}
 \end{align*}
 あとはいつも通りとけば良い.固有式を求めるときはどうしても,rankの退化が起こる.つまり
 \[    
 \begin{bmatrix}
         1 & -1 \\ 0 & 0
-    \end{bmatrix}\symbfit{x}=\symbfit{0} \hspace{0.5cm}\rightarrow \hspace{0.5cm}
+    \end{bmatrix}\symbfit{x}=\mathbf{0} \hspace{0.5cm}\rightarrow \hspace{0.5cm}
     \begin{cases*}
         x - y = 0 \\
         y = t
@@ -543,7 +543,7 @@ Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$�
 \subsubsection{実際に過去問を用いて整理}
 ここでは2024年(2b)の過去問を用いて実際にこれまでの内容を復習しつつ,丁寧に進めて理解を深めていこうと思う.
 \begin{enumerate}[label=※]
-    \item 「グラムシュミットの正規直交化法」が絡む\fbox{2}は演習問題で扱う. 
+    \item 「グラム--シュミットの正規直交化法」が絡む\fbox{2}は演習問題で扱う. 
 \end{enumerate}
 \noindent
 注意点
@@ -668,7 +668,7 @@ Q^{-1} = Q^T = \frac{1}{\sqrt{10}}
     \item n個の固有値がすべて正である.
     \item n個のピボットが全て正である.
     \item n個の左上行列式がすべて正である.
-    \item $\symbfit{x}=\symbfit{0}$を除いて,$\symbfit{x}^TA\symbfit{x}$が正である.
+    \item $\symbfit{x}=\mathbf{0}$を除いて,$\symbfit{x}^TA\symbfit{x}$が正である.
     \item 列が\textbf{独立な}行列Rが存在して,Aが$R^TR$に等しい.
 \end{enumerate}
 \end{tcolorbox}
@@ -691,7 +691,7 @@ $\symbfit{x}^TA\symbfit{x}=\lambda\symbfit{x}^T\symbfit{x}=\lambda\|\symbfit{x}\
 \subsubsection{エネルギーに基づく定義で判定する}
 正定値行列の判定における\uline{理想的な手法}を特筆して説明する.正定値行列は対称行列からさらに「固有値が正」となるが,このアプローチでは明示的に固有値を使っていない.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=エネルギーによる判定]
-行列$S$が正定値行列である必要十分条件は,$\symbfit{x}\neq \symbfit{0}$である全てのベクトル$\symbfit{x}$でエネルギー$\symbfit{x}^TS\symbfit{x}$が正となることである.
+行列$S$が正定値行列である必要十分条件は,$\symbfit{x}\neq \mathbf{0}$である全てのベクトル$\symbfit{x}$でエネルギー$\symbfit{x}^TS\symbfit{x}$が正となることである.
 \begin{equation}
     \symbfit{x}^TS\symbfit{x} > 0  \label{eq:def_energy}
 \end{equation}
@@ -902,7 +902,7 @@ A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
     を用いると, 逆行列は早く求められる. 
 \end{enumerate}
 \paragraph{演習13.4}
-グラムシュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
+グラム--シュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
 再掲すると, 
 \[\symbfit{a}_1' = \symbfit{a}_1\quad \rightarrow \quad \symbfit{q}_1=\displaystyle\frac{\symbfit{a}_1'}{\|\symbfit{a}_1'\|}\]
 \[\symbfit{a}_2'=\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1\quad \rightarrow \quad \symbfit{q}_2=\displaystyle\frac{\symbfit{a}_2'}{\|\symbfit{a}_2'\|}\]
@@ -926,7 +926,7 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
 \paragraph{演習13.5$_{難}$}
 2024年度線形代数学(2b)の期末テストの\fbox{2}を解いてみましょう. 
 この問題では固有値が2つしか求まらない. つまり, 固有値が重複していると言うことである. 
-この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラムシュミットの正規直交化法」を行わなければいけない. 
+この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラム--シュミットの正規直交化法」を行わなければいけない. 
 \paragraph{演習13.6$_{参考}$}
 とある多変数関数$f(x)$と関数上の点$u$について議論する.(x,uは列ベクトル)\\
 $f(x)$を$u$についてのテイラー展開で2次まで近似すると,
@@ -1177,7 +1177,7 @@ $である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは, 入
 同様に
 \[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
 これを繰り返していくと, 
-\begin{tcolorbox}[colframe=black!75,colback=white,title=グラムシュミットからQR分解]
+\begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットからQR分解]
 \[
 A=QR \qquad \Leftrightarrow \qquad
 \begin{bmatrix}
@@ -1198,7 +1198,7 @@ A=QR \qquad \Leftrightarrow \qquad
 \]
 \end{tcolorbox}
 演習問題の解答で行ったようにこれは「QR分解」と言われる. 
-QR分解について, 後に触れる. ここでは引き続き, 安定したグラムシュミットのアルゴリズムを見ていこう. 
+QR分解について, 後に触れる. ここでは引き続き, 安定したグラム--シュミットのアルゴリズムを見ていこう. 
 
 帰納的に拡張していくと, $j$番目のベクトルである$\symbfit{v}_j$は
 \begin{equation}
@@ -1236,7 +1236,7 @@ QR分解について, 後に触れる. ここでは引き続き, 安定したグ
 \end{tcolorbox}
 これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
 しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
-\subsubsection{MGS法の実装}\label{susbub:MGS}
+\subsubsection{MGS法の実装}\label{subsub:MGS}
 MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
 \begin{align}
     \symbfit{v}_j &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \notag\\

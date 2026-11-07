@@ -32,7 +32,7 @@
 この線形代数学は新しい内容であり,言うなれば全員同じスタートラインである.初学者向けに丁寧に解説されている.これを機にフラットな見方で勉強してみると良いと思う.
 \newpage
 \section{(重要)基本知識}
-\subsection{高校数学でのベクトル}
+\subsection{高校数学でのベクトル}\label{subsec:highschool_vector}
 高校数学のベクトルと大学数学のベクトルに違いがあるかと聞かれると,本質的には大きな違いはないと私は感じている.
 高校数学では「平面ベクトル」「空間ベクトル」までを扱った.
 これはつまり,3次元空間までのベクトルということである.それは図で書くことができる最大の次元であるからである.イメージしやすいのがメリットだったが大学数学では$n$次元のベクトルまで扱う.しかし,それだけのように感じる.
@@ -49,9 +49,15 @@
 行列式はSection.\ref{sec:det}で学ぶ.
 
 例えば$s$が実数である場合,実数の集合に属するので$s \in \mathbb{R}$と表現する.
+このとき,集合に属している1つ1つのものを,その集合の「\textbf{元}」と呼ぶ.$s \in \mathbb{R}$は「$s$は$\mathbb{R}$の元である」と読む.
 ベクトルも同様に集合の書き方で表現できる.
 2次元ベクトル$\symbfit{a}$であれば,$\symbfit{a} \in \mathbb{R}^2$.
 3次元ベクトル$\symbfit{a}$であれば,$\symbfit{a} \in \mathbb{R}^3$となる.
+\begin{enumerate}[label=※]
+    \item \textbf{「元」と「要素」を使い分ける.}このテキストでは,\uline{集合に属しているものを「元」},\uline{ベクトルや行列の中に並んでいる数を「要素」}と呼ぶ.
+    例えば$\symbfit{a} \in \mathbb{R}^3$なら,$\symbfit{a}$は$\mathbb{R}^3$の\textbf{元}であり,$\symbfit{a}$の中に並んでいる3つの数が$\symbfit{a}$の\textbf{要素}である.
+    どちらも日常語では「要素」と言ってしまうので,ここで分けておく.
+\end{enumerate}
 \subsection{線形結合}
 この言葉は高校数学ではなかった.実はこれは高校生の頃に何気なくやっていることに名称がついただけの話である.
 \begin{center}
@@ -195,12 +201,12 @@ c\symbfit{u}+d\symbfit{v}+e\symbfit{w},\qquad(\symbfit{u},\symbfit{v},\symbfit{w
 そこから「列ベクトル」と名称がつくとなると,なぜ「列ベクトル」なんだという疑問はなくなるのではないだろうか？
 今回の3行3列からなる行列を「$3\times3$の行列」と言ったりする.行列が何行何列かを「\hypertarget{size}{\textbf{サイズ}}」という.ちょっとしたことを言うと,列ベクトルも3行1列の行列とも言える.だが,列ベクトル呼びで結構.
 
-3次元ベクトル$\symbfit{a}$であれば,$\symbfit{a} \in \mathbb{R}^3$であった.行列においても集合に属している.
-3行2列の行列$A$を挙げるのなら,$A\in \mathbb{R}^{3\times2}$と表現でき,行列$A$は3行2列の実数行列すべての集合の1要素となる.
+3次元ベクトル$\symbfit{a}$であれば,$\symbfit{a} \in \mathbb{R}^3$であった.行列も同じように集合の元として扱える.
+3行2列の行列$A$を挙げるのなら,$A\in \mathbb{R}^{3\times2}$と表現でき,行列$A$は3行2列の実数行列すべての集合の\textbf{元}である.
 
 これから行列主体の内容になっていくが,\textbf{わからなくなったら,左辺の行列と列ベクトルの積は線形結合であることを忘れないでほしい.}
 大学の講義における線形代数学のゴールは「対角化(Section.\ref{sec:diagonalization})」であるが,これ本質的に理解させようとすると,この行列の積を線形結合であることに慣れておくことが大事だと考えているからだ.
-このテキストでは暗記で終わらせるつもりはない.また,グラムシュミット(Section.\ref{sec:startGram})に限らず,これからの行列の計算では「\textbf{わからなくなったら線形結合まで帰着する.}」ことで解決することが多いと信じている.
+このテキストでは暗記で終わらせるつもりはない.また,グラム--シュミット(Section.\ref{sec:startGram})に限らず,これからの行列の計算では「\textbf{わからなくなったら線形結合まで帰着する.}」ことで解決することが多いと信じている.
 私自身の現在のレベルまでの学習において,これで乗り越えてきている.
 そのため,「列ベクトル」から行列の解説を始めることには\uline{大きな価値があると考えている.}
 \paragraph{行列に関する用語}
@@ -907,13 +913,13 @@ LU分解自体の計算は大変だが一度しておけば2回目以降の$A\sy
 \begin{tcolorbox}[colframe=black!75,colback=white,title={$A\symbfit{x}=\symbfit{b}$における解の存在条件}]
 $A\symbfit{x}=\symbfit{b}$が解を持つのは,$\symbfit{b}$が列空間に含まれるときであり,その時に限る.
 \end{tcolorbox}
-行列$A$の列空間はC(A)と書く.Cは列の英語の「Column」かと.
+行列$A$の列空間は$\operatorname{range}(A)$と書く.range は「値域」のことで,$A\symbfit{x}$が取りうる値の全体という意味である.$A$を関数と見たときの行き先の集まり,と思えばよい.
 では列空間において基本的にx,yは実数全てを取るので,表現できない領域なんてあるのだろうか?と感じる.
 列空間は名前からすると,3次元以上の一般的に「空間」と言われるものをイメージすると思うが,Aが平面を作る場合でもそれは列空間となる.
 
 具体的には
 \[
-C(A)=
+\operatorname{range}(A)=
 x
 \begin{bmatrix}1 \\2 \\3\end{bmatrix}
 +y
@@ -926,13 +932,13 @@ x
 \end{enumerate}
 
 このように$A\symbfit{x}=\symbfit{b}$を満たすのは意外と大変である.そう考えると試験で出題される列空間はなかなか"作られている".現実では収まらないことが多いらしく,
-$\symbfit{b}$が列空間上に存在しないので,列空間上に存在する$\symbfit{b}$に一番近いベクトルを\textbf{近似解}として用いることがある.一番有名なのは\textbf{回帰直線}であるが,この物語の始まりはSection.\ref{sec:startGram}であるのでお楽しみに.
+$\symbfit{b}$が列空間の元でないので,列空間の元のうち$\symbfit{b}$に一番近いものを\textbf{近似解}として用いることがある.一番有名なのは\textbf{回帰直線}であるが,この物語の始まりはSection.\ref{sec:startGram}であるのでお楽しみに.
 列空間の紹介はこの辺にしておく.\\
 
 本来したかったrankの話をしよう.列空間はベクトルによって作られる空間であるが,その構成するベクトルはなるべく少ない方が情報量が少なくて嬉しい.
 例えばこのような列空間はどうだろう?
 \[
-C(A)=
+\operatorname{range}(A)=
 x
 \begin{bmatrix}1 \\2 \\3\end{bmatrix}
 +y
@@ -943,11 +949,11 @@ x
 
 この列空間は3つの方向にベクトルが広がって3次元空間を作るように見えないだろうか？答えは間違いであり,正解は平面を作る.
 というのもy倍されている列ベクトルはx倍されている列ベクトルの2倍であり,実は同じ方向を指している.つまり,\uline{3つの矢印の内,2つが重複しているので平面となる}.
-この考え方でいくと,列空間を表す列ベクトルは無限に増やせてしまい冗長である.言い換えれば,C(A)に必要なのは
-$\begin{bmatrix}1 \\ 2\\ 3\end{bmatrix}$と$\begin{bmatrix}2 \\ 1\\ 1\end{bmatrix}$だけで十分であり,この2つでC(A)を十分表現できる.
+この考え方でいくと,列空間を表す列ベクトルは無限に増やせてしまい冗長である.言い換えれば,$\operatorname{range}(A)$に必要なのは
+$\begin{bmatrix}1 \\ 2\\ 3\end{bmatrix}$と$\begin{bmatrix}2 \\ 1\\ 1\end{bmatrix}$だけで十分であり,この2つで$\operatorname{range}(A)$を十分表現できる.
 ではrankと何の関わりがあるのか？実はrankは本来その行列が作る空間を表現する時に\textbf{最低何個の列ベクトルが必要か}を示してくれる.なので,この場合行列Aのrankは2となる.実際に調べてみても良い.「そうなんだ」「確かになる」と思っても,「何故」は残るだろう.
 申し訳ないが今はこの程度の情報しか伝えることができない.しかし,これはかなり重要な情報であり,「独立と従属(Section.\ref{sec:depends})」という内容に入った時は必ず学び,ここに戻ってくる.
-最終的にはpivotとrankと「独立と従属」がSection.\ref{sub:space_base}で完全に繋がるだろう.小さな豆知識程度のものだとは思わないでほしい.
+最終的にはpivotとrankと「独立と従属」がSection.\ref{subsec:find_basis}で完全に繋がるだろう.小さな豆知識程度のものだとは思わないでほしい.
 
 \subsection{演習問題}
 \subsubsection*{問題}
@@ -1377,7 +1383,7 @@ i行j列にある要素は$a_{ij}$また$A(i,j)$と書くのが一般的であ�
 気にしない人は無視していいのだが,計算ミスが多い私としては工夫したいところではある.先どり学習で読んでいるのであれば気にしなくて良い.以降に示す手法の使用を一考してみてはどうだろうか？\medskip\\
 \fbox{ポイント}
 \begin{framed}
-「列ベクトル\times 行ベクトル」という方法でも行列積は求まる.\\
+「列ベクトル\times 行ベクトル」という方法でも行列積は求まる(この形は後のSection.\ref{subsub:matprod}で\textbf{直積表現}と呼ぶ).\\
 \begin{equation}AB=
 \begin{bmatrix}
     1 & 4 \\ 1 & 5 
@@ -1564,33 +1570,57 @@ BA = \begin{bmatrix}
     AB = A\begin{bmatrix}
         \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n
     \end{bmatrix}
-        = \begin{bmatrix}            
+        = \begin{bmatrix}
             A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n
         \end{bmatrix}\label{eq:Ab_k}
 \end{equation}
-\subsubsection{(発展)行列積の解釈}
+この式が成分の計算から本当に出てくることの確認は, 次の(発展)節で他の3つの解釈とまとめて行う.
+\subsubsection{(発展)行列積の解釈}\label{subsub:matprod}
 ここでは行列積$AB$の計算方法を複数の方法から見る. 行列のサイズより計算可能な行列$A,B$の積$AB$においてその要素$(AB)_{ij}$の計算方法を見てみよう.
-なお, このセクションでは転置を用いているため, 転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい. 
-3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい. 
+なお, このセクションでは転置を用いているため, 転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい.
+3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい.
+
+まず出発点となる式を用意する.式\eqref{eq:ex_col_times_row}で求めた$AB$の第1行1列は$7 = 1\cdot 3 + 4\cdot 1$であった.
+これは「$A$の1行1列$\times B$の1行1列」と「$A$の1行2列$\times B$の2行1列」の和である.
+他の要素も同じように調べると, $(AB)_{ij}$は\uline{$A$の第$i$行と$B$の第$j$列を端から順に掛けて足したもの}だとわかる.これをシグマで書くと次になる.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の要素の計算方法]
 $A$のサイズを$m\times p$, $B$のサイズを$p\times n$とする. このとき, 行列積$AB$の要素$(AB)_{ij}$は
 \begin{equation}
     (AB)_{ij} = \sum_{k=1}^p A_{ik}B_{kj} \label{eq:sum_AB}
 \end{equation}
-となる. 
+となる.
 \end{tcolorbox}
-これから式\eqref{eq:sum_AB}から4つの解釈を導く. 今後の行列積の解釈の手助けになると考えている. 
-以降は見やすいように$A_{ij}=a_{ij}$と表現する. 
+$k$が「端から順に」の添字である.これから式\eqref{eq:sum_AB}から4つの解釈を導く. 今後の行列積の解釈の手助けになると考えている.
+以降は見やすいように$A_{ij}=a_{ij}$と表現する.
+
+\paragraph{行と列の記号を先に決めておく}
+4つの解釈は「$A$の行/列」と「$B$の行/列」の組み合わせでできている.そのため\uline{列を表す記号と行を表す記号を別に用意しておく}.
+この節の間だけ, \textbf{ハットの付いたものは「行を縦ベクトルとして取り出したもの」}という約束にする.
 \[A = \begin{bmatrix}
-    a_{11} & a_{12} & \cdots & a_{1p} \\
-    a_{21} & a_{22} & \cdots & a_{2p} \\
-    \vdots & \vdots & \ddots & \vdots \\
-    a_{m1} & a_{m2} & \cdots & a_{mp}
-\end{bmatrix} = \begin{bmatrix}
     | & | & & | \\
-    \symbfit{a}_1 & \symbfit{a}_2 & \cdots & \symbfit{a}_n \\
-    | & | & & | 
+    \symbfit{a}_1 & \symbfit{a}_2 & \cdots & \symbfit{a}_p \\
+    | & | & & |
+\end{bmatrix} = \begin{bmatrix}
+    - & \hat{\symbfit{a}}_1^T & - \\[0.2em]
+    - & \hat{\symbfit{a}}_2^T & - \\[0.2em]
+    & \vdots & \\[0.2em]
+    - & \hat{\symbfit{a}}_m^T & -
+\end{bmatrix},\qquad
+B = \begin{bmatrix}
+    | & | & & | \\
+    \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n \\
+    | & | & & |
+\end{bmatrix} = \begin{bmatrix}
+    - & \hat{\symbfit{b}}_1^T & - \\[0.2em]
+    - & \hat{\symbfit{b}}_2^T & - \\[0.2em]
+    & \vdots & \\[0.2em]
+    - & \hat{\symbfit{b}}_p^T & -
 \end{bmatrix}\]
+つまり$\symbfit{a}_j$は$A$の第$j$列($m\times1$, 全部で$p$本), $\hat{\symbfit{a}}_i$は$A$の第$i$行を縦に並べたもの($p\times1$, 全部で$m$本)である.
+$B$も同様に$\symbfit{b}_j$が第$j$列($p\times1$, $n$本), $\hat{\symbfit{b}}_k$が第$k$行を縦に並べたもの($n\times1$, $p$本)である.
+\begin{enumerate}[label=※]
+    \item 本数に注意してほしい.$A$は$m\times p$なので\uline{列は$p$本}で, 行は$m$本である.$n$は$B$の列数なので$A$の列には使わない.
+\end{enumerate}
 \paragraph{列の意味の解釈}
 式\eqref{eq:sum_AB}において$j=1$のみを考えてみる. この結果は$AB$の第1\textbf{列}のベクトルの要素を意味している. 
 $i=1,2,\ldots,m$において, 
@@ -1615,111 +1645,110 @@ $i=1,2,\ldots,m$において,
     \vdots \\[0.4em]
     b_{p1}
 \end{bmatrix} = A\symbfit{b}_1\]
-以上より, 
-\[AB = A\begin{bmatrix}
-    | & | & & | \\
-    \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n \\
-    | & | & & | 
-\end{bmatrix} = \begin{bmatrix}
-    | & | & & | \\
-    A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n \\
-    | & | & & |
-\end{bmatrix}\]
+他の列も同様なので, $AB$の第$j$列は$A\symbfit{b}_j$である.これは先に結論だけ示した式\eqref{eq:Ab_k}そのものであり, 成分の計算から確かに出てくることが確かめられた.
 \paragraph{行の意味の解釈}
-同様に式\eqref{eq:sum_AB}において$i=1$のみを考えてみる. この結果は$AB$の第1\textbf{行}のベクトルの要素を意味している. 
-本当は第１行がずらっと並ぶが, 入りきらないので行全体を転置して縦ベクトルにして収める. 
+同様に式\eqref{eq:sum_AB}において$i=1$のみを考えてみる. この結果は$AB$の第1\textbf{行}のベクトルの要素を意味している.
+ここで使うのは$A$の第1\textbf{行}なので, 記号は$\hat{\symbfit{a}}_1$($p\times1$)である.
 \begin{align*}
-\begin{bmatrix}
-    \sum_{k=1}^{p}a_{1k}b_{k1} \\[0.4em]
-     \sum_{k=1}^{p}a_{1k}b_{k2} \\[0.4em]
-      \vdots \\[0.4em]
-       \sum_{k=1}^{p}a_{1k}b_{kn}
-\end{bmatrix}^T &= \begin{bmatrix}
-    a_{11}b_{11}+a_{12}b_{21}+\cdots+a_{1p}b_{p1} \\[0.4em]
-    a_{11}b_{12}+a_{12}b_{22}+\cdots+a_{1p}b_{p2} \\[0.4em]
-     \vdots \\[0.4em]
-     a_{11}b_{1n}+a_{12}b_{2n}+\cdots+a_{1p}b_{pn}
-\end{bmatrix}^T \\ &= \left(
-\begin{bmatrix}
+AB\text{の第1行} &= \begin{bmatrix}
+    \sum_{k=1}^{p}a_{1k}b_{k1} & \sum_{k=1}^{p}a_{1k}b_{k2} & \cdots & \sum_{k=1}^{p}a_{1k}b_{kn}
+\end{bmatrix}\\
+&= \begin{bmatrix}
     a_{11} & a_{12} & \cdots & a_{1p}
-\end{bmatrix}^T\begin{bmatrix}
+\end{bmatrix}\begin{bmatrix}
     b_{11} & b_{12} & \cdots & b_{1n} \\[0.4em]
     b_{21} & b_{22} & \cdots & b_{2n} \\[0.4em]
     \vdots & \vdots & \ddots & \vdots \\[0.4em]
     b_{p1} & b_{p2} & \cdots & b_{pn}
-\end{bmatrix}\right)^T = \left(\symbfit{a}_1^T B\right)^T
+\end{bmatrix} = \hat{\symbfit{a}}_1^T B
 \end{align*}
-以上より, 
+なお第1成分は$a_{11}b_{11}+a_{12}b_{21}+\cdots+a_{1p}b_{p1}$, 第2成分は$a_{11}b_{12}+a_{12}b_{22}+\cdots+a_{1p}b_{p2}$のように, 各成分が$p$項の和になっている.
+サイズを数えておくと, $\hat{\symbfit{a}}_1^T$は$1\times p$, $B$は$p\times n$なので積は$1\times n$で, 確かに$AB$の1行分になっている.
+以上より,
 \[AB = \begin{bmatrix}
-    - & \symbfit{a}_1^T B & - \\[0.4em]
-    - & \symbfit{a}_2^T B & - \\[0.4em]
+    - & \hat{\symbfit{a}}_1^T B & - \\[0.4em]
+    - & \hat{\symbfit{a}}_2^T B & - \\[0.4em]
     & \vdots &\\[0.4em]
-    - & \symbfit{a}_m^T B & -
+    - & \hat{\symbfit{a}}_m^T B & -
 \end{bmatrix} = \begin{bmatrix}
-    - & (B^T\symbfit{a}_1)^T & - \\[0.4em]
-    - & (B^T\symbfit{a}_2)^T & - \\[0.4em]
+    - & (B^T\hat{\symbfit{a}}_1)^T & - \\[0.4em]
+    - & (B^T\hat{\symbfit{a}}_2)^T & - \\[0.4em]
     & \vdots &\\[0.4em]
-    - & (B^T\symbfit{a}_m)^T & -
+    - & (B^T\hat{\symbfit{a}}_m)^T & -
 \end{bmatrix}\]
+右の形は転置の性質$(XY)^T=Y^TX^T$(Section.\ref{subsec:trans})を$\hat{\symbfit{a}}_i^TB$に当てたものであり, 左と同じものを書き直しただけである.
+ただしこの書き直しには意味がある.$B^T\hat{\symbfit{a}}_i$は「行列$B^T$に列ベクトルを掛ける」形なので, これは\uline{$B^T$に対する列の意味の解釈}に他ならない.
+つまり\textbf{行の解釈は, 転置してしまえば列の解釈と同じものである}と言える.4つの解釈は独立した4つではなく, 互いに移り合う.
 \paragraph{内積表現}
-式\eqref{eq:sum_AB}より, 行列積$AB$の要素$(AB)_{ij}$は, 
-\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a^T_{ki}b_{kj} = \symbfit{a}_i^T \symbfit{b}_j\]
-以上より, 
+式\eqref{eq:sum_AB}より, 行列積$AB$の要素$(AB)_{ij}$は,
+\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj} = \hat{\symbfit{a}}_i^T \symbfit{b}_j\]
+$a_{ik}$は$A$の第$i$\textbf{行}の第$k$成分, つまり$\hat{\symbfit{a}}_i$の第$k$成分であり, $b_{kj}$は$B$の第$j$\textbf{列}の第$k$成分, つまり$\symbfit{b}_j$の第$k$成分である.
+同じ$k$どうしを掛けて$k=1$から$p$まで足しているので, これは$\hat{\symbfit{a}}_i$と$\symbfit{b}_j$の内積である(どちらも$p$次元なので内積がとれる).
+以上より,
 \[AB = \begin{bmatrix}
-    \symbfit{a}_1^T \symbfit{b}_1 & \symbfit{a}_1^T \symbfit{b}_2 & \cdots & \symbfit{a}_1^T \symbfit{b}_n \\[0.4em]
-    \symbfit{a}_2^T \symbfit{b}_1 & \symbfit{a}_2^T \symbfit{b}_2 & \cdots & \symbfit{a}_2^T \symbfit{b}_n \\[0.4em]
+    \hat{\symbfit{a}}_1^T \symbfit{b}_1 & \hat{\symbfit{a}}_1^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_1^T \symbfit{b}_n \\[0.4em]
+    \hat{\symbfit{a}}_2^T \symbfit{b}_1 & \hat{\symbfit{a}}_2^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_2^T \symbfit{b}_n \\[0.4em]
     \vdots & \vdots & \ddots & \vdots \\[0.4em]
-    \symbfit{a}_m^T \symbfit{b}_1 & \symbfit{a}_m^T \symbfit{b}_2 & \cdots & \symbfit{a}_m^T \symbfit{b}_n
+    \hat{\symbfit{a}}_m^T \symbfit{b}_1 & \hat{\symbfit{a}}_m^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_m^T \symbfit{b}_n
 \end{bmatrix}\]
 \paragraph{直積表現}
-内積表現では$\symbfit{a}$を転置していましたが, $\symbfit{b}$を転置するとどうなるか. 
-\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj}=\sum_{k=1}^{p}a_{ik}b^T_{jk} = a_{i1}b^T_{j1} + a_{i2}b^T_{j2} + \cdots + a_{ip}b^T_{jp}\]
-つまり, 
+最後の解釈は, 実は本章の最初にやった計算である.式\eqref{eq:ex_col_times_row}で「列ベクトル$\times$行ベクトル」の和として行列積を求めたが, あれが一般のサイズでどう書けるかを見る.
+内積表現では$\hat{\symbfit{a}}_i$と$\symbfit{b}_j$($A$の行と$B$の列)を使ったが, 今度は$\symbfit{a}_k$と$\hat{\symbfit{b}}_k$($A$の列と$B$の行)を使う.
+式\eqref{eq:sum_AB}の和を$k$ごとに分けて書くと,
+\[(AB)_{ij} = \sum_{k=1}^{p}a_{ik}b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ip}b_{pj}\]
+となる.右辺の第$k$項$a_{ik}b_{kj}$だけを全ての$i,j$について並べた行列が, $\symbfit{a}_k\hat{\symbfit{b}}_k^T$である.つまり,
 \begin{align*}
 AB & = \begin{bmatrix}
-    a_{11}b^T_{11} & a_{11}b^T_{21} & \cdots & a_{11}b^T_{n1} \\
-    a_{21}b^T_{11} & a_{21}b^T_{21} & \cdots & a_{21}b^T_{n1} \\
+    a_{11}b_{11} & a_{11}b_{12} & \cdots & a_{11}b_{1n} \\
+    a_{21}b_{11} & a_{21}b_{12} & \cdots & a_{21}b_{1n} \\
     \vdots & \vdots & \ddots & \vdots \\
-    a_{m1}b^T_{11} & a_{m1}^Tb_{21} & \cdots & a_{m1}b^T_{n1}
+    a_{m1}b_{11} & a_{m1}b_{12} & \cdots & a_{m1}b_{1n}
 \end{bmatrix}+ \:\cdots \:+
 \begin{bmatrix}
-    a_{1p}b^T_{1p} & a_{1p}b^T_{2p} & \cdots & a_{1p}b^T_{np} \\
-    a_{2p}b^T_{1p} & a_{2p}b^T_{2p} & \cdots & a_{2p}b^T_{np} \\
+    a_{1p}b_{p1} & a_{1p}b_{p2} & \cdots & a_{1p}b_{pn} \\
+    a_{2p}b_{p1} & a_{2p}b_{p2} & \cdots & a_{2p}b_{pn} \\
     \vdots & \vdots & \ddots & \vdots \\
-    a_{mp}b^T_{1p} & a_{mp}^Tb_{2p} & \cdots & a_{mp}b^T_{np}
+    a_{mp}b_{p1} & a_{mp}b_{p2} & \cdots & a_{mp}b_{pn}
 \end{bmatrix} \\[2mm]
-& = \symbfit{a}_1\symbfit{b}_1^T + \symbfit{a}_2\symbfit{b}_2^T + \cdots + \symbfit{a}_p\symbfit{b}_p^T
+& = \symbfit{a}_1\hat{\symbfit{b}}_1^T + \symbfit{a}_2\hat{\symbfit{b}}_2^T + \cdots + \symbfit{a}_p\hat{\symbfit{b}}_p^T
 \\[1mm]
-& = \sum_{k=1}^{p}\symbfit{a}_k\symbfit{b}_k^T
+& = \sum_{k=1}^{p}\symbfit{a}_k\hat{\symbfit{b}}_k^T
 \end{align*}
-これまでの式をまとめる. 
+各項は($m\times1$)$\times$($1\times n$)なので$m\times n$行列であり, それを$p$個足している.
+式\eqref{eq:ex_col_times_row}と見比べてほしい.あの計算の$\begin{bmatrix}1\\1\end{bmatrix}\begin{bmatrix}3&2\end{bmatrix}$が$\symbfit{a}_1\hat{\symbfit{b}}_1^T$, $\begin{bmatrix}4\\5\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix}$が$\symbfit{a}_2\hat{\symbfit{b}}_2^T$にあたる.
+\begin{enumerate}[label=※]
+    \item $\symbfit{a}\symbfit{b}^T$の形を他の本では「\textbf{外積}」と呼ぶことが多い.この本ではSection.\ref{sec:inner_outer}でクロス積$\symbfit{a}\times\symbfit{b}$を外積と呼んでいるので, 区別するために「直積」と呼んでいる.英語ではどちらも outer product である.
+\end{enumerate}
+これまでの式をまとめる. 4つの解釈は, \uline{$A$の行/列と$B$の行/列の組み合わせ4通り}である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の解釈まとめ]
 \begin{itemize}
-    \item 列の意味の解釈：\[AB = \begin{bmatrix}
+    \item 列の意味の解釈($B$の列を使う)：\[AB = \begin{bmatrix}
     | & | & & | \\
     A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n \\
     | & | & & |
 \end{bmatrix}\]
-    \item 行の意味の解釈：\[
+    \item 行の意味の解釈($A$の行を使う)：\[
 AB = \begin{bmatrix}
-    - & \symbfit{a}_1^T B & - \\[0.4em]
-    - & \symbfit{a}_2^T B & - \\[0.4em]
+    - & \hat{\symbfit{a}}_1^T B & - \\[0.4em]
+    - & \hat{\symbfit{a}}_2^T B & - \\[0.4em]
     & \vdots &\\[0.4em]
-    - & \symbfit{a}_m^T B & -
+    - & \hat{\symbfit{a}}_m^T B & -
 \end{bmatrix} = \begin{bmatrix}
-    - & (B^T\symbfit{a}_1)^T & - \\[0.4em]
-    - & (B^T\symbfit{a}_2)^T & - \\[0.4em]
+    - & (B^T\hat{\symbfit{a}}_1)^T & - \\[0.4em]
+    - & (B^T\hat{\symbfit{a}}_2)^T & - \\[0.4em]
     & \vdots &\\[0.4em]
-    - & (B^T\symbfit{a}_m)^T & -
+    - & (B^T\hat{\symbfit{a}}_m)^T & -
 \end{bmatrix}\]
-    \item 内積表現：\[AB = \begin{bmatrix}
-    \symbfit{a}_1^T \symbfit{b}_1 & \symbfit{a}_1^T \symbfit{b}_2 & \cdots & \symbfit{a}_1^T \symbfit{b}_n \\[0.4em]
-    \symbfit{a}_2^T \symbfit{b}_1 & \symbfit{a}_2^T \symbfit{b}_2 & \cdots & \symbfit{a}_2^T \symbfit{b}_n \\[0.4em]
-    \vdots & \vdots & \ddots & \vdots \\[0.4em] 
-    \symbfit{a}_m^T \symbfit{b}_1 & \symbfit{a}_m^T \symbfit{b}_2 & \cdots & \symbfit{a}_m^T \symbfit{b}_n
+    (右は左を転置の性質で書き直したもので, \uline{同じ式である}. 式の数は4つのままである.)
+    \item 内積表現($A$の行と$B$の列を使う)：\[AB = \begin{bmatrix}
+    \hat{\symbfit{a}}_1^T \symbfit{b}_1 & \hat{\symbfit{a}}_1^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_1^T \symbfit{b}_n \\[0.4em]
+    \hat{\symbfit{a}}_2^T \symbfit{b}_1 & \hat{\symbfit{a}}_2^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_2^T \symbfit{b}_n \\[0.4em]
+    \vdots & \vdots & \ddots & \vdots \\[0.4em]
+    \hat{\symbfit{a}}_m^T \symbfit{b}_1 & \hat{\symbfit{a}}_m^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_m^T \symbfit{b}_n
 \end{bmatrix}\]
-    \item 直積表現：\[AB = \sum_{k=1}^{p}\symbfit{a}_k\symbfit{b}_k^T\]
+    \item 直積表現($A$の列と$B$の行を使う)：\[AB = \sum_{k=1}^{p}\symbfit{a}_k\hat{\symbfit{b}}_k^T\]
 \end{itemize}
+\hspace{1em}記号は$\symbfit{a}_j,\symbfit{b}_j$が\textbf{列}, $\hat{\symbfit{a}}_i,\hat{\symbfit{b}}_k$が\textbf{行を縦に並べたもの}である.
 \end{tcolorbox}
 \subsubsection{(発展)単位行列と置換行列の融合}\label{subsub:I_and_P}
 個人的には発展といいつつ,\uline{関連する内容の見え方が大きく変わり感動した内容}ため,ぜひ読んで欲しい内容である.
@@ -2046,7 +2075,7 @@ R\symbfit{a} - P\symbfit{b} &= 0\\
 \end{bmatrix}
 \begin{bmatrix}
     \symbfit{a} \\ \symbfit{b}
-\end{bmatrix}&=\symbfit{0} \qquad (A\symbfit{x}=\symbfit{b})
+\end{bmatrix}&=\mathbf{0} \qquad (A\symbfit{x}=\symbfit{b})
 \end{align*}
 今回の電気分解の式も
 \begin{align*}
@@ -2055,7 +2084,7 @@ R\symbfit{a} - P\symbfit{b} &= 0\\
 \end{bmatrix}
 \begin{bmatrix}
     \symbfit{a} \\ \symbfit{b}
-\end{bmatrix}&=\symbfit{0} \\
+\end{bmatrix}&=\mathbf{0} \\
 \begin{bmatrix}
     2 & -2 & 0 \\ 1 & 0 & -2 
 \end{bmatrix}
