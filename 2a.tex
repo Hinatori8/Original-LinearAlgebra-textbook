@@ -192,6 +192,147 @@ A = \begin{bmatrix}
     0 \\ x_2
 \end{bmatrix}\in \operatorname{null}(A),\qquad x_2 \in \mathbb{R}\]
 となる. 
+\subsection{演習問題}
+\paragraph{演習7.1}
+次の$\mathbb{R}^3$の部分集合が部分空間であるかを判定せよ.
+部分空間であるものについては, その集合を張るベクトルを示せ.
+部分空間でないものについては, 定義のどの要求に違反しているかを具体的なベクトルで示せ.
+\begin{enumerate}[label=(\arabic*)]
+    \item $W_1=\left\{\symbfit{x}\in\mathbb{R}^3 \;\middle|\; x_1+2x_2-x_3=0\right\}$
+    \item $W_2=\left\{\symbfit{x}\in\mathbb{R}^3 \;\middle|\; x_1+x_2+x_3=1\right\}$
+    \item $W_3=\left\{\symbfit{x}\in\mathbb{R}^3 \;\middle|\; x_1x_2=0\right\}$
+\end{enumerate}
+\begin{enumerate}[label=※]
+    \item まず$\mathbf{0}$を含むかを確認する. ただし, 含んでいても安心してはいけない. 和とスカラー倍は\uline{別々に}確かめること.
+\end{enumerate}
+
+\paragraph{演習7.2}
+通信やメモリでは, データが途中で化けていないかを確かめる仕組みが必ず用意されている.
+ここでは3つの数値$d_1,d_2,d_3$を送るときに, 検査用の値
+\[c = -(d_1+d_2+d_3)\]
+を1つ付け加えて, 4つ組
+$\symbfit{y}=\begin{bmatrix}d_1 & d_2 & d_3 & c\end{bmatrix}^T$
+として送ることにする.
+受信側は「4つの成分を足して0になるか」だけを見て誤りを判定する.
+この検査は$H=\begin{bmatrix}1&1&1&1\end{bmatrix}$とすれば$H\symbfit{y}=0$と書ける
+($H$は$1\times4$なので, $H\symbfit{y}$は数である).
+送信されうる4つ組全体の集合を
+\[C=\left\{\symbfit{y}\in\mathbb{R}^4 \;\middle|\; H\symbfit{y}=0\right\}\]
+とする.
+\begin{enumerate}[label=(\arabic*)]
+    \item $C$が$\mathbb{R}^4$の部分空間であることを, 部分空間の定義にしたがって示せ.
+    \item $C$を張るベクトルを3本求めよ.
+    \item データ$\symbfit{d}=\begin{bmatrix}d_1&d_2&d_3\end{bmatrix}^T$から検査値付きの4つ組$\symbfit{y}$を作る操作は,
+    ある行列$G$を用いて$\symbfit{y}=G\symbfit{d}$と書ける. この$G$を求め, $\operatorname{range}(G)=C$であることを確かめよ.
+    \item 送信した$\symbfit{y}\in C$のうち第1成分だけが$e\;(e\neq0)$ずれたベクトル$\symbfit{y}'$が受信されたとする.
+    $H\symbfit{y}'$を求め, 誤りが検出できることを示せ.
+    また, 2箇所がずれているのに検出できない例を1つ挙げ, それが起こる理由を$C$の言葉で説明せよ.
+\end{enumerate}
+
+\subsubsection*{解答}
+\paragraph{演習7.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{部分空間である.}\\
+    $\mathbf{0}$について$0+2\cdot0-0=0$なので$\mathbf{0}\in W_1$である.
+    次に$\symbfit{v},\symbfit{w}\in W_1$とすると, 定義から$v_1+2v_2-v_3=0,\;w_1+2w_2-w_3=0$である. このとき,
+    \begin{align*}
+        (v_1+w_1)+2(v_2+w_2)-(v_3+w_3) &= (v_1+2v_2-v_3)+(w_1+2w_2-w_3) = 0\\
+        (cv_1)+2(cv_2)-(cv_3) &= c(v_1+2v_2-v_3) = 0
+    \end{align*}
+    より, $\symbfit{v}+\symbfit{w}\in W_1$かつ$c\symbfit{v}\in W_1$である. よって$W_1$は部分空間である.
+
+    張るベクトルを求める. 条件は$x_3=x_1+2x_2$と書けるので, $x_1,x_2$は自由に選べる. よって,
+    \[\symbfit{x}=\begin{bmatrix}x_1\\x_2\\x_1+2x_2\end{bmatrix}
+    =x_1\begin{bmatrix}1\\0\\1\end{bmatrix}+x_2\begin{bmatrix}0\\1\\2\end{bmatrix}
+    \qquad\therefore\;W_1=\left\langle\begin{bmatrix}1\\0\\1\end{bmatrix},\begin{bmatrix}0\\1\\2\end{bmatrix}\right\rangle\]
+    独立な2本が張るので, $W_1$は原点を通る平面である.
+
+    \item \textbf{部分空間ではない.}\\
+    $\mathbf{0}$を代入すると$0+0+0=0\neq1$なので, $\mathbf{0}\notin W_2$である.
+    部分空間の定義は$\mathbf{0}$を含むことを要求するので, この一点で判定が終わる.
+    $W_2$は原点を通らない平面であり, 本文で部分空間でないとした$y=ax+b\;(b\neq0)$の3次元版にあたる.
+
+    \item \textbf{部分空間ではない.}\\
+    この集合は$\mathbf{0}$を含み($0\cdot0=0$), さらにスカラー倍についても
+    $(cx_1)(cx_2)=c^2x_1x_2=0$となるので閉じている. ここまでは定義を満たす.
+    しかし和については破れる. 実際,
+    \[\symbfit{v}=\begin{bmatrix}1\\0\\0\end{bmatrix}\in W_3,\qquad
+    \symbfit{w}=\begin{bmatrix}0\\1\\0\end{bmatrix}\in W_3,\qquad
+    \symbfit{v}+\symbfit{w}=\begin{bmatrix}1\\1\\0\end{bmatrix}\;\;(1\cdot1=1\neq0)\]
+    より$\symbfit{v}+\symbfit{w}\notin W_3$である. よって$W_3$は部分空間ではない.
+\end{enumerate}
+\fbox{コメント}
+
+(3)の$W_3$は, 「$x_1=0$という平面」と「$x_2=0$という平面」を合わせた集合である.
+1枚ずつ見ればどちらも原点を通る平面であり, れっきとした部分空間である.
+ところが2枚にまたがって足すと, どちらの平面からも外れてしまう.
+つまり\uuline{部分空間を2つ持ってきて和集合をとっても, 一般に部分空間にはならない}.
+$\mathbf{0}$を含むかどうかの確認だけで済ませると, この型は必ず見落とすことになる.
+
+\paragraph{演習7.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item $C$は$H\symbfit{y}=0$を満たす$\symbfit{y}$の集合, すなわち零空間$\operatorname{null}(H)$である. 定義にしたがって確認する.
+    \begin{itemize}
+        \item $H\mathbf{0}=0$なので$\mathbf{0}\in C$.
+        \item $\symbfit{y}_1,\symbfit{y}_2\in C$とすると
+        $H(\symbfit{y}_1+\symbfit{y}_2)=H\symbfit{y}_1+H\symbfit{y}_2=0+0=0$なので$\symbfit{y}_1+\symbfit{y}_2\in C$.
+        \item $H(c\symbfit{y}_1)=cH\symbfit{y}_1=c\cdot0=0$なので$c\symbfit{y}_1\in C$.
+    \end{itemize}
+    よって$C$は$\mathbb{R}^4$の部分空間である.
+    意味を読み取ると, 「正しい4つ組どうしを足したものも, 定数倍したものも, また正しい4つ組である」ということである.
+
+    \item $C$の元は$y_1+y_2+y_3+y_4=0$, すなわち$y_4=-(y_1+y_2+y_3)$を満たす.
+    $y_1,y_2,y_3$は自由に選べるので,
+    \[\symbfit{y}=\begin{bmatrix}y_1\\y_2\\y_3\\-(y_1+y_2+y_3)\end{bmatrix}
+    =y_1\begin{bmatrix}1\\0\\0\\-1\end{bmatrix}
+    +y_2\begin{bmatrix}0\\1\\0\\-1\end{bmatrix}
+    +y_3\begin{bmatrix}0\\0\\1\\-1\end{bmatrix}\]
+    となる. よってこの3本が$C$を張る.
+
+    \item $\symbfit{y}$の第1$\sim$3成分は$\symbfit{d}$そのまま, 第4成分は$-(d_1+d_2+d_3)$である. したがって,
+    \[\symbfit{y}=G\symbfit{d},\qquad
+    G=\begin{bmatrix}
+        1 & 0 & 0\\
+        0 & 1 & 0\\
+        0 & 0 & 1\\
+        -1 & -1 & -1
+    \end{bmatrix}\]
+    この$G$の列ベクトルは, (2)で求めた$C$を張る3本と\uline{ちょうど一致している}.
+    列空間は列ベクトルが張る部分空間であったから, $\operatorname{range}(G)=C$である.
+
+    なお, $\operatorname{range}(G)\subseteq C$だけなら行列の積で一行で言える. 実際,
+    \[HG=\begin{bmatrix}1&1&1&1\end{bmatrix}
+    \begin{bmatrix}
+        1 & 0 & 0\\
+        0 & 1 & 0\\
+        0 & 0 & 1\\
+        -1 & -1 & -1
+    \end{bmatrix}
+    =\begin{bmatrix}0&0&0\end{bmatrix}\]
+    なので, どんな$\symbfit{d}$に対しても$H(G\symbfit{d})=(HG)\symbfit{d}=0$, つまり$G\symbfit{d}\in C$となる.
+
+    \item 第1成分だけが$e$ずれたので,
+    $\symbfit{y}'=\symbfit{y}+e\begin{bmatrix}1&0&0&0\end{bmatrix}^T$と書ける. よって,
+    \[H\symbfit{y}'=H\symbfit{y}+eH\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=0+e\cdot1=e\neq0\]
+    となる. 検査値が0にならない, すなわち$\symbfit{y}'\notin C$なので, 誤りが起きたと判定できる.
+
+    一方, 第1成分が$+e$, 第2成分が$-e$ずれた場合を考える. このときのずれを表すベクトルは
+    $\symbfit{f}=e\begin{bmatrix}1&-1&0&0\end{bmatrix}^T$であり,
+    \[H\symbfit{f}=e(1-1+0+0)=0\qquad\therefore\;\symbfit{f}\in C\]
+    である. $C$は部分空間なので和について閉じている. したがって受信したものは
+    \[\symbfit{y}'=\symbfit{y}+\symbfit{f}\in C\]
+    となり, 正しい4つ組のままに見えてしまう. つまりこの誤りは検出できない.
+\end{enumerate}
+\fbox{コメント}
+
+この演習でやっていたことは, 結局「受信したベクトルが部分空間$C$に入っているかどうかを調べる」ことだけである.
+入っていなければ誤り, 入っていれば誤りなしと判定する. \uline{誤り検出は部分空間への所属判定}なのである.
+
+さらに(2)と(3)を見比べると, 同じ部分空間$C$が2通りに書けていたことに気づく.
+\[\underbrace{\operatorname{range}(G)}_{\text{$G$が作れるもの全体}}=C=\underbrace{\operatorname{null}(H)}_{\text{$H$の条件で絞ったもの}}\]
+左は「ベクトルを並べて張る(作る)」見方, 右は「条件を課して絞り込む」見方である.
+同じ部分空間を作る側からも絞る側からも書ける, この行き来が本セクションの要点である.
+
 \section{(重要)線形従属と線形独立}\label{sec:depends}
 前期テキストの発展である列空間においてrankの値の意味について触れた.最後に「独立と従属」が繋がると言って終わりにしていた.では続きをここで書いていこうと思う.
 \begin{enumerate}[label=※]
