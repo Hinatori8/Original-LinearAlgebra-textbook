@@ -1851,6 +1851,53 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる. 
 
 次は幾何学的に見てみよう. 外積の向きは「右手系」で定められる. 右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である. 
+\begin{figure}[H]\centering
+\begin{subfigure}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[>=stealth,x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)},scale=1.1,baseline={(0,0)}]
+    % a,bが張る平面
+    \fill[gray!12] (-0.8,-1.4,0) -- (3.2,-1.4,0) -- (3.2,2.8,0) -- (-0.8,2.8,0) -- cycle;
+    \draw[gray!60] (-0.8,-1.4,0) -- (3.2,-1.4,0) -- (3.2,2.8,0) -- (-0.8,2.8,0) -- cycle;
+    % aとb
+    \draw[very thick,->] (0,0,0) -- (2.4,-1.2,0) node[below]{$\symbfit{a}$};
+    \draw[very thick,->] (0,0,0) -- (0.6,2.2,0) node[above right]{$\symbfit{b}$};
+    % なす角θ(aからbへ回す)
+    \draw[thick,->] plot[domain=-26.6:74.7,samples=30] ({1.0*cos(\x)},{1.0*sin(\x)},0);
+    \node at ({1.35*cos(24)},{1.35*sin(24)},0) {$\theta$};
+    % a×b(親指の向き)と右ねじの回転
+    \draw[line width=1.6pt,->] (0,0,0) -- (0,0,2.6) node[above]{$\symbfit{a}\times\symbfit{b}$};
+    \draw[thick,->] plot[domain=120:335,samples=40] ({0.55*cos(\x)},{0.55*sin(\x)},1.7);
+    \node[left] at (0,0,0) {$O$};
+    % 原点が図の上下中央に来るよう, 上下対称な見えない範囲を確保
+    \path (0,0,3.1) (0,0,-3.1);
+\end{tikzpicture}
+\caption{$\symbfit{a}$から$\symbfit{b}$へ回す}\label{fig:right_hand_ab}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[>=stealth,x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)},scale=1.1,baseline={(0,0)}]
+    % a,bが張る平面
+    \fill[gray!12] (-0.8,-1.4,0) -- (3.2,-1.4,0) -- (3.2,2.8,0) -- (-0.8,2.8,0) -- cycle;
+    \draw[gray!60] (-0.8,-1.4,0) -- (3.2,-1.4,0) -- (3.2,2.8,0) -- (-0.8,2.8,0) -- cycle;
+    % aとb
+    \draw[very thick,->] (0,0,0) -- (2.4,-1.2,0) node[below]{$\symbfit{a}$};
+    \draw[very thick,->] (0,0,0) -- (0.6,2.2,0) node[above right]{$\symbfit{b}$};
+    % なす角θ(bからaへ回す)
+    \draw[thick,->] plot[domain=74.7:-26.6,samples=30] ({1.0*cos(\x)},{1.0*sin(\x)},0);
+    \node at ({1.35*cos(24)},{1.35*sin(24)},0) {$\theta$};
+    % b×a(親指の向き)と右ねじの回転. 平面の裏に隠れる部分は破線
+    \draw[line width=1.6pt,dashed] (0,0,0) -- (0,0,-0.7);
+    \draw[line width=1.6pt,->] (0,0,-0.7) -- (0,0,-2.6) node[below]{$\symbfit{b}\times\symbfit{a}=-\symbfit{a}\times\symbfit{b}$};
+    \draw[thick,->] plot[domain=440:240,samples=40] ({0.55*cos(\x)},{0.55*sin(\x)},-1.7);
+    \node[left] at (0,0,0) {$O$};
+    % 原点が図の上下中央に来るよう, 上下対称な見えない範囲を確保
+    \path (0,0,3.1) (0,0,-3.1);
+\end{tikzpicture}
+\caption{$\symbfit{b}$から$\symbfit{a}$へ回す}\label{fig:right_hand_ba}
+\end{subfigure}
+\caption{外積の向きと右手系. 灰色の面は$\symbfit{a},\symbfit{b}$が張る平面. 回転方向に右手の4本の指を沿わせると, 親指が外積の向きを指す. 回転方向を逆にすると外積の向きも反転する}
+\label{fig:right_hand}
+\end{figure}
+図\ref{fig:right_hand_ab}のように$\symbfit{a}$から$\symbfit{b}$へ角$\theta$だけ回す向きに4本の指を沿わせると, 親指の向きが$\symbfit{a}\times\symbfit{b}$である. 一方, 図\ref{fig:right_hand_ba}のように$\symbfit{b}$から$\symbfit{a}$へ回すと回転方向が逆になるので, 親指は反対を向く. 後で述べる外積の性質の1つ目を幾何学的に示した.
 \begin{tcolorbox}[colframe=black!75,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
 $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める. このときその回転方向が右手の親指を除く他4本の方向のとき, $\symbfit{a} \times \symbfit{b}$は親指の方向となる. 
 
