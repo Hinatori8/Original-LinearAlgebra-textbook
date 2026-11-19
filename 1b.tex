@@ -1189,13 +1189,13 @@ A^{-1} = \dfrac{1}{\det(A)}
 \end{figure}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=3次の行列式と体積]
     $\symbfit{a},\symbfit{b},\symbfit{c}$を列ベクトルとして並べた行列の行列式より,
-    \[
+    \begin{equation}
         V_{\text{平行六面体}} = \left|\det\begin{bmatrix}
             | & | & | \\
             \symbfit{a} & \symbfit{b} & \symbfit{c}\\
             | & | & | 
-        \end{bmatrix}\right|
-    \]
+        \end{bmatrix}\right| \label{eq:det_volume}
+    \end{equation}
 \end{tcolorbox}
 説明は2次のときと\uline{全く同じ筋書き}で通る.
 まず, 列の加減算(せん断)は体積を変えない. トランプの束を机に置き, 横から押して斜めに滑らせることをイメージしてほしい. 束は斜めの箱に変形するが, 各カードの面積も束の高さも変わらないので\uline{体積は変わらない}. そして行列式もこの操作で変わらないのであった.
@@ -2002,7 +2002,8 @@ $\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい.
     & = \begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}
 \end{align*}
 このベクトルと外積の内積は「\textbf{スカラー三重積}」と呼ばれる. 
-これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である. あちらでは\textbf{せん断}を使って$V=|\det|$を示したが, 外積から出発しても\uline{同じ結論に合流した}. 新しい公式が増えたわけではないので安心してほしい. 
+これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である. あちらでは\textbf{せん断}を使って$V=|\det|$を示したが, 外積から出発しても\uline{同じ結論に合流した}. 新しい公式が増えたわけではないので安心してほしい. 実際
+転置すれば式\eqref{eq:det_volume}と一致する(転置しても行列式は一致). 
 \paragraph{三角形の面積への応用}
 もう1つ, Section.\ref{subsec:area_volume}の※で登場した「1を並べた3次の行列式」の種明かしをしよう. なぜ第3列に1を並べると三角形の面積になるのか. 答えは「\uline{三角形を高さ1の平面へ持ち上げて, 四面体を作っていた}」である. 
 
@@ -2110,7 +2111,8 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 \end{enumerate}
 \paragraph{演習6.3}
 3点$P(-1,2,4),\;Q(2,2,1),\;R(0,4,5)$を通る平面に直交するベクトルを1つ求めよ. 
-
+\paragraph{演習6.4}
+外積の性質を上から5つ証明せよ. 最後の性質は難しすぎるので省略.
 \subsubsection*{解答}
 \paragraph{演習6.1}
 \begin{enumerate}
@@ -2203,3 +2205,43 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 
 答えが本当に直交しているかは, 内積で秒で検算できる. 実際, $[1\;{-1}\;1]\,[3\;0\;{-3}]^T = 3-0-3 = 0$, $[1\;{-1}\;1]\,[1\;2\;1]^T = 1-2+1 = 0$である. 
 外積を計算したら内積で検算. セットで覚えておくと事故が減る. 
+\paragraph{演習6.4}
+\begin{enumerate}
+    \item $\symbfit{a}\times \symbfit{b} = \|\symbfit{a}\|\|\symbfit{b}\|\sin\theta$より, 
+    \[\symbfit{b}\times \symbfit{a} = \|\symbfit{a}\|\|\symbfit{b}\|\sin(-\theta) = -\|\symbfit{a}\|\|\symbfit{b}\|\sin\theta = -(\symbfit{a}\times \symbfit{b})\]
+    \item 同様の発想で, 
+    \[\|t\symbfit{a}\|\|\symbfit{b}\|\sin\theta = \|\symbfit{a}\|\|t\symbfit{b}\|\sin\theta\]
+    \item これは悩ましい. スカラー三重積をうまく使えば証明できそうだ. 式\eqref{eq:row_addition}の性質を用いて, 
+    \begin{align*}
+    (\symbfit{a}\times(\symbfit{b}+\symbfit{c}))^T\symbfit{x} &= \det\begin{bmatrix}
+        | & | & | \\
+        \symbfit{a} & \symbfit{b}+\symbfit{c} & \symbfit{x} \\
+        | & | & |
+    \end{bmatrix}\\&= \det\begin{bmatrix}
+        | & | & | \\
+        \symbfit{a} & \symbfit{b} & \symbfit{x} \\
+        | & | & |
+    \end{bmatrix} + \det\begin{bmatrix}
+        | & | & | \\
+        \symbfit{a} & \symbfit{c} & \symbfit{x} \\
+        | & | & |
+    \end{bmatrix} \\
+    &= (\symbfit{a}\times\symbfit{b})^T\symbfit{x} + (\symbfit{a}\times\symbfit{c})^T\symbfit{x} = (\symbfit{a}\times\symbfit{b} + \symbfit{a}\times\symbfit{c})^T\symbfit{x}
+    \end{align*}
+    \item 証明した1,3を組み合わせれば良い. 
+    \begin{align*}
+        (\symbfit{a}+\symbfit{b})\times \symbfit{c} = -\symbfit{c}\times(\symbfit{a}+\symbfit{b}) &= -(\symbfit{c}\times\symbfit{a} + \symbfit{c}\times\symbfit{b})=\symbfit{a}\times\symbfit{c} + \symbfit{b}\times\symbfit{c}
+    \end{align*}
+    \item スカラー三重積から始め, 列交換による2回符号反転で元に戻るため等しい.
+    \[\symbfit{a}^T(\symbfit{b}\times\symbfit{c}) = \det\begin{bmatrix}
+        | & | & | \\
+        \symbfit{a} & \symbfit{b} & \symbfit{c} \\
+        | & | & |
+    \end{bmatrix} = \det\begin{bmatrix}
+        | & | & | \\
+        \symbfit{c} & \symbfit{a} & \symbfit{b} \\
+        | & | & |
+    \end{bmatrix} = \symbfit{c}^T(\symbfit{a}\times\symbfit{b})\]
+    \item レヴィ=チヴィタ記号を使うと証明できるらしい.
+\end{enumerate}
+証明方法はあくまで私がパッと思いついた方法であり, もっと良い方法もあるだろう. 6つ目の性質は思いつかず, 調べたらレヴィ=チヴィタ記号ってなんだ. となりました. 

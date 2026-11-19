@@ -116,7 +116,7 @@ $A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$\oper
 \label{fig:colspace}
 \end{center}
 \textbf{解の一意性の条件}\quad
-解が存在するとき, その解が一意であるのは, $A\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$だけのときである。一意のとき, $A$は正則であり、逆行列を持つ話から理解できる。これは零空間が$\operatorname{null}(A)=\{\mathbf{0}\}$のときであり, そのときに限る. (零空間は\ref{subsec:nullspace}節で扱う)
+解が存在するとき, その解が一意であるのは, $A\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$だけのときである. 一意のとき, $A$は正則であり, 逆行列を持つ話から理解できる. これは零空間が$\operatorname{null}(A)=\{\mathbf{0}\}$のときであり, そのときに限る. (零空間は\ref{subsec:nullspace}節で扱う)
 \end{tcolorbox}
 \subsection{解集合と零空間}\label{subsec:nullspace}
 \subsubsection{代数的な見方}
@@ -421,13 +421,14 @@ $\symbfit{x} \neq \mathbf{0}$の解が存在する$\quad \cdots$\textbf{線形�
 \end{center}
     $A\symbfit{x}=\mathbf{0}$は必ず$\symbfit{x}=\mathbf{0}$を解にもつ.これを\textbf{自明解}と呼び, それ以外の解を\textbf{非自明解}と呼ぶ.線形従属とは非自明解をもつことである.
 \end{framed}
+\vspace{-0.4cm}
 \subsection{非退化とrankでの判別}\label{sub:nondegenerate}
 $A\symbfit{x}=\mathbf{0}$を解くということは,簡約化を強いられるということである.
 Strangの初学本で学習していたときは,なぜ簡約化によって線形独立かどうか判断できるかは厳密な数学的な証明がない分曖昧であった.
 ここで説明する内容は私なりに解釈して納得している内容であるため,注意が必要である.\\
 行列において,簡約化をしたとき,次に用いるのはパラメータを用いた解の表現である.前期から引き継ぐが,pivotが存在しない列と対応するようにパラメータを用意していた.その変数の数とpivotがない列の数は一致する.というより,
 pivotが存在しない列があるほどパラメータが必要であった.では線形独立を考えるとき,パラメータは必要だろうか？線形独立であるとき,解は全て0である.パラメータがあるということは最低でも0以外の解があることを暗に示している.\\
-つまり,\textbf{線形独立であることは前提としてパラメータが1つもあってはならない.}このとき,解は一意に定まる.さらに(右辺)=0であるから,自動的にその一意な解とは$\symbfit{x}=\mathbf{0}$となる.\\
+つまり,\textbf{線形独立であることは前提としてパラメータが1つもあってはならない.}このとき,解は一意に定まる.さらに(右辺)=0であるから,自動的にその一意な解とは$\symbfit{x}=\mathbf{0}$となる.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=列について非退化]
 \hspace{1em}pivotがない列を\textbf{自由列}と呼び,変数を\textbf{自由変数}と呼ぶ.\\
 $A$の列ベクトルが線形独立であるのは,その階数rank=n(列数)のときである.pivotがn個あり,自由変数がない.$\symbfit{x}=\mathbf{0}$のみが零空間にある(解である).\\
@@ -541,6 +542,111 @@ x_2=\frac{2}{3}s,\qquad x_1 = x_2 - x_3 = \frac{2}{3}s - s = -\frac{1}{3}s
 問題は\uline{整数係数}を求めているので, 分母の3を払うために$s=3$とするのが相応しい.よって$x_1=-1,x_2=2,x_3=3$であり,
 \[-\symbfit{a}+2\symbfit{b}+3\symbfit{c}=\mathbf{0}\qquad\therefore\; \symbfit{a}-2\symbfit{b}-3\symbfit{c}=\mathbf{0}\]
 と求めることができた.実際にベクトルの値を代入して成り立つか確認してみても良いだろう.
+\needspace{10\baselineskip}
+\subsection{演習問題}
+\paragraph{演習8.1}
+次のベクトルの組が線形独立か線形従属かを判定せよ.
+テキストの知識を活かして計算をできるだけ少なく判定してみましょう.
+\begin{enumerate}[label=(\arabic*)]
+    \item $\begin{bmatrix}1\\2\end{bmatrix},\;\begin{bmatrix}3\\1\end{bmatrix},\;\begin{bmatrix}0\\5\end{bmatrix}$
+    \item $\begin{bmatrix}1\\0\\2\end{bmatrix},\;\begin{bmatrix}0\\0\\0\end{bmatrix},\;\begin{bmatrix}3\\1\\1\end{bmatrix}$
+    \item $\begin{bmatrix}1\\2\\0\end{bmatrix},\;\begin{bmatrix}0\\1\\3\end{bmatrix},\;\begin{bmatrix}2\\0\\1\end{bmatrix}$
+\end{enumerate}
+
+\paragraph{演習8.2}
+次の文の正誤を判定し, 誤りであれば正しい文に直せ.
+\begin{enumerate}[label=(\arabic*)]
+    \item 「行列$A$は線形独立である.」
+    \item 「$A\symbfit{x}=\mathbf{0}$が自明解をもつので, $A$の列ベクトルは線形独立である.」
+    \item 「$\mathbb{R}^3$のベクトルが3本あれば, それらは必ず線形独立である.」
+    \item 「$4\times3$行列の列ベクトルが線形独立かどうかは, 行列式で判定できる.」
+\end{enumerate}
+
+\paragraph{演習8.3}
+$A$を$n$次正方行列とする.
+\begin{enumerate}[label=(\arabic*)]
+    \item $A$が正則であるとき, $A^TA$も正則か. 行列式を用いて判定せよ.
+    \item 行列式を用いずに, $A$が正則ならば$A^TA\symbfit{x}=\mathbf{0}$の解は$\symbfit{x}=\mathbf{0}$のみであることを示せ.
+    \item $A$を$3\times2$行列とする. $3\times3$行列$AA^T$は正則になりうるか.
+\end{enumerate}
+
+\subsubsection*{解答}
+\paragraph{演習8.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{線形従属.}\\
+    $\mathbb{R}^2$の中に3本のベクトルがある. Section.\ref{sub:nondegenerate}で見たように, $\mathbb{R}^m$の$n$個のベクトルは$n>m$のとき必ず線形従属である.
+    これを知っていれば秒殺である.
+    実際に関係式を探すと, 例えば$-3\begin{bmatrix}1\\2\end{bmatrix}+\begin{bmatrix}3\\1\end{bmatrix}+\begin{bmatrix}0\\5\end{bmatrix}=\mathbf{0}$が成り立つ.
+
+    \item \textbf{線形従属.}\\
+    零ベクトルを含んでいる. 零ベクトルの係数だけを1, 残りを0とすると
+    \[0\begin{bmatrix}1\\0\\2\end{bmatrix}+1\begin{bmatrix}0\\0\\0\end{bmatrix}+0\begin{bmatrix}3\\1\\1\end{bmatrix}=\mathbf{0}\]
+    となる. 係数が全て0ではない線形結合で零ベクトルが作れたので, 定義より線形従属である.
+    つまり\uline{零ベクトルを1本でも含む組は必ず線形従属}である.
+
+    \item \textbf{線形独立.}\\
+    3本のベクトルを並べた行列は正方行列なので, 行列式で判定できる. 第1行で余因子展開すると,
+    \[\det\begin{bmatrix}1&0&2\\2&1&0\\0&3&1\end{bmatrix}
+    =1\cdot\begin{vmatrix}1&0\\3&1\end{vmatrix}-0+2\cdot\begin{vmatrix}2&1\\0&3\end{vmatrix}
+    =1+12=13\neq0\]
+    よって線形独立である.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+3問とも簡約化(階段化)をしていない. (1)は本数と次元の比較, (2)は定義そのもの, (3)は行列式で片付いた.
+判定するだけなら「本数が多すぎないか」→「見ただけでわかる関係(零ベクトルなど)はないか」→「正方なら行列式」の順に見ると速い.
+簡約化が本当に必要になるのは, 線形従属の\uline{具体的な関係式}を求められたときである.
+
+\paragraph{演習8.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{誤り(言い方).}\\
+    線形独立は\uline{ベクトルの組}についての性質であり, 行列に対しては使わない.\\
+    正：「行列$A$の列ベクトルは線形独立である.」
+    \item \textbf{誤り.}\\
+    $A\mathbf{0}=\mathbf{0}$なので, 自明解はどんな$A$でも必ずもつ. 判定の決め手は自明解\uline{のみ}をもつかどうかである.\\
+    正：「$A\symbfit{x}=\mathbf{0}$が自明解のみをもつので, $A$の列ベクトルは線形独立である.」
+    \item \textbf{誤り.}\\
+    「$n>m$なら必ず線形従属」の逆は成り立たない. 例えば
+    $\begin{bmatrix}1&0&0\end{bmatrix}^T,\begin{bmatrix}0&1&0\end{bmatrix}^T,\begin{bmatrix}1&1&0\end{bmatrix}^T$
+    は3本だが, 3本目は1本目と2本目の和なので線形従属である.\\
+    正：「$\mathbb{R}^3$のベクトルが4本以上あれば, それらは必ず線形従属である.」(3本以下のときは$A\symbfit{x}=\mathbf{0}$を解いて確かめる.)
+    \item \textbf{誤り.}\\
+    行列式は正方行列にしか定義されない.\\
+    正：「$4\times3$行列の列ベクトルが線形独立かどうかは, rankが列数の3に等しいかで判定できる.」
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+4つとも本文の注意書きに書いた内容である. 特に(2)の「自明解をもつ」と「自明解のみをもつ」の違いは, 答案で書き間違えやすい.
+
+\paragraph{演習8.3}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{正則である.}\\
+    $\det(AB)=\det(A)\det(B)$と$\det(A^T)=\det(A)$を使うと,
+    \[\det(A^TA)=\det(A^T)\det(A)=\det(A)^2\]
+    である. $A$は正則なので$\det(A)\neq0$であり, $\det(A)^2\neq0$となる. よって$A^TA$は正則である.
+    \item $A^TA\symbfit{x}=\mathbf{0}$とする. 両辺に左から$\symbfit{x}^T$をかけると,
+    \[\symbfit{x}^TA^TA\symbfit{x}=(A\symbfit{x})^T(A\symbfit{x})=\|A\symbfit{x}\|^2=0\]
+    長さが0のベクトルは零ベクトルだけなので, $A\symbfit{x}=\mathbf{0}$である.
+    $A$は正則なので, 両辺に左から$A^{-1}$をかけて$\symbfit{x}=\mathbf{0}$となる.
+    よって$A^TA\symbfit{x}=\mathbf{0}$の解は自明解のみであり, $A^TA$の列ベクトルは線形独立, すなわち$A^TA$は正則である.
+    \item \textbf{正則になりえない.}\\
+    $A^T$は$2\times3$の横長な行列なので, Section.\ref{sub:nondegenerate}より$A^T\symbfit{x}=\mathbf{0}$は必ず非自明解$\symbfit{x}\neq\mathbf{0}$をもつ.
+    この$\symbfit{x}$について
+    \[AA^T\symbfit{x}=A(A^T\symbfit{x})=A\mathbf{0}=\mathbf{0}\]
+    となるので, $AA^T\symbfit{x}=\mathbf{0}$も非自明解をもつ. よって$AA^T$の列ベクトルは線形従属であり, $AA^T$は正則ではない.\\
+    例えば$A=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$なら$AA^T=\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$であり, 確かに第3列が零ベクトルになっている.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+(2)の議論で「$A$が正則」を使ったのは, 最後の$A\symbfit{x}=\mathbf{0}\Rightarrow\symbfit{x}=\mathbf{0}$の一歩だけである.
+この一歩は「$A$の列ベクトルが線形独立」でさえあれば言えるので, $A$が縦長の長方形行列でもそのまま通る.
+つまり\uuline{$A$が縦長でも, 列ベクトルが線形独立なら$A^TA$は正則である}.
+これはSection.\ref{sec:least_square}で正規方程式の解が一意であることを示した証明そのものである.
+
+一方で(3)より, 縦長の$A$に対して$AA^T$は決して正則にならない.
+$A^TA$と$AA^T$は見た目が似ているが, $A$が$m\times n\;(m>n)$なら$A^TA$は$n\times n$, $AA^T$は$m\times m$と大きさが違い, 正則になりうるのは$A^TA$の方だけである.
 \newpage
 \section{(重要)基底と次元}\label{sub:space_base}
 「基底」に関して話をしよう.
@@ -764,6 +870,159 @@ b_1\symbfit{v}_1 + \dots +  b_n\symbfit{v}_n
     (a_1 - b_1)\symbfit{v}_1 + \dots + (a_n - b_n)\symbfit{v}_n = \mathbf{0}
 \end{align*}
 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立であるため, $a_i - b_i = 0$となる.$a_i=b_i$より一意となることが示せた. ただし, 一意なのは「基底を1つ決めたときの係数」であり, 基底のとり方自体は一意ではなく, どの線形独立なベクトルたちを基底として採用するかは自由である. 私達が最初に習った基底の見つけ方は階段化である. あれのメリットは機械的に求めることができる点である. それ以外の基底を自分で選んだとしても問題ないが, その展開における各係数は変わっていく. 
+\needspace{10\baselineskip}
+\subsection{演習問題}
+\paragraph{演習9.1}
+次の文の正誤を判定し, 誤りであれば正しい文に直せ.
+\begin{enumerate}[label=(\arabic*)]
+    \item 「$\mathbb{R}^3$の中の平面$x_1+x_2+x_3=0$は, 3次元のベクトルの集まりなので, その次元は3である.」
+    \item 「$\mathbb{R}^3$の基底は1組しかない.」
+    \item 「列空間の基底を答えるときは, 階段化した行列$U$のpivot列をそのまま答えればよい.」
+\end{enumerate}
+
+\paragraph{演習9.2}
+\[\symbfit{v}_1=\begin{bmatrix}1\\1\\0\end{bmatrix},\quad
+\symbfit{v}_2=\begin{bmatrix}0\\1\\1\end{bmatrix},\quad
+\symbfit{v}_3=\begin{bmatrix}1\\0\\1\end{bmatrix}\]
+とする.
+\begin{enumerate}[label=(\arabic*)]
+    \item この3本は$\mathbb{R}^3$の基底であるか. また, $\mathbb{R}^3$を張ることを別に確かめる必要はあるか.
+    \item $\symbfit{x}=\begin{bmatrix}1&2&3\end{bmatrix}^T$を$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$で基底展開せよ. また, その係数が一意に定まる理由を述べよ.
+\end{enumerate}
+
+\paragraph{演習9.3}
+\[A=\begin{bmatrix}
+    1 & 2 & 0 & 1 & 1\\
+    2 & 4 & 1 & 1 & 3\\
+    0 & 0 & 1 & 1 & 1\\
+    1 & 2 & -1 & 1 & 0
+\end{bmatrix}=\begin{bmatrix}\symbfit{a}_1&\symbfit{a}_2&\symbfit{a}_3&\symbfit{a}_4&\symbfit{a}_5\end{bmatrix}\]
+とする.
+\begin{enumerate}[label=(\arabic*)]
+    \item $A$のrankとpivot列を求め, $\operatorname{range}(A)$の基底を1組答えよ.
+    \item $A$の列ベクトルから選んで作れる$\operatorname{range}(A)$の基底を全て挙げよ.
+    \item (2)で挙げた全ての基底に含まれる列はどれか. また, その理由を説明せよ.
+\end{enumerate}
+
+\subsubsection*{解答}
+\paragraph{演習9.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{誤り.}\\
+    「3次元のベクトル」の次元は\uline{成分の個数}であり, 「空間の次元」は空間を張るのに必要な線形独立なベクトルの\uline{本数}である(Section.\ref{subsec:basis_def}の※).
+    この平面の元は$x_3=-x_1-x_2$を満たすので,
+    \[\symbfit{x}=x_1\begin{bmatrix}1\\0\\-1\end{bmatrix}+x_2\begin{bmatrix}0\\1\\-1\end{bmatrix}\]
+    と書ける. この2本は線形独立で平面を張るので基底であり, 次元は2である.\\
+    正：「$\mathbb{R}^3$の中の平面$x_1+x_2+x_3=0$の元は成分を3つもつが, 空間としての次元は2である.」
+    \item \textbf{誤り.}\\
+    基底の取り方は無数にある. 標準基底$\{\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3\}$も, 演習9.2の$\{\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3\}$も$\mathbb{R}^3$の基底である.
+    ただし, どの基底をとっても本数は3で変わらない. だから「次元」が空間ごとに決まる.\\
+    正：「$\mathbb{R}^3$の基底は無数にあるが, どの基底も3本のベクトルからなる.」
+    \item \textbf{誤り.}\\
+    行基本変形は列どうしの線形関係を保つが, 列ベクトルそのものを変えてしまうので, 列空間は変わる(Section.\ref{subsec:find_basis}).
+    $U$から読み取ってよいのは「どの列がpivot列か」という\uline{位置の情報}だけである.\\
+    正：「列空間の基底を答えるときは, 階段化した行列$U$でpivot列の位置を調べ, 対応する\uline{もとの$A$の}列を答えればよい.」
+\end{enumerate}
+
+\paragraph{演習9.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{基底である. 張ることを別に確かめる必要はない.}\\
+    3本を並べた行列の行列式を第1行で余因子展開すると,
+    \[\det\begin{bmatrix}1&0&1\\1&1&0\\0&1&1\end{bmatrix}
+    =1\cdot\begin{vmatrix}1&0\\1&1\end{vmatrix}-0+1\cdot\begin{vmatrix}1&1\\0&1\end{vmatrix}=1+1=2\neq0\]
+    なので線形独立である. Section.\ref{subsec:basis_expansion}で示したように, $\mathbb{R}^n$の$n$本の線形独立なベクトルは, 張ることを別に確かめなくても$\mathbb{R}^n$の基底となる.
+    \item $\symbfit{x}=c_1\symbfit{v}_1+c_2\symbfit{v}_2+c_3\symbfit{v}_3$とおくと, 成分ごとに
+    \[\begin{cases}
+        c_1+c_3=1\\
+        c_1+c_2=2\\
+        c_2+c_3=3
+    \end{cases}\]
+    となる. 3式を全て足すと$2(c_1+c_2+c_3)=6$より$c_1+c_2+c_3=3$である. ここから各式を引くと$c_2=2,\;c_3=1,\;c_1=0$となる. よって,
+    \[\begin{bmatrix}1\\2\\3\end{bmatrix}=0\,\symbfit{v}_1+2\symbfit{v}_2+\symbfit{v}_3\]
+    である. 一意性は, 別の係数$d_1,d_2,d_3$でも表せたと仮定して差をとると
+    $(c_1-d_1)\symbfit{v}_1+(c_2-d_2)\symbfit{v}_2+(c_3-d_3)\symbfit{v}_3=\mathbf{0}$となり,
+    $\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$が線形独立であることから$c_i=d_i$となるためである.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+基底展開の係数は「その基底で測った座標」である. 標準基底で測れば$(1,2,3)$だったベクトルが, $\{\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3\}$で測ると$(0,2,1)$になる.
+基底を取り替えれば座標は変わるが, 基底を1つ決めれば座標は一意に決まる. 演習9.1(2)の「基底は無数にある」と合わせて読んでほしい.
+
+\paragraph{演習9.3}
+\begin{enumerate}[label=(\arabic*)]
+    \item 階段化して, そのまま簡約化まで進める((2)で列どうしの関係を読むため).
+    \[
+    A\xrightarrow{\text{(i)}}
+    \begin{bmatrix}
+        1 & 2 & 0 & 1 & 1\\
+        0 & 0 & 1 & -1 & 1\\
+        0 & 0 & 1 & 1 & 1\\
+        0 & 0 & -1 & 0 & -1
+    \end{bmatrix}\xrightarrow{\text{(ii)}}
+    \begin{bmatrix}
+        1 & 2 & 0 & 1 & 1\\
+        0 & 0 & 1 & -1 & 1\\
+        0 & 0 & 0 & 1 & 0\\
+        0 & 0 & 0 & 0 & 0
+    \end{bmatrix}\xrightarrow{\text{(iii)}}
+    R=\begin{bmatrix}
+        1 & 2 & 0 & 0 & 1\\
+        0 & 0 & 1 & 0 & 1\\
+        0 & 0 & 0 & 1 & 0\\
+        0 & 0 & 0 & 0 & 0
+    \end{bmatrix}
+    \]
+    \begin{enumerate}[label=(\roman*),leftmargin=*,topsep=2pt,itemsep=0pt]
+        \item (第2行)$-2\times$(第1行), (第4行)$-$(第1行).
+        \item $\frac{1}{2}\{$(第3行)$-$(第2行)$\}$を新しい第3行とし, (第4行)$+$(第2行)$+$(新しい第3行).
+        \item (第1行)$-$(第3行), (第2行)$+$(第3行).
+    \end{enumerate}
+    (ii)の時点で階段化が終わっており, pivot列は第1, 3, 4列, rankは3である.
+    よって$\operatorname{range}(A)$の基底の1つは, もとの$A$の列をとって$\{\symbfit{a}_1,\symbfit{a}_3,\symbfit{a}_4\}$である.
+
+    \item rankが3なので$\operatorname{range}(A)$は3次元であり, どの基底も\uline{3本}からなる.
+    3次元の空間の中の線形独立な3本はその空間を張るので, 5本から3本を選ぶ$\binom{5}{3}=10$通りのうち, 線形独立なものが基底となる.
+
+    列どうしの線形関係は行基本変形の前後で保たれるので, $R$から読み取ってよい.
+    $R$の第2列は第1列の2倍, 第5列は第1列と第3列の和なので,
+    \[\symbfit{a}_2=2\symbfit{a}_1,\qquad \symbfit{a}_5=\symbfit{a}_1+\symbfit{a}_3\]
+    である(実際に$A$の列で確かめてみよ). この2つの関係から, 次の5通りは線形従属である.
+    \begin{itemize}
+        \item $\symbfit{a}_1,\symbfit{a}_2$を両方含む3通り$\{1,2,3\},\{1,2,4\},\{1,2,5\}$ ($\symbfit{a}_2=2\symbfit{a}_1$より)
+        \item $\{1,3,5\}$ ($\symbfit{a}_5=\symbfit{a}_1+\symbfit{a}_3$より)
+        \item $\{2,3,5\}$ ($\symbfit{a}_5=\frac{1}{2}\symbfit{a}_2+\symbfit{a}_3$より)
+    \end{itemize}
+    残りの5通りは, $R$の対応する列の上3成分を並べた$3\times3$行列の行列式が0でないので線形独立である.
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{c|ccccc}
+            \hline
+            選んだ列 & $\{1,3,4\}$ & $\{1,4,5\}$ & $\{2,3,4\}$ & $\{2,4,5\}$ & $\{3,4,5\}$\\ \hline
+            行列式 & $1$ & $-1$ & $2$ & $-2$ & $1$\\ \hline
+        \end{tabular}
+        \caption{線形独立な列の組}
+    \end{table}
+    よって, $A$の列から作れる$\operatorname{range}(A)$の基底は
+    \[\{\symbfit{a}_1,\symbfit{a}_3,\symbfit{a}_4\},\;
+    \{\symbfit{a}_1,\symbfit{a}_4,\symbfit{a}_5\},\;
+    \{\symbfit{a}_2,\symbfit{a}_3,\symbfit{a}_4\},\;
+    \{\symbfit{a}_2,\symbfit{a}_4,\symbfit{a}_5\},\;
+    \{\symbfit{a}_3,\symbfit{a}_4,\symbfit{a}_5\}\]
+    の5組である.
+
+    \item \textbf{第4列$\symbfit{a}_4$.}\\
+    $\symbfit{a}_4$を除いた4本は, $\symbfit{a}_2=2\symbfit{a}_1$, $\symbfit{a}_5=\symbfit{a}_1+\symbfit{a}_3$より全て$\langle\symbfit{a}_1,\symbfit{a}_3\rangle$に入る.
+    つまり$\symbfit{a}_4$抜きでは2次元分しか張れず, 3次元の$\operatorname{range}(A)$を張ることができない.
+    $R$で見ると, 第3行(第4列のpivotの行)が0でないのは第4列だけであり, 他の列をどう組み合わせても第3成分を作れないことがわかる.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+pivot列から作った$\{\symbfit{a}_1,\symbfit{a}_3,\symbfit{a}_4\}$は, 5組ある基底のうちの1組にすぎない.
+簡約化は「左から順に, それまでの列で表せない列」をpivotにする手続きなので, 左に寄った組が選ばれるだけである. 列の並べ方を変えれば, 別の基底が選ばれる.
+
+また, $R$の各列の上3成分は, その列をpivot列$\symbfit{a}_1,\symbfit{a}_3,\symbfit{a}_4$で基底展開したときの係数になっている.
+例えば第5列$(1,1,0)$は$\symbfit{a}_5=1\,\symbfit{a}_1+1\,\symbfit{a}_3+0\,\symbfit{a}_4$を表す. 簡約化は, pivot列を基底とした座標を一度に求める計算でもある.
 \newpage
 \section{グラム--シュミットの正規直交化法}\label{sec:startGram}
 \subsection{概要と目的}
@@ -1526,10 +1785,168 @@ Wikipediaの動画でベクトルを引き算していた工程は, まさにこ
 \symbfit{q}_3=\frac{1}{3}\begin{pmatrix} -2 \\ 2 \\1 \end{pmatrix}
 \]
 これらのベクトルは互いに直交していることが内積を計算することで確認することができる. また, それぞれのベクトルの長さが1であり, 検算に使用して良いと考える. 
+\subsection{(発展)グラム--シュミットで線形従属を判定する}\label{subsec:GS_dependent}
+「目的」で挙げた2つ目の活用方法, 線形従属かの判定について説明する.
+Section.\ref{subsubsec:step_subspace}では「$\symbfit{a}_1,\symbfit{a}_2$が線形独立であれば分子は$\mathbf{0}$にならないので, 割り算は必ずできる」と述べた.
+では, 線形従属なベクトルの組にグラム--シュミットを適用するとどうなるだろうか.
+結論を言うと, \uline{分子が$\mathbf{0}$になる段が現れ, そこで$\symbfit{q}_k$が作れなくなる}.この「$\mathbf{0}$になるかどうか」がそのまま判定に使える.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットによる線形従属の判定]
+    \[\symbfit{a}_k'=\symbfit{a}_k-(\symbfit{q}_1^T\symbfit{a}_k)\symbfit{q}_1-\cdots-(\symbfit{q}_{k-1}^T\symbfit{a}_k)\symbfit{q}_{k-1}\]
+    とすると,
+    \[\symbfit{a}_k'=\mathbf{0}\quad\Longleftrightarrow\quad\symbfit{a}_k\in\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle\quad\Longleftrightarrow\quad\symbfit{a}_1,\dots,\symbfit{a}_k\text{は線形従属}\]
+\end{tcolorbox}
+Section.\ref{subsubsec:step_subspace}より例えば, $\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle=\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle$であるとする. 空間を張っているため, 
+$\symbfit{a}_1$から$\symbfit{a}_k$はすべて線形独立である. 仮に, $\symbfit{a}_k'=\mathbf{0}$になった場合, 移項して
+\[\symbfit{a}_k=(\symbfit{q}_1^T\symbfit{a}_k)\symbfit{q}_1+\cdots+(\symbfit{q}_{k-1}^T\symbfit{a}_k)\symbfit{q}_{k-1}\in\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle=\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle\]
+より, $\symbfit{a}_k$は$\symbfit{a}_1,\dots,\symbfit{a}_{k-1}$の線形結合で表せる. したがって, $\symbfit{a}_1,\dots,\symbfit{a}_k$は線形従属である.
+また, $\symbfit{a}_k\in\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle=\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle$なので, $\symbfit{a}_k=c_1\symbfit{q}_1+\cdots+c_{k-1}\symbfit{q}_{k-1}$と書ける.
+両辺と$\symbfit{q}_j$の内積をとると, 正規直交展開のときと同じく1項だけが残り$c_j=\symbfit{q}_j^T\symbfit{a}_k$となる.これを代入すれば$\symbfit{a}_k'=\mathbf{0}$である.\\
+この説明がそのまま証明となる.
+
+
+つまり判定の手順は次のようになる.
+\begin{enumerate}[label=phase \arabic*,leftmargin=*]
+    \item $\symbfit{a}_1$から順にグラム--シュミットを進める.
+    \item 第$k$段で$\symbfit{a}_k'=\mathbf{0}$が出たら, その時点で\textbf{線形従属}と判定できる.しかも\uline{$\symbfit{a}_k$がそれより前のベクトルで表せる}ことまで分かる.
+    \item 最後まで一度も$\mathbf{0}$が出なければ\textbf{線形独立}である.
+\end{enumerate}
+\begin{enumerate}[label=※]
+    \item $k=1$のときは「前のベクトル」がないので, $\symbfit{a}_1'=\symbfit{a}_1=\mathbf{0}$, すなわち零ベクトルそのものが出たときだけ従属となる.零ベクトルを含む組が従属であることと同じである.
+\end{enumerate}
+
+\textbf{例}\\
+Section.\ref{subsec:gram}の例題の$\symbfit{a}_1,\symbfit{a}_2$をそのまま使い, 3本目を$\symbfit{a}_3=\symbfit{a}_1+\symbfit{a}_2=\begin{bmatrix}3&2&2\end{bmatrix}^T$に取り替える.
+$\symbfit{q}_1=\frac{1}{\sqrt{2}}\begin{bmatrix}1&1&0\end{bmatrix}^T,\;\symbfit{q}_2=\frac{1}{3\sqrt{2}}\begin{bmatrix}1&-1&4\end{bmatrix}^T$は例題と同じなので, 第3段だけを計算すればよい.
+\[\symbfit{q}_1^T\symbfit{a}_3=\frac{3+2+0}{\sqrt{2}}=\frac{5}{\sqrt{2}},\qquad
+\symbfit{q}_2^T\symbfit{a}_3=\frac{3-2+8}{3\sqrt{2}}=\frac{3}{\sqrt{2}}\]
+\[\symbfit{a}_3'=\begin{bmatrix}3\\2\\2\end{bmatrix}-\frac{5}{\sqrt{2}}\cdot\frac{1}{\sqrt{2}}\begin{bmatrix}1\\1\\0\end{bmatrix}-\frac{3}{\sqrt{2}}\cdot\frac{1}{3\sqrt{2}}\begin{bmatrix}1\\-1\\4\end{bmatrix}
+=\frac{1}{2}\left\{\begin{bmatrix}6\\4\\4\end{bmatrix}-\begin{bmatrix}5\\5\\0\end{bmatrix}-\begin{bmatrix}1\\-1\\4\end{bmatrix}\right\}=\begin{bmatrix}0\\0\\0\end{bmatrix}\]
+第3段で$\mathbf{0}$が出たので, $\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$は線形従属であり, $\symbfit{a}_3\in\langle\symbfit{a}_1,\symbfit{a}_2\rangle$であることが分かる.
+
+\paragraph{基底とrankとの関係}
+$\symbfit{a}_k'=\mathbf{0}$が出たとき, そこで止めずに$\symbfit{a}_k$を\uline{飛ばして}次の段へ進むこともできる.
+$\symbfit{a}_k$はそれまでの$\symbfit{q}$たちが張る空間にすでに入っているので, 飛ばしても張る空間は変わらないからである.
+こうして$\symbfit{a}_1,\dots,\symbfit{a}_n$を最後まで処理すると, 残った$\symbfit{q}$たちは次の性質をもつ.
+\begin{itemize}
+    \item 互いに直交する零でないベクトルなので線形独立であり, $\langle\symbfit{a}_1,\dots,\symbfit{a}_n\rangle=\operatorname{range}(A)$を張る.つまり\textbf{$\operatorname{range}(A)$の正規直交基底}である.
+    \item したがって, 残った$\symbfit{q}$の本数は$\operatorname{range}(A)$の次元, すなわち\textbf{rank}に等しい.
+    \item $\mathbf{0}$にならなかった段の番号は, 簡約化で求めた\textbf{pivot列の番号と一致する}.
+\end{itemize}
+実はこの$\symbfit{a}_{k}$を飛ばして, 次の列ベクトルに進む手法は, 簡約化の手順と同じである.簡約化ではpivotがある列を基底として採用する. 
+左の列から順に採用していくとすると, pivotがない列を飛ばす行為は, グラム--シュミットの過程で$\symbfit{a}_k'=\mathbf{0}$が出たときに, $\symbfit{a}_k$を飛ばすことと同じである.
+例えば演習9.3の行列$A$にグラム--シュミットを適用すると, 第2段($\symbfit{a}_2=2\symbfit{a}_1$)と第5段($\symbfit{a}_5=\symbfit{a}_1+\symbfit{a}_3$)で$\mathbf{0}$が出て, 残るのは第1, 3, 4段である.これは簡約化で求めたpivot列と同じである.
+簡約化とグラム--シュミットという全く違う計算が, 同じ答えに着くのである. 演習9.3では基底の組み合わせは1通りでなく, 選べることがわかったと思う. 簡約化もグラム--シュミットも, どの順番で列ベクトルを処理していくかで, 基底が決まるため機械的な決定方法であることは留意してほしい.
 
 これで 2a の範囲を終えることができた.どうだっただろうか？グラム--シュミットがちょっとでも直感的であり,
 難しくないものであり,有用であることが伝わったら嬉しい.以降は発展内容であるが,時間的余裕がある人はぜ
 ひ読んでほしい.
+\needspace{10\baselineskip}
+\subsection{演習問題}
+\paragraph{演習10.1}
+\[\symbfit{q}_1=\frac{1}{3}\begin{bmatrix}1\\2\\2\end{bmatrix},\quad
+\symbfit{q}_2=\frac{1}{3}\begin{bmatrix}2\\1\\-2\end{bmatrix},\quad
+\symbfit{q}_3=\frac{1}{3}\begin{bmatrix}2\\-2\\1\end{bmatrix}\]
+とする.
+\begin{enumerate}[label=(\arabic*)]
+    \item $\symbfit{q}_1,\symbfit{q}_2,\symbfit{q}_3$が正規直交ベクトルであることを確かめよ.
+    \item $\symbfit{x}=\begin{bmatrix}3&3&3\end{bmatrix}^T$を$\symbfit{q}_1,\symbfit{q}_2,\symbfit{q}_3$で正規直交展開せよ. ただし, 連立方程式を解いてはならない.
+\end{enumerate}
+
+\paragraph{演習10.2}
+$\symbfit{a}=\begin{bmatrix}1&1&0\end{bmatrix}^T$が張る直線$\langle\symbfit{a}\rangle$と, $\symbfit{b}=\begin{bmatrix}2&0&1\end{bmatrix}^T$を考える.
+\begin{enumerate}[label=(\arabic*)]
+    \item $\symbfit{b}$の直線$\langle\symbfit{a}\rangle$への射影$\symbfit{p}$を求めよ.
+    \item $\symbfit{e}=\symbfit{b}-\symbfit{p}$が$\symbfit{a}$と直交することを確かめよ.
+    \item $\symbfit{b}$がもともと直線$\langle\symbfit{a}\rangle$上にあるとき, $\symbfit{p}$はどうなるか.
+\end{enumerate}
+
+\paragraph{演習10.3}
+次のベクトルの組を考える.
+\[\symbfit{a}_1=\begin{bmatrix}1\\2\\2\end{bmatrix},\quad
+\symbfit{a}_2=\begin{bmatrix}3\\0\\3\end{bmatrix},\quad
+\symbfit{a}_3=\begin{bmatrix}-1\\4\\1\end{bmatrix}\]
+\begin{enumerate}[label=(\arabic*)]
+    \item この順にグラム--シュミットの正規直交化法を適用し, 線形独立かどうかを判定せよ.
+    \item 途中で$\symbfit{a}_k'=\mathbf{0}$となったとき, なぜ線形従属といえるのかを説明せよ.
+    \item (1)の計算結果を用いて, 整数係数の非自明な一次関係式を1つ求めよ.
+\end{enumerate}
+
+\subsubsection*{解答}
+\paragraph{演習10.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item 異なるベクトル同士の内積は
+    \[\symbfit{q}_1^T\symbfit{q}_2=\frac{2+2-4}{9}=0,\qquad
+    \symbfit{q}_1^T\symbfit{q}_3=\frac{2-4+2}{9}=0,\qquad
+    \symbfit{q}_2^T\symbfit{q}_3=\frac{4-2-2}{9}=0\]
+    であり, 自身との内積は
+    \[\symbfit{q}_1^T\symbfit{q}_1=\frac{1+4+4}{9}=1,\qquad
+    \symbfit{q}_2^T\symbfit{q}_2=\frac{4+1+4}{9}=1,\qquad
+    \symbfit{q}_3^T\symbfit{q}_3=\frac{4+4+1}{9}=1\]
+    である. よって式\eqref{eq:def_orthnormal}を満たすので, 正規直交ベクトルである.
+    \item 式\eqref{eq:orthonomal_expansion}より, 係数は$\symbfit{q}_i^T\symbfit{x}$で求まる.
+    \[\symbfit{q}_1^T\symbfit{x}=\frac{3+6+6}{3}=5,\qquad
+    \symbfit{q}_2^T\symbfit{x}=\frac{6+3-6}{3}=1,\qquad
+    \symbfit{q}_3^T\symbfit{x}=\frac{6-6+3}{3}=1\]
+    よって,
+    \[\symbfit{x}=5\symbfit{q}_1+\symbfit{q}_2+\symbfit{q}_3\]
+    である. 検算すると$\frac{1}{3}\left\{5\begin{bmatrix}1\\2\\2\end{bmatrix}+\begin{bmatrix}2\\1\\-2\end{bmatrix}+\begin{bmatrix}2\\-2\\1\end{bmatrix}\right\}=\frac{1}{3}\begin{bmatrix}9\\9\\9\end{bmatrix}=\begin{bmatrix}3\\3\\3\end{bmatrix}$となり, 正しい.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+演習9.2(2)では基底展開の係数を連立方程式を解いて求めたが, 正規直交基底なら\uline{内積を1回計算するだけ}で係数が1つ求まる.
+直交性で他の項が全て消え, 長さが1なので自身との内積が1になるからである. 本文で「係数特定のしやすさが魅力的」と述べたのはこのことである.
+
+\paragraph{演習10.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item Section.\ref{subsubsec:line_projection}より,
+    \[\hat{x}=\frac{\symbfit{a}^T\symbfit{b}}{\symbfit{a}^T\symbfit{a}}=\frac{2+0+0}{1+1+0}=1,\qquad
+    \symbfit{p}=\hat{x}\symbfit{a}=\begin{bmatrix}1\\1\\0\end{bmatrix}\]
+    \item $\symbfit{e}=\symbfit{b}-\symbfit{p}=\begin{bmatrix}1&-1&1\end{bmatrix}^T$であり,
+    \[\symbfit{a}^T\symbfit{e}=1-1+0=0\]
+    なので直交している.
+    \item $\symbfit{b}=c\symbfit{a}$と書けるので,
+    \[\hat{x}=\frac{\symbfit{a}^T(c\symbfit{a})}{\symbfit{a}^T\symbfit{a}}=c,\qquad \symbfit{p}=c\symbfit{a}=\symbfit{b}\]
+    となる. つまり射影しても\uline{動かない}. これは式\eqref{eq:P_fix_colspace}の$P\symbfit{v}=\symbfit{v}$の直線版である.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+(1)(2)の結果で三平方の定理を確かめると, $\|\symbfit{b}\|^2=5$, $\|\symbfit{p}\|^2=2$, $\|\symbfit{e}\|^2=3$であり, 確かに$\|\symbfit{b}\|^2=\|\symbfit{p}\|^2+\|\symbfit{e}\|^2$が成り立つ.
+$\symbfit{p}$と$\symbfit{e}$が直交しているから成り立つのであり, この直角三角形が式\eqref{eq:closest_is_proj}の「射影した点が最も近い」の正体である.
+
+\paragraph{演習10.3}
+\begin{enumerate}[label=(\arabic*)]
+    \item Section.\ref{subsec:gram}の手順で計算する.\\
+    \textbf{$\symbfit{q}_1$の計算}：$\|\symbfit{a}_1\|=\sqrt{1+4+4}=3$より,
+    \[\symbfit{q}_1=\frac{1}{3}\begin{bmatrix}1\\2\\2\end{bmatrix}\]
+    \textbf{$\symbfit{q}_2$の計算}：$\symbfit{q}_1^T\symbfit{a}_2=\frac{3+0+6}{3}=3$より,
+    \[\symbfit{a}_2'=\symbfit{a}_2-3\symbfit{q}_1=\begin{bmatrix}3\\0\\3\end{bmatrix}-\begin{bmatrix}1\\2\\2\end{bmatrix}=\begin{bmatrix}2\\-2\\1\end{bmatrix},\qquad
+    \symbfit{q}_2=\frac{\symbfit{a}_2'}{\|\symbfit{a}_2'\|}=\frac{1}{3}\begin{bmatrix}2\\-2\\1\end{bmatrix}\]
+    \textbf{$\symbfit{q}_3$の計算}：$\symbfit{q}_1^T\symbfit{a}_3=\frac{-1+8+2}{3}=3$, $\symbfit{q}_2^T\symbfit{a}_3=\frac{-2-8+1}{3}=-3$より,
+    \[\symbfit{a}_3'=\symbfit{a}_3-3\symbfit{q}_1-(-3)\symbfit{q}_2
+    =\begin{bmatrix}-1\\4\\1\end{bmatrix}-\begin{bmatrix}1\\2\\2\end{bmatrix}+\begin{bmatrix}2\\-2\\1\end{bmatrix}
+    =\begin{bmatrix}0\\0\\0\end{bmatrix}\]
+    $\symbfit{a}_3'=\mathbf{0}$なので, $\symbfit{q}_3=\symbfit{a}_3'/\|\symbfit{a}_3'\|$は0で割ることになり作れない. よって\textbf{線形従属}である.
+    \item $\symbfit{a}_3'=\mathbf{0}$とは,
+    \[\symbfit{a}_3=(\symbfit{q}_1^T\symbfit{a}_3)\symbfit{q}_1+(\symbfit{q}_2^T\symbfit{a}_3)\symbfit{q}_2\in\langle\symbfit{q}_1,\symbfit{q}_2\rangle\]
+    ということである. Section.\ref{subsubsec:step_subspace}より$\langle\symbfit{q}_1,\symbfit{q}_2\rangle=\langle\symbfit{a}_1,\symbfit{a}_2\rangle$なので,
+    $\symbfit{a}_3$は$\symbfit{a}_1,\symbfit{a}_2$の線形結合で表せる. よって線形従属である.
+    これはSection.\ref{subsec:GS_dependent}の主張の$k=3$の場合である.
+    \item (1)より$\symbfit{a}_3=3\symbfit{q}_1-3\symbfit{q}_2=\symbfit{a}_1-\symbfit{a}_2'$である. ここに$\symbfit{a}_2'=\symbfit{a}_2-3\symbfit{q}_1=\symbfit{a}_2-\symbfit{a}_1$を代入すると,
+    \[\symbfit{a}_3=\symbfit{a}_1-(\symbfit{a}_2-\symbfit{a}_1)=2\symbfit{a}_1-\symbfit{a}_2
+    \qquad\therefore\;2\symbfit{a}_1-\symbfit{a}_2-\symbfit{a}_3=\mathbf{0}\]
+    検算すると$2\begin{bmatrix}1\\2\\2\end{bmatrix}-\begin{bmatrix}3\\0\\3\end{bmatrix}-\begin{bmatrix}-1\\4\\1\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}$となり, 正しい.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+Section.\ref{sec:depends}の過去問と同じ問いを, 簡約化ではなくグラム--シュミットで解いたことになる.
+グラム--シュミットでは「何番目で$\mathbf{0}$が出たか」によって, \uline{どのベクトルがそれより前のベクトルで表せるか}まで分かる.
+これがSection.\ref{subsec:GS_dependent}で説明した, グラム--シュミットによる線形従属の判定である.
+
+ただし, コンピュータで計算すると丸め誤差のために$\symbfit{a}_3'$はちょうど$\mathbf{0}$にはなってくれない. 
+そのため実装では「$\|\symbfit{a}_k'\|$がしきい値より小さければ従属とみなす」という判定になってしまう. 数値計算で線形従属を扱う難しさの入り口である.
 \newpage
 \section{(発展) 最小二乗近似}\label{sec:least_square}
 \begin{center}
@@ -1637,16 +2054,18 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
 となる. 
 \subsection{フィッティング}
 ここでは回帰直線,回帰曲線の導出を用いて活用例を紹介する.この2つは数値解析でも用いるが,とくに統計
-的学習に用いられる.統計的学習のなかでは複数の x に対応する y の値から関数を特定することがある.関数を特
-定することで,観測データにはないどんな x に対しても y を出力することが可能だからである.この関数を「モデ
+的学習に用いられる.統計的学習のなかでは複数の$x$に対応する$y$の値から関数を特定することがある.関数を特
+定することで,観測データにはないどんな$x$に対しても$y$を出力することが可能だからである.この関数を「モデ
 ル」というが,このモデルの一種に最小二乗近似で関数を推測してその関数をモデル化することがある.図の黄色
 の平面は赤丸の実データから求められたモデルである.
 また,実データをモデルに当てはめることを「フィッティング」という.
+\vspace{-3mm}
 \subsubsection{直線へのフィッティング}
 \noindent
-\textbf{例題}$\\$
+\textbf{例題}\\
 点 (0,6),(1,0),(2,0) に最も近い直線を求めよ.これらの点が通る直線 $b=C+Dt$ は存在しない.そのため今まで
 のやり方では C,D は求めることができない.
+
 \[
     \begin{aligned}
     b &= C + tD \\
@@ -1712,6 +2131,7 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
 \begin{bmatrix}
     5 \\ -3
 \end{bmatrix}$.
+
 \begin{figure}[H]
     \centering
 \begin{tikzpicture}[x=1.5cm,y=0.5cm,>=stealth]
@@ -1762,7 +2182,7 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
 \begin{framed}
     例えば $n$ 次正方行列同士の積 $AB$ の計算量は$O(n^3)$であるが, ここでの$A^TA$は$2\times m$行列と$m\times 2$行列の積なので, 素直に計算しても$O(m)$である.\\
     $\sum t_i,\;\sum t_i^2,\; \sum b_i,\;\sum t_ib_i$はいずれも$O(m)$で計算可能である.つまり,各和を計算して配列に格納する手段をとっても計算量のオーダーは同じ$O(m)$であり,
-    得をするのは定数倍の計算と$A$を格納するメモリである.
+    得をするのは定数倍の計算量と$A$を格納するメモリである.
 \end{framed}
 \subsubsection{放物線へのフィッティング}
 放物線になっても解き方は変わらない.ここでは,係数行列が変わるところだけ示してお終いにする.
@@ -1801,6 +2221,73 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
     f(x)=1.48522\,x^{4} - 2.06041\,x^{2}+ 0.65522
 \]
 補間多項式のような激しい振動はなく, 元の関数$g(x)$の山なりの形に近づいた.問題点を一つ挙げるなら,最高次数である.補間多項式では最高次数は補間点の個数で決まってしまうが,最小二乗法では(データ点の個数$-1$以下の範囲で)自由に決めることができる.多い次数にすることもできれば,少ない次数にすることもできる.
-意外にも1次関数で十分かもしれないし、そうでもないかもしれない. 座標点が少ない場合は、変に次数をあげない方が良いとされる。そもそも多項式の形が最適かもわからない。
-もし、興味が湧いたらJames, Witten, Hastie, Tibshirani, Taylor著の『An Introduction to Statistical Learning with Applications in Python』を読んでみると面白いと思う。
+意外にも1次関数で十分かもしれないし, そうでもないかもしれない. 座標点が少ない場合は, 変に次数をあげない方が良いとされる. そもそも多項式の形が最適かもわからない. 
+もし, 興味が湧いたらJames, Witten, Hastie, Tibshirani, Taylor著の『An Introduction to Statistical Learning with Applications in Python』を読んでみると面白いと思う. 
 私の学習範囲のせいなのかもしれないが,最小二乗法は後程また出現する.そこでは,複数のアルゴリズムを紹介しようと思っている.
+\needspace{10\baselineskip}
+\subsection{演習問題}
+\paragraph{演習11.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item 「$A\symbfit{x}=\symbfit{b}$が解をもたない」とはどういう状況か. 列空間の言葉で説明せよ.
+    \item 「誤差$\symbfit{e}=\symbfit{b}-A\hat{\symbfit{x}}$は$A$の全ての列と直交する」ことから, 正規方程式$A^TA\hat{\symbfit{x}}=A^T\symbfit{b}$を導け.
+    \item $A\symbfit{x}=\symbfit{b}$がもともと解をもつとき, 最小二乗近似解はどうなるか.
+\end{enumerate}
+
+\paragraph{演習11.2}
+4点$(0,1),\;(1,3),\;(2,4),\;(3,4)$を考える.
+\begin{enumerate}[label=(\arabic*)]
+    \item この4点に最も近い直線$b=C+Dt$を最小二乗法で求めよ.
+    \item 誤差$\symbfit{e}=\symbfit{b}-A\hat{\symbfit{x}}$が$A$の各列と直交することを確かめよ.
+    \item 観測時刻が全て$t=1$であった(4点が$(1,1),(1,3),(1,4),(1,4)$であった)とする. このとき$A^TA$が正則でないことを示し, 何が起こるかを説明せよ.
+\end{enumerate}
+
+\subsubsection*{解答}
+\paragraph{演習11.1}
+\begin{enumerate}[label=(\arabic*)]
+    \item $A\symbfit{x}$は$A$の列ベクトルの線形結合なので, $\symbfit{x}$を全て動かしたときの$A\symbfit{x}$全体が列空間$\operatorname{range}(A)$である.
+    したがって「$A\symbfit{x}=\symbfit{b}$が解をもたない」とは, \uline{$\symbfit{b}\notin\operatorname{range}(A)$}, つまり$\symbfit{b}$が列空間の外にあるということである.
+    \item $A$の列を$\symbfit{a}_1,\dots,\symbfit{a}_n$とすると, $\symbfit{a}_i^T(\symbfit{b}-A\hat{\symbfit{x}})=0\;(i=1,\dots,n)$である. これを縦に並べると
+    \[\begin{bmatrix}\symbfit{a}_1^T\\ \vdots\\ \symbfit{a}_n^T\end{bmatrix}(\symbfit{b}-A\hat{\symbfit{x}})=A^T(\symbfit{b}-A\hat{\symbfit{x}})=\mathbf{0}
+    \qquad\therefore\;A^TA\hat{\symbfit{x}}=A^T\symbfit{b}\]
+    となる.
+    \item $\symbfit{b}\in\operatorname{range}(A)$なので, 列空間の中で$\symbfit{b}$に最も近い元は$\symbfit{b}$自身である. よって$\symbfit{p}=\symbfit{b}$, $\symbfit{e}=\mathbf{0}$であり, 最小二乗近似解は\uline{もとの方程式の解そのもの}になる.
+    実際, $A\symbfit{x}=\symbfit{b}$の両辺に左から$A^T$をかければ正規方程式が成り立つ. 列が線形独立なら正規方程式の解は一意なので, 両者は一致する.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+(2)は直線への射影で$\symbfit{a}^T\symbfit{e}=0$としたものを, 列が複数ある場合に並べただけである.
+(3)は本文の「解がある$A\symbfit{x}=\symbfit{b}$においてこの手法を用いるのも悪い手ではない. 単純に誤差が零となるだけである」の確認である.
+
+\paragraph{演習11.2}
+\begin{enumerate}[label=(\arabic*)]
+    \item 4点を$b=C+Dt$に代入すると,
+    \[A=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
+    \symbfit{x}=\begin{bmatrix}C\\D\end{bmatrix},\quad
+    \symbfit{b}=\begin{bmatrix}1\\3\\4\\4\end{bmatrix}\]
+    となる. 本文の公式より,
+    \[A^TA=\begin{bmatrix}m&\sum t_i\\ \sum t_i&\sum t_i^2\end{bmatrix}=\begin{bmatrix}4&6\\6&14\end{bmatrix},\qquad
+    A^T\symbfit{b}=\begin{bmatrix}\sum b_i\\ \sum t_ib_i\end{bmatrix}=\begin{bmatrix}12\\23\end{bmatrix}\]
+    $\det(A^TA)=56-36=20$なので,
+    \[\hat{\symbfit{x}}=\frac{1}{20}\begin{bmatrix}14&-6\\-6&4\end{bmatrix}\begin{bmatrix}12\\23\end{bmatrix}
+    =\frac{1}{20}\begin{bmatrix}30\\20\end{bmatrix}=\begin{bmatrix}3/2\\1\end{bmatrix}\]
+    よって求める直線は$b=\dfrac{3}{2}+t$である.
+    \item $A\hat{\symbfit{x}}=\begin{bmatrix}3/2&5/2&7/2&9/2\end{bmatrix}^T$より,
+    $\symbfit{e}=\symbfit{b}-A\hat{\symbfit{x}}=\dfrac{1}{2}\begin{bmatrix}-1&1&1&-1\end{bmatrix}^T$である. $A$の各列との内積は
+    \[\begin{bmatrix}1&1&1&1\end{bmatrix}\symbfit{e}=\frac{-1+1+1-1}{2}=0,\qquad
+    \begin{bmatrix}0&1&2&3\end{bmatrix}\symbfit{e}=\frac{0+1+2-3}{2}=0\]
+    となり, 確かに直交している.
+    \item このとき
+    \[A=\begin{bmatrix}1&1\\1&1\\1&1\\1&1\end{bmatrix},\qquad
+    A^TA=\begin{bmatrix}4&4\\4&4\end{bmatrix},\qquad A^T\symbfit{b}=\begin{bmatrix}12\\12\end{bmatrix}\]
+    であり, $\det(A^TA)=16-16=0$なので$A^TA$は正則でない.
+    正規方程式は2本とも$4C+4D=12$, すなわち$C+D=3$となり, \uline{解が一意に定まらない}.
+    $C+D=3$とは「直線が点$(1,3)$を通る」ということである.
+    データが全て$t=1$の上にあるので, 点$(1,3)$(縦方向のデータの平均)を通る直線ならどれも誤差が同じになり, 傾き$D$を決める手がかりがない.
+\end{enumerate}
+\needspace{4\baselineskip}
+\fbox{コメント}
+
+(3)では$A$の2本の列が等しく, 線形従属である. このとき$A\symbfit{x}=\mathbf{0}$は非自明解$\symbfit{x}=\begin{bmatrix}1&-1\end{bmatrix}^T$をもつので,
+演習8.3(2)の議論の最後の一歩($A\symbfit{x}=\mathbf{0}\Rightarrow\symbfit{x}=\mathbf{0}$)が使えず, $A^TA$は正則にならない.
+最小二乗近似解が一意に定まるためには「$A$の列ベクトルが線形独立」という仮定が必要であり, フィッティングでいえば\uline{観測時刻がばらけている}ことにあたる.
