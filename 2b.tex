@@ -2,57 +2,70 @@
 \noindent
 \textbf{(2bの範囲)}
 \section{(重要)対角化}\label{sec:diagonalization}
-線形代数学 (2b) では行列を固有値を用いて,対角化$_{\text{diagonalization}}$を行う.最後は行列の冪乗を計算する流れとなっている.
-この対角化については(発展)は存在しない.これまでの内容では「ここさえ読んでいれば点数を取れる」を(重要)としてきたが,この対角化は1本の筋が通っており,切り取って説明することができないためである.
-申し訳ないが,この対角化に関しては全てが(重要)であり,(発展)となる.
+線形代数学 (2b) では行列を固有値と対角化の2つを学ぶ. 対角化をメインとし, 固有値を用いるため両方の内容を扱う. 
 \subsection{対角化の意味と今回のゴール}
-行列は足し算だけでなく掛け算（積）でも計算できる.そして行列の積は,まとめたり,分けたりして考えることができる.
-たとえば1つの行列$A$を
-\[
-A=BC
-\]
-のように2つの行列の積として表すことがある（もっと多くに分けることもある）.一見すると,わざわざ分けると面倒に感じるかもしれない.
-しかし,\textbf{うまく分けると計算が一気に楽になる}ことがある.
+\paragraph{対角化とは}
+行列には「対角可能行列」と「対角不可能行列」の2つがある。試験では対角化可能な行列を対角化することを要求されるので、ここでは対角化不可能な行列は考えないことにする. 
+\begin{enumerate}[label=※]
+    \item 対角化不可能な行列に対してはジョルダン細胞を用いて、無理やり対角行列にみせることは可能でが、ここでは触れない。
+\end{enumerate}
 
-このテキストでは冪乗計算$A^k$を考える.冪乗は$A$を何度も掛けるので計算量が増えやすい.
-そこで,$A$を「計算しやすい形」に分解できないかを考える.
-
-その代表例が,分解の中に\textbf{対角行列$_{\text{diagonal matrix}}$}を登場させる方法である.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=対角化可能$_{\textbf{diagonalizable}}$行列に対する対角化$_{\textbf{diagonalization}}$]
-正方行列$A$について,ある可逆行列$S$と対角行列$\Lambda$が存在して
+\begin{tcolorbox}[colframe=black!75,colback=white,title=対角化$_{\textbf{diagonalization}}$]
+正方行列$A$について,ある正則行列$S$と対角行列$\Lambda$が存在して
 \begin{equation}
-A=S\Lambda S^{-1} \label{eq:diagonalization}
+S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \end{equation}
 と表せるとき,$A$は\textbf{対角化できる}（\textbf{対角化可能}$_{\textbf{diagonalizable}}$）という.
 対角化可能な行列に対して,実際に式\eqref{eq:diagonalization}と変形させる操作を\textbf{対角化}$_{\textbf{diagonalization}}$という.
 \end{tcolorbox}
-対角化は我々のゴールである.一例を挙げる.
+対角化は我々のゴールである.一例を挙げる. 具体的な行列で示すと以下のようなものとなる。
 \begin{framed}
 \begin{align}
-    A&=S\Lambda S^{-1}\notag\\
+    S^{-1}AS &= \Lambda \notag\\
+        \begin{bmatrix}
+        1 & -1  \\ 0 & 1
+    \end{bmatrix}
     \begin{bmatrix}
         1 & 5 \\ 0 & 6
-    \end{bmatrix}&=
+    \end{bmatrix}
     \begin{bmatrix}
         1 & 1 \\ 0 & 1
     \end{bmatrix}
+    &=
     \begin{bmatrix}
         1 & \\ & 6\\
     \end{bmatrix}
-    \begin{bmatrix}
-        1 & -1  \\ 0 & 1
-    \end{bmatrix}\label{eq:ex_dia}
+\label{eq:ex_dia}
 \end{align}
 \end{framed}
+行列$S$とその逆行列により対角行列に変化していることがわかる。
+\vspace{-2mm}
+\paragraph{相似変換と固有値分解}
+試験で出題される問題は対角化であるが、内容は固有値分解である。
+\begin{tcolorbox}[colframe=black!75,colback=white,title=相似変換$_{\textbf{Similarity transformation}}$]
+2つの$n$次正方行列$A.B$において、
+\begin{equation}
+    A = P^{-1}BP \label{eq:similarity}
+\end{equation}
+となる正則行列$P$が存在するとき、$A,B$は相似という。
+\end{tcolorbox}
+「相似」は図形でしか聞いたことがないかもしれないが、行列にも存在する。
+式\eqref{eq:similarity}を式変形する。
+\begin{align*}
+    A &= P^{-1}BP \\
+    PA &= BP \\
+    PAP^{-1} &= B 
+\end{align*}
+と$A$と$B$が入れ替わったような関係がある。対角化では本来より厳密にいうと、「相似変換$P^{-1}BP$が対角行列になる」ことである。式\eqref{eq:diagonalization}と見比べてみると一致する。
 
-さて,今回の私たちのゴールをより詳細に示す.
+では対角化はどのようにやるのか？試験では「固有値分解」を用いる。固有値分解について一旦以下にまとめる。
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
     $n\times n$行列$A$がn個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
     それらを固有ベクトル行列$S$の列ベクトルとする.つまり,
     \[S =\begin{bmatrix}
             && \\ \:\symbfit{x}_1 & \dots &  \symbfit{x}_n\: \\ &&
         \end{bmatrix}\]
-    またそれに対応する固有値を$\lambda_1,\;\lambda_2,\;\dots,\;\lambda_n$とする.\\
+    またそれに対応する固有値を$\lambda_1,\;\lambda_2,\;\dots,\;\lambda_n$(相異なるとは限らない.)とする. 
     固有値と固有ベクトルにおいて
     \begin{equation}
         A\symbfit{x}_i = \lambda_i\,\symbfit{x}_i\qquad(A \in \mathbb{R}^{n \times n},\; \symbfit{x} \in \mathbb{R}^n,\; \lambda \in \mathbb{R})
@@ -65,6 +78,9 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
         \begin{bmatrix}
             && \\ \:\symbfit{x}_1 & \dots &  \symbfit{x}_n\: \\ &&
         \end{bmatrix}
+        &= \begin{bmatrix}
+            && \\ A\symbfit{x}_1 & \dots &  A\symbfit{x}_n\: \\ &&
+        \end{bmatrix}\quad(\text{式\eqref{eq:AB_col}を用いた.})\\
         &=
                 \begin{bmatrix}
             && \\ \:\lambda_1\symbfit{x}_1 & \dots &  \lambda_n\symbfit{x}_n\: \\ &&
@@ -81,19 +97,75 @@ A=S\Lambda S^{-1} \label{eq:diagonalization}
     \mathbf{A=SΛS^{-1}}
     \]
 \end{tcolorbox}
-式\eqref{eq:def_eig}を認めれば,
-対角化までの式変形は非常にシンプルだと私は考える.途中式の2行目の変形は実際に行列積を計算すると一致することが確認でき,係数(ここでは$\lambda$)を分ける手法は非常によく出る.
+行列$S$は線形独立な列ベクトルからなる行列であるため、正則行列である。固有ベクトルが何なのか固有値とは何なのか。急に式\eqref{eq:def_eig}が成り立つと言われても困ると思う。これから説明するので安心してほしい。
+
+用語と式\eqref{eq:def_eig}を認めれば,
+対角化までの式変形は非常にシンプルだと私は考える.途中式の2行目の変形は実際に行列積を計算すると一致することが確認でき,係数(ここでは$\lambda$)を分けて対角行列を作る過程は非常によく出る.
 つまり,式\eqref{eq:def_eig}を理解すればゴールはすぐそこである.
-\subsection{固有値入門}
+\subsection{固有値の導入}
 固有値を説明する前に固有ベクトルを説明する.行列$A$をかけた場合,ほとんど全てのベクトルはその方向が変わる.つまり,
-\[ A\symbfit{v} \neq \symbfit{v} \]
+\[ A\symbfit{v} \neq \symbfit{v}\]
+例えば$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$,\;$\symbfit{v}=\begin{bmatrix}0\\1\end{bmatrix}$とすると,
+\[A\symbfit{v}=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}0.3\\0.7\end{bmatrix}\]
+となり,図\ref{fig:Av_direction}のように向きが変わってしまう.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=3.0,>=stealth]
+    \draw[black!10,step=0.25] (-0.1,-0.1) grid (1.1,1.1);
+    \draw[->] (-0.15,0) -- (1.2,0) node[right]{$x$};
+    \draw[->] (0,-0.15) -- (0,1.25) node[left]{$y$};
+    \foreach \t in {0.5,1} {
+        \node[below] at (\t,0) {\small $\t$};
+        \node[left] at (0,\t) {\small $\t$};
+    }
+    \draw[dashed,black!50] (0.3,0) -- (0.3,0.7) -- (0,0.7);
+    \draw[line width=3pt,->,black!35] (0,0) -- (0,1);
+    \node[right,inner sep=1pt] at (0.05,1.0)
+        {$\symbfit{v}=\begin{bmatrix}0\\1\end{bmatrix}$};
+    \draw[line width=3pt,->] (0,0) -- (0.3,0.7);
+    \node[right,inner sep=1pt] at (0.35,0.62)
+        {$A\symbfit{v}=\begin{bmatrix}0.3\\0.7\end{bmatrix}$};
+    \draw[->] (0,0.5) arc[start angle=90,end angle={atan2(0.7,0.3)},radius=0.5];
+\end{tikzpicture}
+\caption{$A$をかけると$\symbfit{v}$の向きが変わる}
+\label{fig:Av_direction}
+\end{figure}
+
 行列積を計算した時に,全く異なった値からなるベクトルとなったことはこれ前に何度もあり,当たり前のように感じる.
 しかし,例外的に,その方向が変わらないことがある.
 \[ A\symbfit{v} = \symbfit{v} \]
-行列$A$に対して,そのようなベクトル$\symbfit{v}$\,(統一するために以降は$\symbfit{x}$)が存在することがある.
-「方向が変わらない」より,元のベクトルから,「長さが変わる」ことを許せば,
+シンプルな例は$A=I$のときである。加えて長さの変化を許すと、
+\begin{equation}
+    A\symbfit{v} = k\symbfit{v},\quad(k \in \mathbb{R}) \label{eq:Avkv}
+\end{equation}
+と表現できる。
+例えば,図\ref{fig:Av_direction}と同じ$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$に対して,$\symbfit{v}=\begin{bmatrix}1\\-1\end{bmatrix}$とすると,
+\[A\symbfit{v}=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0.5\\-0.5\end{bmatrix}=0.5\begin{bmatrix}1\\-1\end{bmatrix}=0.5\,\symbfit{v}\]
+となり,図\ref{fig:Av_kv}のように向きは変わらず長さだけが$0.5$倍になる.これは式\eqref{eq:Avkv}で$k=0.5$とした場合である.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=3.0,>=stealth]
+    \draw[black!10,step=0.25] (-0.1,-1.1) grid (1.1,0.1);
+    \draw[->] (-0.15,0) -- (1.2,0) node[right]{$x$};
+    \draw[->] (0,-1.2) -- (0,0.25) node[left]{$y$};
+    \foreach \t in {0.5,1} {
+        \node[above] at (\t,0) {\small $\t$};
+        \node[left] at (0,-\t) {\small $-\t$};
+    }
+    \draw[black!30,thin] (-0.1,0.1) -- (1.15,-1.15);
+    \draw[line width=3pt,->,black!35] (0,0) -- (1,-1);
+    \node[right,inner sep=1pt] at (1.03,-1.0)
+        {$\symbfit{v}=\begin{bmatrix}1\\-1\end{bmatrix}$};
+    \draw[line width=3pt,->] (0,0) -- (0.5,-0.5);
+    \draw[black!50] (0.5,-0.5) -- (0.62,-0.3);
+    \node[right,inner sep=1pt] at (0.62,-0.3)
+        {$A\symbfit{v}=\begin{bmatrix}0.5\\-0.5\end{bmatrix}$};
+\end{tikzpicture}
+\caption{$A\symbfit{v}=0.5\,\symbfit{v}$:向きは変わらず長さだけが変わる}
+\label{fig:Av_kv}
+\end{figure}
+
+行列$A$に対して,そのようなベクトル$\symbfit{v}$\,(統一するために以降は$\symbfit{x}$)が存在することがあることがわかった. $k$を$\lambda$に変えると,
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
-と表現できる.右辺は$\symbfit{x}$の$\lambda$倍ということである.これはまさしく式\eqref{eq:def_eig}である.
+となり、これはまさしく式\eqref{eq:def_eig}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
 $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
 \[A\symbfit{x} = \lambda\symbfit{x}\]
@@ -103,8 +175,8 @@ $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}
 ただし, 固有ベクトルは非零であるため, 零空間に非零ベクトルが存在する場合に限る. 
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
-
-実際に例を挙げよう. \vspace{2mm}\\
+\textbf{例}\\
+ 一旦固有値と固有ベクトルをどう求めたかは置いておき.
 $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と固有ベクトルはそれぞれ$\displaystyle \lambda_1=1,\;\symbfit{x}_1=\begin{bmatrix}0.6\\0.4\end{bmatrix}\quad\lambda_2=\frac{1}{2},\;\symbfit{x}_2=\begin{bmatrix}1\\-1\end{bmatrix}$である.
 式\eqref{eq:def_eig}が成り立つか確認する.
 \begin{align*}
@@ -112,9 +184,9 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
     \symbfit{x}_1 = \begin{bmatrix}0.6\\0.4\end{bmatrix} \:&\text{と}\: A\symbfit{x}_1=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}0.6\\0.4\end{bmatrix} = \begin{bmatrix}0.6\\0.4\end{bmatrix} \qquad \therefore A\symbfit{x}_1=1\symbfit{x}_1 \\[4pt]
     \symbfit{x}_2 = \begin{bmatrix}1\\-1\end{bmatrix} \:&\text{と}\: A\symbfit{x}_2=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}0.5\\-0.5\end{bmatrix} \qquad \therefore A\symbfit{x}_2=\frac{1}{2}\symbfit{x}_2 
 \end{align*}
-確かに成り立つことがわかった.
+確かに成り立つことがわかった. 式\eqref{eq:def_eig}では添字$i$がつていたことからもこの結果からもわかる通り、行列$A$に対して式を満たす固有値と固有ベクトルの組み合わせは複数あるということである。
 
-考えれば当たり前だが,盲点なのは$A^2$の固有ベクトルと固有値である.
+考えてみれば当たり前だが, $A^2$の固有ベクトルと固有値について以下の事実がいえる.
 \begin{align*}
  A^2\symbfit{x} &= A\cdot A\symbfit{x} \\
                 &=A\cdot \lambda\symbfit{x} \\

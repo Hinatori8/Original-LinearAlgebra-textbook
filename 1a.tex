@@ -1575,7 +1575,7 @@ BA = \begin{bmatrix}
         \end{bmatrix}\label{eq:Ab_k}
 \end{equation}
 この式が成分の計算から本当に出てくることの確認は, 次の(発展)節で他の3つの解釈とまとめて行う.
-\subsubsection{(発展)行列積の解釈}\label{subsub:matprod}
+\subsubsection{行列積の解釈}\label{subsub:matprod}
 ここでは行列積$AB$の計算方法を複数の方法から見る. 行列のサイズより計算可能な行列$A,B$の積$AB$においてその要素$(AB)_{ij}$の計算方法を見てみよう.
 なお, このセクションでは転置を用いているため, 転置を知らない人はSection.\ref{subsec:trans}を先に読んでほしい.
 3つ目の解釈は内積(Section.\ref{sec:inner_outer})を知っていると理解しやすい.
@@ -1722,12 +1722,18 @@ AB & = \begin{bmatrix}
 これまでの式をまとめる. 4つの解釈は, \uline{$A$の行/列と$B$の行/列の組み合わせ4通り}である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=行列積の解釈まとめ]
 \begin{itemize}
-    \item 列の意味の解釈($B$の列を使う)：\[AB = \begin{bmatrix}
+    \item 列の意味の解釈($B$の列を使う)：\begin{equation}\label{eq:AB_col}AB = 
+     A\begin{bmatrix}
+    | & | & & | \\
+    \symbfit{b}_1 & \symbfit{b}_2 & \cdots & \symbfit{b}_n \\
+    | & | & & |
+\end{bmatrix}
+    \begin{bmatrix}
     | & | & & | \\
     A\symbfit{b}_1 & A\symbfit{b}_2 & \cdots & A\symbfit{b}_n \\
     | & | & & |
-\end{bmatrix}\]
-    \item 行の意味の解釈($A$の行を使う)：\[
+\end{bmatrix}\end{equation}
+    \item 行の意味の解釈($A$の行を使う)：\begin{equation}\label{eq:AB_row}
 AB = \begin{bmatrix}
     - & \hat{\symbfit{a}}_1^T B & - \\[0.4em]
     - & \hat{\symbfit{a}}_2^T B & - \\[0.4em]
@@ -1738,15 +1744,15 @@ AB = \begin{bmatrix}
     - & (B^T\hat{\symbfit{a}}_2)^T & - \\[0.4em]
     & \vdots &\\[0.4em]
     - & (B^T\hat{\symbfit{a}}_m)^T & -
-\end{bmatrix}\]
+\end{bmatrix}\end{equation}
     (右は左を転置の性質で書き直したもので, \uline{同じ式である}. 式の数は4つのままである.)
-    \item 内積表現($A$の行と$B$の列を使う)：\[AB = \begin{bmatrix}
+    \item 内積表現($A$の行と$B$の列を使う)：\begin{equation}\label{eq:AB_inner}AB = \begin{bmatrix}
     \hat{\symbfit{a}}_1^T \symbfit{b}_1 & \hat{\symbfit{a}}_1^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_1^T \symbfit{b}_n \\[0.4em]
     \hat{\symbfit{a}}_2^T \symbfit{b}_1 & \hat{\symbfit{a}}_2^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_2^T \symbfit{b}_n \\[0.4em]
     \vdots & \vdots & \ddots & \vdots \\[0.4em]
     \hat{\symbfit{a}}_m^T \symbfit{b}_1 & \hat{\symbfit{a}}_m^T \symbfit{b}_2 & \cdots & \hat{\symbfit{a}}_m^T \symbfit{b}_n
-\end{bmatrix}\]
-    \item 直積表現($A$の列と$B$の行を使う)：\[AB = \sum_{k=1}^{p}\symbfit{a}_k\hat{\symbfit{b}}_k^T\]
+\end{bmatrix}\end{equation}
+    \item 直積表現($A$の列と$B$の行を使う)：\begin{equation}\label{eq:AB_outer}AB = \sum_{k=1}^{p}\symbfit{a}_k\hat{\symbfit{b}}_k^T\end{equation}
 \end{itemize}
 \hspace{1em}記号は$\symbfit{a}_j,\symbfit{b}_j$が\textbf{列}, $\hat{\symbfit{a}}_i,\hat{\symbfit{b}}_k$が\textbf{行を縦に並べたもの}である.
 \end{tcolorbox}
