@@ -69,7 +69,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
     固有値と固有ベクトルにおいて
     \begin{equation}
         A\symbfit{x}_i = \lambda_i\,\symbfit{x}_i\qquad(A \in \mathbb{R}^{n \times n},\; \symbfit{x} \in \mathbb{R}^n,\; \lambda \in \mathbb{R})
-        \label{eq:def_eig}
+        \label{eq:eig_vec}
     \end{equation}
     が成り立つ.
     このとき$A$と$S$の積を考える.
@@ -97,12 +97,13 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
     \mathbf{A=SΛS^{-1}}
     \]
 \end{tcolorbox}
-行列$S$は線形独立な列ベクトルからなる行列であるため、正則行列である。固有ベクトルが何なのか固有値とは何なのか。急に式\eqref{eq:def_eig}が成り立つと言われても困ると思う。これから説明するので安心してほしい。
+行列$S$は線形独立な列ベクトルからなる行列であるため、正則行列である。固有ベクトルが何なのか固有値とは何なのか。急に式\eqref{eq:eig_vec}が成り立つと言われても困ると思う。これから説明するので安心してほしい。
 
-用語と式\eqref{eq:def_eig}を認めれば,
+用語と式\eqref{eq:eig_vec}を認めれば,
 対角化までの式変形は非常にシンプルだと私は考える.途中式の2行目の変形は実際に行列積を計算すると一致することが確認でき,係数(ここでは$\lambda$)を分けて対角行列を作る過程は非常によく出る.
-つまり,式\eqref{eq:def_eig}を理解すればゴールはすぐそこである.
-\subsection{固有値の導入}
+つまり,式\eqref{eq:eig_vec}を理解すればゴールはすぐそこである.
+\subsection{固有値と固有ベクトル}
+\paragraph{固有値と固有ベクトルの関係}
 固有値を説明する前に固有ベクトルを説明する.行列$A$をかけた場合,ほとんど全てのベクトルはその方向が変わる.つまり,
 \[ A\symbfit{v} \neq \symbfit{v}\]
 例えば$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$,\;$\symbfit{v}=\begin{bmatrix}0\\1\end{bmatrix}$とすると,
@@ -165,10 +166,12 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 
 行列$A$に対して,そのようなベクトル$\symbfit{v}$\,(統一するために以降は$\symbfit{x}$)が存在することがあることがわかった. $k$を$\lambda$に変えると,
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
-となり、これはまさしく式\eqref{eq:def_eig}
+となり、これはまさしく式\eqref{eq:eig_vec}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
 $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
-\[A\symbfit{x} = \lambda\symbfit{x}\]
+\begin{equation}
+A\symbfit{x} = \lambda\symbfit{x} \label{eq:def_eig}
+\end{equation}
 を満たすことである. 
 \end{tcolorbox}
 例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\mathbf{0}$の解の中に存在する}ということである.
@@ -178,13 +181,13 @@ $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}
 \textbf{例}\\
  一旦固有値と固有ベクトルをどう求めたかは置いておき.
 $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と固有ベクトルはそれぞれ$\displaystyle \lambda_1=1,\;\symbfit{x}_1=\begin{bmatrix}0.6\\0.4\end{bmatrix}\quad\lambda_2=\frac{1}{2},\;\symbfit{x}_2=\begin{bmatrix}1\\-1\end{bmatrix}$である.
-式\eqref{eq:def_eig}が成り立つか確認する.
+式\eqref{eq:eig_vec}が成り立つか確認する.
 \begin{align*}
     \displaystyle
     \symbfit{x}_1 = \begin{bmatrix}0.6\\0.4\end{bmatrix} \:&\text{と}\: A\symbfit{x}_1=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}0.6\\0.4\end{bmatrix} = \begin{bmatrix}0.6\\0.4\end{bmatrix} \qquad \therefore A\symbfit{x}_1=1\symbfit{x}_1 \\[4pt]
     \symbfit{x}_2 = \begin{bmatrix}1\\-1\end{bmatrix} \:&\text{と}\: A\symbfit{x}_2=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}0.5\\-0.5\end{bmatrix} \qquad \therefore A\symbfit{x}_2=\frac{1}{2}\symbfit{x}_2 
 \end{align*}
-確かに成り立つことがわかった. 式\eqref{eq:def_eig}では添字$i$がつていたことからもこの結果からもわかる通り、行列$A$に対して式を満たす固有値と固有ベクトルの組み合わせは複数あるということである。
+確かに成り立つことがわかった. 例では固有値と固有ベクトルが1対1対応に示されているが、1種類の固有値に対して複数の固有ベクトルが現れることもある。ここでは、式\eqref{eq:def_eig}が成り立つ場合があるという程度でよい。式\eqref{eq:eig_vec}では添字$i$がつていたことからもこの結果からもわかる通り、行列$A$に対して式を満たす固有値と固有ベクトルの組み合わせは複数あるということである。
 
 考えてみれば当たり前だが, $A^2$の固有ベクトルと固有値について以下の事実がいえる.
 \begin{align*}
@@ -195,74 +198,50 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
                 &= \lambda^2\symbfit{x}
 \end{align*}
 これより,「固有値は2乗されるが,\uline{固有ベクトルは変わらない}ことがわかる」.固有ベクトルは方向を変えないベクトルであるから,
-何度掛けても方向は変わらないのは当たり前である.帰納的に$A^n$の固有値は$\lambda^n$となるが,固有ベクトルは$\symbfit{x}$となる.これは「情報理論」「符号理論」でも使う重要な知識である.
-\subsection{固有値と固有ベクトルの求め方}
+何度掛けても方向は変わらないのは当たり前である.帰納的に$A^n$の固有値は$\lambda^n$となるが,固有ベクトルは$\symbfit{x}$となる. さらに固有値は倍率にみえてくる.
 \subsubsection{固有値と固有ベクトルの求め方}\label{subsub:howToEig}
-固有値と固有ベクトルの解き方について説明する.解くには\uline{とある行列式を利用すればよい}のだが,なぜそれで
-求まるかまで順に説明していく.\\
-行列 A に対する固有値と固有ベクトルには$A\symbfit{x}=\lambda\symbfit{x}$が成り立っていた.これを解くためにそこから以下のような
-ステップを踏む.
-\begin{enumerate}[label=※]
-    \item 上記の式を「固有方程式」と以降呼ぶ.
-\end{enumerate}
+固有値と固有ベクトルの求め方を説明する。
+\paragraph{固有値}
+固有値は行列式からなる特性方程式$g_A(\lambda)=0$を解くことで求めることができる。その特性多項式を導出する。式\eqref{eq:def_eig}から始める。$\lambda\symbfit{x}$を$\lambda I\symbfit{x}$として、
 \begin{align*}
     A\symbfit{x} &=\lambda\symbfit{x}\\
-    (\lambda I - A)\symbfit{x}&=\mathbf{0}
+    (A-\lambda I)\symbfit{x}&=\mathbf{0}
 \end{align*}
-ポイントは$\lambda I - A$である.
-単に, 単位行列は何も変えないので, 
-\[ \symbfit{x} = I\symbfit{x}\]で説明できるし, 
-Section.\ref{subsub:I_and_P}(発展)を読んだ人は, 
-$\lambda$を$\symbfit{x}$の各行に掛けるので, 対角行列を使うとも説明できる.例えば$\symbfit{x} \in \mathbb{R}^3$で試すと, 
-\[
-\lambda \symbfit{x} = \begin{bmatrix}
-    \lambda x_1 \\ \lambda x_2 \\ \lambda x_3
-\end{bmatrix} = 
-\begin{bmatrix}
-    \lambda && \\
-     &\lambda& \\
-     && \lambda
-\end{bmatrix}
-\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \lambda I \symbfit{x}
-\]
-
-
-$(A-\lambda I)\symbfit{x}=\mathbf{0}$を満たす固有ベクトル$\symbfit{x}$は非零でなければならないため, $A-\lambda I$は可逆ではない. 
-これは復習となるが, $A' = A - \lambda I$とおくと, 
-\[(A')^{-1}A'\symbfit{x} = (A')^{-1}\mathbf{0} \qquad \therefore\;\symbfit{x} = \mathbf{0}\]
-より逆行列を持つとゼロベクトルしか解がないことがわかる.逆に, 逆行列を持たない場合は非零の解が存在するのであった. 
+固有ベクトルの定義上、$\symbfit{x}\neq \mathbf{0}$であるため、
+ $A-\lambda I$は可逆ではない
 逆行列を持たない条件はまさしく, 
 \[\det (A-\lambda I) = 0\]
-を満たすことであり, これを解くことで固有値が求まることがわかる. 
-\begin{enumerate}[label=※]
-    \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ. 逆行列を持たない行列は特異な行列である. 
-    \item 特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より, 解けない場合が存在する. 
-    高校数学で解いたような$x^5-1=0$のような特例は存在するが, 一般的には解の公式的なものは存在しないことが上記の定理より証明されている. 
-    また, 行列式の計算自体が実際の数値計算では避けられる. 
-    多数の固有値を求める場合は, QR法という反復法(実際はそれの改良版)が用いられている. QR法の説明は逸脱しすぎると考えている. 
-    また, 実際に使用されるアルゴリズムはMGS法より安定な手法(Householder法やGivens回転)の説明が必要なため, 丸ごと割愛する. 
-\end{enumerate}
+を満たすことであり, これを解くことで固有値が求まることがわかる. 先程の行列を例にすると、
+\begin{align*}
+    \det(A-\lambda I) &= \det\begin{bmatrix}
+        0.8 - \lambda & 0.3 \\ 0.2 & 0.7 -\lambda
+    \end{bmatrix} \\
+    & = \lambda^2 -1.5\lambda + 0.5 \\
+    & = (\lambda - 1)(\lambda - 0.5) \quad (=0)\quad \therefore\; \lambda = 1,\,0.5
+\end{align*}
+と求めることができ、例で示された固有値と一致する。また、この式は$\lambda\symbfit{x} - A\symbfit{x}=0$と式変形し始めて、$\det(\lambda I -A) = 0$としてもよい。
+
+
 \hypertarget{eig}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=特性多項式$_{\text{characteristic polynomial}}$：$g_{A}(x)$]
-    $p_A(x) = \det(xI - A)$を\textbf{特性多項式}$_{\text{characteristic polynomial}}$と呼ぶ.
-    $\lambda$が行列$A$の固有値であるための必要十分条件は, $g_{A}(\lambda)=0$が成り立つことである.
+    $p_A(x) = \det(A-xI)$を\textbf{特性多項式}$_{\text{characteristic polynomial}}$と呼ぶ.
+    $\lambda$が行列$A$の固有値であるための必要十分条件は, 特性方程式$g_{A}(\lambda)=0$が成り立つことである.
     \begin{equation}
-       g_{A}(\lambda)=0\quad \therefore\; \det (\lambda I - A) = 0 \label{eq:system_of_eig} 
+       g_{A}(\lambda)= \det (A-\lambda I) = 0 \label{eq:system_of_eig} 
     \end{equation}
-    これは$A-\lambda I$が非可逆行列である時, かつその時に限り, 数$\lambda$は「固有値」ともいえる.
     \begin{enumerate}[label=※]
         \item 授業では恐らく$t$を用いているため,$g_A(t) = \det(A - tE)$ ($E$は単位行列)で教わるかもしれない.        
     \end{enumerate}
 \end{tcolorbox}
-\uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}. つまり, 特性多項式からは固有ベクトルは求められない. 
 \begin{enumerate}[label=※]
-    \item 特性多項式は$g_A(\lambda)=\det(\lambda I - A)$でも良い. 
-    \item 固有値は実数の範囲では存在しない行列は存在する. 複素数の範囲では必ず固有値は存在し, $m$次正方行列であれば重複を許して$m$個の固有値が存在する. 
-    高校数学では複素数の範囲まで解を求めると, 判別式$D<0$の時でも解を求められた. $g_A(\lambda)$は多項式であるため, 同じく解を求められるため, 固有値が必ず現れる. 
+    \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ. 逆行列を持たない行列は特異な行列である. 
+    \item 固有値は実数の範囲では存在しない正方行列は存在する. 複素数の範囲では必ず固有値は存在し, $m$次正方行列であれば重複を許して$m$個の固有値が存在する. 
 \end{enumerate}
+\paragraph{固有ベクトル}
+\uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}. つまり, 特性多項式からは固有ベクトルは求められない. 
 \begin{enumerate}
-    \item $g_A(t)$を満たす$\lambda$を求める.
-    \item この$\lambda$を用いて固有ベクトルを求める.
+    \item $g_A(\lambda)=0$を満たす$\lambda$を求める.
+    \item この$\lambda$を$(A-\lambda I)\symbfit{x}=\mathbf{0}$に代入して固有ベクトル$\symbfit{x}$を求める.
 \end{enumerate}
 このような流れで求めていく.
 
@@ -284,9 +263,8 @@ $\begin{bmatrix}
     &=(\lambda -1)(\lambda-3)=0 \qquad \therefore \lambda=1,3
 \end{align*}
 これで固有値が求まった.このまま固有ベクトルの求め方に入る.
-固有ベクトルは固有方程式を見るように,固有値によって,対応する固有ベクトルが存在する.つまり,固有値によって場合分けが必要である.\\
-固有ベクトルを求めるのに使う式はもちろん$(A-\lambda I)\symbfit{x}=\mathbf{0}$である.
-\paragraph{$\lambda=1$のとき}$\\$
+固有値によって,対応する固有ベクトルが存在するため場合分けが必要である.
+\subparagraph{$\lambda=1$のとき}$\\$
 \begin{align*}
     (A- 1 \cdot I)\symbfit{x} &= \mathbf{0} \\
     \begin{bmatrix}
@@ -296,7 +274,7 @@ $\begin{bmatrix}
         1 & -1 \\ -1 & 1
     \end{bmatrix}\symbfit{x}&=\mathbf{0}
 \end{align*}
-あとはいつも通りとけば良い.固有式を求めるときはどうしても,rankの退化が起こる.つまり
+あとはいつも通りとけば良い.
 \[    
 \begin{bmatrix}
         1 & -1 \\ 0 & 0
@@ -311,12 +289,12 @@ $\begin{bmatrix}
         1 \\ 1
     \end{bmatrix}}
 \]
-\uline{$t$倍のベクトルすべてが固有ベクトル}となる.例えば,
+ここで重要なのは\uline{$t$倍のベクトルすべてが固有ベクトル}となることである. 例えば,
 \[
     t\begin{bmatrix}
         -1/2 \\ 1
     \end{bmatrix}
-\]と求まった場合固有ベクトルは,
+\]と求まった場合の固有ベクトルは,
 \[
     \begin{bmatrix}
         1/2 \\ -1
@@ -330,19 +308,56 @@ $\begin{bmatrix}
 \]
 でも全て固有ベクトルとなる.
 テストでは要素が整数となる最小のベクトルが答えとして求めるよう指示されていた.
-
+\subparagraph{$\lambda=3$のとき}$\\$
 $\lambda=3$のときも同様に求められる.検証してみよう.
 $\begin{bmatrix}
     1 \\ -1
 \end{bmatrix}$と求まれば正解である.
-\subsubsection{(発展)固有値の積と和}\label{subsub:eig_trace}
-固有値に関する補足知識である.固有値と行列におけるおもしろい関係を紹介する.これは固有値の\textbf{検算}として使えるだろう.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=行列式と要素に現れる固有値のヒント]
+
+ここまでの結果でわかるのは、固有値に対する固有ベクトルは1つ求まるというより、$\symbfit{x}=t\symbfit{v}$のように
+パラメータ付きで求まるということである。これは$\symbfit{v}$が張る直線と言える。このように固有ベクトルが張る空間のことを「\textbf{固有空間$_{\text{eigenspace}}$}」という。固有空間は直線に限らず平面になることをも当然ありえる。階段化(簡約化)したときにパラメータが2個になれば平面となる。
+
+固有値と固有ベクトルに関する知識は一通りマスターした。ここで演習問題を解いてみるとよいだろう。
+\subsubsection{(発展)豆知識}\label{subsub:eig_trace}
+ここでは補助的な内容を扱う。1つ目は固有方程式を早く解くちょっとした技。2つ目以降では固有値と固有ベクトルの使われ道の例を紹介する。
+\paragraph{2次正方行列に対する固有方程式の解き方のコツ}
+2次正方行列の場合、重複を許して高々2個の固有値が存在する. この固有値を$\alpha,\beta$とする。
+ある行列の特性方程式は、
+\begin{align*}
+    \det\begin{bmatrix}
+        a - \lambda & b \\ c & d - \lambda
+    \end{bmatrix} &= \lambda^2 -(a+d)\lambda + ad-bd \\
+    &=\lambda^2 - \operatorname{tr}(A)\lambda + \det(A)\quad (=0)
+\end{align*}
+解と係数の関係より、
+\begin{equation}
+    \alpha + \beta = \operatorname{tr}(A),\quad \alpha\beta = \det(A) \label{eq:det_tr}
+\end{equation}
+$\operatorname{tr}(A)$は「$A$のトレース」といい、対角要素の和である。
+これを知っていれば特性方程式を解かずとも、固有値を求めることが可能である。既出の
+\[
+A = \begin{bmatrix}
+    2 & -1 \\ -1 & 2
+\end{bmatrix}\]
+の固有値は足して4で掛けて3より、1と3と求められる。
+\begin{tcolorbox}[colframe=black!75,colback=white,title=トレースと行列式に現れる固有値]
 \begin{itemize}
-    \item n個の固有値の積は行列式に等しい
-    \item n個の固有値の和はn個の対角要素の和に等しい(「Aのトレース」という)
+    \item $n$個の固有値の積は行列式に等しい
+    \item $n$個の固有値の和は$n$個の対角要素の和に等しい
 \end{itemize}
 \end{tcolorbox}
+\paragraph{固有値の求める行為と多項式の根の求解が同値}
+特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より, 
+    高校数学で解いたような$x^5-1=0$のような特例は存在するものの、
+    一般的な問題に対しては解の公式的なものは存在しないことが証明されている. 
+    固有値は特性方程式(代数的方程式)で
+    また, 行列式の計算自体が実際の数値計算では避けられる. 
+    多数の固有値を求める場合は, 反復法が用いられている. 
+
+
+
+固有値に関する補足知識である.固有値と行列におけるおもしろい関係を紹介する.これは固有値の\uline{検算}として使えるだろう.
+
 \noindent
 固有値が2つであることが既知である場合は連立方程式で求めることが可能ということでもある.
 これは2次正方行列に対する固有値を求めるときに強い.演習問題で扱う.
