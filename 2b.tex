@@ -364,14 +364,25 @@ A = \begin{bmatrix}
 \subsection{実対称行列と対角化}
 \subsubsection{対角可能条件}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
-ここでは必ず対角可能となる条件を述べる.下記の条件を満たさなくてもまぐれでできてしまうこともある.
+ここでは、満たせば対角化可能であることが保証される「十分条件」と、
+対角化可能であることと同値な「必要十分条件」の2種類を述べる。
 \hypertarget{parametric}{}
-\begin{tcolorbox}[colframe=black!75,colback=white,title=対角可能条件]
-\begin{itemize}
-    \item 固有値がすべて異なる場合,固有ベクトルは線形独立である.\\
-     n個の異なる固有値を持つ$n$次正方行列は必ず対角化可能である.
-    \item (重要)\textbf{行列の要素が実数かつ対称である「実対称行列」は必ず対角化可能である.}
-\end{itemize}
+\begin{tcolorbox}[colframe=black!75,colback=white,title=対角化可能条件]
+    $A$ を $n$ 次正方行列とし，複素数の範囲で考える．
+    $\lambda_1,\dots,\lambda_r$ を $A$ の相異なる固有値，
+    $m_i$ を $\lambda_i$ の代数的重複度，
+    $W(\lambda_i)$ を $\lambda_i$ に対する固有空間とする．
+    \begin{itemize}
+        \item \textbf{十分条件：}\par
+        \begin{itemize}
+            \item 特性方程式の解が単根
+            \item $A$ が正規行列（$A^*A=AA^*$）である．特に実対称行列・エルミート行列・ユニタリ行列
+        \end{itemize}
+        \item \textbf{必要十分条件：}\par
+        \begin{itemize}
+            \item $A$ は $n$ 個の線形独立な固有ベクトルをもつ
+        \end{itemize}
+    \end{itemize}
 \end{tcolorbox}
 この対称行列が今回のカギである.出題される行列はこれを満たす.対称行列とは対角要素を対象の軸として,要素が線対象な行列を指す.
 例えば,
