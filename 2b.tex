@@ -59,6 +59,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 と$A$と$B$が入れ替わったような関係がある。対角化では本来より厳密にいうと、「相似変換$P^{-1}BP$が対角行列になる」ことである。式\eqref{eq:diagonalization}と見比べてみると一致する。
 
 では対角化はどのようにやるのか？試験では「固有値分解」を用いる。固有値分解について一旦以下にまとめる。
+\hypertarget{eigdec}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
     $n\times n$行列$A$がn個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
     それらを固有ベクトル行列$S$の列ベクトルとする.つまり,
@@ -361,62 +362,272 @@ A = \begin{bmatrix}
 \noindent
 固有値が2つであることが既知である場合は連立方程式で求めることが可能ということでもある.
 これは2次正方行列に対する固有値を求めるときに強い.演習問題で扱う.
-\subsection{実対称行列と対角化}
-\subsubsection{対角可能条件}
+\subsection{対角化}
+\subsubsection{対角可能条件}\label{subsub:diag_cond}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
 ここでは、満たせば対角化可能であることが保証される「十分条件」と、
-対角化可能であることと同値な「必要十分条件」の2種類を述べる。
+対角化可能であることと同値な「必要十分条件」の2種類を述べる。注意としては十分条件は逆(必要条件)は成り立たない。つまり、「対角化可能な行列なら十分条件の性質を満たす」とは限らないということである。
 \hypertarget{parametric}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=対角化可能条件]
-    $A$ を $n$ 次正方行列とし，複素数の範囲で考える．
-    $\lambda_1,\dots,\lambda_r$ を $A$ の相異なる固有値，
-    $m_i$ を $\lambda_i$ の代数的重複度，
-    $W(\lambda_i)$ を $\lambda_i$ に対する固有空間とする．
+    $A$ を $n$ 次正方行列とし, $\lambda_1,\dots,\lambda_r$ を $A$ の相異なる固有値とする。
     \begin{itemize}
         \item \textbf{十分条件：}\par
         \begin{itemize}
-            \item 特性方程式の解が単根
-            \item $A$ が正規行列（$A^*A=AA^*$）である．特に実対称行列・エルミート行列・ユニタリ行列
+            \item[(a)] 特性方程式の解が単根
+            \item[(b)] $A^TA=AA^T$が成り立つ．具体的には実対称行列や直交行列
         \end{itemize}
         \item \textbf{必要十分条件：}\par
         \begin{itemize}
-            \item $A$ は $n$ 個の線形独立な固有ベクトルをもつ
+            \item[(c)] $A$ は $n$ 個の線形独立な固有ベクトルをもつ
         \end{itemize}
     \end{itemize}
+    ただし、これらは一部である。
 \end{tcolorbox}
-この対称行列が今回のカギである.出題される行列はこれを満たす.対称行列とは対角要素を対象の軸として,要素が線対象な行列を指す.
-例えば,
-\[
-    \begin{bmatrix}
-        2 & 1 & 1 \\
-        1 & 2 & 1 \\
-        1 & 1 & 2
-    \end{bmatrix},\quad
-    \begin{bmatrix}
-        5 & 4 & -2 \\4 & -1 & 4 \\ -2 & 4 & 5
-    \end{bmatrix}
-\]
-などである.重要なのはこれに限らない.対称行列はあくまで\textbf{必ず}対角化可能とである.対角化ができる行列であれば対称行列でなくてもいい.しかし,テストでは対称行列が出題される.それはなぜか？
-答えは対称行列が持つ\uline{とてつもなく重要な定理が絡んでいるからである}.それは行列$A$が対称行列であるならば$A=S\Lambda S^{-1}$において,行列$S$は\textbf{直交行列}$Q$となることである！
-次のセクションで説明するが,「冪乗」と「逆行列」に対して強力である.行列の数値計算にとっても直交行列は非常に安定で, 有用性を話せばキリがない. 
+それぞれ証明していく.十分条件(a)は(c)を使って証明するので,先に(c)から始める.
+\paragraph{必要十分条件(c)の証明}
+示すことは「$A$が対角化可能 $\iff$ $A$が$n$個の線形独立な固有ベクトルをもつ」である.
+\begin{framed}
+    $S=\begin{bmatrix}\symbfit{s}_1&\cdots&\symbfit{s}_n\end{bmatrix}$を正則行列, $\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$を対角行列とする.
+    $S$は正則なので, 左から$S$をかける操作は$S^{-1}$をかければ元に戻せる\uline{可逆な操作}である.したがって
+    \[
+        S^{-1}AS=\Lambda \iff AS=S\Lambda
+    \]
+    さらに$AS=S\Lambda$を列ごとに見ると(式\eqref{eq:AB_col}), 左辺の第$i$列は$A\symbfit{s}_i$, 右辺の第$i$列は$\lambda_i\symbfit{s}_i$であるから,
+    \[
+        S^{-1}AS=\Lambda \iff A\symbfit{s}_i = \lambda_i\symbfit{s}_i\qquad(i=1,\dots,n)
+    \]
+    また「$S$が正則」$\iff$「列ベクトル$\symbfit{s}_1,\dots,\symbfit{s}_n$が線形独立」であり, 線形独立ならどれも$\mathbf{0}$ではないので$\symbfit{s}_i$は固有ベクトルである(式\eqref{eq:def_eig}).
 
-\subsubsection{直交行列の性質と冪乗計算}
-実対称行列は対角可能条件を満たすこともさることながら, 行列$S$を直交行列に\uline{することができる}(ここは厳密に言っておく)ことが恐ろしい. 
-直交行列にする方法はこの後説明すが, まず直交行列がなんなのかわからないといけない. 直交行列は端的に言うと, 
-\[Q^{-1} = Q^T\]
-が成り立つ. これは凄まじい. $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない. 
-しかし, ガウス-ジョルダン法は一切不要である. 転置するだけで良い. 
-以下の法則が成り立つ.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=直交行列Qと対角化]
-    直交行列$Q$は$Q^{-1}=Q^T$が成り立つので,
+    以上より, 「正則な$S$で対角化できる」ことと「線形独立な固有ベクトルを$n$本並べて$S$を作れる」ことは, 同じことを言い換えただけである.
+    $\Leftarrow$の向きは\hyperlink{eigdec}{固有値分解}の囲みで示した計算そのものであり, それを逆にたどれば$\Rightarrow$も言える.
+\end{framed}
+つまり, 対角化できるかどうかは「\uline{線形独立な固有ベクトルを$n$本集められるか}」だけで決まる.十分条件(a)(b)は, それを保証してくれる便利な目印にすぎない.
+
+\paragraph{十分条件(a)の証明}
+特性方程式の解が単根であるとは, $n$個の固有値$\lambda_1,\dots,\lambda_n$が\textbf{すべて相異なる}ということである.そこで次を示せば, 必要十分条件(c)から対角化可能が言える.
+\begin{center}
+    \uline{相異なる固有値に対する固有ベクトルは線形独立である}
+\end{center}
+\begin{framed}
+    $\lambda_1,\dots,\lambda_n$は相異なる固有値, $\symbfit{x}_1,\dots,\symbfit{x}_n$はそれぞれに対する固有ベクトルとする.
+    $\symbfit{x}_1,\dots,\symbfit{x}_n$が線形従属であると仮定する.
+    $\symbfit{x}_1,\dots,\symbfit{x}_k$が線形従属となる最小の$k$をとる.$\symbfit{x}_1\neq\mathbf{0}$なので$k\geq 2$であり, 最小性から$\symbfit{x}_1,\dots,\symbfit{x}_{k-1}$は線形独立である.
+    したがって$\symbfit{x}_k$は残りの線形結合で表せる\footnote{$a_1\symbfit{x}_1+\cdots+a_k\symbfit{x}_k=\mathbf{0}$となる自明でない係数があり, $a_k=0$だと$\symbfit{x}_1,\dots,\symbfit{x}_{k-1}$の線形独立性に反するので$a_k\neq0$. 両辺を$a_k$で割って移項すればよい.}.
+    \begin{equation}
+        \symbfit{x}_k = c_1\symbfit{x}_1 + \cdots + c_{k-1}\symbfit{x}_{k-1} \label{eq:xk_comb}
+    \end{equation}
+    式\eqref{eq:xk_comb}の両辺に左から$A$をかけたものと, 両辺を$\lambda_k$倍したものを並べる.
+    \begin{align*}
+        \lambda_k\symbfit{x}_k &= c_1\lambda_1\symbfit{x}_1 + \cdots + c_{k-1}\lambda_{k-1}\symbfit{x}_{k-1} \\
+        \lambda_k\symbfit{x}_k &= c_1\lambda_k\symbfit{x}_1 + \cdots + c_{k-1}\lambda_k\symbfit{x}_{k-1}
+    \end{align*}
+    辺々引くと
+    \[
+        \mathbf{0} = c_1(\lambda_1-\lambda_k)\symbfit{x}_1 + \cdots + c_{k-1}(\lambda_{k-1}-\lambda_k)\symbfit{x}_{k-1}
+    \]
+    $\symbfit{x}_1,\dots,\symbfit{x}_{k-1}$は線形独立なので, 係数はすべて0である.固有値は相異なるので$\lambda_i-\lambda_k\neq0$であり, $c_1=\cdots=c_{k-1}=0$.
+    すると式\eqref{eq:xk_comb}より$\symbfit{x}_k=\mathbf{0}$となり, 固有ベクトルが非零であることに矛盾する.
+    よって$\symbfit{x}_1,\dots,\symbfit{x}_n$は線形独立であり, (c)より$A$は対角化可能である.
+\end{framed}
+冒頭で注意した通り, 逆は成り立たない.重根をもっていても対角化可能な行列はあるし, 対角化できない行列もある.
 \[
-    A = Q\Lambda Q^T 
+    I=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+    J=\begin{bmatrix}1&1\\0&1\end{bmatrix}
 \]
+どちらも固有値は$1$(重根)である.$I$はすでに対角行列なので当然対角化可能である.一方$J$は, $(J-I)\symbfit{x}=\mathbf{0}$を解くと固有空間が$t\begin{bmatrix}1&0\end{bmatrix}^T$の直線しかなく, 線形独立な固有ベクトルが1本しかとれない.よって(c)より$J$は対角化できない.
+
+\paragraph{十分条件(b)について}
+$A^TA=AA^T$を満たす(実)行列を\textbf{正規行列}$_{\textbf{normal matrix}}$という.
+\begin{itemize}
+    \item 実対称行列：$A^T=A$なので, $A^TA=AA=AA^T$は自明に成り立つ.
+    \item 直交行列：後で示す通り$Q^TQ=I$かつ$QQ^T=I$なので, 両辺とも$I$で成り立つ.
+\end{itemize}
+\begin{enumerate}[label=※]
+    \item 試験では実数範囲の行列を扱うが、直交行列が対角可能であることは複素数の範囲まで考慮する必要がある。例えば$90^\circ$回転の行列$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$は直交行列だが, 特性方程式は$\lambda^2+1=0$で固有値は$\pm i$となり, 実数の範囲では対角化できない.
+\end{enumerate}
+テストで出題されるのは\textbf{実対称行列}である.そこで, 十分条件(b)を実対称行列に限って証明する.
+順番が前後してしまうため、その証明は次節の固有値と固有ベクトルの話の中で行う。証明の結果がそのまま「$A=Q\Lambda Q^T$と対角化できる」という形で得られる.
+
+\subsubsection{実対称行列の対角化}\label{subsub:sym_only}
+繰り返しになるが、テストで出題される行列は実対称行列のみである。そこで以降は対称行列に対する対角化にフォーカスして説明していく。
+
+対称行列は\textbf{必ず}対角化可能であるが, 対角化ができる行列が対称行列に限られるわけではない.それでもテストでは対称行列が出題される.それはなぜか？
+
+答えは対称行列が持つ\uline{とてつもなく重要な定理が絡んでいるからである}.
+固有値分解$A=S\Lambda S^{-1}$において, $A$が実対称行列ならば, 行列$S$を\textbf{直交行列}$Q$に\uline{することができる}(ここは厳密に言っておく).直交行列は$Q^{-1}=Q^T$を満たすので,
+\begin{center}
+    \textbf{対称行列なので, 固有値分解は}$\quad A = S\Lambda S^{-1}\quad\longrightarrow\quad A=Q\Lambda Q^{T}$
+\end{center}
+となる.
+すぐわかるメリットは逆行列を求める必要がなく、転置するだけで済むということである。
+これが「冪乗」と「逆行列」(いづれも後に説明)に対して強力である. 行列の数値計算にとっても直交行列は非常に安定で, 有用性を話せばキリがない. ではその直交行列とはどのようなものだろうか？
+\paragraph{直交行列$Q$とは}
+正規直交ベクトルについてはSection.\ref{subsubsec:orthonormal}ですでに扱った.
+式\eqref{eq:def_orthnormal}を満たすベクトルの組は, 長さが1で互いに直交しており, 互いに直交する非零ベクトルなので\textbf{線形独立}でもあった.
+ここではそれを\uline{列ベクトルとして並べた行列}を考える.
+\[
+Q = \begin{bmatrix}
+    &&\\
+    \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
+    &&
+\end{bmatrix}\quad(\symbfit{q}_1,\symbfit{q}_2,\symbfit{q}_3\text{は正規直交ベクトル})
+\]
+このような行列$Q$は$Q^TQ=I$が成り立つ.$Q^TQ$の$(i,j)$要素は$\symbfit{q}_i^T\symbfit{q}_j$なので, 式\eqref{eq:def_orthnormal}がそのまま現れる.
+\begin{align}
+    Q^TQ =
+    \begin{bmatrix}
+       \symbfit{q}^T_1 \\
+       \symbfit{q}^T_2 \\
+       \symbfit{q}^T_3
+    \end{bmatrix}
+    \begin{bmatrix}
+       \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \symbfit{q}_1^{T}\symbfit{q}_1 & \symbfit{q}_1^{T}\symbfit{q}_2 & \symbfit{q}_1^{T}\symbfit{q}_3 \\
+        \symbfit{q}_2^{T}\symbfit{q}_1 & \symbfit{q}_2^{T}\symbfit{q}_2 & \symbfit{q}_2^{T}\symbfit{q}_3 \\
+        \symbfit{q}_3^{T}\symbfit{q}_1 & \symbfit{q}_3^{T}\symbfit{q}_2 & \symbfit{q}_3^{T}\symbfit{q}_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+    \end{bmatrix}=I
+\end{align}
+\begin{tcolorbox}[colframe=black!75,colback=white,title=直交行列$Q$の性質]
+正規直交ベクトル(式\eqref{eq:def_orthnormal})を列ベクトルにもつ正方行列$Q$を\textbf{直交行列}$_{\textbf{orthogonal matrix}}$という.直交行列は
+\begin{equation}
+    Q^TQ=I\label{eq:QTQI}
+\end{equation}
+式\eqref{eq:QTQI}と逆行列の定義から、
+\begin{equation}
+    Q^{-1}=Q^T \label{eq:Q-1T}
+\end{equation}
 が成り立つ.
 \begin{enumerate}[label=※]
-    \item 例に挙げた式(\ref{eq:ex_dia})の行列は成り立たない.そもそも, 実対称行列ではないからである.
+    \item $Q$は正方行列なので, 式\eqref{eq:QTQI}から$Q^T$は$Q$の逆行列であり, $QQ^T=I$も成り立つ.
+    \item 直交行列どうしの積も直交行列である.$(Q_1Q_2)^T(Q_1Q_2)=Q_2^TQ_1^TQ_1Q_2=Q_2^TQ_2=I$となるからである.
+    \item また,正規でなくても直交ベクトルの場合,
+    \[
+    A^T A=D \qquad(D\text{は対角行列であり,}D=\mathrm{diag}(\|\symbfit{a}_1\|^2,\dots,\|\symbfit{a}_n\|^2))\]
 \end{enumerate}
 \end{tcolorbox}
+$S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求める必要があるのか」と思っていた人がいるかもしれない.
+しかし, $S$が直交行列$Q$になればガウス-ジョルダン法は一切不要である.転置するだけで良い.
+
+\paragraph{固有値と固有ベクトルの性質}
+ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の(実対称行列に限った)証明であり, スペクトル定理そのものである.
+\begin{enumerate}[label=性質\arabic*：]
+    \item \textbf{固有値はすべて実数}\par
+$Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でなければならない(回転行列のように複素数の固有値が出てくると困る).実対称行列ではこれが保証される.
+\begin{framed}
+    $A$を実対称行列とし, $A\symbfit{x}=\lambda\symbfit{x}$\;($\lambda\in\mathbb{C}$, $\symbfit{x}\in\mathbb{C}^n$, $\symbfit{x}\neq\mathbf{0}$)とする.
+    両辺の複素共役をとると, $A$の要素は実数なので$\overline{A}=A$であり,
+    \[
+        A\overline{\symbfit{x}} = \overline{\lambda}\,\overline{\symbfit{x}}
+    \]
+    $\overline{\symbfit{x}}^TA\symbfit{x}$を2通りに計算する.
+    \begin{align*}
+        \overline{\symbfit{x}}^T(A\symbfit{x}) &= \lambda\,\overline{\symbfit{x}}^T\symbfit{x} \\
+        \overline{\symbfit{x}}^TA\symbfit{x} = \overline{\symbfit{x}}^TA^T\symbfit{x} = (A\overline{\symbfit{x}})^T\symbfit{x} &= \overline{\lambda}\,\overline{\symbfit{x}}^T\symbfit{x}\quad(A=A^T\text{を用いた})
+    \end{align*}
+    辺々引いて$(\lambda-\overline{\lambda})\,\overline{\symbfit{x}}^T\symbfit{x}=0$.
+    ここで$\overline{\symbfit{x}}^T\symbfit{x}=|x_1|^2+\cdots+|x_n|^2>0$\;($\symbfit{x}\neq\mathbf{0}$)なので, $\lambda=\overline{\lambda}$, つまり$\lambda$は実数である.
+\end{framed}
+固有値が実数なら$A-\lambda I$は実数の行列なので, $(A-\lambda I)\symbfit{x}=\mathbf{0}$を実数の範囲で解けば固有ベクトルも実数でとれる.以降, 固有値・固有ベクトルはすべて実数で考える.
+
+    \item \textbf{異なる固有値の固有ベクトルは直交する}\par
+\[\begin{cases}
+A\symbfit{x}_i=\lambda_i\symbfit{x}_i\\
+A\symbfit{x}_j=\lambda_j\symbfit{x}_j
+\end{cases}\qquad(\lambda_i\neq\lambda_j)\]
+とすると
+\begin{align*}
+\symbfit{x}_i^TA\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j \quad (\text{2式目の両辺に左から}\;\symbfit{x}_i^T\,)\\
+\symbfit{x}_i^TA^T\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j \quad(A=A^T\,)\\
+ (A\symbfit{x}_i)^T\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j\\
+ \lambda_i\,\symbfit{x}_i^T\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j\quad(\text{1式目を用いた})\\
+(\lambda_i-\lambda_j)\,\symbfit{x}_i^T\symbfit{x}_j&=0
+\end{align*}
+したがって $\lambda_i\neq\lambda_j$ なら $\symbfit{x}_i^T\symbfit{x}_j=0$（直交）.つまり,実対称行列においては異なる固有値に対する固有ベクトルは\textbf{互いに直交している}ことがわかる.
+すでに直交しているので, あとは各固有ベクトルを正規化(式\eqref{eq:q_1})するだけで正規直交ベクトルになる.
+
+\item \textbf{重根があっても$n$本の正規直交な固有ベクトルがとれる}\par
+性質2は\uline{異なる}固有値どうしの話であり, 重根があるときに固有ベクトルが$n$本そろうかまでは保証しない(行列$J$の例を思い出してほしい).実対称行列ではそれが必ずそろう.
+すなわち次を$n$についての数学的帰納法で示す.
+\begin{center}
+    $n$次実対称行列$A$に対して, $Q^TAQ=\Lambda$(対角行列)となる直交行列$Q$が存在する.
+\end{center}
+\begin{framed}
+    $n=1$のときは$A$自身が対角行列なので$Q=[1]$でよい.
+
+    $n-1$次の実対称行列で成り立つと仮定し, $A$を$n$次実対称行列とする.
+    \begin{enumerate}[label=\arabic*)]
+        \item 性質1より$A$は実数の固有値$\lambda_1$と実数の固有ベクトルをもつ.これを正規化したものを$\symbfit{q}_1$とする.
+        \item $\symbfit{q}_1$を含む$\mathbb{R}^n$の基底をとり, グラム--シュミットの正規直交化法(Section.\ref{subsec:gram})を$\symbfit{q}_1$から順に適用すると, $\symbfit{q}_1$はそのまま残り, 正規直交基底$\symbfit{q}_1,\symbfit{q}_2,\dots,\symbfit{q}_n$が得られる.これを並べた$P=\begin{bmatrix}\symbfit{q}_1&\cdots&\symbfit{q}_n\end{bmatrix}$は直交行列である.
+        \item $P^TAP$の第1列は$P^TA\symbfit{q}_1=\lambda_1P^T\symbfit{q}_1=\lambda_1\symbfit{e}_1$である($P^T\symbfit{q}_1$の第$i$要素は$\symbfit{q}_i^T\symbfit{q}_1$).
+        さらに$(P^TAP)^T=P^TA^TP=P^TAP$より$P^TAP$も対称行列なので, 第1行も$\lambda_1$以外は0である.よって
+        \[
+            P^TAP = \begin{bmatrix}\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & A'\end{bmatrix}\qquad(A'\text{は}n-1\text{次の実対称行列})
+        \]
+        \item 仮定より, $Q'^TA'Q'=\Lambda'$(対角行列)となる$n-1$次の直交行列$Q'$がある.そこで
+        \[
+            Q = P\begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'\end{bmatrix}
+        \]
+        とおく.右側の行列も列が正規直交なので直交行列であり, 直交行列の積なので$Q$も直交行列である.そして
+        \[
+            Q^TAQ =
+            \begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'^T\end{bmatrix}
+            \begin{bmatrix}\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & A'\end{bmatrix}
+            \begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'\end{bmatrix}
+            = \begin{bmatrix}\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & Q'^TA'Q'\end{bmatrix}
+            = \begin{bmatrix}\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & \Lambda'\end{bmatrix}
+        \]
+        となり対角行列である.
+    \end{enumerate}
+    以上より, すべての$n$で成り立つ.
+\end{framed}
+$Q^TAQ=\Lambda$の両辺に左から$Q$, 右から$Q^T$をかければ$A=Q\Lambda Q^T$である.$Q$の列は正規直交なので線形独立であり, 必要十分条件(c)も満たしている.
+これで十分条件(b)を実対称行列について証明できた.
+\end{enumerate}
+これらをまとめたのが以下の定理である.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
+    すべての実対称行列$_{\text{real symmetric matrix}}$は,実数固有値からなる$\Lambda$と正規直交する固有ベクトルからなる行列$Q$を用いて,$A=Q\Lambda Q^T$と分解される.：
+    \begin{center}
+        \textbf{実対称行列の対角化}$\qquad A=Q\Lambda Q^{-1}=Q\Lambda Q^T$ただし,$Q^{-1}=Q^T$
+    \end{center}
+\end{tcolorbox}
+\begin{enumerate}[label=※]
+    \item 幾何や物理では「主軸定理」と呼ぶ
+\end{enumerate}
+
+この定理は\uline{$Q\Lambda Q^T$と「することが可能」と言うことを強調したい}.対称行列の固有ベクトルは互いに直交するが,求めたままでは$\|\symbfit{q}_i\|=1$を満たすとは限らない.直交行列$Q$を出現させるには\textbf{正規化}(式\eqref{eq:q_1})が必要である.
+Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$倍された形で求まるので,
+\[
+    t\begin{bmatrix}
+        1 \\ 1
+    \end{bmatrix}\quad\to\qquad
+    \tilde{t}\begin{bmatrix}
+        1/\sqrt{2} \\ 1/\sqrt{2}
+    \end{bmatrix}
+\]
+とすれば条件を満たす.$t$倍しても固有ベクトルなので, 正規化しても固有ベクトルのままである.
+
+実際の計算では, 証明のように帰納法を回す必要はない.手順は次の通りである.
+\begin{itemize}
+    \item 異なる固有値の固有ベクトルどうしは性質2より自動的に直交しているので, 正規化するだけでよい.
+    \item 重根$\lambda$(重複度$m$)の固有空間からは, 性質3より線形独立な固有ベクトルが$m$本とれる.ただしそれらが直交しているとは限らないので, その$m$本にグラム--シュミットの正規直交化法(Section.\ref{subsec:gram})を適用する.固有空間の中で線形結合をとっているだけなので, 結果も固有ベクトルである.
+\end{itemize}
+
+一応, 逆に$Q\Lambda Q^T$が実対称行列であることも確認してみよう.
+\[
+   A^T =(Q\Lambda Q^T)^T = (Q^T)^T \Lambda^T Q^T=Q\Lambda Q^T = A\qquad \therefore\;A^T = A
+\]
+つまり「直交行列で対角化できる」ことと「実対称行列である」ことは同値である.固有値分解は対称行列でなくても条件をみたせば可能であるが,固有ベクトルを互いに直交するようにとれることは対称行列特有の性質である.
+
+\subsubsection{直交行列の恩恵と冪乗計算}\label{subsub:power}
 実際に対称行列の固有値分解の結果をみせる.行列$Q$の要素は汚くなりがちである.
 \begin{align*}
     A &= Q\Lambda Q^T\\[2mm]
@@ -429,7 +640,7 @@ A = \begin{bmatrix}
     \begin{bmatrix}
     1/\sqrt{3} & 1/\sqrt{2} & 1/\sqrt{6} \\
         1/\sqrt{3} & -1/\sqrt{2} & 1/\sqrt{6} \\
-        1/\sqrt{3} & 0 & -2/\sqrt{6} 
+        1/\sqrt{3} & 0 & -2/\sqrt{6}
     \end{bmatrix}
     \begin{bmatrix}
         4 & & \\
@@ -442,13 +653,16 @@ A = \begin{bmatrix}
     1/\sqrt{6} & 1/\sqrt{6} & -2/\sqrt{6}
 \end{bmatrix}
 \end{align*}
-\hspace{1em}
-限られた時間で対角化を行うことを考えると,逆行列も求める時間を作るのは難しいからだと考えられる.
-そもそもこんな逆行列なんて求めたくもない. 
+固有値$1$は重根であるが, 性質3の通り固有ベクトルが2本とれており, 互いに直交するように選ばれている.
 \begin{enumerate}[label=※]
-    \item 数値計算では$Q^{-1} = Q^T$より安定して逆行列を求められるため重宝される. シンプルな例として, 
-    \[Q\symbfit{x} = \symbfit{b} \qquad \therefore:\symbfit{x} = Q^T\symbfit{b}\qquad(Q^TQ = I)\]
-    で一撃である. 
+    \item 例に挙げた式(\ref{eq:ex_dia})の行列では$Q\Lambda Q^T$とはできない.そもそも, 実対称行列ではないからである.
+\end{enumerate}
+限られた時間で対角化を行うことを考えると,逆行列も求める時間を作るのは難しいからだと考えられる.
+そもそもこんな逆行列なんて求めたくもない.
+\begin{enumerate}[label=※]
+    \item 数値計算では$Q^{-1} = Q^T$より安定して逆行列を求められるため重宝される. シンプルな例として,
+    \[Q\symbfit{x} = \symbfit{b} \qquad \therefore\;\symbfit{x} = Q^T\symbfit{b}\qquad(Q^TQ = I)\]
+    で一撃である.
 \end{enumerate}
 
 さて対角化によってどんなメリットがあるのだろうか？例として冪乗計算の高速性が挙げられる(これはテストに出る).
@@ -457,13 +671,13 @@ A = \begin{bmatrix}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=Aのk乗行列]
 直交行列となるかどうか関係なく,冪乗はシンプルな計算となる.テストでは直交行列が出現するが,そうでなくても冪乗計算が高速になることを示したい.
 \paragraph{直交行列が出現する場合}
-\begin{align*}   
+\begin{align*}
 A^k&=Q\Lambda Q^T\cdot Q\Lambda Q^T\cdots Q\Lambda Q^T\\
 &\text{$Q^TQ=I\;(Q^{-1}=Q^T)$より}\\
 &=Q\Lambda^k Q^T
 \end{align*}
 \paragraph{直交行列が出現しない場合}
-\begin{align*}   
+\begin{align*}
 A^k&=S\Lambda S^{-1}\cdot S\Lambda S^{-1}\cdots S\Lambda S^{-1}\\
 &\text{$S^{-1}S=I$より}\\
 &=S\Lambda^k S^{-1}
@@ -498,131 +712,6 @@ $    \begin{bmatrix}
     \begin{bmatrix}
         1^k & \\ & 6^k\\
     \end{bmatrix}$は実際に計算してみるとわかる.(Section.\ref{subsub:I_and_P}の対角行列$D$の話より当たり前(?))
-\subsubsection{直交行列$Q$とは}
-まず,行列の各列ベクトルが直交するかの確認は,すでに互いに内積をとって0か調べる手段はお教えしている.
-直交行列$Q$というものがどのようなものかについて説明する.
-\[
-Q = \begin{bmatrix}
-    &&\\
-    \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
-    &&
-\end{bmatrix}\quad(\symbfit{q}_i\text{は列ベクトル})
-\]
-このような行列を用意した.この列ベクトル達は式(\ref{eq:q_iq_j})を満たす.
-\begin{equation}
-    \symbfit{q}^T_i\symbfit{q}_j = 
-    \begin{cases}
-        1 \quad(i=j)\\
-        0 \quad(i\neq j)
-    \end{cases}\label{eq:q_iq_j}
-\end{equation}
-この場合,
-\begin{itemize}
-    \item $\|\symbfit{q}_i\|=1$
-    \item 内積0より互いに直交
-    \item 直交なので,\textbf{線形独立}
-\end{itemize}
-この3つを満たしていることを意味しており,上2つを満たすベクトル達を\textbf{正規直交}という.このようなベクトルからなる行列$Q$は$Q^TQ=I$が成り立つ.
-\begin{align}
-    Q^TQ = 
-    \begin{bmatrix}
-       \symbfit{q}^T_1 \\
-       \symbfit{q}^T_2 \\
-       \symbfit{q}^T_3
-    \end{bmatrix}
-    \begin{bmatrix}
-       \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3  
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-        \symbfit{q}_1^{T}\symbfit{q}_1 & \symbfit{q}_1^{T}\symbfit{q}_2 & \symbfit{q}_1^{T}\symbfit{q}_3 \\
-        \symbfit{q}_2^{T}\symbfit{q}_1 & \symbfit{q}_2^{T}\symbfit{q}_2 & \symbfit{q}_2^{T}\symbfit{q}_3 \\
-        \symbfit{q}_3^{T}\symbfit{q}_1 & \symbfit{q}_3^{T}\symbfit{q}_2 & \symbfit{q}_3^{T}\symbfit{q}_3
-    \end{bmatrix}
-    = 
-    \begin{bmatrix}
-        1 & 0 & 0 \\
-        0 & 1 & 0 \\
-        0 & 0 & 1
-    \end{bmatrix}=I
-\end{align}
-\begin{tcolorbox}[colframe=black!75,colback=white,title=直交行列$Q$が満たす条件]
-式(\ref{eq:q_iq_j})が成り立つ列ベクトルからなる行列(例に挙げた行列$Q$)を\textbf{直交行列}という.加えて直交行列は
-\begin{align}
-    Q^TQ&=I\label{eq:QTQI}\\
-    Q^{-1}&=Q^T \label{eq:Q-1T}   
-\end{align}
-が成り立つ.
-\begin{enumerate}[label=※]
-    \item また,正規でなくても直交ベクトルの場合,
-    \[
-    A^T A=D \qquad(Dは\text{対角行列であり,}D=\mathrm{diag}(\|\mathbf a_1\|^2,\dots,\|\mathbf a_n\|^2)\geq 0)\]
-\end{enumerate}
-\end{tcolorbox}
-\subsubsection{実対称行列$A$において,$A\symbfit{x}=λ\symbfit{x}$が持つ特別な性質}
-ここでは実対称行列$A$にフォーカスして,実対称行列に成り立つ特別な性質を見てみよう.実対称行列は対称なので,$A=A^T$ を満たす.このとき，固有値が異なる固有ベクトルは必ず直交する.証明する.
-\[\begin{cases}
-A\symbfit{x}_i=\lambda_i\symbfit{x}_i\\
-A\symbfit{x}_j=\lambda_j\symbfit{x}_j
-\end{cases}\]
-とすると
-\begin{align*}
-\symbfit{x}_i^TA\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j \quad (\text{両辺に}\;\symbfit{x}_i^T\,)\\
-\symbfit{x}_i^TA^T\symbfit{x}_j&=\lambda_j\,\symbfit{x}_i^T\symbfit{x}_j \quad(A=A^T\,)\\
- (A\symbfit{x}_i)^T\symbfit{x}_j&=\lambda_i\,\symbfit{x}_i^T\symbfit{x}_j\\
- (\lambda_i\symbfit{x}_i)^T\symbfit{x}_j&=\lambda_i\,\symbfit{x}_i^T\symbfit{x}_j\\
-(\lambda_i-\lambda_j)\,\symbfit{x}_i^T\symbfit{x}_j&=0\\
-\end{align*}
-したがって $\lambda_i\neq\lambda_j$ なら $\symbfit{x}_i^T\symbfit{x}_j=0$（直交）.つまり,実対称行列においては固有ベクトルは\textbf{互いに直交している}ことがわかる.
-つまり,この固有ベクトルはすでに直交しているので,正規化すると正規直交な固有ベクトルを列にもつ直交行列 $Q$（$Q^TQ=I$）が作れてしまう.また,$Q^TQ=I$は$Q^{-1}Q=I$より$Q^T=Q^{-1}$が成り立つ(直交行列の重要性質).
-これらをまとめたのが以下の定理である.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
-    すべての実対称行列$_{\text{real symmetric matrix}}$は,実数固有値からなる$\Lambda$と正規直交する固有ベクトルからなる行列$Q$を用いて,$A=Q\Lambda Q^T$と分解される.：
-    \begin{center}
-        \textbf{実対称行列の対角化}$\qquad A=Q\Lambda Q^{-1}=Q\Lambda Q^T$ただし,$Q^{-1}=Q^T$
-    \end{center}
-\end{tcolorbox}
-\begin{enumerate}[label=※]
-    \item 幾何や物理では「主軸定理」と呼ぶ
-\end{enumerate}
-
-この定理は\uline{$Q\Lambda Q^T$と「することが可能」と言うことを強調したい}.対称行列の固有ベクトルは互いに直交するが,必ずしも$\|\symbfit{q}_i\|=1$を満たすとは限らない.直交行列$Q$を出現させるにはこの条件が必要である.
-この条件を満たす列ベクトルの例としては,
-\[
-\dfrac{1}{\sqrt{2}}
-\begin{bmatrix}
-    1 \\ 1
-\end{bmatrix},\quad
-\dfrac{1}{3}
-\begin{bmatrix}
-    1 \\ \sqrt{2} \\ 0
-\end{bmatrix}
-\]
-などが挙げられる.対称行列から求められた列ベクトルはこの条件を満たすように\textbf{正規化}する必要がある.
-\begin{enumerate}[label=※]
-    \item \textbf{正規化}：各列ベクトルが$\|x\|=1$を満たさせること
-\end{enumerate}
-
-Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$倍された形で求まるので,
-\[
-    t\begin{bmatrix}
-        1 \\ 1
-    \end{bmatrix}\quad\to\qquad
-    \tilde{t}\begin{bmatrix}
-        1/\sqrt{2} \\ 1/\sqrt{2}
-    \end{bmatrix}
-\]
-とすれば条件を満たす.固有ベクトル全て正規化して行列の列ベクトルとすればそれが直交行列となる.
-
-固有値分解を対称行列に対して行うと,固有ベクトルは互いに直交するようにとれることをスペクトル定理が保証してくれている.固有値分解は対称行列でなくても条件をみたせば可能であるが,固有ベクトルが互いに直交することは対称行列特有の性質である.
-スペクトルの定理は実対称行列の固有ベクトルが直交しているという性質から,私たちが正規化することで,$Q\Lambda Q^T$とすることができるという内容である.
-\hyperlink{parametric}{対角可能条件}では実対称行列は対角化可能とあった.このスペクトルの定理はこの条件に通ずるところがある.スペクトルの定理によって,
-実対称行列が行列の冪乗をするにおいて,最適な行列であることを示している.
-一応$Q\Lambda Q^T$が実対称行列であることを確認してみよう.
-\[
-   A^T =(Q\Lambda Q^T)^T = (Q^T)^T \Lambda^T Q^T=Q\Lambda Q^T = A\qquad \therefore\;A^T = A
-\]
-証明完了
 \subsection{テスト問題で演習}
 \subsubsection{テストの見え方}
 テストでは対角化が出題されるため,対角化が可能な行列であることが前提である.加えて,冪乗計算の結果も出題される.今までの内容から考えるに,
