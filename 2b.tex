@@ -518,9 +518,8 @@ $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求�
 しかし, $S$が直交行列$Q$になればガウス-ジョルダン法は一切不要である.転置するだけで良い.
 
 \paragraph{固有値と固有ベクトルの性質}
-ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の(実対称行列に限った)証明であり, スペクトル定理そのものである.
-\begin{enumerate}[label=性質\arabic*：]
-    \item \textbf{固有値はすべて実数}\par
+ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の(実対称行列に限った)証明となる.
+\subparagraph{性質1：固有値はすべて実数}
 $Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でなければならない(回転行列のように複素数の固有値が出てくると困る).実対称行列ではこれが保証される.
 \begin{framed}
     $A$を実対称行列とし, $A\symbfit{x}=\lambda\symbfit{x}$\;($\lambda\in\mathbb{C}$, $\symbfit{x}\in\mathbb{C}^n$, $\symbfit{x}\neq\mathbf{0}$)とする.
@@ -538,7 +537,7 @@ $Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でな
 \end{framed}
 固有値が実数なら$A-\lambda I$は実数の行列なので, $(A-\lambda I)\symbfit{x}=\mathbf{0}$を実数の範囲で解けば固有ベクトルも実数でとれる.以降, 固有値・固有ベクトルはすべて実数で考える.
 
-    \item \textbf{異なる固有値の固有ベクトルは直交する}\par
+\subparagraph{性質2：異なる固有値の固有ベクトルは直交する}
 \[\begin{cases}
 A\symbfit{x}_i=\lambda_i\symbfit{x}_i\\
 A\symbfit{x}_j=\lambda_j\symbfit{x}_j
@@ -554,7 +553,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
 したがって $\lambda_i\neq\lambda_j$ なら $\symbfit{x}_i^T\symbfit{x}_j=0$（直交）.つまり,実対称行列においては異なる固有値に対する固有ベクトルは\textbf{互いに直交している}ことがわかる.
 すでに直交しているので, あとは各固有ベクトルを正規化(式\eqref{eq:q_1})するだけで正規直交ベクトルになる.
 
-\item \textbf{重根があっても$n$本の正規直交な固有ベクトルがとれる}\par
+\subparagraph{性質3：重根があっても$n$本の正規直交な固有ベクトルがとれる}
 性質2は\uline{異なる}固有値どうしの話であり, 重根があるときに固有ベクトルが$n$本そろうかまでは保証しない(行列$J$の例を思い出してほしい).実対称行列ではそれが必ずそろう.
 すなわち次を$n$についての数学的帰納法で示す.
 \begin{center}
@@ -591,7 +590,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
 \end{framed}
 $Q^TAQ=\Lambda$の両辺に左から$Q$, 右から$Q^T$をかければ$A=Q\Lambda Q^T$である.$Q$の列は正規直交なので線形独立であり, 必要十分条件(c)も満たしている.
 これで十分条件(b)を実対称行列について証明できた.
-\end{enumerate}
+
 これらをまとめたのが以下の定理である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
     すべての実対称行列$_{\text{real symmetric matrix}}$は,実数固有値からなる$\Lambda$と正規直交する固有ベクトルからなる行列$Q$を用いて,$A=Q\Lambda Q^T$と分解される.：
