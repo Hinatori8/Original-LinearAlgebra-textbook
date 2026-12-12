@@ -353,13 +353,51 @@ A = \begin{bmatrix}
 の固有値は足して4で掛けて3より, 1と3と求められる. 
 2次正方行列なら, 式\eqref{eq:det_tr}の2式を$\alpha,\beta$の連立方程式として解くこともできる. 演習13.1で扱う.
 
-2次に限らず, 一般の$n$次正方行列でも次の関係が成り立つ. これは固有値の\uline{検算}として使える.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=トレースと行列式に現れる固有値]
+\paragraph{$n$次正方行列への拡張}
+式\eqref{eq:det_tr}は2次に限った話ではない. $n$次正方行列$A=[a_{ij}]$でも同じ形の関係が成り立つ.
+代数学の基本定理より, $A$は重複を数えてちょうど$n$個の固有値$\lambda_1,\lambda_2,\cdots,\lambda_n$を(複素数の範囲で)持つ.
+特性多項式$g_A(\lambda)$は$\lambda_1,\cdots,\lambda_n$を根に持つ$n$次多項式であり, $\lambda^n$の係数は$(-1)^n$(対角要素の積$(a_{11}-\lambda)\cdots(a_{nn}-\lambda)$からしか出てこない)なので,
+\begin{equation}
+    g_A(\lambda) = \det(A-\lambda I) = (\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda) \label{eq:charpoly_factor}
+\end{equation}
+と因数分解できる. この両辺の係数を2か所で比べる.
 \begin{itemize}
+    \item \textbf{定数項}：両辺に$\lambda=0$を代入すると, 左辺は$\det(A)$, 右辺は$\lambda_1\lambda_2\cdots\lambda_n$になる.
+    \item \textbf{$\lambda^{n-1}$の係数}：右辺を展開すると$(-1)^{n-1}(\lambda_1+\lambda_2+\cdots+\lambda_n)$である.
+    左辺の行列式を定義通り「各行・各列から1つずつ要素を選んで掛けた積」の和として見ると, 対角要素の積
+    $(a_{11}-\lambda)(a_{22}-\lambda)\cdots(a_{nn}-\lambda)$以外の項は, 対角要素を少なくとも2つ選ばない
+    (1つだけ対角から外れることはできない. 第$i$行で対角以外の第$j$列を選べば, 第$j$行では第$j$列以外を選ぶしかない)ので, $\lambda$を高々$n-2$個しか含まない.
+    よって$\lambda^{n-1}$は対角要素の積からのみ現れ, その係数は$(-1)^{n-1}(a_{11}+a_{22}+\cdots+a_{nn})$である.
+\end{itemize}
+したがって次の関係が得られる. $n=2$とすれば式\eqref{eq:det_tr}に戻る.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=トレースと行列式に現れる固有値]
+$n$次正方行列$A$の固有値を重複を数えて$\lambda_1,\cdots,\lambda_n$とすると,
+\begin{equation}
+    \lambda_1+\lambda_2+\cdots+\lambda_n = \operatorname{tr}(A) = a_{11}+a_{22}+\cdots+a_{nn},\qquad
+    \lambda_1\lambda_2\cdots\lambda_n = \det(A) \label{eq:det_tr_n}
+\end{equation}
+\begin{itemize}
+    \item $n$個の固有値の和は$n$個の対角要素の和(トレース)に等しい
     \item $n$個の固有値の積は行列式に等しい
-    \item $n$個の固有値の和は$n$個の対角要素の和に等しい
 \end{itemize}
 \end{tcolorbox}
+2次との違いは使い方である. 2次では未知数2個に式2本なので, 式\eqref{eq:det_tr}だけで固有値が決まった.
+$n\geq3$では未知数$n$個に対して式が2本しかないため, \uline{これだけで固有値を求めることはできない}. その代わり次の2通りに使える.
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{検算}：特性方程式を解いて得た固有値の和と積が, トレースと行列式に一致するか確かめる. どちらかが合わなければ計算ミスがある.
+    \item \textbf{最後の1個を求める}：$n-1$個の固有値がわかっていれば, 残りの1個はトレースから引き算で求まる(行列式から割り算でもよい).
+\end{enumerate}
+例えば演習13.5の$A=\begin{bmatrix}2&2&2\\2&5&4\\2&4&5\end{bmatrix}$では, $\operatorname{tr}(A)=12$である.
+行操作で$g_A(\lambda)$から$(1-\lambda)^2$がくくり出せたとすると, 固有値$1,1$が判明しているので, 残りは$12-1-1=10$とすぐにわかる.
+さらに$1\cdot1\cdot10=10=\det(A)$であることで検算もできる.
+また, 式\eqref{eq:det_tr_n}の積の式から, \uline{$\det(A)=0$であることと, 固有値に0が含まれることは同値}である. つまり, $A$が正則であることと0を固有値に持たないことは同値である.
+
+※ 他の係数にも意味がある. 例えば$n=3$では
+\[
+g_A(\lambda) = -\lambda^3 + \operatorname{tr}(A)\lambda^2 - (M_{11}+M_{22}+M_{33})\lambda + \det(A)
+\]
+となる. ここで$M_{ii}$は$A$から第$i$行と第$i$列を取り除いた$2\times2$行列の行列式であり, $M_{11}+M_{22}+M_{33}=\lambda_1\lambda_2+\lambda_2\lambda_3+\lambda_3\lambda_1$が成り立つ(3次方程式の解と係数の関係そのものである).
+とはいえ試験で検算に使うなら, トレースと行列式の2つで十分である.
 \paragraph{固有値を求めることは多項式の根を求めることと同じ}
 固有値は特性方程式$g_A(\lambda)=0$の根であり, $g_A(\lambda)$は$\lambda$の$n$次多項式である.
 したがって\uline{固有値を求めることは$n$次方程式を解くことに他ならない}.
@@ -754,7 +792,7 @@ $    \begin{bmatrix}
 \subsubsection{実際に過去問を用いて整理}
 ここでは2024年(2b)の過去問を用いて実際にこれまでの内容を復習しつつ,丁寧に進めて理解を深めていこうと思う.
 \begin{enumerate}[label=※]
-    \item 「グラム--シュミットの正規直交化法」が絡む\fbox{2}は演習問題で扱う. 
+    \item 「グラム--シュミットの正規直交化法」が絡む, 固有値が重複する場合は演習問題(演習13.5)で扱う.
 \end{enumerate}
 \noindent
 注意点
@@ -1075,13 +1113,10 @@ $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は�
 \paragraph{演習13.2}
 以下の$A$と$A^{-1}$の固有値と固有ベクトルを計算せよ.さらに,発展を読んだ人はトレースを確かめよ.
 \[
-A=\begin{bmatrix}0 & 2 \\ 1 & 1\end{bmatrix}
+A=\begin{bmatrix}1 & 2 \\ -1 & 4\end{bmatrix}
 \quad\text{と}\quad
-A^{-1}=\begin{bmatrix}-\frac{1}{2} & 1 \\ \frac{1}{2} & 0\end{bmatrix}
+A^{-1}=\begin{bmatrix}\frac{2}{3} & -\frac{1}{3} \\ \frac{1}{6} & \frac{1}{6}\end{bmatrix}
 \]
-\begin{flushright}
-    (ストラング：線形代数イントロダクション p.312)
-\end{flushright}
 \paragraph{演習13.3}
 (自認)爆速フィボナッチ数列を作ろう. ふと思った. 
 \[y_1 = 1, y_2 = 1, y_{t+2}=y_{t+1} + y_t\]
@@ -1137,9 +1172,21 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
     \item $P=QR$を作れ. 
 \end{enumerate}
 \paragraph{演習13.5$_{難}$}
-2024年度線形代数学(2b)の期末テストの\fbox{2}を解いてみましょう. 
-この問題では固有値が2つしか求まらない. つまり, 固有値が重複していると言うことである. 
-この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラム--シュミットの正規直交化法」を行わなければいけない. 
+次の実対称行列$A$を直交行列で対角化し, $A^n$を求めよ.
+\[
+A=\begin{bmatrix}
+    2 & 2 & 2 \\ 2 & 5 & 4 \\ 2 & 4 & 5
+\end{bmatrix}
+\]
+この問題では固有値が2つしか求まらない. つまり, 固有値が重複している(重複度2)と言うことである.
+この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラム--シュミットの正規直交化法」を行わなければいけない.
+\begin{enumerate}[label=(\arabic*)]
+    \item 特性方程式$g_A(\lambda)=0$を解き, 固有値を求めよ.
+    \item それぞれの固有値に対する固有ベクトルを求めよ. 重複した固有値からは線形独立な固有ベクトルを2本選ぶこと(第一要素は自然数で統一する).
+    \item 重複した固有値の2本の固有ベクトルが直交しているか確かめよ. 直交していなければ, グラム--シュミットの正規直交化法で直交化せよ.
+    \item 直交行列$Q$を作り, $A=Q\Lambda Q^T$の形で対角化せよ.
+    \item $A^n$を求めよ.
+\end{enumerate}
 \paragraph{演習13.6$_{難}$}
 「正定値な行列なら正則」を示せ. 対偶を用いると良いだろう. 
 \paragraph{解答13.1}
@@ -1188,20 +1235,20 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
 \paragraph{解答13.2}
 \[
 g_A(\lambda)=\begin{vmatrix}
-    0-\lambda & 2 \\ 1 & 1-\lambda
-\end{vmatrix}=\lambda(\lambda-1)-2=(\lambda-2)(\lambda+1)\qquad \therefore\;\lambda=-1,\;2 \;(g_A(\lambda)=0)\]
-$\lambda=-1$のとき
-\[
-\begin{bmatrix}1 & 2 \\ 1 & 2\end{bmatrix} 
-\quad \rightarrow \quad
-\begin{bmatrix}1 & 2 \\ 0 & 0\end{bmatrix} \qquad 
-\text{固有ベクトルは}\begin{bmatrix}
-    -2 \\ 1
-\end{bmatrix}
-\]
+    1-\lambda & 2 \\ -1 & 4-\lambda
+\end{vmatrix}=(\lambda-1)(\lambda-4)+2=(\lambda-2)(\lambda-3)\qquad \therefore\;\lambda=2,\;3 \;(g_A(\lambda)=0)\]
 $\lambda=2$のとき
 \[
-\begin{bmatrix}-2 & 2 \\ 1 & -1\end{bmatrix} 
+\begin{bmatrix}-1 & 2 \\ -1 & 2\end{bmatrix} 
+\quad \rightarrow \quad
+\begin{bmatrix}1 & -2 \\ 0 & 0\end{bmatrix} \qquad 
+\text{固有ベクトルは}\begin{bmatrix}
+    2 \\ 1
+\end{bmatrix}
+\]
+$\lambda=3$のとき
+\[
+\begin{bmatrix}-2 & 2 \\ -1 & 1\end{bmatrix} 
 \quad \rightarrow \quad
 \begin{bmatrix}1 & -1 \\ 0 & 0\end{bmatrix} \qquad 
 \text{固有ベクトルは}\begin{bmatrix}
@@ -1210,25 +1257,30 @@ $\lambda=2$のとき
 \]
 \[
 g_{A^{-1}}(\lambda)=\begin{vmatrix}
-    -\frac{1}{2}-\lambda & 1 \\ \frac{1}{2} & 0-\lambda
-\end{vmatrix}=\lambda(\lambda+\frac{1}{2})-\frac{1}{2}=(\lambda-\frac{1}{2})(\lambda+1)\qquad \therefore\;\lambda=-1,\;\frac{1}{2} \;(g_{A^{-1}}(\lambda)=0)\]
-$\lambda=-1$のとき
-\[
-\begin{bmatrix}\frac{1}{2} & 1 \\ \frac{1}{2} & 1\end{bmatrix}
-\quad \rightarrow \quad
-\begin{bmatrix}\frac{1}{2} & 1 \\ 0 & 0\end{bmatrix} \qquad
-\text{固有ベクトルは}\begin{bmatrix}
-    -2 \\ 1
-\end{bmatrix}
-\]
+    \frac{2}{3}-\lambda & -\frac{1}{3} \\ \frac{1}{6} & \frac{1}{6}-\lambda
+\end{vmatrix}=\lambda^2-\frac{5}{6}\lambda+\frac{1}{6}=\left(\lambda-\frac{1}{2}\right)\left(\lambda-\frac{1}{3}\right)\qquad \therefore\;\lambda=\frac{1}{2},\;\frac{1}{3} \;(g_{A^{-1}}(\lambda)=0)\]
 $\lambda=\frac{1}{2}$のとき
 \[
-\begin{bmatrix}-1 & 1 \\ \frac{1}{2} & -\frac{1}{2}\end{bmatrix} 
+\begin{bmatrix}\frac{1}{6} & -\frac{1}{3} \\ \frac{1}{6} & -\frac{1}{3}\end{bmatrix}
 \quad \rightarrow \quad
-\begin{bmatrix}-1 & 1 \\ 0 & 0\end{bmatrix} \qquad 
+\begin{bmatrix}1 & -2 \\ 0 & 0\end{bmatrix} \qquad
+\text{固有ベクトルは}\begin{bmatrix}
+    2 \\ 1
+\end{bmatrix}
+\]
+$\lambda=\frac{1}{3}$のとき
+\[
+\begin{bmatrix}\frac{1}{3} & -\frac{1}{3} \\ \frac{1}{6} & -\frac{1}{6}\end{bmatrix} 
+\quad \rightarrow \quad
+\begin{bmatrix}1 & -1 \\ 0 & 0\end{bmatrix} \qquad 
 \text{固有ベクトルは}\begin{bmatrix}
     1 \\ 1
 \end{bmatrix}
+\]
+トレースを確かめると, 対角要素の和と固有値の和が一致している. 
+\[
+\operatorname{tr}(A)=1+4=5=2+3,\qquad
+\operatorname{tr}(A^{-1})=\frac{2}{3}+\frac{1}{6}=\frac{5}{6}=\frac{1}{2}+\frac{1}{3}
 \]
     対角化で逆行列を素早く計算できる話が出た.これを見ると逆行列の固有値は元の行列の固有値の逆数になることや,
     固有ベクトルが変わらないことはすぐわかる.なので,テキスト範囲では答えが「予想通り」という問題ではある.
@@ -1305,21 +1357,120 @@ $\lambda=\frac{1}{2}$のとき
     これがいわゆる「\textbf{QR分解}$_{\textbf{QR factorization}}$」である. 
 \end{enumerate}
 \paragraph{解答13.5}
-直交行列を作るにあたり, 求める固有ベクトルは全て互いに直交していなければいけない. 
-実対称行列なので, 性質2より, 異なる固有値に対する固有ベクトルはすでに直交しており, 正規化すれば直交行列の列にすることができる. 
-しかし, 固有値が重複した場合, 同じ固有値に対応する固有ベクトルどうしは, そのまま求めただけでは互いに「\textbf{直交するとは限らない}」. 
-今回で言うと, $t=-2$における固有ベクトルを$v_1$, $t=7$における固有ベクトルをそれぞれ$v_2,v_3$とする. 
-この時, 
-\[
-  v_1^Tv_2=0,\quad v_1^Tv_3=0
-\]
-は成り立つ(実際に計算してみると良い). これは性質2(異なる固有値の固有ベクトルは直交する)の通りである. 
-しかし, 1つの固有値から求められる2つの固有ベクトルは互いに直交するとは限らない. 性質2が保証するのは\uline{異なる}固有値の固有ベクトル間の直交性だけである(スペクトル定理は直交するように\uline{とり直せる}ことを保証するが, 勝手に直交して出てくるとは言っていない). 
-実際, 素直に求めると
-\[
-  v_2^Tv_3 \neq 0
-\]
-となる. そのため, $v_3$を$v_2$に対して直交化するベクトルに変形しなければいけないというわけである. $v_1$に対しては2つのベクトルは直交しているので, $v_2,v_3$間が直交すれば, 3つのベクトル全てが互いに直交することとなる. 
+\begin{enumerate}[label=(\arabic*)]
+    \item 3行目を2行目から引くと, 2行目から$(1-\lambda)$がくくり出せる. 
+    \begin{align*}
+        g_A(\lambda) &= \det\begin{bmatrix}
+            2-\lambda & 2 & 2 \\ 2 & 5-\lambda & 4 \\ 2 & 4 & 5-\lambda
+        \end{bmatrix}
+        = \det\begin{bmatrix}
+            2-\lambda & 2 & 2 \\ 0 & 1-\lambda & -(1-\lambda) \\ 2 & 4 & 5-\lambda
+        \end{bmatrix}\\
+        &= (1-\lambda)\det\begin{bmatrix}
+            2-\lambda & 2 & 2 \\ 0 & 1 & -1 \\ 2 & 4 & 5-\lambda
+        \end{bmatrix}
+    \end{align*}
+    さらに2列目を3列目に足すと, 2行目が$\begin{bmatrix}0 & 1 & 0\end{bmatrix}$になるので, 2行目で展開できる. 
+    \begin{align*}
+        g_A(\lambda) &= (1-\lambda)\det\begin{bmatrix}
+            2-\lambda & 2 & 4 \\ 0 & 1 & 0 \\ 2 & 4 & 9-\lambda
+        \end{bmatrix}
+        = (1-\lambda)\det\begin{bmatrix}
+            2-\lambda & 4 \\ 2 & 9-\lambda
+        \end{bmatrix}\\
+        &= (1-\lambda)(\lambda^2-11\lambda+10) \\
+        &= -(\lambda-1)^2(\lambda-10)\quad(=0)\qquad\therefore\;\lambda = 1\ (\text{重複度}2),\ 10
+    \end{align*}
+    重複を数えれば$1,1,10$の3個である. トレース$2+5+5=12=1+1+10$, 行列式$10=1\cdot1\cdot10$とも合っている(式\eqref{eq:det_tr_n}). 
+    \item 
+    \begin{itemize}
+        \item $\lambda=10$の時
+        \[
+            A-10I = \begin{bmatrix}
+                -8 & 2 & 2 \\ 2 & -5 & 4 \\ 2 & 4 & -5
+            \end{bmatrix}
+            \;\to\;
+            \begin{bmatrix}
+                1 & 0 & -\frac{1}{2} \\ 0 & 1 & -1 \\ 0 & 0 & 0
+            \end{bmatrix}
+            \qquad\therefore\;
+            \symbfit{v}_1 = \begin{bmatrix}1 \\ 2 \\ 2\end{bmatrix}
+        \]
+        \item $\lambda=1$の時
+        \[
+            A-I = \begin{bmatrix}
+                1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4
+            \end{bmatrix}
+            \;\to\;
+            \begin{bmatrix}
+                1 & 2 & 2 \\ 0 & 0 & 0 \\ 0 & 0 & 0
+            \end{bmatrix}
+        \]
+        式は$x_1+2x_2+2x_3=0$の1本だけなので, 自由変数が2つ($x_2=s,\ x_3=t$)残る. 
+        \[
+            \symbfit{x} = s\begin{bmatrix}-2 \\ 1 \\ 0\end{bmatrix} + t\begin{bmatrix}-2 \\ 0 \\ 1\end{bmatrix}
+        \]
+        第一要素を自然数にそろえて, 
+        \[
+            \symbfit{v}_2 = \begin{bmatrix}2 \\ -1 \\ 0\end{bmatrix},\qquad
+            \symbfit{v}_3 = \begin{bmatrix}2 \\ 0 \\ -1\end{bmatrix}
+        \]
+        を選ぶ. 重複度2の固有値から, 線形独立な固有ベクトルがちゃんと2本とれた(性質3). 
+    \end{itemize}
+    \item 直交行列を作るにあたり, 求める固有ベクトルは全て互いに直交していなければいけない. 
+    実対称行列なので, 性質2より, 異なる固有値に対する固有ベクトルはすでに直交している. 実際, 
+    \[
+        \symbfit{v}_1^T\symbfit{v}_2 = 2-2+0 = 0,\qquad \symbfit{v}_1^T\symbfit{v}_3 = 2+0-2 = 0
+    \]
+    である. しかし, 性質2が保証するのは\uline{異なる}固有値の固有ベクトル間の直交性だけである(スペクトル定理は直交するように\uline{とり直せる}ことを保証するが, 勝手に直交して出てくるとは言っていない). 実際, 
+    \[
+        \symbfit{v}_2^T\symbfit{v}_3 = 4+0+0 = 4 \neq 0
+    \]
+    となり, 直交していない. そこで$\symbfit{v}_3$から$\symbfit{v}_2$方向の成分を取り除く(グラム--シュミット). 
+    \begin{align*}
+        \symbfit{v}_3' &= \symbfit{v}_3 - \frac{\symbfit{v}_2^T\symbfit{v}_3}{\symbfit{v}_2^T\symbfit{v}_2}\symbfit{v}_2
+        = \begin{bmatrix}2 \\ 0 \\ -1\end{bmatrix} - \frac{4}{5}\begin{bmatrix}2 \\ -1 \\ 0\end{bmatrix}
+        = \frac{1}{5}\begin{bmatrix}2 \\ 4 \\ -5\end{bmatrix}
+    \end{align*}
+    定数倍しても固有ベクトルなので, $\symbfit{v}_3'=\begin{bmatrix}2 & 4 & -5\end{bmatrix}^T$とする. 
+    $\symbfit{v}_2^T\symbfit{v}_3'=4-4+0=0$, $\symbfit{v}_1^T\symbfit{v}_3'=2+8-10=0$なので, 3本すべてが互いに直交した. 
+    また$\symbfit{v}_3'$は$\symbfit{v}_2,\symbfit{v}_3$の線形結合なので, $x_1+2x_2+2x_3=2+8-10=0$を満たし, $\lambda=1$の固有ベクトルのままである. 
+    \item 3本を正規化する. $\|\symbfit{v}_1\|=3,\ \|\symbfit{v}_2\|=\sqrt{5},\ \|\symbfit{v}_3'\|=\sqrt{45}=3\sqrt{5}$より, 
+    \[
+        \symbfit{q}_1 = \frac{1}{3}\begin{bmatrix}1 \\ 2 \\ 2\end{bmatrix},\qquad
+        \symbfit{q}_2 = \frac{1}{\sqrt{5}}\begin{bmatrix}2 \\ -1 \\ 0\end{bmatrix},\qquad
+        \symbfit{q}_3 = \frac{1}{3\sqrt{5}}\begin{bmatrix}2 \\ 4 \\ -5\end{bmatrix}
+    \]
+    よって, 
+    \[
+        Q = \frac{1}{3\sqrt{5}}\begin{bmatrix}
+            \sqrt{5} & 6 & 2 \\ 2\sqrt{5} & -3 & 4 \\ 2\sqrt{5} & 0 & -5
+        \end{bmatrix},\qquad
+        \Lambda = \begin{bmatrix}
+            10 & & \\ & 1 & \\ & & 1
+        \end{bmatrix}
+    \]
+    として, 
+    \[
+        A = Q\Lambda Q^T
+    \]
+    と対角化できる($Q$の列の順番と$\Lambda$の対角要素の順番をそろえること). 
+    \item $A^n = Q\Lambda^nQ^T$であり, $\Lambda^n$は対角要素を$n$乗するだけである. 
+    ここで$Q\Lambda^nQ^T$を列と行に分けて展開すると, 
+    \[
+        A^n = 10^n\symbfit{q}_1\symbfit{q}_1^T + 1^n\,\symbfit{q}_2\symbfit{q}_2^T + 1^n\,\symbfit{q}_3\symbfit{q}_3^T
+    \]
+    となる. $Q$は直交行列なので$QQ^T = \symbfit{q}_1\symbfit{q}_1^T+\symbfit{q}_2\symbfit{q}_2^T+\symbfit{q}_3\symbfit{q}_3^T = I$である. これを使うと$\symbfit{q}_2,\symbfit{q}_3$を計算せずに済む. 
+    \begin{align*}
+        A^n &= 10^n\symbfit{q}_1\symbfit{q}_1^T + (I - \symbfit{q}_1\symbfit{q}_1^T)
+        = I + (10^n-1)\symbfit{q}_1\symbfit{q}_1^T \\
+        &= I + \frac{10^n-1}{9}\begin{bmatrix}
+            1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4
+        \end{bmatrix}
+    \end{align*}
+    $n=1$を代入すると$I+\begin{bmatrix}1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4\end{bmatrix}=A$に戻ることが確かめられる. 
+    もちろん$Q\Lambda^nQ^T$を素直に掛け算しても同じ結果になる. 
+\end{enumerate}
 \paragraph{解答13.6}
 対偶の「正則でない(特異)な行列なら正定値な行列ではない」を示す. 
 特異な行列は$A\symbfit{x}=\mathbf{0}$を満たす$\symbfit{x}\neq \mathbf{0}$が存在することである. 

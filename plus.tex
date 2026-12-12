@@ -5,7 +5,7 @@
     \item Classical Gram--Schmidt Algorithm(CGS法)
     \item Modified Gram--Schmidt Algorithm(MGS法)
 \end{itemize}
-Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シュミット法」と紹介されていたが,この本だけかもしれないので,英語名で紹介する.
+Strang本\textsuperscript{\cite{strang},\cite{physics}}ではMGS法を「修正グラム--シュミット法」と紹介されていたが,この本だけかもしれないので,英語名で紹介する.
 最初にCGS法が開発された.これは丸め誤差の影響を受ける不安定なアルゴリズムである.そこで,後に改良版のMGS法が作られた.MGS法とCGS法では理論的な計算は完全に一致するが,計算する順番を変えることで安定性を得る.CGS法から説明した方が理解しやすいため順番に紹介していく.
 
 \subsection{MGS法とCGS法}
@@ -60,7 +60,7 @@ QR分解について, 後に触れる. ここでは引き続き, 安定したグ
     \symbfit{v}_j = \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \label{eq:CGS_loop}
 \end{equation}
 この式(\ref{eq:CGS_loop})がCGS法の根幹となる.各ベクトルに対して,$(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$を\verb|for|文で減算し続けて,作られた$\symbfit{v}_j$を最後に自身のノルムで正規化する.
-となるだろう.実際にアルゴリズムを見てみよう.表記方法はTrefethen \& Bau$^{\cite{Trefethen-Bau}}$を参考にする.
+となるだろう.実際にアルゴリズムを見てみよう.表記方法はTrefethen \& Bau\textsuperscript{\cite{Trefethen-Bau}}を参考にする.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=Classical Gram--Schmidt Algorithm (unstable)]
 \begin{minipage}[t]{0.34\textwidth}
 \begin{table}[H]\centering
@@ -380,7 +380,7 @@ Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法�
 \end{tabular}
 \end{table}
 そこで次なる手は\textbf{Householderを用いたQR分解}である.これはHouseholder reflectionを用いるのだが,これまで使わずに説明してきた\uline{直交射影}を説明しなければいけなくなる.これは数学すぎて難易度がグンとあがる.
-筆者としてはHouseholderを用いたQR分解は是非学んでほしいと思っている.Trefethen-Bau$^{\cite{Trefethen-Bau}}$では\textbf{LU分解}と比較されていた.
+筆者としてはHouseholderを用いたQR分解は是非学んでほしいと思っている.Trefethen-Bau\textsuperscript{\cite{Trefethen-Bau}}では\textbf{LU分解}と比較されていた.
 QR分解の理論背景の解説は除き,その違いを軽く説明する.
 \begin{enumerate}[label=※]
     \item 画像は\cite{Trefethen-Bau}から引用.

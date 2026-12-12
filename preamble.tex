@@ -31,6 +31,43 @@
 \usepackage[most]{tcolorbox}
 \setlist[itemize]{leftmargin=1.2em}
 \setlist[enumerate]{leftmargin=1.6em}
+% --- bibliography（PDP と同じ biblatex + biber 構成. 文献データは ref.bib）---
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  url=true,
+  doi=true,
+  isbn=false,
+  urldate=iso
+]{biblatex}
+\addbibresource{ref.bib}
+% ulem が \emph を下線にするため, 参考文献の中だけ \mkbibemph を斜体に戻す.
+\AtBeginBibliography{\raggedright\renewrobustcmd*{\mkbibemph}[1]{\textit{#1}}}
+% 引用の有無にかかわらず全件を載せる（旧 thebibliography と同じ）.
+% 本文の \cite より先に実行されるので, 番号は ref.bib の並び順になる.
+\AtBeginDocument{\nocite{*}}
+% 和文の文献（keywords={ja} / {jaq}）の体裁:
+%   書名は『』, 記事・Web ページの題名は「」で囲み, 斜体にしない.
+%   著者の区切りは「・」, 「et al.」は「他」にする.
+\newtoggle{bibja}
+\AtEveryBibitem{%
+  \togglefalse{bibja}%
+  \ifkeyword{ja}{\toggletrue{bibja}\DeclareFieldFormat{title}{『#1』}}{}%
+  \ifkeyword{jaq}{\toggletrue{bibja}\DeclareFieldFormat{title}{「#1」}}{}%
+}
+\DeclareDelimFormat{multinamedelim}{\iftoggle{bibja}{・}{\addcomma\space}}
+\DeclareDelimFormat{finalnamedelim}{%
+  \iftoggle{bibja}
+    {・}
+    {\ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+     \addspace\bibstring{and}\space}}
+\DefineBibliographyStrings{english}{%
+  andothers={\iftoggle{bibja}{他}{et\addabbrvspace al\adddot}},
+}
+\DefineBibliographyStrings{english}{urlseen={閲覧日:}}
+\DeclareFieldFormat{urldate}{\mkbibparens{\bibstring{urlseen}#1}}
+
 \usepackage[unicode]{hyperref}
 \usepackage{bookmark}
 \ifdefined\useminted
@@ -51,7 +88,8 @@
 \usepackage{etoolbox}
 \usepackage{cancel}
 \usepackage{appendix}
-\usepackage{lua-ul}% 日本語の長い下線を行末で折り返すため（\uline の代わりに \underLine を使う）
+\usepackage{lua-ul}% 日本語の長い下線を行末で折り返すため
+\renewcommand{\uline}[1]{\underLine{#1}}% \uline を lua-ul の自動改行版に差し替え
 
 % --- セクション群 ---
 \renewcommand{\thesection}{\arabic{section}}
@@ -108,7 +146,6 @@
 %--- キャプション出力 ---
 \makeatletter
 \AtBeginDocument{\renewcommand{\numberline}[1]{#1.\hskip0.5em}}
-\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
 \renewcommand{\thesubfigure}{(\alph{subfigure})}
 \renewcommand{\thesubtable}{(\alph{subtable})}
 \renewcommand{\p@subfigure}{\thefigure}
