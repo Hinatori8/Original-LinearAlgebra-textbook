@@ -1456,6 +1456,23 @@ $\lambda=\frac{1}{3}$のとき
     \]
     と対角化できる($Q$の列の順番と$\Lambda$の対角要素の順番をそろえること). 
     \item $A^n = Q\Lambda^nQ^T$であり, $\Lambda^n$は対角要素を$n$乗するだけである. 
+    よって、
+    \[A^n = \frac{1}{45}
+  \begin{bmatrix}
+    \sqrt{5}  &  6 &  2 \\
+    2\sqrt{5} & -3 &  4 \\
+    2\sqrt{5} &  0 & -5
+  \end{bmatrix}
+  \begin{bmatrix}
+    10^n & & \\ & 1 & \\ & & 1
+  \end{bmatrix}
+  \begin{bmatrix}
+    \sqrt{5}  &  6 &  2 \\
+    2\sqrt{5} & -3 &  4 \\
+    2\sqrt{5} &  0 & -5
+  \end{bmatrix}^T\]
+  となる。
+  
     ここで$Q\Lambda^nQ^T$を列と行に分けて展開すると, 
     \[
         A^n = 10^n\symbfit{q}_1\symbfit{q}_1^T + 1^n\,\symbfit{q}_2\symbfit{q}_2^T + 1^n\,\symbfit{q}_3\symbfit{q}_3^T
