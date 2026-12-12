@@ -2,12 +2,12 @@
 \noindent
 \textbf{(2bの範囲)}
 \section{(重要)対角化}\label{sec:diagonalization}
-線形代数学 (2b) では行列を固有値と対角化の2つを学ぶ. 対角化をメインとし, 固有値を用いるため両方の内容を扱う. 
+線形代数学 (2b) では固有値と対角化を学ぶ. 対角化をメインとし, 固有値を用いるため両方の内容を扱う. 
 \subsection{対角化の意味と今回のゴール}
 \paragraph{対角化とは}
-行列には「対角可能行列」と「対角不可能行列」の2つがある。試験では対角化可能な行列を対角化することを要求されるので、ここでは対角化不可能な行列は考えないことにする. 
+行列には「対角可能行列」と「対角不可能行列」の2つがある. 試験では対角化可能な行列を対角化することを要求されるので, ここでは対角化不可能な行列は考えないことにする. 
 \begin{enumerate}[label=※]
-    \item 対角化不可能な行列に対してはジョルダン細胞を用いて、無理やり対角行列にみせることは可能でが、ここでは触れない。
+    \item 対角化不可能な行列に対してはジョルダン細胞を用いて, 無理やり対角行列にみせることは可能だが, ここでは触れない. 
 \end{enumerate}
 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=対角化$_{\textbf{diagonalization}}$]
@@ -18,7 +18,9 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 と表せるとき,$A$は\textbf{対角化できる}（\textbf{対角化可能}$_{\textbf{diagonalizable}}$）という.
 対角化可能な行列に対して,実際に式\eqref{eq:diagonalization}と変形させる操作を\textbf{対角化}$_{\textbf{diagonalization}}$という.
 \end{tcolorbox}
-対角化は我々のゴールである.一例を挙げる. 具体的な行列で示すと以下のようなものとなる。
+なぜわざわざ対角化するのか. 狙いの1つは冪乗$A^k$の計算である. $A^k$は$A$を$k$回掛けるので計算量が増えるが, 対角行列なら$\Lambda^k$は対角成分を$k$乗するだけで済む. $S^{-1}AS=\Lambda$, つまり$A=S\Lambda S^{-1}$の形にできれば$A^k=S\Lambda^k S^{-1}$となり, 計算が一気に軽くなる. この流れはSection.\ref{subsub:power}で回収する.
+
+対角化は我々のゴールである.一例を挙げる. 具体的な行列で示すと以下のようなものとなる. 
 \begin{framed}
 \begin{align}
     S^{-1}AS &= \Lambda \notag\\
@@ -38,30 +40,30 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \label{eq:ex_dia}
 \end{align}
 \end{framed}
-行列$S$とその逆行列により対角行列に変化していることがわかる。
+行列$S$とその逆行列により対角行列に変化していることがわかる. 
 \vspace{-2mm}
 \paragraph{相似変換と固有値分解}
-試験で出題される問題は対角化であるが、内容は固有値分解である。
+試験で出題される問題は対角化であるが, 内容は固有値分解である. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=相似変換$_{\textbf{Similarity transformation}}$]
-2つの$n$次正方行列$A.B$において、
+2つの$n$次正方行列$A,B$について, ある正則行列$P$が存在して
 \begin{equation}
-    A = P^{-1}BP \label{eq:similarity}
+    B = P^{-1}AP \label{eq:similarity}
 \end{equation}
-となる正則行列$P$が存在するとき、$A,B$は相似という。
+と書けるとき, $A$と$B$は\textbf{相似}であるという. 
 \end{tcolorbox}
-「相似」は図形でしか聞いたことがないかもしれないが、行列にも存在する。
-式\eqref{eq:similarity}を式変形する。
+「相似」は図形でしか聞いたことがないかもしれないが, 行列にも存在する. 
+式\eqref{eq:similarity}を式変形する. 
 \begin{align*}
-    A &= P^{-1}BP \\
-    PA &= BP \\
-    PAP^{-1} &= B 
+    B &= P^{-1}AP \\
+    PB &= AP \\
+    PBP^{-1} &= A
 \end{align*}
-と$A$と$B$が入れ替わったような関係がある。対角化では本来より厳密にいうと、「相似変換$P^{-1}BP$が対角行列になる」ことである。式\eqref{eq:diagonalization}と見比べてみると一致する。
+と$A$と$B$が入れ替わったような関係がある. 式\eqref{eq:diagonalization}は, この$B$が対角行列$\Lambda$になった場合($P\to S$, $B\to\Lambda$と読み替える)である. つまり\uline{対角化とは, 相似変換$P^{-1}AP$が対角行列になるような$P$を見つけること}である. 
 
-では対角化はどのようにやるのか？試験では「固有値分解」を用いる。固有値分解について一旦以下にまとめる。
+では対角化はどのようにやるのか？試験では「固有値分解」を用いる. 固有値分解について一旦以下にまとめる. 
 \hypertarget{eigdec}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
-    $n\times n$行列$A$がn個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
+    $n\times n$行列$A$が$n$個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
     それらを固有ベクトル行列$S$の列ベクトルとする.つまり,
     \[S =\begin{bmatrix}
             && \\ \:\symbfit{x}_1 & \dots &  \symbfit{x}_n\: \\ &&
@@ -98,7 +100,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
     \mathbf{A=SΛS^{-1}}
     \]
 \end{tcolorbox}
-行列$S$は線形独立な列ベクトルからなる行列であるため、正則行列である。固有ベクトルが何なのか固有値とは何なのか。急に式\eqref{eq:eig_vec}が成り立つと言われても困ると思う。これから説明するので安心してほしい。
+行列$S$は線形独立な列ベクトルからなる行列であるため, 正則行列である. 固有ベクトルが何なのか固有値とは何なのか. 急に式\eqref{eq:eig_vec}が成り立つと言われても困ると思う. これから説明するので安心してほしい. 
 
 用語と式\eqref{eq:eig_vec}を認めれば,
 対角化までの式変形は非常にシンプルだと私は考える.途中式の2行目の変形は実際に行列積を計算すると一致することが確認でき,係数(ここでは$\lambda$)を分けて対角行列を作る過程は非常によく出る.
@@ -132,14 +134,14 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \label{fig:Av_direction}
 \end{figure}
 
-行列積を計算した時に,全く異なった値からなるベクトルとなったことはこれ前に何度もあり,当たり前のように感じる.
+行列積を計算した時に,全く異なった値からなるベクトルとなったことはこれまでに何度もあり,当たり前のように感じる.
 しかし,例外的に,その方向が変わらないことがある.
 \[ A\symbfit{v} = \symbfit{v} \]
-シンプルな例は$A=I$のときである。加えて長さの変化を許すと、
+シンプルな例は$A=I$のときである. 加えて長さの変化を許すと, 
 \begin{equation}
     A\symbfit{v} = k\symbfit{v},\quad(k \in \mathbb{R}) \label{eq:Avkv}
 \end{equation}
-と表現できる。
+と表現できる. 
 例えば,図\ref{fig:Av_direction}と同じ$A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$に対して,$\symbfit{v}=\begin{bmatrix}1\\-1\end{bmatrix}$とすると,
 \[A\symbfit{v}=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0.5\\-0.5\end{bmatrix}=0.5\begin{bmatrix}1\\-1\end{bmatrix}=0.5\,\symbfit{v}\]
 となり,図\ref{fig:Av_kv}のように向きは変わらず長さだけが$0.5$倍になる.これは式\eqref{eq:Avkv}で$k=0.5$とした場合である.
@@ -167,7 +169,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 
 行列$A$に対して,そのようなベクトル$\symbfit{v}$\,(統一するために以降は$\symbfit{x}$)が存在することがあることがわかった. $k$を$\lambda$に変えると,
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
-となり、これはまさしく式\eqref{eq:eig_vec}
+となり, これはまさしく式\eqref{eq:eig_vec}である. この式を満たす$\lambda$と$\symbfit{x}$に名前を付ける.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
 $\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
 \begin{equation}
@@ -180,7 +182,7 @@ A\symbfit{x} = \lambda\symbfit{x} \label{eq:def_eig}
 我々は知らない内に行列$A$に対する固有ベクトルを求めていたということである.本当に怖い.
 
 \textbf{例}\\
- 一旦固有値と固有ベクトルをどう求めたかは置いておき.
+ 一旦固有値と固有ベクトルをどう求めたかは置いておく.
 $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と固有ベクトルはそれぞれ$\displaystyle \lambda_1=1,\;\symbfit{x}_1=\begin{bmatrix}0.6\\0.4\end{bmatrix}\quad\lambda_2=\frac{1}{2},\;\symbfit{x}_2=\begin{bmatrix}1\\-1\end{bmatrix}$である.
 式\eqref{eq:eig_vec}が成り立つか確認する.
 \begin{align*}
@@ -188,7 +190,7 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
     \symbfit{x}_1 = \begin{bmatrix}0.6\\0.4\end{bmatrix} \:&\text{と}\: A\symbfit{x}_1=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}0.6\\0.4\end{bmatrix} = \begin{bmatrix}0.6\\0.4\end{bmatrix} \qquad \therefore A\symbfit{x}_1=1\symbfit{x}_1 \\[4pt]
     \symbfit{x}_2 = \begin{bmatrix}1\\-1\end{bmatrix} \:&\text{と}\: A\symbfit{x}_2=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}0.5\\-0.5\end{bmatrix} \qquad \therefore A\symbfit{x}_2=\frac{1}{2}\symbfit{x}_2 
 \end{align*}
-確かに成り立つことがわかった. 例では固有値と固有ベクトルが1対1対応に示されているが、1種類の固有値に対して複数の固有ベクトルが現れることもある。ここでは、式\eqref{eq:def_eig}が成り立つ場合があるという程度でよい。式\eqref{eq:eig_vec}では添字$i$がつていたことからもこの結果からもわかる通り、行列$A$に対して式を満たす固有値と固有ベクトルの組み合わせは複数あるということである。
+確かに成り立つことがわかった. 例では固有値と固有ベクトルが1対1対応に示されているが, 1種類の固有値に対して複数の固有ベクトルが現れることもある. ここでは, 式\eqref{eq:def_eig}が成り立つ場合があるという程度でよい. 式\eqref{eq:eig_vec}では添字$i$がついていたことからもこの結果からもわかる通り, 行列$A$に対して式を満たす固有値と固有ベクトルの組み合わせは複数あるということである. 
 
 考えてみれば当たり前だが, $A^2$の固有ベクトルと固有値について以下の事実がいえる.
 \begin{align*}
@@ -201,18 +203,22 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
 これより,「固有値は2乗されるが,\uline{固有ベクトルは変わらない}ことがわかる」.固有ベクトルは方向を変えないベクトルであるから,
 何度掛けても方向は変わらないのは当たり前である.帰納的に$A^n$の固有値は$\lambda^n$となるが,固有ベクトルは$\symbfit{x}$となる. さらに固有値は倍率にみえてくる.
 \subsubsection{固有値と固有ベクトルの求め方}\label{subsub:howToEig}
-固有値と固有ベクトルの求め方を説明する。
+固有値と固有ベクトルの求め方を説明する. 
 \paragraph{固有値}
-固有値は行列式からなる特性方程式$g_A(\lambda)=0$を解くことで求めることができる。その特性多項式を導出する。式\eqref{eq:def_eig}から始める。$\lambda\symbfit{x}$を$\lambda I\symbfit{x}$として、
+固有値は行列式からなる特性方程式$g_A(\lambda)=0$を解くことで求めることができる. その特性多項式を導出する. 式\eqref{eq:def_eig}から始める. $\symbfit{x}=I\symbfit{x}$なので$\lambda\symbfit{x}=\lambda I\symbfit{x}$と書ける(単位行列は掛けても何も変えない. 詳しくはSection.\ref{subsub:I_and_P}). これを用いて移項すると, 
 \begin{align*}
-    A\symbfit{x} &=\lambda\symbfit{x}\\
+    A\symbfit{x} &=\lambda I\symbfit{x}\\
     (A-\lambda I)\symbfit{x}&=\mathbf{0}
 \end{align*}
-固有ベクトルの定義上、$\symbfit{x}\neq \mathbf{0}$であるため、
- $A-\lambda I$は可逆ではない
+固有ベクトルの定義上, $\symbfit{x}\neq \mathbf{0}$である.
+ここで仮に$A-\lambda I$が逆行列を持つとすると, 両辺に左から$(A-\lambda I)^{-1}$をかけて
+\[(A-\lambda I)^{-1}(A-\lambda I)\symbfit{x} = (A-\lambda I)^{-1}\mathbf{0}\qquad\therefore\;\symbfit{x}=\mathbf{0}\]
+となり, 非零の固有ベクトルが存在しないことになってしまう. よって$A-\lambda I$は逆行列を持たない(特異である).
+逆に, $A-\lambda I$が逆行列を持たなければ$(A-\lambda I)\symbfit{x}=\mathbf{0}$は非零解を持つ.
+したがって\uline{$\lambda$が固有値であることと$A-\lambda I$が逆行列を持たないことは同値である}.
 逆行列を持たない条件はまさしく, 
 \[\det (A-\lambda I) = 0\]
-を満たすことであり, これを解くことで固有値が求まることがわかる. 先程の行列を例にすると、
+を満たすことであり, これを解くことで固有値が求まることがわかる. 先程の行列を例にすると, 
 \begin{align*}
     \det(A-\lambda I) &= \det\begin{bmatrix}
         0.8 - \lambda & 0.3 \\ 0.2 & 0.7 -\lambda
@@ -220,24 +226,27 @@ $A=\begin{bmatrix}0.8 & 0.3 \\ 0.2 & 0.7\end{bmatrix}$における固有値と�
     & = \lambda^2 -1.5\lambda + 0.5 \\
     & = (\lambda - 1)(\lambda - 0.5) \quad (=0)\quad \therefore\; \lambda = 1,\,0.5
 \end{align*}
-と求めることができ、例で示された固有値と一致する。また、この式は$\lambda\symbfit{x} - A\symbfit{x}=0$と式変形し始めて、$\det(\lambda I -A) = 0$としてもよい。
+と求めることができ, 例で示された固有値と一致する. また, この式は$\lambda\symbfit{x} - A\symbfit{x}=0$と式変形し始めて, $\det(\lambda I -A) = 0$としてもよい. 
 
 
 \hypertarget{eig}{}
-\begin{tcolorbox}[colframe=black!75,colback=white,title=特性多項式$_{\text{characteristic polynomial}}$：$g_{A}(x)$]
-    $p_A(x) = \det(A-xI)$を\textbf{特性多項式}$_{\text{characteristic polynomial}}$と呼ぶ.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=特性多項式$_{\text{characteristic polynomial}}$：$g_{A}(\lambda)$]
+    $g_A(\lambda) = \det(A-\lambda I)$を\textbf{特性多項式}$_{\text{characteristic polynomial}}$と呼ぶ. $A$が$n$次正方行列なら, $g_A(\lambda)$は$\lambda$の$n$次多項式である.
     $\lambda$が行列$A$の固有値であるための必要十分条件は, 特性方程式$g_{A}(\lambda)=0$が成り立つことである.
     \begin{equation}
        g_{A}(\lambda)= \det (A-\lambda I) = 0 \label{eq:system_of_eig} 
     \end{equation}
     \begin{enumerate}[label=※]
+        \item この$g_A(\lambda)=0$を「\textbf{特性方程式}」または「\textbf{固有方程式}」と呼ぶ. 授業で「固有方程式を解け」と言われたら, この式のことである.
         \item 授業では恐らく$t$を用いているため,$g_A(t) = \det(A - tE)$ ($E$は単位行列)で教わるかもしれない.        
     \end{enumerate}
 \end{tcolorbox}
 \begin{enumerate}[label=※]
     \item 可逆の対義は「\textbf{特異}$_{\textbf{singular}}$」と呼ぶ. 逆行列を持たない行列は特異な行列である. 
-    \item 固有値は実数の範囲では存在しない正方行列は存在する. 複素数の範囲では必ず固有値は存在し, $m$次正方行列であれば重複を許して$m$個の固有値が存在する. 
+    \item 実数の範囲では固有値を持たない正方行列がある(例えば$90^\circ$回転の行列. Section.\ref{subsub:diag_cond}の※を参照). しかし複素数の範囲まで許せば, 固有値は必ず存在する. 根拠は\textbf{代数学の基本定理}$_{\text{fundamental theorem of algebra}}$(複素数を係数とする$n$次多項式は, 重複を数えてちょうど$n$個の複素数の根を持つ)である. $g_A(\lambda)$は$\lambda$の$n$次多項式なので, これがそのまま使える. ただし\uline{存在することと, 解を式で書き下せることは別}である(Section.\ref{subsub:eig_trace}). 
 \end{enumerate}
+\hypertarget{eignum}{}
+$A$が$n$次正方行列なら$g_A(\lambda)$は$\lambda$の$n$次多項式なので, \uline{重複を数えれば固有値は(複素数の範囲で)ちょうど$n$個ある}.
 \paragraph{固有ベクトル}
 \uline{この式\eqref{eq:system_of_eig}は, $\symbfit{x}$を含まない}. つまり, 特性多項式からは固有ベクトルは求められない. 
 \begin{enumerate}
@@ -255,7 +264,7 @@ $\begin{bmatrix}
 \end{bmatrix}$
 の固有値と固有ベクトルを求めよ.
 \end{framed}
-固有値を求めるために,固有値の等式を用いる.
+固有値を求めるために, 特性方程式$g_A(\lambda)=0$を用いる.
 \begin{align*}
     g_A(\lambda)&=\det
     \begin{bmatrix}
@@ -315,73 +324,75 @@ $\begin{bmatrix}
     1 \\ -1
 \end{bmatrix}$と求まれば正解である.
 
-ここまでの結果でわかるのは、固有値に対する固有ベクトルは1つ求まるというより、$\symbfit{x}=t\symbfit{v}$のように
-パラメータ付きで求まるということである。これは$\symbfit{v}$が張る直線と言える。このように固有ベクトルが張る空間のことを「\textbf{固有空間$_{\text{eigenspace}}$}」という。固有空間は直線に限らず平面になることをも当然ありえる。階段化(簡約化)したときにパラメータが2個になれば平面となる。
+ここまでの結果でわかるのは, 固有値に対する固有ベクトルは1つ求まるというより, $\symbfit{x}=t\symbfit{v}$のように
+パラメータ付きで求まるということである. これは$\symbfit{v}$が張る直線と言える. このように固有ベクトルが張る空間のことを「\textbf{固有空間$_{\text{eigenspace}}$}」という. 固有空間は直線に限らず平面になることも当然ありえる. 階段化(簡約化)したときにパラメータが2個になれば平面となる. 
 
-固有値と固有ベクトルに関する知識は一通りマスターした。ここで演習問題を解いてみるとよいだろう。
+固有値と固有ベクトルに関する知識は一通りマスターした. ここで演習問題を解いてみるとよいだろう. 
 \subsubsection{(発展)豆知識}\label{subsub:eig_trace}
-ここでは補助的な内容を扱う。1つ目は固有方程式を早く解くちょっとした技。2つ目以降では固有値と固有ベクトルの使われ道の例を紹介する。
+ここでは補助的な内容を扱う. 1つ目は2次正方行列の固有値を素早く求める技と, 検算に使える関係である. 2つ目は固有値を式で書き下せる限界と, 実際の数値計算でどう求めているかの話である. 
 \paragraph{2次正方行列に対する固有方程式の解き方のコツ}
-2次正方行列の場合、重複を許して高々2個の固有値が存在する. この固有値を$\alpha,\beta$とする。
-ある行列の特性方程式は、
+2次正方行列の場合, 重複を数えればちょうど2個の固有値が(複素数の範囲で)存在する. この固有値を$\alpha,\beta$とする. 
+$A=\begin{bmatrix}a & b \\ c & d\end{bmatrix}$の特性方程式は, 
 \begin{align*}
     \det\begin{bmatrix}
         a - \lambda & b \\ c & d - \lambda
-    \end{bmatrix} &= \lambda^2 -(a+d)\lambda + ad-bd \\
+    \end{bmatrix} &= (a-\lambda)(d-\lambda) - bc \\
+    &= \lambda^2 -(a+d)\lambda + (ad-bc) \\
     &=\lambda^2 - \operatorname{tr}(A)\lambda + \det(A)\quad (=0)
 \end{align*}
-解と係数の関係より、
+解と係数の関係より, 
 \begin{equation}
     \alpha + \beta = \operatorname{tr}(A),\quad \alpha\beta = \det(A) \label{eq:det_tr}
 \end{equation}
-$\operatorname{tr}(A)$は「$A$のトレース」といい、対角要素の和である。
-これを知っていれば特性方程式を解かずとも、固有値を求めることが可能である。既出の
+$\operatorname{tr}(A)$は「$A$のトレース」といい, 対角要素の和である. 
+これを知っていれば特性方程式を解かずとも, 固有値を求めることが可能である. 既出の
 \[
 A = \begin{bmatrix}
     2 & -1 \\ -1 & 2
 \end{bmatrix}\]
-の固有値は足して4で掛けて3より、1と3と求められる。
+の固有値は足して4で掛けて3より, 1と3と求められる. 
+2次正方行列なら, 式\eqref{eq:det_tr}の2式を$\alpha,\beta$の連立方程式として解くこともできる. 演習13.1で扱う.
+
+2次に限らず, 一般の$n$次正方行列でも次の関係が成り立つ. これは固有値の\uline{検算}として使える.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=トレースと行列式に現れる固有値]
 \begin{itemize}
     \item $n$個の固有値の積は行列式に等しい
     \item $n$個の固有値の和は$n$個の対角要素の和に等しい
 \end{itemize}
 \end{tcolorbox}
-\paragraph{固有値の求める行為と多項式の根の求解が同値}
-特性多項式 $\det (A-\lambda I) = 0$は5次以上になるとアーベル--ルフィニの定理より, 
-    高校数学で解いたような$x^5-1=0$のような特例は存在するものの、
-    一般的な問題に対しては解の公式的なものは存在しないことが証明されている. 
-    固有値は特性方程式(代数的方程式)で
-    また, 行列式の計算自体が実際の数値計算では避けられる. 
-    多数の固有値を求める場合は, 反復法が用いられている. 
+\paragraph{固有値を求めることは多項式の根を求めることと同じ}
+固有値は特性方程式$g_A(\lambda)=0$の根であり, $g_A(\lambda)$は$\lambda$の$n$次多項式である.
+したがって\uline{固有値を求めることは$n$次方程式を解くことに他ならない}.
+逆に, どんな$n$次多項式に対しても, それを特性多項式に持つ行列を作ることができる(コンパニオン行列と呼ばれる). つまり2つは同じ難しさの問題である.
 
+ところが$n$次方程式は, 5次以上になるとアーベル--ルフィニの定理より, 解の公式(四則演算と冪根で解を表す式)が存在しないことが証明されている.
+高校数学で解いた$x^5-1=0$のような特例はあるが, 一般には書き下せない.
+ここで注意したいのは, \uline{「解が存在する」ことと「解を式で書き下せる」ことは別}だという点である.
+前者は代数学の基本定理で保証される(Section.\ref{subsub:howToEig}の※を参照)が, 後者は5次以上では成り立たない.
 
-
-固有値に関する補足知識である.固有値と行列におけるおもしろい関係を紹介する.これは固有値の\uline{検算}として使えるだろう.
-
-\noindent
-固有値が2つであることが既知である場合は連立方程式で求めることが可能ということでもある.
-これは2次正方行列に対する固有値を求めるときに強い.演習問題で扱う.
-\subsection{対角化}
+そのため実際の数値計算では, 特性方程式を解いて固有値を求めることはしない. 行列式の計算自体も避けられ, 多数の固有値を求める場合は反復法が用いられている.
+\subsection{対角化できる条件と実対称行列}
 \subsubsection{対角可能条件}\label{subsub:diag_cond}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
-ここでは、満たせば対角化可能であることが保証される「十分条件」と、
-対角化可能であることと同値な「必要十分条件」の2種類を述べる。注意としては十分条件は逆(必要条件)は成り立たない。つまり、「対角化可能な行列なら十分条件の性質を満たす」とは限らないということである。
+ここでは, 満たせば対角化可能であることが保証される「十分条件」と, 
+対角化可能であることと同値な「必要十分条件」の2種類を述べる. 注意としては十分条件の逆(必要条件)は成り立たない. つまり, 「対角化可能な行列なら十分条件の性質を満たす」とは限らないということである. 
 \hypertarget{parametric}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=対角化可能条件]
-    $A$ を $n$ 次正方行列とし, $\lambda_1,\dots,\lambda_r$ を $A$ の相異なる固有値とする。
+    $A$ を $n$ 次正方行列とする. 
     \begin{itemize}
-        \item \textbf{十分条件：}\par
+        \item \textbf{十分条件：}次のどちらかを満たせば(c)が自動的に成り立つ(他にもあるが, 本書ではこの2つを扱う).\par
         \begin{itemize}
-            \item[(a)] 特性方程式の解が単根
-            \item[(b)] $A^TA=AA^T$が成り立つ．具体的には実対称行列や直交行列
+            \item[(a)] 特性方程式が$n$個の相異なる実数解をもつ(重解が無い)
+            \item[(b)] $A$が\textbf{実対称行列}($A^T=A$)である
         \end{itemize}
         \item \textbf{必要十分条件：}\par
         \begin{itemize}
             \item[(c)] $A$ は $n$ 個の線形独立な固有ベクトルをもつ
         \end{itemize}
     \end{itemize}
-    ただし、これらは一部である。
+    \begin{enumerate}[label=※]
+        \item より広くは$A^TA=AA^T$を満たす行列(\textbf{正規行列})が(b)と同じ性質を持つが, \uline{それは複素数の範囲まで許した場合の話}である. 実数の範囲では成り立たない(後述の回転行列が反例).
+    \end{enumerate}
 \end{tcolorbox}
 それぞれ証明していく.十分条件(a)は(c)を使って証明するので,先に(c)から始める.
 \paragraph{必要十分条件(c)の証明}
@@ -404,7 +415,7 @@ A = \begin{bmatrix}
 つまり, 対角化できるかどうかは「\uline{線形独立な固有ベクトルを$n$本集められるか}」だけで決まる.十分条件(a)(b)は, それを保証してくれる便利な目印にすぎない.
 
 \paragraph{十分条件(a)の証明}
-特性方程式の解が単根であるとは, $n$個の固有値$\lambda_1,\dots,\lambda_n$が\textbf{すべて相異なる}ということである.そこで次を示せば, 必要十分条件(c)から対角化可能が言える.
+特性方程式が$n$個の相異なる実数解をもつとは, $n$個の固有値$\lambda_1,\dots,\lambda_n$が実数で\textbf{すべて相異なる}ということである.そこで次を示せば, 必要十分条件(c)から対角化可能が言える.
 \begin{center}
     \uline{相異なる固有値に対する固有ベクトルは線形独立である}
 \end{center}
@@ -436,22 +447,26 @@ A = \begin{bmatrix}
 \]
 どちらも固有値は$1$(重根)である.$I$はすでに対角行列なので当然対角化可能である.一方$J$は, $(J-I)\symbfit{x}=\mathbf{0}$を解くと固有空間が$t\begin{bmatrix}1&0\end{bmatrix}^T$の直線しかなく, 線形独立な固有ベクトルが1本しかとれない.よって(c)より$J$は対角化できない.
 
-\paragraph{十分条件(b)について}
-$A^TA=AA^T$を満たす(実)行列を\textbf{正規行列}$_{\textbf{normal matrix}}$という.
+\paragraph{十分条件(b)と正規行列}
+枠の※で触れた, $A^TA=AA^T$を満たす(実)行列を\textbf{正規行列}$_{\textbf{normal matrix}}$という. 実対称行列と直交行列はどちらも正規行列である.
 \begin{itemize}
     \item 実対称行列：$A^T=A$なので, $A^TA=AA=AA^T$は自明に成り立つ.
     \item 直交行列：後で示す通り$Q^TQ=I$かつ$QQ^T=I$なので, 両辺とも$I$で成り立つ.
 \end{itemize}
 \begin{enumerate}[label=※]
-    \item 試験では実数範囲の行列を扱うが、直交行列が対角可能であることは複素数の範囲まで考慮する必要がある。例えば$90^\circ$回転の行列$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$は直交行列だが, 特性方程式は$\lambda^2+1=0$で固有値は$\pm i$となり, 実数の範囲では対角化できない.
+    \item 正規行列が対角化できるのは, 複素数の範囲まで許した場合である. 例えば$90^\circ$回転の行列$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$は直交行列(したがって正規行列)だが, 特性方程式は$\lambda^2+1=0$で固有値は$\pm i$となり, 実数の範囲では対角化できない. そのため本書の十分条件(b)は実対称行列に限っている.
 \end{enumerate}
-テストで出題されるのは\textbf{実対称行列}である.そこで, 十分条件(b)を実対称行列に限って証明する.
-順番が前後してしまうため、その証明は次節の固有値と固有ベクトルの話の中で行う。証明の結果がそのまま「$A=Q\Lambda Q^T$と対角化できる」という形で得られる.
+テストで出題されるのも\textbf{実対称行列}である.
+十分条件(b)の証明は, 順番が前後してしまうため次節の固有値と固有ベクトルの話の中で行う. 証明の結果がそのまま「$A=Q\Lambda Q^T$と対角化できる」という形で得られる.
 
 \subsubsection{実対称行列の対角化}\label{subsub:sym_only}
-繰り返しになるが、テストで出題される行列は実対称行列のみである。そこで以降は対称行列に対する対角化にフォーカスして説明していく。
+繰り返しになるが, テストで出題される行列は実対称行列のみである. そこで以降は実対称行列に対する対角化にフォーカスして説明していく. 
+この節は「なぜ$Q$が作れるのか」を示す部分(性質1〜3の証明)と, 「どう作るのか」という計算手順に分かれている. 試験のために手順だけ先に押さえたい人は, 証明の囲みを飛ばして\uline{「実際の計算では」の段落(p.\pageref{par:sym_procedure})}から読んでよい. 
+\begin{enumerate}[label=※]
+    \item 「実対称行列」の「実」は外せない. 複素数を成分にもつ対称行列($A^T=A$)では以降の性質は一般に成り立たない. 例えば$\begin{bmatrix}1&i\\i&-1\end{bmatrix}$は対称だが, 2乗すると零行列になり, 対角化できない. 
+\end{enumerate}
 
-対称行列は\textbf{必ず}対角化可能であるが, 対角化ができる行列が対称行列に限られるわけではない.それでもテストでは対称行列が出題される.それはなぜか？
+実対称行列は\textbf{必ず}対角化可能であるが, 対角化ができる行列が対称行列に限られるわけではない.それでもテストでは対称行列が出題される.それはなぜか？
 
 答えは対称行列が持つ\uline{とてつもなく重要な定理が絡んでいるからである}.
 固有値分解$A=S\Lambda S^{-1}$において, $A$が実対称行列ならば, 行列$S$を\textbf{直交行列}$Q$に\uline{することができる}(ここは厳密に言っておく).直交行列は$Q^{-1}=Q^T$を満たすので,
@@ -459,8 +474,8 @@ $A^TA=AA^T$を満たす(実)行列を\textbf{正規行列}$_{\textbf{normal matr
     \textbf{対称行列なので, 固有値分解は}$\quad A = S\Lambda S^{-1}\quad\longrightarrow\quad A=Q\Lambda Q^{T}$
 \end{center}
 となる.
-すぐわかるメリットは逆行列を求める必要がなく、転置するだけで済むということである。
-これが「冪乗」と「逆行列」(いづれも後に説明)に対して強力である. 行列の数値計算にとっても直交行列は非常に安定で, 有用性を話せばキリがない. ではその直交行列とはどのようなものだろうか？
+すぐわかるメリットは逆行列を求める必要がなく, 転置するだけで済むということである. 
+これが「冪乗」と「逆行列」(いずれも後に説明)に対して強力である. 行列の数値計算にとっても直交行列は非常に安定で, 有用性を話せばキリがない. ではその直交行列とはどのようなものだろうか？
 \paragraph{直交行列$Q$とは}
 正規直交ベクトルについてはSection.\ref{subsubsec:orthonormal}ですでに扱った.
 式\eqref{eq:def_orthnormal}を満たすベクトルの組は, 長さが1で互いに直交しており, 互いに直交する非零ベクトルなので\textbf{線形独立}でもあった.
@@ -501,7 +516,8 @@ Q = \begin{bmatrix}
 \begin{equation}
     Q^TQ=I\label{eq:QTQI}
 \end{equation}
-式\eqref{eq:QTQI}と逆行列の定義から、
+を満たす.
+式\eqref{eq:QTQI}と逆行列の定義から, 
 \begin{equation}
     Q^{-1}=Q^T \label{eq:Q-1T}
 \end{equation}
@@ -509,7 +525,7 @@ Q = \begin{bmatrix}
 \begin{enumerate}[label=※]
     \item $Q$は正方行列なので, 式\eqref{eq:QTQI}から$Q^T$は$Q$の逆行列であり, $QQ^T=I$も成り立つ.
     \item 直交行列どうしの積も直交行列である.$(Q_1Q_2)^T(Q_1Q_2)=Q_2^TQ_1^TQ_1Q_2=Q_2^TQ_2=I$となるからである.
-    \item また,正規でなくても直交ベクトルの場合,
+    \item また,正規でなくても列ベクトル$\symbfit{a}_1,\dots,\symbfit{a}_n$が互いに直交する行列$A$の場合,
     \[
     A^T A=D \qquad(D\text{は対角行列であり,}D=\mathrm{diag}(\|\symbfit{a}_1\|^2,\dots,\|\symbfit{a}_n\|^2))\]
 \end{enumerate}
@@ -518,12 +534,13 @@ $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求�
 しかし, $S$が直交行列$Q$になればガウス-ジョルダン法は一切不要である.転置するだけで良い.
 
 \paragraph{固有値と固有ベクトルの性質}
-ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の(実対称行列に限った)証明となる.
+ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の証明となる.
+なお, 性質1だけは複素数の範囲から出発する. 「固有値が実数である」ことをこれから示すので, 実数だと仮定して始めることができないためである. 示したあとは実数の範囲に戻る.
 \subparagraph{性質1：固有値はすべて実数}
 $Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でなければならない(回転行列のように複素数の固有値が出てくると困る).実対称行列ではこれが保証される.
 \begin{framed}
     $A$を実対称行列とし, $A\symbfit{x}=\lambda\symbfit{x}$\;($\lambda\in\mathbb{C}$, $\symbfit{x}\in\mathbb{C}^n$, $\symbfit{x}\neq\mathbf{0}$)とする.
-    両辺の複素共役をとると, $A$の要素は実数なので$\overline{A}=A$であり,
+    両辺の複素共役(ベクトルや行列では各成分の共役をとる. $\overline{\symbfit{x}}$などと書く)をとると, $A$の要素は実数なので$\overline{A}=A$であり,
     \[
         A\overline{\symbfit{x}} = \overline{\lambda}\,\overline{\symbfit{x}}
     \]
@@ -533,7 +550,7 @@ $Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でな
         \overline{\symbfit{x}}^TA\symbfit{x} = \overline{\symbfit{x}}^TA^T\symbfit{x} = (A\overline{\symbfit{x}})^T\symbfit{x} &= \overline{\lambda}\,\overline{\symbfit{x}}^T\symbfit{x}\quad(A=A^T\text{を用いた})
     \end{align*}
     辺々引いて$(\lambda-\overline{\lambda})\,\overline{\symbfit{x}}^T\symbfit{x}=0$.
-    ここで$\overline{\symbfit{x}}^T\symbfit{x}=|x_1|^2+\cdots+|x_n|^2>0$\;($\symbfit{x}\neq\mathbf{0}$)なので, $\lambda=\overline{\lambda}$, つまり$\lambda$は実数である.
+    ここで$\overline{\symbfit{x}}^T\symbfit{x}=\overline{x_1}x_1+\cdots+\overline{x_n}x_n=|x_1|^2+\cdots+|x_n|^2>0$\;($\bar{z}z=|z|^2$より. $\symbfit{x}\neq\mathbf{0}$なので正)なので, $\lambda=\overline{\lambda}$, つまり$\lambda$は実数である.
 \end{framed}
 固有値が実数なら$A-\lambda I$は実数の行列なので, $(A-\lambda I)\symbfit{x}=\mathbf{0}$を実数の範囲で解けば固有ベクトルも実数でとれる.以降, 固有値・固有ベクトルはすべて実数で考える.
 
@@ -565,7 +582,8 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
     $n-1$次の実対称行列で成り立つと仮定し, $A$を$n$次実対称行列とする.
     \begin{enumerate}[label=\arabic*)]
         \item 性質1より$A$は実数の固有値$\lambda_1$と実数の固有ベクトルをもつ.これを正規化したものを$\symbfit{q}_1$とする.
-        \item $\symbfit{q}_1$を含む$\mathbb{R}^n$の基底をとり, グラム--シュミットの正規直交化法(Section.\ref{subsec:gram})を$\symbfit{q}_1$から順に適用すると, $\symbfit{q}_1$はそのまま残り, 正規直交基底$\symbfit{q}_1,\symbfit{q}_2,\dots,\symbfit{q}_n$が得られる.これを並べた$P=\begin{bmatrix}\symbfit{q}_1&\cdots&\symbfit{q}_n\end{bmatrix}$は直交行列である.
+        \item $\symbfit{q}_1$はただ1本の非零ベクトルなので線形独立であり, これにベクトルを足して$\mathbb{R}^n$の基底を作れる($n$本未満の線形独立な組は$\mathbb{R}^n$を張らないので, それらが張らないベクトルを1本足しても線形独立のままである. これを$n$本そろうまで繰り返せばよい).
+        その基底にグラム--シュミットの正規直交化法(Section.\ref{subsec:gram})を$\symbfit{q}_1$から順に適用すると, $\|\symbfit{q}_1\|=1$なので$\symbfit{q}_1$はそのまま残り, 正規直交基底$\symbfit{q}_1,\symbfit{q}_2,\dots,\symbfit{q}_n$が得られる.これを並べた$P=\begin{bmatrix}\symbfit{q}_1&\cdots&\symbfit{q}_n\end{bmatrix}$は直交行列である.
         \item $P^TAP$の第1列は$P^TA\symbfit{q}_1=\lambda_1P^T\symbfit{q}_1=\lambda_1\symbfit{e}_1$である($P^T\symbfit{q}_1$の第$i$要素は$\symbfit{q}_i^T\symbfit{q}_1$).
         さらに$(P^TAP)^T=P^TA^TP=P^TAP$より$P^TAP$も対称行列なので, 第1行も$\lambda_1$以外は0である.よって
         \[
@@ -575,7 +593,14 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
         \[
             Q = P\begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'\end{bmatrix}
         \]
-        とおく.右側の行列も列が正規直交なので直交行列であり, 直交行列の積なので$Q$も直交行列である.そして
+        とおく.右側の行列も列が正規直交なので直交行列であり, 直交行列の積なので$Q$も直交行列である.
+        ここで\textbf{ブロック行列の積}を用いる. 行列を区切ってできる小行列を1つの要素とみなしても, サイズが合えば通常の行列積と同じ手順で計算できる. 例えば左の2つの積は
+        \[
+            \begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'^T\end{bmatrix}
+            \begin{bmatrix}\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & A'\end{bmatrix}
+            = \begin{bmatrix}1\cdot\lambda_1 & \mathbf{0}^T\\ \mathbf{0} & Q'^TA'\end{bmatrix}
+        \]
+        となる. 同様に右の行列も掛けると
         \[
             Q^TAQ =
             \begin{bmatrix}1 & \mathbf{0}^T\\ \mathbf{0} & Q'^T\end{bmatrix}
@@ -589,7 +614,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
     以上より, すべての$n$で成り立つ.
 \end{framed}
 $Q^TAQ=\Lambda$の両辺に左から$Q$, 右から$Q^T$をかければ$A=Q\Lambda Q^T$である.$Q$の列は正規直交なので線形独立であり, 必要十分条件(c)も満たしている.
-これで十分条件(b)を実対称行列について証明できた.
+これで十分条件(b)を証明できた.
 
 これらをまとめたのが以下の定理である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
@@ -614,7 +639,7 @@ Section.\ref{subsub:howToEig}で説明したように,固有ベクトルは$t$�
 \]
 とすれば条件を満たす.$t$倍しても固有ベクトルなので, 正規化しても固有ベクトルのままである.
 
-実際の計算では, 証明のように帰納法を回す必要はない.手順は次の通りである.
+実際の計算では\label{par:sym_procedure}, 証明のように帰納法を回す必要はない.手順は次の通りである.
 \begin{itemize}
     \item 異なる固有値の固有ベクトルどうしは性質2より自動的に直交しているので, 正規化するだけでよい.
     \item 重根$\lambda$(重複度$m$)の固有空間からは, 性質3より線形独立な固有ベクトルが$m$本とれる.ただしそれらが直交しているとは限らないので, その$m$本にグラム--シュミットの正規直交化法(Section.\ref{subsec:gram})を適用する.固有空間の中で線形結合をとっているだけなので, 結果も固有ベクトルである.
@@ -700,7 +725,7 @@ A^k&=S\Lambda S^{-1}\cdot S\Lambda S^{-1}\cdots S\Lambda S^{-1}\\
 \]
 が成り立つ.
 \begin{enumerate}
-    \item 冪乗のkは決して自然数であるという制限はない.\textbf{$\mathbf{-1}$であれば,素早く逆行列を求めることが可能となる.}
+    \item 冪乗の$k$は自然数に限らない. $A$が正則なら$k$を負の整数にもでき, \textbf{$\mathbf{k=-1}$であれば,素早く逆行列を求めることが可能となる.}
     \item 逆行列を求めるときは$\Lambda$の対角成分に0があっては不可能.(分母)\;=\;0となってしまう.これは考察だが,0がある場合は,正則ではないのではないか？ 
 \end{enumerate}
 \noindent
@@ -718,14 +743,14 @@ $    \begin{bmatrix}
 \begin{framed}
 \begin{enumerate}
     \item 問「行列を対角化せよ.」(実対称行列が出題されるため,必ず\hyperlink{parametric}{対角化可能})
-    \item \hyperlink{eig}{固有値の等式}を用いて,固有値とそれによって求まる固有ベクトルを計算する.\\(実対称行列なので,自動的に固有ベクトルは互いに直交)
+    \item \hyperlink{eig}{特性方程式}を用いて,固有値とそれによって求まる固有ベクトルを計算する.\\(実対称行列なので,自動的に固有ベクトルは互いに直交)
     \item 固有ベクトルの正規化を行う.\\(正規化により,正規直交ベクトルとなり,それらを列ベクトルとする行列は上記での行列Qとなる)
     \item $A=Q\Lambda Q^T$の完成\;(知らない人は,逆行列が不要である素晴らしさに気づかない)
     \item 問「$A^n$を計算せよ」
-    \item 行列$\Lambda$の対角要素と,正規化によって出現する値をn乗して完成.\\(知らない人は,暗記で突破する羽目になる)
+    \item $A^n=Q\Lambda^nQ^T$より, $\Lambda$の対角要素(固有値)だけを$n$乗し, $Q$と$Q^T$で挟んで完成. $Q$の成分(正規化で出てくる$1/\sqrt{10}$など)は$n$乗しない.\\(知らない人は,暗記で突破する羽目になる)
 \end{enumerate}
 \end{framed}
-これでわかる通り,対角化と冪乗の関係は特別な行列にのみ自然な流れで解くことができる.と言っても実際に計算例を見ないとピンとこない.次のセクションでは実際に過去問を用いて実演する.
+これでわかる通り, 実対称行列なら逆行列を求めずに「対角化$\to$冪乗」が自然な流れで解ける(冪乗の公式$A^k=S\Lambda^kS^{-1}$自体は, 対角化可能な行列ならどれでも成り立つ).と言っても実際に計算例を見ないとピンとこない.次のセクションでは実際に過去問を用いて実演する.
 \subsubsection{実際に過去問を用いて整理}
 ここでは2024年(2b)の過去問を用いて実際にこれまでの内容を復習しつつ,丁寧に進めて理解を深めていこうと思う.
 \begin{enumerate}[label=※]
@@ -754,8 +779,8 @@ $    \begin{bmatrix}
                 &=\lambda^2 -4\lambda -21 \\
                 &=(\lambda-7)(\lambda+3)\quad(=0)\qquad\therefore\;\lambda = -3,7
 \end{align*}
-「$n$次正方行列は重複を許して$n$個の固有値を持つ」と書いたが, 確かに満たしていることがわかる. 
-重複を許すので, 厳密には2個以下となる. 
+\hyperlink{eignum}{「重複を数えれば$n$次正方行列の固有値はちょうど$n$個ある」}と書いたが, 確かに2個求まっている. 
+今回は異なる2個が出たが, $(\lambda-3)^2=0$のように重なることもある. その場合も重複を数えて2個と勘定する. 
 
 固有値が求められたので, 固有ベクトルが求められる. 
 \paragraph{$\lambda=-3$の時}
@@ -790,7 +815,7 @@ $    \begin{bmatrix}
 を選ぶのが正解となる. 
 \paragraph{$\lambda=7$の時}
 \[A-7I = \begin{bmatrix}
-    -1 & -3 \\ -3 & 9
+    -1 & 3 \\ 3 & -9
 \end{bmatrix}\]
 これより, 同様に求める. 
 \[\symbfit{x} = t\begin{bmatrix}
@@ -844,47 +869,60 @@ Q^{-1} = Q^T = \frac{1}{\sqrt{10}}
     1 & -3 \\ 3 & 1
 \end{bmatrix}
 \end{align*}
-\subsection{(発展)正定値行列}
-実対称行列において, さらに強力な行列を紹介する. 「パターン認識」で初めて出会うと思う. 
-\subsubsection{正定値行列の判定方法まとめ}\label{subsub:matome}
-全ての固有値が正の対称行列を「\textbf{正定値行列}$_{\text{positive definite matrix}}$」と呼ぶ.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=正定値行列で互いに成り立つ5つの性質]
-\textbf{実対称行列が以下の５つの性質のどれかを満たすとき,その行列は以下のすべてを満たす:}
+\subsection{(発展)正定値行列と正定値対称行列}
+試験に出題される行列は実対称行列であるが, より詳細に言うと, 正定値対称行列と正定値ではないが実対称行列の2つが出題される. しかし, それによって対角化時の形が変わることはない. ここでは発展として正定値対称行列とはなにかに触れる. 
+\begin{tcolorbox}[colframe=black!75,colback=white,title=正定値行列と正定値対称行列の定義]
+\textbf{正定値行列}$_{\text{Positive Definite matrix}}$とは正方行列$A$が任意の非零ベクトル$\symbfit{x}$に対して, 
+\begin{equation}
+    \symbfit{x}^TA\symbfit{x} > 0 \label{eq:positive}
+\end{equation}
+が成り立つ行列を指す. 特に, 同時に$A^T=A$が成り立つとき, つまり対称行列である場合は正定値対称行列と呼ぶ. 英語ではSymmetric Positive Definite matrixであるため, \textbf{SPD}と略されることがある. また, 式\eqref{eq:positive}の左辺を\textbf{二次形式}と呼ぶ. 
+\end{tcolorbox}
+式\eqref{eq:positive}の右辺はスカラーの0であるため, 左辺がスカラーであることを暗に示している. 
+$A\symbfit{x}$は列ベクトルとなるので, 
+\[\symbfit{x}^T(A\symbfit{x})\]
+と, 内積だと思えば納得できると思う. 
+\subsubsection{正定値対称行列の判定方法まとめ}\label{subsub:matome}
+以下長いのでSPDと略す. SPDにおいて成り立つ重要な性質を以下に示す. 
+\begin{tcolorbox}[colframe=black!75,colback=white,title=SPDで互いに成り立つ5つの性質]
+\textbf{実対称行列が以下の5つの性質のどれかを満たすとき,その行列は以下のすべてを満たす:}
     \begin{enumerate}
     \item n個の固有値がすべて正である.
     \item n個のピボットが全て正である.
-    \item n個の左上行列式がすべて正である.
+    \item n個の首座小行列式がすべて正である.
     \item $\symbfit{x}=\mathbf{0}$を除いて,$\symbfit{x}^TA\symbfit{x}$が正である.
     \item 列が\textbf{独立な}行列Rが存在して,Aが$R^TR$に等しい.
 \end{enumerate}
 \end{tcolorbox}
-説明が必要なのは3,4,5だと思う.\\
+\noindent
+\textbf{1.}
+
+$A\symbfit{x}=\lambda\symbfit{x}$に対して,$\symbfit{x}^T$をかけると, 4.より
+$\lambda\|\symbfit{x}\|^2=\lambda\symbfit{x}^T\symbfit{x}=\symbfit{x}^TA\symbfit{x}>0$. $\|\symbfit{x}\|^2>0$なので$\lambda>0$である.
+
+\noindent
 \textbf{3.}\\
-「左上行列式」とは$1\times1,2\times2,\cdots,n\times n$である.行列の左上から行列式を計算する範囲を広げていく.
-左上行列式の結果がすべて正の値になるという意味である.\\
-\begin{enumerate}[label=※]
-    \item 左上行列式は一般的な名称でないことがわかった.正式には「主座小行列式$_{\text{leading principal minor}}$」と呼ぶらしい.\\
-    参照：\url{https://www.dr-eriksen.no/teaching/GRA6035/2010/lecture5.pdf}
-\end{enumerate}
-\textbf{4.}\\
-$A\symbfit{x}=\lambda\symbfit{x}$に対して,$\symbfit{x}^T$をかけると
-$\symbfit{x}^TA\symbfit{x}=\lambda\symbfit{x}^T\symbfit{x}=\lambda\|\symbfit{x}\|^2>0\qquad(\forall_{\lambda_i} > 0)$\\
+「首座小行列式」とは行列式を求めるサイズを左上から$1\times1,2\times2,\cdots,n\times n$とする. 
+つまり, 行列の左上から行列式を計算する範囲を広げていく.
+その結果がすべて正の値になるという意味である.\\
+\textbf{4.}
+
+定義より明らか
+
 \hypertarget{cholesky}{}
 \noindent
 \textbf{5.}\\
 正定値行列は独立な列からなる$R$を用いて,$A=R^T R$と分解することができる.\\
-これを「コレスキー分解$_{\text{cholesky decomposition}}$」という.「数値解析」で習うだろう.
-\subsubsection{エネルギーに基づく定義で判定する}
-正定値行列の判定における\uline{理想的な手法}を特筆して説明する.正定値行列は対称行列からさらに「固有値が正」となるが,このアプローチでは明示的に固有値を使っていない.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=エネルギーによる判定]
-行列$S$が正定値行列である必要十分条件は,$\symbfit{x}\neq \mathbf{0}$である全てのベクトル$\symbfit{x}$でエネルギー$\symbfit{x}^TS\symbfit{x}$が正となることである.
-\begin{equation}
-    \symbfit{x}^TS\symbfit{x} > 0  \label{eq:def_energy}
-\end{equation}
-\end{tcolorbox}
-Section.\ref{subsub:matome}における4.について,さらに進んだ説明が可能となった.$A\symbfit{x}=\lambda\symbfit{x}$での証明であったために,$\symbfit{x}$に当たるベクトルは固有ベクトルのみかと思ったかもしれない.
-しかし,正しくは$\symbfit{x}=\mathbf{0}$を除いた全てのベクトルである.\\
-以下の\textbf{2次形式}という書き方を用いるとわかる.\hyperlink{parametric}{対角可能条件}に基づいて,$S=\begin{bmatrix}
+特に$R$を対角成分が正の上三角行列にとったものを「コレスキー分解$_{\text{cholesky decomposition}}$」という.「数値解析」で習うだろう.
+\paragraph{簡易的な判定方法}
+SPD行列の判定方法は色々ある. この後紹介する方法もあるが, ここでは「SPDであるとは判定できないが, SPDではないことは判定できる」方法を紹介する. 二次形式において任意の非零ベクトルに対してその結果が正であることを用いる. $A$は$n$次のSPDとする. 
+\[\symbfit{x}^TA\symbfit{x} = \sum_{i,j=1}^{n}a_{ij}x_ix_j\]
+より$\symbfit{x}= \symbfit{e}_k$を代入したときを考える. $\symbfit{e}_k$は$k$番目のみ1の標準基底ベクトルである. 
+それ以外は0となるので, 
+\[\symbfit{e}_k^TA\symbfit{e}_k = a_{kk}\cdot 1\cdot 1 = a_{kk}\]
+SPDはこの値が正となるので, 対角要素が正となることを意味している. また, $\symbfit{x}$は1から$n$の標準基底ベクトルを代入してもその結果が正にならなければいけない. つまり, 「\textbf{SPDは少なくとも対角要素がすべて正である}」といえる. 調べたい行列がSPDか判定するときは, まずは対角要素を眺めるのが良いだろう. 
+\paragraph{要素レベルで見る}
+二次形式を成分で書き下しても正であることが確かめられる(行列の成分が正という意味ではない. 下の例でも非対角成分は$-1$である). $S=\begin{bmatrix}
     2 & -1 \\ -1 & 2
 \end{bmatrix}$とすると,
 \begin{align}
@@ -902,28 +940,17 @@ Section.\ref{subsub:matome}における4.について,さらに進んだ説明�
 &=2\left(x_1-\frac{1}{2}x_2\right)^2+\frac{3}{2}x_2^2 \;(\;> 0)\qquad(\symbfit{x}=\mathbf{0}は除外) \notag\\
 &\therefore\; \symbfit{x}^TS\symbfit{x} > 0 \notag
 \end{align}
-これにより正定値であることが証明されたと同時に,対角可能な行列であることが示された.\\
-対角化における各要素の配置の理由は割愛するが,平方完成によって出現する係数から,素早く対角化ができる.
 
-さらにここから,正のエネルギー$\symbfit{x}^TS\symbfit{x} > 0$と正の固有値$\lambda>0$を結びつけよう.
-任意のベクトル$\symbfit{x}$は固有ベクトルの線形結合$c_1\symbfit{x}_1+\cdots+c_n\symbfit{x}_n$で表現することができる.スペクトル定理でも話したように
-行列$S$が対称であることから,固有ベクトルは互いに直交するようにとれる.
-\begin{align*}
-    \symbfit{x}^TS\symbfit{x} &= (c_1\symbfit{x}^T_1+\cdots+c_n\symbfit{x}^T_n)S(c_1\symbfit{x}_1+\cdots+c_n\symbfit{x}_n)\\
-                            &=(c_1\symbfit{x}^T_1+\cdots+c_n\symbfit{x}^T_n)(c_1\lambda_1\symbfit{x}^T_1+\cdots+c_n\lambda_n\symbfit{x}^T_n)\quad(S\symbfit{x}=\lambda\symbfit{x})\\
-                            &=c^2_1\lambda_1\symbfit{x}_1^T\symbfit{x}_1+\cdots+c^2_n\lambda_n\symbfit{x}_n^T\symbfit{x}_n\\
-                            &=c^2_1\lambda_1\|\symbfit{x}_1\|^2 +\cdots+c^2_n\lambda_n\|\symbfit{x}_n\|^2 > 0
-\end{align*}
-つまり,\uline{すべての非零ベクトルで式\eqref{eq:def_energy}が成り立つ.}
-
-つぎに,Section.\ref{subsub:matome}における5.についてである.正定値行列は\hyperlink{cholesky}{コレスキー分解}$chol(A)=R^TR$が可能である.
+\paragraph{コレスキー分解から見る}
+正定値行列は\hyperlink{cholesky}{コレスキー分解}$chol(A)=R^TR$が可能である.
 仮に,$A=R^TR$と分解が可能であったとき,
 \[
     \symbfit{x}^TA\symbfit{x} = \symbfit{x}^TR^TR\symbfit{x} = (R\symbfit{x})^T(R\symbfit{x}) = \|R\symbfit{x}\|^2 > 0
 \]
-となり,やはり\textbf{エネルギーが正となる}.任意の行列$A$が$R^TR$と分解できれば正定値行列であることがわかる.
+となり,やはり正となる($R$の列が独立なので, $\symbfit{x}\neq\mathbf{0}$なら$R\symbfit{x}\neq\mathbf{0}$).列が独立な$R$で$A=R^TR$と分解できれば正定値行列であることがわかる.
+逆は性質で言ったので, この関係は必要十分条件となる. 
 
-Section.\ref{subsub:LU_and_P}で対称行列は$LDL^T$に分解できることを教えた.この形からコレスキー分解の形が作れる.
+Section.\ref{subsub:LU_and_P}で実対称行列は$LDL^T$に分解できることを教えた.この形からコレスキー分解の形が作れる.
 行列$S$は,
 \[
 S=LDL^T=
@@ -943,15 +970,15 @@ R=\sqrt{D}L^T=
 \begin{bmatrix}\sqrt{2} & -\frac{1}{\sqrt{2}} \\ 0 & \sqrt{\frac{3}{2}}\end{bmatrix}
 \]
 \[
-chol(A)=
-\begin{bmatrix}1.4142 &  \\ -0.7071 & 1.225\end{bmatrix}
-\begin{bmatrix}1.4142 & -0.7071 \\ & 1.225\end{bmatrix}
+chol(S)=
+\begin{bmatrix}1.4142 &  \\ -0.7071 & 1.2247\end{bmatrix}
+\begin{bmatrix}1.4142 & -0.7071 \\ & 1.2247\end{bmatrix}
 \]
-最後にエネルギーの観点で見るメリットの一例を挙げる.
+以上である. 二次形式からの式変形が多く, シンプルであったと思う. 例えば
 \[
     \symbfit{x}^T(S_1+S_2)\symbfit{x} =  \symbfit{x}^TS_1\symbfit{x} +  \symbfit{x}^TS_2\symbfit{x} > 0
 \]
-つまり,$S_1,S_2$が正定値行列であるとき,$S_1+S_2$も正定値行列である.固有値や固有ベクトルから示すのは大変だが,エネルギーなら足すだけで示せてしまう.悪くない.
+つまり,$S_1,S_2$が正定値行列であるとき,$S_1+S_2$も正定値行列である.固有値や固有ベクトルから示すのは大変だが,二次形式なら足すだけで示せてしまうと有用である.
 \subsubsection{主軸定理(スペクトル定理)とも呼ばれる理由}
 \begin{minipage}[t]{0.49\linewidth}
     \vspace{6.5mm}
@@ -969,21 +996,21 @@ chol(A)=
     \end{figure}
 \end{minipage}
 \hspace{1em}
-式(\ref{eq:ex_ellipse})を幾何学的に見つつ,正定値行列についてより詳しく見ていこう.私たちは少しづつ,「\textbf{最適化とパターン認識}」の話に近づいている.面白いよね.
+式(\ref{eq:ex_ellipse})を幾何学的に見つつ, SPDについてより詳しく見ていこう.
 ここでは別の要素での行列を使用する.
 \[
     S = \begin{bmatrix}
         5 & 4 \\ 4 & 5
     \end{bmatrix}
 \]
-この行列における固有値は$\lambda=9,1$である.そのエネルギー$E=\symbfit{x}^TS\symbfit{x}$のグラフは上に開いた椀形となる.
+この行列における固有値は$\lambda=9,1$である. その二次形式$f(\symbfit{x})=\symbfit{x}^TS\symbfit{x}$のグラフは上に開いた椀形となる.
 \begin{equation}
     \symbfit{x}^TS\symbfit{x}=
     \begin{bmatrix} x & y \end{bmatrix}
     \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}
     \begin{bmatrix} x \\ y \end{bmatrix} =5x^2+8xy+5y^2  \label{eq:ex2_elipse}
 \end{equation}
-式\eqref{eq:ex2_elipse}のグラフは図\ref{fig:elipse}となる.$E=\symbfit{x}^TS\symbfit{x}$がz座標となる.その椀型を$\symbfit{x}^TS\symbfit{x}=1$で切断すると,図\ref{fig:elipse_z1}が示すように\textbf{楕円}となる.
+式\eqref{eq:ex2_elipse}のグラフは図\ref{fig:elipse}となる. $E=\symbfit{x}^TS\symbfit{x}$がz座標となる.その椀型を$\symbfit{x}^TS\symbfit{x}=1$で切断すると, 図\ref{fig:elipse_z1}が示すように\textbf{楕円}となる.
 
 この行列の固有ベクトルは$\symbfit{q}_1=(1,1),\symbfit{q}_2=(1,-1)$となる.$\sqrt{2}$で割って単位ベクトルとすると,$S=Q\Lambda Q^T$とすることができる.
 つまり,
@@ -1029,7 +1056,7 @@ $\symbfit{q}_1=(1,1)/\sqrt{2}$と$\symbfit{q}_2=(1,-1)/\sqrt{2}$が出現する.
 \[
     X = \dfrac{x+y}{\sqrt{2}}, Y = \dfrac{x-y}{\sqrt{2}}\:\text{とすると,}\;9X^2+Y^2=1
 \]
-$Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は最大値$1$となる.これは図\ref{fig:elipse_2dim}(右)が示す楕円のx,y軸上の座標と原点の距離を示していることに等しい.すなわち,固有値の内大きい方の$\lambda_1=9$が\textbf{短軸}を表し,短半径は$1/\sqrt{\lambda_1}=\dfrac{1}{3}$となり,
+$Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は最大値$1$となる.これは図\ref{fig:elipse_2dim}(右)が示す楕円の$X,Y$軸上の座標と原点の距離を示していることに等しい.すなわち,固有値の内大きい方の$\lambda_1=9$が\textbf{短軸}を表し,短半径は$1/\sqrt{\lambda_1}=\dfrac{1}{3}$となり,
 小さい方の固有値$\lambda_2=1$から長半径は$1/\sqrt{\lambda_2}=1$となる.
 \subsection{演習問題}
 固有値と固有ベクトルが全てなので, そんなに問題を作れない. 
@@ -1103,7 +1130,7 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
         |&|&| 
     \end{bmatrix}
 \]
-を考える. それぞれ列ベクトルである. この行列を直交行列$Q$と上三角形行列$R$の積に変形させたい.
+を考える. それぞれ列ベクトルである. この行列を直交行列$Q$と上三角行列$R$の積に変形させたい.
 \begin{enumerate}[label=(\arabic*)]
     \item $\rightarrow$の左右の式を代入により, 1つの式にまとめる作業を3つの列ベクトル全てで行いましょう. 
     \item $\symbfit{a}_2$を$\symbfit{q}_i$からなる列ベクトルとそれ以外からなる要素からなる行ベクトルの積で表現しましょう. これを$\symbfit{a}_3$でも行う. 
@@ -1113,21 +1140,8 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
 2024年度線形代数学(2b)の期末テストの\fbox{2}を解いてみましょう. 
 この問題では固有値が2つしか求まらない. つまり, 固有値が重複していると言うことである. 
 この場合は, この重複した固有値に対応する2つの固有ベクトルに対して, 「グラム--シュミットの正規直交化法」を行わなければいけない. 
-\paragraph{演習13.6$_{参考}$}
-とある多変数関数$f(x)$と関数上の点$u$について議論する.(x,uは列ベクトル)\\
-$f(x)$を$u$についてのテイラー展開で2次まで近似すると,
-\[
-f(x)=f(u)+(x-u)^T \frac{\partial f}{\partial x}\;u+\frac{1}{2}(x-u)^T\;H(u)(x-u)\]
-と表現できる.このとき,$H(u)$は2回微分が含まれる.\\
-2回微分は曲率を意味し,「どれくらい曲がっているか」を表す.そのため,Hの要素は各方向の曲率が入る.\\
-つまり,点$u$が停留点(傾きが0の点)の場合を考えている.では$\displaystyle\frac{\partial}{\partial x}\;f(u)=0$であるとき,$\displaystyle(x-u)^T \frac{\partial f}{\partial x}\;u$はゼロとなるため,$\displaystyle\frac{1}{2}(x-u)^T\;H(u)(x-u)$が決定項となる.\\
-H(u)が正定値(全方向に対して凸)であるとき,$f(u)$は$f(x)$にとってどんな意味を持つか.
-\begin{enumerate}[label=※]
-    \item 正の曲がりを凸,負の曲がりを凹という.
-\end{enumerate}
-\begin{flushright}
-    (ストラング：計算理工学p.66-68から自作)
-\end{flushright}
+\paragraph{演習13.6$_{難}$}
+「正定値な行列なら正則」を示せ. 対偶を用いると良いだろう. 
 \paragraph{解答13.1}
 \begin{enumerate}[label=(\arabic*)]
     \item $\lambda=1,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ -1 \end{bmatrix},\begin{bmatrix}1 \\ 1\end{bmatrix}$
@@ -1218,13 +1232,13 @@ $\lambda=\frac{1}{2}$のとき
 \]
     対角化で逆行列を素早く計算できる話が出た.これを見ると逆行列の固有値は元の行列の固有値の逆数になることや,
     固有ベクトルが変わらないことはすぐわかる.なので,テキスト範囲では答えが「予想通り」という問題ではある.
-    ただ,一般化の証明は難しいところがある.
+    一般化も難しくない. $A$は正則なので固有値は0ではない($\lambda=0$なら$A\symbfit{x}=\mathbf{0}$が非零解を持ち特異になる). $A\symbfit{x}=\lambda\symbfit{x}$の両辺に左から$A^{-1}$をかけると$\symbfit{x}=\lambda A^{-1}\symbfit{x}$, 両辺を$\lambda$で割って$A^{-1}\symbfit{x}=\frac{1}{\lambda}\symbfit{x}$となる.
 \paragraph{解答13.3}
 \begin{enumerate}[label=(\arabic*)]
     \item 
-    \[P = \begin{bmatrix}1 & 1 \\ 1 & 0\end{bmatrix}\]
-    とすると, 
-    \[\det(P-\lambda I)=\lambda^2 - \lambda -1\qquad \phi=\frac{1+\sqrt{5}}{2},\psi = \frac{1-\sqrt{5}}{2}.\]
+    \[A = \begin{bmatrix}1 & 1 \\ 1 & 0\end{bmatrix}\]
+    より, 
+    \[\det(A-\lambda I)=\lambda^2 - \lambda -1\qquad \phi=\frac{1+\sqrt{5}}{2},\psi = \frac{1-\sqrt{5}}{2}.\]
     \item 
     \[(A-\phi I)\symbfit{x} = \begin{bmatrix}
         1 - \phi & 1 \\ 1 & -\phi 
@@ -1240,8 +1254,8 @@ $\lambda=\frac{1}{2}$のとき
 また, $x_1 = \phi$の時, $x_2 = 1$となる. これは$\psi$でも成り立つので, 
 それぞれの固有値における固有ベクトルは, 
 \[ \symbfit{x} = \begin{bmatrix}\phi \\ 1\end{bmatrix},\begin{bmatrix}\psi \\ 1\end{bmatrix}\]
-\item 逆行列$P^{-1}$は, 
-    \[P^{-1} = \frac{1}{\phi - \psi}\begin{bmatrix}
+\item 固有ベクトルを並べた$S=\begin{bmatrix}\phi & \psi \\ 1 & 1\end{bmatrix}$の逆行列$S^{-1}$は, 
+    \[S^{-1} = \frac{1}{\phi - \psi}\begin{bmatrix}
         1 & -\psi \\ -1 & \phi
     \end{bmatrix}\]
     よって, 
@@ -1292,222 +1306,23 @@ $\lambda=\frac{1}{2}$のとき
 \end{enumerate}
 \paragraph{解答13.5}
 直交行列を作るにあたり, 求める固有ベクトルは全て互いに直交していなければいけない. 
-実対称行列の対角化なので, スペクトル定理より, 固有ベクトルはすでに直交しており, 正規化すれば直交行列の列にすることができるはずである. 
-しかし, 固有値が重複した場合, 対応する固有ベクトルは互いに「\textbf{直交するとは限らない}」からである. 
+実対称行列なので, 性質2より, 異なる固有値に対する固有ベクトルはすでに直交しており, 正規化すれば直交行列の列にすることができる. 
+しかし, 固有値が重複した場合, 同じ固有値に対応する固有ベクトルどうしは, そのまま求めただけでは互いに「\textbf{直交するとは限らない}」. 
 今回で言うと, $t=-2$における固有ベクトルを$v_1$, $t=7$における固有ベクトルをそれぞれ$v_2,v_3$とする. 
 この時, 
 \[
   v_1^Tv_2=0,\quad v_1^Tv_3=0
 \]
-は成り立つ(実際に計算してみると良い). これはスペクトル定理での「各固有値に対して, 互いに直交するベクトルが存在する. 」を満たしている. 
-しかし, 1つの固有値から求められる2つの固有ベクトルは互いに直交するとは限らない. スペクトル定理は各固有値に対する固有ベクトル間の直交性しか保証していない. 
-つまり, 
+は成り立つ(実際に計算してみると良い). これは性質2(異なる固有値の固有ベクトルは直交する)の通りである. 
+しかし, 1つの固有値から求められる2つの固有ベクトルは互いに直交するとは限らない. 性質2が保証するのは\uline{異なる}固有値の固有ベクトル間の直交性だけである(スペクトル定理は直交するように\uline{とり直せる}ことを保証するが, 勝手に直交して出てくるとは言っていない). 
+実際, 素直に求めると
 \[
   v_2^Tv_3 \neq 0
 \]
-である. そのため, $v_3$を$v_2$に対して直交化するベクトルに変形しなければいけないというわけである. $v_1$に対しては2つのベクトルは直交しているので, $v_2,v_3$間が直交すれば, 3つのベクトル全てが互いに直交することとなる. 
+となる. そのため, $v_3$を$v_2$に対して直交化するベクトルに変形しなければいけないというわけである. $v_1$に対しては2つのベクトルは直交しているので, $v_2,v_3$間が直交すれば, 3つのベクトル全てが互いに直交することとなる. 
 \paragraph{解答13.6}
-単刀直入にいうと,\textbf{極小点}となる.$\frac{\partial f}{\partial x}\;u$は1回微分なので関数の傾きを表す.これがゼロなので,極値もしくは鞍点である.
-この2択を判別するのに使うのが行列Hである.Hが正定値であるとき,全方向に対して凸を意味し,$f(x)\approx f(u)+\frac{1}{2}(x-u)^T\;H(u)(x-u)$より$u$の近くでは$f(x)\geq f(u)$となる.つまり,点$u$のとき極小点になるということである.\\
-鞍点は方向によっては極小的にも極大的にもなる点であり,方向によっては凸ではない.つまり,Hが不定値(一部方向が凸かつ別の方向が凹)のときはその点は鞍点となる.また,Hが半正定値(一部方向が凸もしくはゼロ)のときはこの情報だけでは判別できない.このとき,$\frac{1}{2}(x-u)^T\;H(u)(x-u)$の正負判定が十分ではない.
-
-ちなみにこの行列を\textbf{ヘッシアン}$_{\text{Hessian}}$という.
-\[
-H_{i\,j}=\frac{\partial^2 f}{\partial u_i\;\partial u_j}=\frac{\partial^2 f}{\partial u_j\;\partial u_i}=H_{j\;i}\]
-
-微積の授業ではヘッシアンの行列式を計算したと思う.これはまさしく正定値かどうかの判別をしていたのである.
-以下に極小値もしくは鞍点のときの$u^THu$のグラフの概形を示す.Kは正定値,Bは半正定値,Mは不定値である.
-\begin{center}
-    \includegraphics*[width=0.8\textwidth]{Hessian.png}
-\end{center}
-まとめると,
-\begin{itemize}
-    \item $\frac{\partial f}{\partial x}\;u=0$かつ,Hが正定値のとき,$(x-u)^T H(u)(x-u)>0$より$x=u$のとき極小値
-    \item $\frac{\partial f}{\partial x}\;u=0$かつ,Hが不定値のとき,$(x-u)^T H(u)(x-u)$は正にも負にもなりうるので$x=u$は鞍点
-    \item $\frac{\partial f}{\partial x}\;u=0$かつ,Hが半正定値のときは,$(x-u)^T H(u)(x-u)$の符号だけでは判別できない
-\end{itemize}
-\begin{enumerate}[label=※]
-    \item 全方向に凹である場合,Hは負定値となる.このときは極大値となる.
-\end{enumerate}
-\section{(独学)Gram--Schmidtのアルゴリズム実装}\label{sec:GS_ALG}
-\subsection{理論からアルゴリズムへ}
-このセクションではSection.\ref{subsec:gram}のアルゴリズム実装を考えていこう.ここでは2つのアルゴリズムを紹介する.
-\begin{itemize}
-    \item Classical Gram--Schmidt Algorithm(CGS法)
-    \item Modified Gram--Schmidt Algorithm(MGS法)
-\end{itemize}
-Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シュミット法」と紹介されていたが,この本だけかもしれないので,英語名で紹介する.
-最初にCGS法が開発された.これは丸め誤差の影響を受ける不安定なアルゴリズムである.そこで,後に改良版のMGS法が作られた.MGS法とCGS法では理論的な計算は完全に一致するが,計算する順番を変えることで安定性を得る.CGS法から説明した方が理解しやすいため順番に紹介していく.
-
-\subsection{MGS法とCGS法}
-\subsubsection{CGS法の実装}\label{subsub:mount_CGS}
-正規化前のベクトルを$\symbfit{v}_j$とする.つまり,
-$
-    \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
-$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた.ここでは本数を$n$本に増やしたいので, 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す.
-演習13.4より, 
-\begin{align*}
-        P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
-            \begin{bmatrix}
-                \|\symbfit{v}_1\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
-                & \|\symbfit{v}_2\| & \symbfit{q}_2^T\symbfit{a}_3 \\
-                && \|\symbfit{v}_3\|
-            \end{bmatrix}
-\end{align*}
-ここで, 
-\[\|\symbfit{v}_1\|=\frac{\|\symbfit{v}_1\|^2}{\|\symbfit{v}_1\|}=\frac{\symbfit{v}_1^T\symbfit{v}_1}{\|\symbfit{v}_1\|}=
-\left(\frac{\symbfit{v}_1}{\|\symbfit{v}_1\|}\right)^T\symbfit{v}_1
-=\symbfit{q}_1^T\symbfit{a}_1
-\]
-となる. 
-同様に
-\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
-これを繰り返していくと, 
-\begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットからQR分解]
-\[
-A=QR \qquad \Leftrightarrow \qquad
-\begin{bmatrix}
-    && \\
-    \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
-    && 
-\end{bmatrix}=
-\begin{bmatrix}
-    && \\
-    \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
-    && 
-\end{bmatrix}
-\begin{bmatrix}
-    \symbfit{q}_1^T\symbfit{a}_1 & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
-    & \symbfit{q}_2^T\symbfit{a}_2 & \symbfit{q}_2^T\symbfit{a}_3 \\
-    & & \symbfit{q}_3^T\symbfit{a}_3
-\end{bmatrix}
-\]
-\end{tcolorbox}
-演習問題の解答で行ったようにこれは「QR分解」と言われる. 
-QR分解について, 後に触れる. ここでは引き続き, 安定したグラム--シュミットのアルゴリズムを見ていこう. 
-
-帰納的に拡張していくと, $j$番目のベクトルである$\symbfit{v}_j$は
-\begin{equation}
-    \symbfit{v}_j = \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \label{eq:CGS_loop}
-\end{equation}
-この式(\ref{eq:CGS_loop})がCGS法の根幹となる.各ベクトルに対して,$(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$を\verb|for|文で減算し続けて,作られた$\symbfit{v}_j$を最後に自身のノルムで正規化する.
-となるだろう.実際にアルゴリズムを見てみよう.表記方法はTrefethen \& Bau$^{\cite{Trefethen-Bau}}$を参考にする.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=Classical Gram--Schmidt Algorithm (unstable)]
-\begin{minipage}[t]{0.34\textwidth}
-\begin{table}[H]\centering
-    \begin{tabular}{l}
-        \textbf{for} $j=1$ \textbf{to} $n$\\
-        \hspace{0.8cm} $\symbfit{v}_j=\symbfit{a}_j$\\
-        \hspace{0.8cm} \textbf{for} $i=1$ \textbf{to} $j-1$\\
-        \hspace{1.6cm} $r_{ij}=\symbfit{q}^T_i\symbfit{a}_j$\\
-        \hspace{1.6cm} $\symbfit{v}_j=\symbfit{v}_j - r_{ij}\symbfit{q}_i$\\
-        \hspace{0.8cm} $r_{jj}=\|\symbfit{v}_j\|_2$\\
-        \hspace{0.8cm} $\symbfit{q}_j = \symbfit{v}_j/r_{jj}$
-    \end{tabular}
-\end{table}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.65\textwidth}
-    \bigskip
-    \begin{tabular}[H]{|l}
-        CGS法 \\
-        $\symbfit{a}_j$は3行目で使うため,$\symbfit{v}_j$に結果を反映させる \\
-        式(\ref{eq:CGS_loop})での$\Sigma$の計算をおこなうfor文($j=1$ではスキップ)\\
-        $\symbfit{r}_{ij}=\symbfit{q}_i^T\symbfit{a}_j$を計算する\\
-        $\symbfit{a}_j - (\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$.$\symbfit{a}_j$に減算したら,$\symbfit{a}_j$の値が変わってしまう\\
-        $\symbfit{v}_j$の要素の二乗和の平方根を計算\\
-        $\symbfit{v}_j$を正規化して,$\symbfit{q}_j$とする
-    \end{tabular}
-    \bigskip
-\end{minipage}
-\end{tcolorbox}
-これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
-しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
-\subsubsection{MGS法の実装}\label{subsub:MGS}
-MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
-\begin{align}
-    \symbfit{v}_j &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \notag\\
-        &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i\symbfit{q}_i^T)\symbfit{a}_j \notag\\
-        &= \left(I - \sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T\right)\symbfit{a}_j \label{eq:I_qq_all}
-\end{align}
-となる.ここで,重要な性質を使うことで,MGS法は作られている.それは
-\begin{equation}
-    \symbfit{q}_i^T\symbfit{q}_j = 0 \quad(i\neq j) \label{eq:qq}
-\end{equation}
-式(\ref{eq:qq})を用いて,以下の式から法則性を見出してみよう.
-例えば,
-\begin{align*}
-    (I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T) &= I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T + \symbfit{q}_1\symbfit{q}_1^T\symbfit{q}_2\symbfit{q}_2^T\\[2mm]
-                                 &=I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T + \symbfit{q}_1\cdot0\cdot \symbfit{q}_2^T\\[2mm]
-                                 &=I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T\\[2mm]
-                                 &=I - \sum_{i=1}^{2}\symbfit{q}_i\symbfit{q}_i^T
-\end{align*}
-これは式(\ref{eq:I_qq_all})の$j-1=2$の$\Sigma$の形と一致する.
-\begin{table}[H]\centering
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{l@{$\;=\;$}l@{$\;=\;$}c}
-    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T$ &$ I - \displaystyle\sum_{i=1}^{2}\symbfit{q}_i\symbfit{q}_i^T$\\
-    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)(I - \symbfit{q}_3\symbfit{q}_3^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T  - \symbfit{q}_3\symbfit{q}_3^T$ &$ I -\displaystyle \sum_{i=1}^{3}\symbfit{q}_i\symbfit{q}_i^T$\\
-    \multicolumn{3}{c}{$\vdots$}\\
-    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)\cdots(I - \symbfit{q}_{j-1}\symbfit{q}_{j-1}^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T \cdots - \symbfit{q}_{j-1}\symbfit{q}_{j-1}^T$ &$ I - \displaystyle\sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T$
-    \end{tabular}
-\end{table}
-わかりやすく見えるように,
-\[
-    I - \symbfit{q}_1\symbfit{q}_1^T = P_{\bot \symbfit{q}_1}
-\]
-と表記する.これにより,$\symbfit{v}_j$は$P_{\bot q_k}$の積で表現できることがわかる.式(\ref{eq:I_qq_all})から,
-\begin{align}
-    \symbfit{v}_j &= \left(I - \sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T\right)\symbfit{a}_j\notag\\[2mm]
-        &=P_{\bot \symbfit{q}_{j-1}}\cdots P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j \label{eq:P_all}
-\end{align}
-つまり,式(\ref{eq:I_qq_all})のように積を$\symbfit{a}_j$に対して繰り返し減算する形から,$P_{\bot q_k}$という小さい計算を繰り返し積を行うことでも同じ結果にすることができるということを意味している.
-式(\ref{eq:I_qq_all})と式(\ref{eq:P_all})は数学的には完全に一致する.ではどのようにアルゴリズムで達成されるか？MGS法は以下の通り,
-\begin{align*}
-    \symbfit{v}_j &= \symbfit{a}_j\\[2mm]
-        &= P_{\bot \symbfit{q}_1}\symbfit{a}_j\\[2mm]
-        &= P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j\\[2mm]
-        &\:\vdots\\[2mm]
-        &=P_{\bot \symbfit{q}_{j-1}}\cdots P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j
-\end{align*}
-と掛け合わせていくアルゴリズムである.2行目の計算結果に,$P_{\bot \symbfit{q}_2}$を掛けてと逐次的に行っていく.よりプログラムに即した書き方をする.
-\begin{table}[H]\centering
-\begin{tabular}{cccclcl}
-  & &$ \symbfit{v}_j^{(1)} $ & $=$ & $ \symbfit{a}_j $ \\[0.6em]
-   & &$ \symbfit{v}_j^{(2)} $ & $=$ & $ P_{\perp \symbfit{q}_1} \symbfit{v}_j^{(1)} $&$=$&$ \symbfit{v}_j^{(1)} - \symbfit{q}_1 \symbfit{q}_1^T \symbfit{v}_j^{(1)} $ \\[0.6em]
-&&$ \symbfit{v}_j^{(3)} $ & $=$ & $ P_{\perp \symbfit{q}_2} \symbfit{v}_j^{(2)}$&$=$&$ \symbfit{v}_j^{(2)} - \symbfit{q}_2 \symbfit{q}_2^T \symbfit{v}_j^{(2)} $ \\[0.6em]
-        &    &              & $ \vdots $&&$ \vdots $& \\[0.6em]
-$ \symbfit{v}_j $ & $=$ & $ \symbfit{v}_j^{(j)} $ &$=$ & $P_{\perp \symbfit{q}_{j-1}} \symbfit{v}_j^{(j-1)} $ &$=$&$ \symbfit{v}_j^{(j-1)} - \symbfit{q}_{j-1} \symbfit{q}_{j-1}^T \symbfit{v}_j^{(j-1)} $
-\end{tabular}
-\end{table}
-,$P_{\bot \symbfit{q}_k}$を掛けた結果を引き継いでを繰り返していることがわかり,for文で行うのだろうなとなんとなくわかるだろう.では最後にアルゴリズムを見ておしまいとする.表記方法は同じく参考している.
-\begin{tcolorbox}[colframe=black!75,colback=white,title=Modified Gram--Schmidt Algorithm]
-\begin{minipage}[t]{0.34\textwidth}
-\begin{table}[H]\centering
-    \begin{tabular}{l}
-        \textbf{for} $i=1$ \textbf{to} $n$\\
-        \hspace{0.8cm} $\symbfit{v}_i=\symbfit{a}_i$\\
-        \textbf{for} $i=1$ \textbf{to} $n$\\
-        \hspace{0.8cm} $r_{ii}=\|\symbfit{v}_i\|_2$\\
-        \hspace{0.8cm} $\symbfit{q}_i = \symbfit{v}_i/r_{ii}$\\
-        \hspace{0.8cm} \textbf{for} $j=i+1$ \textbf{to} $n$\\
-        \hspace{1.6cm} $r_{ij}=\symbfit{q}^T_i\symbfit{v}_j$\\
-        \hspace{1.6cm} $\symbfit{v}_j=\symbfit{v}_j - r_{ij}\symbfit{q}_i$\\
-    \end{tabular}
-\end{table}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.65\textwidth}
-    \bigskip
-    \begin{tabular}[H]{|l}
-        MGS法 \\
-        CGS法と異なり,$\symbfit{a}_j$は使わないため,値を直接更新してもいい\\
-        各ベクトルに対して同じ操作をする\\
-        $\symbfit{v}_j$の要素の二乗和を計算(スキップなしなので先に計算が必要)\\
-        $\symbfit{v}_j$を正規化して,$\symbfit{q}_j$とする\\
-        式(\ref{eq:P_all})の計算をおこなうfor文\\
-        $\symbfit{r}_{ij}=\symbfit{q}_i^T\symbfit{a}_j$を計算する\\
-        $\symbfit{v}_k^{(k-1)} - \symbfit{q}_{k-1} \symbfit{q}_{k-1}^T \symbfit{v}_k^{(k-1)} $を行っている\\
-    \end{tabular}
-    \bigskip
-\end{minipage}
-\end{tcolorbox}
-\noindent
+対偶の「正則でない(特異)な行列なら正定値な行列ではない」を示す. 
+特異な行列は$A\symbfit{x}=\mathbf{0}$を満たす$\symbfit{x}\neq \mathbf{0}$が存在することである. 
+この式に対して左から$\symbfit{x}^T$をかけると, 
+\[\symbfit{x}^TA\symbfit{x} = 0 \quad(\symbfit{x}\neq \mathbf{0})\]
+正定値な行列は二次形式が正にならなければいけないため, 特異な行列は正定値ではない. よって対偶は真であり, 元の命題も真となる. 

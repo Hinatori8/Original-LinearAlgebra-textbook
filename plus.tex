@@ -1,3 +1,185 @@
+\section{(独学)Gram--Schmidtのアルゴリズム実装}\label{sec:GS_ALG}
+\subsection{理論からアルゴリズムへ}
+このセクションではSection.\ref{subsec:gram}のアルゴリズム実装を考えていこう.ここでは2つのアルゴリズムを紹介する.
+\begin{itemize}
+    \item Classical Gram--Schmidt Algorithm(CGS法)
+    \item Modified Gram--Schmidt Algorithm(MGS法)
+\end{itemize}
+Strang本$^{\cite{strang},\cite{physics}}$ではMGS法を「修正グラム--シュミット法」と紹介されていたが,この本だけかもしれないので,英語名で紹介する.
+最初にCGS法が開発された.これは丸め誤差の影響を受ける不安定なアルゴリズムである.そこで,後に改良版のMGS法が作られた.MGS法とCGS法では理論的な計算は完全に一致するが,計算する順番を変えることで安定性を得る.CGS法から説明した方が理解しやすいため順番に紹介していく.
+
+\subsection{MGS法とCGS法}
+\subsubsection{CGS法の実装}\label{subsub:mount_CGS}
+正規化前のベクトルを$\symbfit{v}_j$とする.つまり,
+$
+    \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
+$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた.ここでは本数を$n$本に増やしたいので, 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す.
+演習13.4より, 
+\begin{align*}
+        P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
+            \begin{bmatrix}
+                \|\symbfit{v}_1\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
+                & \|\symbfit{v}_2\| & \symbfit{q}_2^T\symbfit{a}_3 \\
+                && \|\symbfit{v}_3\|
+            \end{bmatrix}
+\end{align*}
+ここで, 
+\[\|\symbfit{v}_1\|=\frac{\|\symbfit{v}_1\|^2}{\|\symbfit{v}_1\|}=\frac{\symbfit{v}_1^T\symbfit{v}_1}{\|\symbfit{v}_1\|}=
+\left(\frac{\symbfit{v}_1}{\|\symbfit{v}_1\|}\right)^T\symbfit{v}_1
+=\symbfit{q}_1^T\symbfit{a}_1
+\]
+となる. 
+同様に
+\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
+これを繰り返していくと, 
+\begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットからQR分解]
+\[
+A=QR \qquad \Leftrightarrow \qquad
+\begin{bmatrix}
+    && \\
+    \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
+    && 
+\end{bmatrix}=
+\begin{bmatrix}
+    && \\
+    \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
+    && 
+\end{bmatrix}
+\begin{bmatrix}
+    \symbfit{q}_1^T\symbfit{a}_1 & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
+    & \symbfit{q}_2^T\symbfit{a}_2 & \symbfit{q}_2^T\symbfit{a}_3 \\
+    & & \symbfit{q}_3^T\symbfit{a}_3
+\end{bmatrix}
+\]
+\end{tcolorbox}
+演習問題の解答で行ったようにこれは「QR分解」と言われる. 
+QR分解について, 後に触れる. ここでは引き続き, 安定したグラム--シュミットのアルゴリズムを見ていこう. 
+
+帰納的に拡張していくと, $j$番目のベクトルである$\symbfit{v}_j$は
+\begin{equation}
+    \symbfit{v}_j = \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \label{eq:CGS_loop}
+\end{equation}
+この式(\ref{eq:CGS_loop})がCGS法の根幹となる.各ベクトルに対して,$(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$を\verb|for|文で減算し続けて,作られた$\symbfit{v}_j$を最後に自身のノルムで正規化する.
+となるだろう.実際にアルゴリズムを見てみよう.表記方法はTrefethen \& Bau$^{\cite{Trefethen-Bau}}$を参考にする.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=Classical Gram--Schmidt Algorithm (unstable)]
+\begin{minipage}[t]{0.34\textwidth}
+\begin{table}[H]\centering
+    \begin{tabular}{l}
+        \textbf{for} $j=1$ \textbf{to} $n$\\
+        \hspace{0.8cm} $\symbfit{v}_j=\symbfit{a}_j$\\
+        \hspace{0.8cm} \textbf{for} $i=1$ \textbf{to} $j-1$\\
+        \hspace{1.6cm} $r_{ij}=\symbfit{q}^T_i\symbfit{a}_j$\\
+        \hspace{1.6cm} $\symbfit{v}_j=\symbfit{v}_j - r_{ij}\symbfit{q}_i$\\
+        \hspace{0.8cm} $r_{jj}=\|\symbfit{v}_j\|_2$\\
+        \hspace{0.8cm} $\symbfit{q}_j = \symbfit{v}_j/r_{jj}$
+    \end{tabular}
+\end{table}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.65\textwidth}
+    \bigskip
+    \begin{tabular}[H]{|l}
+        CGS法 \\
+        $\symbfit{a}_j$は3行目で使うため,$\symbfit{v}_j$に結果を反映させる \\
+        式(\ref{eq:CGS_loop})での$\Sigma$の計算をおこなうfor文($j=1$ではスキップ)\\
+        $\symbfit{r}_{ij}=\symbfit{q}_i^T\symbfit{a}_j$を計算する\\
+        $\symbfit{a}_j - (\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i$.$\symbfit{a}_j$に減算したら,$\symbfit{a}_j$の値が変わってしまう\\
+        $\symbfit{v}_j$の要素の二乗和の平方根を計算\\
+        $\symbfit{v}_j$を正規化して,$\symbfit{q}_j$とする
+    \end{tabular}
+    \bigskip
+\end{minipage}
+\end{tcolorbox}
+これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
+しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
+\subsubsection{MGS法の実装}\label{subsub:MGS}
+MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
+\begin{align}
+    \symbfit{v}_j &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \notag\\
+        &= \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i\symbfit{q}_i^T)\symbfit{a}_j \notag\\
+        &= \left(I - \sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T\right)\symbfit{a}_j \label{eq:I_qq_all}
+\end{align}
+となる.ここで,重要な性質を使うことで,MGS法は作られている.それは
+\begin{equation}
+    \symbfit{q}_i^T\symbfit{q}_j = 0 \quad(i\neq j) \label{eq:qq}
+\end{equation}
+式(\ref{eq:qq})を用いて,以下の式から法則性を見出してみよう.
+例えば,
+\begin{align*}
+    (I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T) &= I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T + \symbfit{q}_1\symbfit{q}_1^T\symbfit{q}_2\symbfit{q}_2^T\\[2mm]
+                                 &=I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T + \symbfit{q}_1\cdot0\cdot \symbfit{q}_2^T\\[2mm]
+                                 &=I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T\\[2mm]
+                                 &=I - \sum_{i=1}^{2}\symbfit{q}_i\symbfit{q}_i^T
+\end{align*}
+これは式(\ref{eq:I_qq_all})の$j-1=2$の$\Sigma$の形と一致する.
+\begin{table}[H]\centering
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{l@{$\;=\;$}l@{$\;=\;$}c}
+    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T$ &$ I - \displaystyle\sum_{i=1}^{2}\symbfit{q}_i\symbfit{q}_i^T$\\
+    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)(I - \symbfit{q}_3\symbfit{q}_3^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T  - \symbfit{q}_3\symbfit{q}_3^T$ &$ I -\displaystyle \sum_{i=1}^{3}\symbfit{q}_i\symbfit{q}_i^T$\\
+    \multicolumn{3}{c}{$\vdots$}\\
+    $(I - \symbfit{q}_1\symbfit{q}_1^T)(I - \symbfit{q}_2\symbfit{q}_2^T)\cdots(I - \symbfit{q}_{j-1}\symbfit{q}_{j-1}^T)$ & $I - \symbfit{q}_1\symbfit{q}_1^T - \symbfit{q}_2\symbfit{q}_2^T \cdots - \symbfit{q}_{j-1}\symbfit{q}_{j-1}^T$ &$ I - \displaystyle\sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T$
+    \end{tabular}
+\end{table}
+わかりやすく見えるように,
+\[
+    I - \symbfit{q}_1\symbfit{q}_1^T = P_{\bot \symbfit{q}_1}
+\]
+と表記する.これにより,$\symbfit{v}_j$は$P_{\bot q_k}$の積で表現できることがわかる.式(\ref{eq:I_qq_all})から,
+\begin{align}
+    \symbfit{v}_j &= \left(I - \sum_{i=1}^{j-1}\symbfit{q}_i\symbfit{q}_i^T\right)\symbfit{a}_j\notag\\[2mm]
+        &=P_{\bot \symbfit{q}_{j-1}}\cdots P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j \label{eq:P_all}
+\end{align}
+つまり,式(\ref{eq:I_qq_all})のように積を$\symbfit{a}_j$に対して繰り返し減算する形から,$P_{\bot q_k}$という小さい計算を繰り返し積を行うことでも同じ結果にすることができるということを意味している.
+式(\ref{eq:I_qq_all})と式(\ref{eq:P_all})は数学的には完全に一致する.ではどのようにアルゴリズムで達成されるか？MGS法は以下の通り,
+\begin{align*}
+    \symbfit{v}_j &= \symbfit{a}_j\\[2mm]
+        &= P_{\bot \symbfit{q}_1}\symbfit{a}_j\\[2mm]
+        &= P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j\\[2mm]
+        &\:\vdots\\[2mm]
+        &=P_{\bot \symbfit{q}_{j-1}}\cdots P_{\bot \symbfit{q}_2}P_{\bot \symbfit{q}_1}\symbfit{a}_j
+\end{align*}
+と掛け合わせていくアルゴリズムである.2行目の計算結果に,$P_{\bot \symbfit{q}_2}$を掛けてと逐次的に行っていく.よりプログラムに即した書き方をする.
+\begin{table}[H]\centering
+\begin{tabular}{cccclcl}
+  & &$ \symbfit{v}_j^{(1)} $ & $=$ & $ \symbfit{a}_j $ \\[0.6em]
+   & &$ \symbfit{v}_j^{(2)} $ & $=$ & $ P_{\perp \symbfit{q}_1} \symbfit{v}_j^{(1)} $&$=$&$ \symbfit{v}_j^{(1)} - \symbfit{q}_1 \symbfit{q}_1^T \symbfit{v}_j^{(1)} $ \\[0.6em]
+&&$ \symbfit{v}_j^{(3)} $ & $=$ & $ P_{\perp \symbfit{q}_2} \symbfit{v}_j^{(2)}$&$=$&$ \symbfit{v}_j^{(2)} - \symbfit{q}_2 \symbfit{q}_2^T \symbfit{v}_j^{(2)} $ \\[0.6em]
+        &    &              & $ \vdots $&&$ \vdots $& \\[0.6em]
+$ \symbfit{v}_j $ & $=$ & $ \symbfit{v}_j^{(j)} $ &$=$ & $P_{\perp \symbfit{q}_{j-1}} \symbfit{v}_j^{(j-1)} $ &$=$&$ \symbfit{v}_j^{(j-1)} - \symbfit{q}_{j-1} \symbfit{q}_{j-1}^T \symbfit{v}_j^{(j-1)} $
+\end{tabular}
+\end{table}
+,$P_{\bot \symbfit{q}_k}$を掛けた結果を引き継いでを繰り返していることがわかり,for文で行うのだろうなとなんとなくわかるだろう.では最後にアルゴリズムを見ておしまいとする.表記方法は同じく参考している.
+\begin{tcolorbox}[colframe=black!75,colback=white,title=Modified Gram--Schmidt Algorithm]
+\begin{minipage}[t]{0.34\textwidth}
+\begin{table}[H]\centering
+    \begin{tabular}{l}
+        \textbf{for} $i=1$ \textbf{to} $n$\\
+        \hspace{0.8cm} $\symbfit{v}_i=\symbfit{a}_i$\\
+        \textbf{for} $i=1$ \textbf{to} $n$\\
+        \hspace{0.8cm} $r_{ii}=\|\symbfit{v}_i\|_2$\\
+        \hspace{0.8cm} $\symbfit{q}_i = \symbfit{v}_i/r_{ii}$\\
+        \hspace{0.8cm} \textbf{for} $j=i+1$ \textbf{to} $n$\\
+        \hspace{1.6cm} $r_{ij}=\symbfit{q}^T_i\symbfit{v}_j$\\
+        \hspace{1.6cm} $\symbfit{v}_j=\symbfit{v}_j - r_{ij}\symbfit{q}_i$\\
+    \end{tabular}
+\end{table}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.65\textwidth}
+    \bigskip
+    \begin{tabular}[H]{|l}
+        MGS法 \\
+        CGS法と異なり,$\symbfit{a}_j$は使わないため,値を直接更新してもいい\\
+        各ベクトルに対して同じ操作をする\\
+        $\symbfit{v}_j$の要素の二乗和を計算(スキップなしなので先に計算が必要)\\
+        $\symbfit{v}_j$を正規化して,$\symbfit{q}_j$とする\\
+        式(\ref{eq:P_all})の計算をおこなうfor文\\
+        $\symbfit{r}_{ij}=\symbfit{q}_i^T\symbfit{a}_j$を計算する\\
+        $\symbfit{v}_k^{(k-1)} - \symbfit{q}_{k-1} \symbfit{q}_{k-1}^T \symbfit{v}_k^{(k-1)} $を行っている\\
+    \end{tabular}
+    \bigskip
+\end{minipage}
+\end{tcolorbox}
+\noindent
 \section{(独学)ガウスの消去法の安定計算}
 \subsection{前進消去と後退代入を実装しよう}\label{sec:LU}
 Section.\ref{subsec:Gaussian}ではガウスの消去法(前進消去と後退代入)を用いて解を求めていく手法を紹介した.ここまで読み進めている読者は4Qで「数値解析」を履修しているはずである(多分).当時はLU分解がこれまでの簡約化してから解く手法に変わる画期的な
