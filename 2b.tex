@@ -43,7 +43,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 行列$S$とその逆行列により対角行列に変化していることがわかる. 
 \vspace{-2mm}
 \paragraph{相似変換と固有値分解}
-試験で出題される問題は対角化であるが, 内容は固有値分解である. 
+試験では固有値分解行い, この結果から対角化を得る. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=相似変換$_{\textbf{Similarity transformation}}$]
 2つの$n$次正方行列$A,B$について, ある正則行列$P$が存在して
 \begin{equation}
@@ -60,7 +60,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \end{align*}
 と$A$と$B$が入れ替わったような関係がある. 式\eqref{eq:diagonalization}は, この$B$が対角行列$\Lambda$になった場合($P\to S$, $B\to\Lambda$と読み替える)である. つまり\uline{対角化とは, 相似変換$P^{-1}AP$が対角行列になるような$P$を見つけること}である. 
 
-では対角化はどのようにやるのか？試験では「固有値分解」を用いる. 固有値分解について一旦以下にまとめる. 
+対角化に用いる「固有値分解」について説明する. まずは固有値分解の結果を一旦以下にまとめる. 
 \hypertarget{eigdec}{}
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値分解$_{\textbf{Eigenvalue Decomposition}}$]
     $n\times n$行列$A$が$n$個の線形独立な固有ベクトル$\symbfit{x}_1,\;\symbfit{x}_2,\;\dots,\;\symbfit{x}_n$を持つと仮定する.\\
@@ -171,11 +171,11 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
 となり, これはまさしく式\eqref{eq:eig_vec}である. この式を満たす$\lambda$と$\symbfit{x}$に名前を付ける.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
-$\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
+$\lambda$が行列$A$の固有値$_{\textbf{eigenvalue}}$であるとは, 非零ベクトル$\symbfit{x}$が存在して
 \begin{equation}
 A\symbfit{x} = \lambda\symbfit{x} \label{eq:def_eig}
 \end{equation}
-を満たすことである. 
+を満たすことである. この時の$\symbfit{x}$を\textbf{固有ベクトル}$_{\textbf{eigenvector}}$という.s
 \end{tcolorbox}
 例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\mathbf{0}$の解の中に存在する}ということである.
 ただし, 固有ベクトルは非零であるため, 零空間に非零ベクトルが存在する場合に限る. 
