@@ -10,48 +10,7 @@ Strang本\textsuperscript{\cite{strang},\cite{physics}}ではMGS法を「修正�
 
 \subsection{MGS法とCGS法}
 \subsubsection{CGS法の実装}\label{subsub:mount_CGS}
-正規化前のベクトルを$\symbfit{v}_j$とする.つまり,
-$
-    \symbfit{q}_j = \dfrac{\symbfit{v}_j}{|\symbfit{v}_j|}
-$である.Section.\ref{subsec:gram}で紹介したアルゴリズムでは, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた.ここでは本数を$n$本に増やしたいので, 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す.
-演習13.4より, 
-\begin{align*}
-        P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
-            \begin{bmatrix}
-                \|\symbfit{v}_1\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
-                & \|\symbfit{v}_2\| & \symbfit{q}_2^T\symbfit{a}_3 \\
-                && \|\symbfit{v}_3\|
-            \end{bmatrix}
-\end{align*}
-ここで, 
-\[\|\symbfit{v}_1\|=\frac{\|\symbfit{v}_1\|^2}{\|\symbfit{v}_1\|}=\frac{\symbfit{v}_1^T\symbfit{v}_1}{\|\symbfit{v}_1\|}=
-\left(\frac{\symbfit{v}_1}{\|\symbfit{v}_1\|}\right)^T\symbfit{v}_1
-=\symbfit{q}_1^T\symbfit{a}_1
-\]
-となる. 
-同様に
-\[\|\symbfit{v}_2\| = \symbfit{q}_2^T\symbfit{v}_2 = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
-これを繰り返していくと, 
-\begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットからQR分解]
-\[
-A=QR \qquad \Leftrightarrow \qquad
-\begin{bmatrix}
-    && \\
-    \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
-    && 
-\end{bmatrix}=
-\begin{bmatrix}
-    && \\
-    \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
-    && 
-\end{bmatrix}
-\begin{bmatrix}
-    \symbfit{q}_1^T\symbfit{a}_1 & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
-    & \symbfit{q}_2^T\symbfit{a}_2 & \symbfit{q}_2^T\symbfit{a}_3 \\
-    & & \symbfit{q}_3^T\symbfit{a}_3
-\end{bmatrix}
-\]
-\end{tcolorbox}
+
 演習問題の解答で行ったようにこれは「QR分解」と言われる. 
 QR分解について, 後に触れる. ここでは引き続き, 安定したグラム--シュミットのアルゴリズムを見ていこう. 
 
