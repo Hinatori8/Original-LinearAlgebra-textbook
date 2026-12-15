@@ -21,7 +21,7 @@
   \usepackage{graphicx}
 \fi
 \graphicspath{{use_pic/}{title_pic/}}
-\usepackage{ulem}
+\usepackage{ulem}% \uuline / \uwave のため(\uline は下の lua-ul に差し替える)
 \setmathfont{Latin Modern Math}
 \setmathfont{TeX Gyre Pagella Math}[range={bb,bbit}, Scale=MatchUppercase]
 \usepackage{geometry}
@@ -143,6 +143,12 @@
   {0.3em}{}
 \titlespacing*{\paragraph}
   {0pt}{1.8ex plus .3ex}{1em}
+% \subparagraph：\paragraph の子.見出しだけで改行し, ■ は付けない
+\titleformat{\subparagraph}
+  {\normalfont\normalsize\bfseries}
+  {}{0pt}{}
+\titlespacing*{\subparagraph}
+  {1em}{1.2ex plus .2ex}{0.4ex}
 %--- キャプション出力 ---
 \makeatletter
 \AtBeginDocument{\renewcommand{\numberline}[1]{#1.\hskip0.5em}}

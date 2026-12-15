@@ -116,13 +116,16 @@ $A\symbfit{x}=\symbfit{b}$が解をもつのは, $\symbfit{b}$が列空間$\oper
 \label{fig:colspace}
 \end{center}
 \textbf{解の一意性の条件}\quad
-解が存在するとき, その解が一意であるのは, $A\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$だけのときである. 一意のとき, $A$は正則であり, 逆行列を持つ話から理解できる. これは零空間が$\operatorname{null}(A)=\{\mathbf{0}\}$のときであり, そのときに限る. (零空間は\ref{subsec:nullspace}節で扱う)
+解が存在するとき, その解が一意であるのは, $A\symbfit{x}=\mathbf{0}$の解が$\symbfit{x}=\mathbf{0}$だけのときであり, そのときに限る. これは零空間が$\operatorname{null}(A)=\{\mathbf{0}\}$であることと同じである(零空間はSection.\ref{subsec:nullspace}で扱う).
+\begin{enumerate}[label=※]
+    \item $A$が正方行列の場合は, これは「$A$が正則」と同じことである(前期で学んだ$\symbfit{x}=A^{-1}\symbfit{b}$がその場合である). ただし\uline{正方でなくても一意になりうる}. 上の$3\times2$の例は2本の列が線形独立なので$\operatorname{null}(A)=\{\mathbf{0}\}$であり, $\symbfit{b}$が列空間上にあれば解はちょうど1つである. 「正則」は正方行列にしか使えない語なので, 一意性の条件としては零空間で述べる方が広い.
+\end{enumerate}
 \end{tcolorbox}
 \subsection{解集合と零空間}\label{subsec:nullspace}
 \subsubsection{代数的な見方}
 \paragraph{解集合}
 前期で解いてきた$A\symbfit{x}=\symbfit{b}$についてさらに新しい見方を与える. $A\symbfit{x}$全体(列空間)が部分空間であることはすでに述べたが, その解の集まりにも図形としての形があることに気づいただろうか？
-この式において行列$A$が正則でないとき, 解は存在しないか, 無数に存在する. 無数に存在する場合はパラメータ付きの解となる.
+この式において$A$の列が線形従属であるとき, 解は存在しないか, 無数に存在する. 無数に存在する場合はパラメータ付きの解となる.
 
 例えば, 
 \[\begin{bmatrix}
@@ -546,7 +549,7 @@ x_2=\frac{2}{3}s,\qquad x_1 = x_2 - x_3 = \frac{2}{3}s - s = -\frac{1}{3}s
 \subsection{演習問題}
 \paragraph{演習8.1}
 次のベクトルの組が線形独立か線形従属かを判定せよ.
-テキストの知識を活かして計算をできるだけ少なく判定してみましょう.
+テキストの知識を活かして, 計算をできるだけ少なく判定したい.
 \begin{enumerate}[label=(\arabic*)]
     \item $\begin{bmatrix}1\\2\end{bmatrix},\;\begin{bmatrix}3\\1\end{bmatrix},\;\begin{bmatrix}0\\5\end{bmatrix}$
     \item $\begin{bmatrix}1\\0\\2\end{bmatrix},\;\begin{bmatrix}0\\0\\0\end{bmatrix},\;\begin{bmatrix}3\\1\\1\end{bmatrix}$
@@ -567,7 +570,7 @@ $A$を$n$次正方行列とする.
 \begin{enumerate}[label=(\arabic*)]
     \item $A$が正則であるとき, $A^TA$も正則か. 行列式を用いて判定せよ.
     \item 行列式を用いずに, $A$が正則ならば$A^TA\symbfit{x}=\mathbf{0}$の解は$\symbfit{x}=\mathbf{0}$のみであることを示せ.
-    \item $A$を$3\times2$行列とする. $3\times3$行列$AA^T$は正則になりうるか.
+    \item $A$とは別に, $B$を$m\times n\;(m>n)$の縦長な行列とする. $m$次正方行列$BB^T$は正則になりうるか.
 \end{enumerate}
 
 \subsubsection*{解答}
@@ -606,7 +609,7 @@ $A$を$n$次正方行列とする.
     $A\mathbf{0}=\mathbf{0}$なので, 自明解はどんな$A$でも必ずもつ. 判定の決め手は自明解\uline{のみ}をもつかどうかである.\\
     正：「$A\symbfit{x}=\mathbf{0}$が自明解のみをもつので, $A$の列ベクトルは線形独立である.」
     \item \textbf{誤り.}\\
-    「$n>m$なら必ず線形従属」の逆は成り立たない. 例えば
+    本文(Section.\ref{sub:nondegenerate})で注意したように, 「多すぎれば必ず従属」は言えるが, \uline{次元以下の本数だから独立とは限らない}(「$n>m$なら必ず線形従属」の\textbf{裏}は成り立たない). 例えば
     $\begin{bmatrix}1&0&0\end{bmatrix}^T,\begin{bmatrix}0&1&0\end{bmatrix}^T,\begin{bmatrix}1&1&0\end{bmatrix}^T$
     は3本だが, 3本目は1本目と2本目の和なので線形従属である.\\
     正：「$\mathbb{R}^3$のベクトルが4本以上あれば, それらは必ず線形従属である.」(3本以下のときは$A\symbfit{x}=\mathbf{0}$を解いて確かめる.)
@@ -631,11 +634,11 @@ $A$を$n$次正方行列とする.
     $A$は正則なので, 両辺に左から$A^{-1}$をかけて$\symbfit{x}=\mathbf{0}$となる.
     よって$A^TA\symbfit{x}=\mathbf{0}$の解は自明解のみであり, $A^TA$の列ベクトルは線形独立, すなわち$A^TA$は正則である.
     \item \textbf{正則になりえない.}\\
-    $A^T$は$2\times3$の横長な行列なので, Section.\ref{sub:nondegenerate}より$A^T\symbfit{x}=\mathbf{0}$は必ず非自明解$\symbfit{x}\neq\mathbf{0}$をもつ.
+    $B^T$は$n\times m\;(n<m)$の横長な行列なので, Section.\ref{sub:nondegenerate}より$B^T\symbfit{x}=\mathbf{0}$は必ず非自明解$\symbfit{x}\neq\mathbf{0}$をもつ.
     この$\symbfit{x}$について
-    \[AA^T\symbfit{x}=A(A^T\symbfit{x})=A\mathbf{0}=\mathbf{0}\]
-    となるので, $AA^T\symbfit{x}=\mathbf{0}$も非自明解をもつ. よって$AA^T$の列ベクトルは線形従属であり, $AA^T$は正則ではない.\\
-    例えば$A=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$なら$AA^T=\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$であり, 確かに第3列が零ベクトルになっている.
+    \[BB^T\symbfit{x}=B(B^T\symbfit{x})=B\mathbf{0}=\mathbf{0}\]
+    となるので, $BB^T\symbfit{x}=\mathbf{0}$も非自明解をもつ. よって$BB^T$の列ベクトルは線形従属であり, $BB^T$は正則ではない.\\
+    例えば$B=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$なら$BB^T=\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$であり, 確かに第3列が零ベクトルになっている.
 \end{enumerate}
 \needspace{4\baselineskip}
 \fbox{コメント}
@@ -645,7 +648,7 @@ $A$を$n$次正方行列とする.
 つまり\uuline{$A$が縦長でも, 列ベクトルが線形独立なら$A^TA$は正則である}.
 これはSection.\ref{sec:least_square}で正規方程式の解が一意であることを示した証明そのものである.
 
-一方で(3)より, 縦長の$A$に対して$AA^T$は決して正則にならない.
+一方で(3)より, 縦長の行列$B$に対して$BB^T$は決して正則にならない.
 $A^TA$と$AA^T$は見た目が似ているが, $A$が$m\times n\;(m>n)$なら$A^TA$は$n\times n$, $AA^T$は$m\times m$と大きさが違い, 正則になりうるのは$A^TA$の方だけである.
 \newpage
 \section{(重要)基底と次元}\label{sub:space_base}
@@ -677,6 +680,7 @@ $A^TA$と$AA^T$は見た目が似ているが, $A$が$m\times n\;(m>n)$なら$A^
 \begin{enumerate}[label=※]
     \item \textbf{「次元」という語の2つの意味}：これまで「3次元のベクトル」と言ってきたときの「次元」は, ベクトルの\textbf{成分の個数}のことであった.ここで定めた「空間の次元」はそれとは別で, その空間を張るのに必要な(線形独立な)ベクトルの\textbf{本数}である.例えば$\mathbb{R}^3$の中の平面は, 成分が3つのベクトルからできているが, 空間としての次元は2である.
     \item 基底の取り方は1通りではないが, その本数はどの基底を取っても同じになる(証明は省略する).だから空間ごとに決まった数として「次元」と呼べる.
+    さらに, $k$次元の空間の中で線形独立なベクトルはたかだか$k$本であり, ちょうど$k$本の線形独立なベクトルはその空間を張る(証明は省略する). $\mathbb{R}^n$に限らず, 部分空間でも成り立つ.
 \end{enumerate}
 \subsection{標準基底}\label{subsec:std_basis}
 図\ref{fig:depend}左の$\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3$は$\mathbb{R}^3$の基底となる. 最も基本的な基底は, 
@@ -981,7 +985,7 @@ $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n$は線形独立であるため,
     よって$\operatorname{range}(A)$の基底の1つは, もとの$A$の列をとって$\{\symbfit{a}_1,\symbfit{a}_3,\symbfit{a}_4\}$である.
 
     \item rankが3なので$\operatorname{range}(A)$は3次元であり, どの基底も\uline{3本}からなる.
-    3次元の空間の中の線形独立な3本はその空間を張るので, 5本から3本を選ぶ$\binom{5}{3}=10$通りのうち, 線形独立なものが基底となる.
+    3次元の空間の中の線形独立な3本はその空間を張る(Section.\ref{subsec:basis_def}の※)ので, 5本から3本を選ぶ$\binom{5}{3}=10$通りのうち, 線形独立なものが基底となる.
 
     列どうしの線形関係は行基本変形の前後で保たれるので, $R$から読み取ってよい.
     $R$の第2列は第1列の2倍, 第5列は第1列と第3列の和なので,
@@ -1694,7 +1698,7 @@ $\symbfit{q}_3$の分子も同様に
 Wikipediaの動画でベクトルを引き算していた工程は, まさにこの「影を引く」操作である.
 \subsection{(重要)グラム--シュミットの正規直交化法の計算方法}\label{subsec:gram}
 テストでは3次元までしかでないので,それを前提に説明する. 結論を言うと, Section.\ref{subsubsec:step_subspace}を手計算していく.
-新しい式変形は必要ない.記号も導出と同じ$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$を使い, 各ステップの分子(直交化の途中のベクトル)を$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と名付けて, 計算を2段に分けて書くだけである.こうすると手計算でも見通しがよい.また,発展(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
+新しい式変形は必要ない.記号も導出と同じ$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$を使い, 各ステップの分子(直交化の途中のベクトル)を$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と名付けて, 計算を2段に分けて書くだけである.こうすると手計算でも見通しがよい.また,独学(Section.\ref{sec:GS_ALG})ではこの計算を行うアルゴリズムである\textbf{Classical Gram--Schmidt}を紹介する.Classicalとあるように古典的なアルゴリズムである.
 これは数値誤差の伝搬をさせてしまうため, 改良版が作られる. これも発展で紹介する. 
 
 \begin{tcolorbox}[colframe=black!75,colback=white,title={(重要)グラム--シュミットの正規直交化法}]
@@ -1791,12 +1795,12 @@ Section.\ref{subsubsec:step_subspace}では「$\symbfit{a}_1,\symbfit{a}_2$が�
 では, 線形従属なベクトルの組にグラム--シュミットを適用するとどうなるだろうか.
 結論を言うと, \uline{分子が$\mathbf{0}$になる段が現れ, そこで$\symbfit{q}_k$が作れなくなる}.この「$\mathbf{0}$になるかどうか」がそのまま判定に使える.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットによる線形従属の判定]
+    第$k-1$段まで一度も$\mathbf{0}$が出ていない, すなわち$\symbfit{a}_1,\dots,\symbfit{a}_{k-1}$が線形独立で$\symbfit{q}_1,\dots,\symbfit{q}_{k-1}$が作れているとする. このとき,
     \[\symbfit{a}_k'=\symbfit{a}_k-(\symbfit{q}_1^T\symbfit{a}_k)\symbfit{q}_1-\cdots-(\symbfit{q}_{k-1}^T\symbfit{a}_k)\symbfit{q}_{k-1}\]
-    とすると,
+    について,
     \[\symbfit{a}_k'=\mathbf{0}\quad\Longleftrightarrow\quad\symbfit{a}_k\in\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle\quad\Longleftrightarrow\quad\symbfit{a}_1,\dots,\symbfit{a}_k\text{は線形従属}\]
 \end{tcolorbox}
-Section.\ref{subsubsec:step_subspace}より例えば, $\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle=\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle$であるとする. 空間を張っているため, 
-$\symbfit{a}_1$から$\symbfit{a}_k$はすべて線形独立である. 仮に, $\symbfit{a}_k'=\mathbf{0}$になった場合, 移項して
+第$k-1$段まで$\mathbf{0}$が出ていないとする. このとき$\symbfit{a}_1,\dots,\symbfit{a}_{k-1}$は線形独立なので, Section.\ref{subsubsec:step_subspace}の通り各段で割り算ができて$\symbfit{q}_1,\dots,\symbfit{q}_{k-1}$が作れ, $\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle=\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle$が成り立っている. 仮に, $\symbfit{a}_k'=\mathbf{0}$になった場合, 移項して
 \[\symbfit{a}_k=(\symbfit{q}_1^T\symbfit{a}_k)\symbfit{q}_1+\cdots+(\symbfit{q}_{k-1}^T\symbfit{a}_k)\symbfit{q}_{k-1}\in\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle=\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle\]
 より, $\symbfit{a}_k$は$\symbfit{a}_1,\dots,\symbfit{a}_{k-1}$の線形結合で表せる. したがって, $\symbfit{a}_1,\dots,\symbfit{a}_k$は線形従属である.
 また, $\symbfit{a}_k\in\langle\symbfit{a}_1,\dots,\symbfit{a}_{k-1}\rangle=\langle\symbfit{q}_1,\dots,\symbfit{q}_{k-1}\rangle$なので, $\symbfit{a}_k=c_1\symbfit{q}_1+\cdots+c_{k-1}\symbfit{q}_{k-1}$と書ける.
@@ -1828,7 +1832,7 @@ $\symbfit{a}_k'=\mathbf{0}$が出たとき, そこで止めずに$\symbfit{a}_k$
 $\symbfit{a}_k$はそれまでの$\symbfit{q}$たちが張る空間にすでに入っているので, 飛ばしても張る空間は変わらないからである.
 こうして$\symbfit{a}_1,\dots,\symbfit{a}_n$を最後まで処理すると, 残った$\symbfit{q}$たちは次の性質をもつ.
 \begin{itemize}
-    \item 互いに直交する零でないベクトルなので線形独立であり, $\langle\symbfit{a}_1,\dots,\symbfit{a}_n\rangle=\operatorname{range}(A)$を張る.つまり\textbf{$\operatorname{range}(A)$の正規直交基底}である.
+    \item 互いに直交する零でないベクトルなので線形独立であり(Section.\ref{subsubsec:orthonormal}), 飛ばした列は前の$\symbfit{q}$で表せるので$\langle\symbfit{a}_1,\dots,\symbfit{a}_n\rangle=\operatorname{range}(A)$を張る.つまり\textbf{$\operatorname{range}(A)$の正規直交基底}である.
     \item したがって, 残った$\symbfit{q}$の本数は$\operatorname{range}(A)$の次元, すなわち\textbf{rank}に等しい.
     \item $\mathbf{0}$にならなかった段の番号は, 簡約化で求めた\textbf{pivot列の番号と一致する}.
 \end{itemize}
@@ -2221,8 +2225,8 @@ $\symbfit{p}=A\hat{\symbfit{x}}$は$\symbfit{b}$を列空間へ直交射影し�
     f(x)=1.48522\,x^{4} - 2.06041\,x^{2}+ 0.65522
 \]
 補間多項式のような激しい振動はなく, 元の関数$g(x)$の山なりの形に近づいた.問題点を一つ挙げるなら,最高次数である.補間多項式では最高次数は補間点の個数で決まってしまうが,最小二乗法では(データ点の個数$-1$以下の範囲で)自由に決めることができる.多い次数にすることもできれば,少ない次数にすることもできる.
-意外にも1次関数で十分かもしれないし, そうでもないかもしれない. 座標点が少ない場合は, 変に次数をあげない方が良いとされる. そもそも多項式の形が最適かもわからない. 
-もし, 興味が湧いたらJames, Witten, Hastie, Tibshirani, Taylor著の『An Introduction to Statistical Learning with Applications in Python』を読んでみると面白いと思う. 
+座標点が少ないときは次数を上げない方が良いとされる. 意外にも1次関数で十分なことも多い. そもそも多項式の形が最適とは限らないが, どの形を選ぶべきかという話は本書の範囲を超える.
+もし, 興味が湧いたら統計的学習の入門書\textsuperscript{\cite{ISLP}}を読んでみると面白いと思う. 
 私の学習範囲のせいなのかもしれないが,最小二乗法は後程また出現する.そこでは,複数のアルゴリズムを紹介しようと思っている.
 \needspace{10\baselineskip}
 \subsection{演習問題}

@@ -43,7 +43,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 行列$S$とその逆行列により対角行列に変化していることがわかる. 
 \vspace{-2mm}
 \paragraph{相似変換と固有値分解}
-試験では固有値分解行い, この結果から対角化を得る. 
+試験では固有値分解を行い, この結果から対角化を得る. 
 \begin{tcolorbox}[colframe=black!75,colback=white,title=相似変換$_{\textbf{Similarity transformation}}$]
 2つの$n$次正方行列$A,B$について, ある正則行列$P$が存在して
 \begin{equation}
@@ -71,7 +71,7 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
     またそれに対応する固有値を$\lambda_1,\;\lambda_2,\;\dots,\;\lambda_n$(相異なるとは限らない.)とする. 
     固有値と固有ベクトルにおいて
     \begin{equation}
-        A\symbfit{x}_i = \lambda_i\,\symbfit{x}_i\qquad(A \in \mathbb{R}^{n \times n},\; \symbfit{x} \in \mathbb{R}^n,\; \lambda \in \mathbb{R})
+        A\symbfit{x}_i = \lambda_i\,\symbfit{x}_i
         \label{eq:eig_vec}
     \end{equation}
     が成り立つ.
@@ -100,6 +100,8 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
     \mathbf{A=SΛS^{-1}}
     \]
 \end{tcolorbox}
+本書は実数の行列$A\in\mathbb{R}^{n\times n}$を扱い, 試験に出るのも実数の範囲である. ただし固有値だけは複素数になることがあるので, \uline{個数を数える場面では複素数の範囲で考える}(Section.\ref{subsub:howToEig}の※を参照). 実対称行列なら必ず実数になることは性質1で示す.
+
 行列$S$は線形独立な列ベクトルからなる行列であるため, 正則行列である. 固有ベクトルが何なのか固有値とは何なのか. 急に式\eqref{eq:eig_vec}が成り立つと言われても困ると思う. これから説明するので安心してほしい. 
 
 用語と式\eqref{eq:eig_vec}を認めれば,
@@ -171,11 +173,11 @@ S^{-1}AS = \Lambda  \label{eq:diagonalization}
 \[ A\symbfit{x} = \lambda\symbfit{x}\]
 となり, これはまさしく式\eqref{eq:eig_vec}である. この式を満たす$\lambda$と$\symbfit{x}$に名前を付ける.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=固有値$_{\textbf{eigenvalue}}$と固有ベクトル$_{\textbf{eigenvector}}$の定義]
-$\lambda$が行列$A$の固有値$_{\textbf{eigenvalue}}$であるとは, 非零ベクトル$\symbfit{x}$が存在して
+$\lambda$が行列$A$の固有値であるとは, 非零ベクトル$\symbfit{x}$が存在して
 \begin{equation}
 A\symbfit{x} = \lambda\symbfit{x} \label{eq:def_eig}
 \end{equation}
-を満たすことである. この時の$\symbfit{x}$を\textbf{固有ベクトル}$_{\textbf{eigenvector}}$という.s
+を満たすことである. この時の$\symbfit{x}$を\textbf{固有ベクトル}という.
 \end{tcolorbox}
 例えば,固有値が$0$の場合,$A\symbfit{x} = 0\symbfit{x} = \mathbf{0}$であるから,\uline{固有ベクトルは$A\symbfit{x}=\mathbf{0}$の解の中に存在する}ということである.
 ただし, 固有ベクトルは非零であるため, 零空間に非零ベクトルが存在する場合に限る. 
@@ -274,7 +276,7 @@ $\begin{bmatrix}
 \end{align*}
 これで固有値が求まった.このまま固有ベクトルの求め方に入る.
 固有値によって,対応する固有ベクトルが存在するため場合分けが必要である.
-\subparagraph{$\lambda=1$のとき}$\\$
+\subparagraph{$\lambda=1$のとき}
 \begin{align*}
     (A- 1 \cdot I)\symbfit{x} &= \mathbf{0} \\
     \begin{bmatrix}
@@ -318,7 +320,7 @@ $\begin{bmatrix}
 \]
 でも全て固有ベクトルとなる.
 テストでは要素が整数となる最小のベクトルが答えとして求めるよう指示されていた.
-\subparagraph{$\lambda=3$のとき}$\\$
+\subparagraph{$\lambda=3$のとき}
 $\lambda=3$のときも同様に求められる.検証してみよう.
 $\begin{bmatrix}
     1 \\ -1
@@ -327,7 +329,7 @@ $\begin{bmatrix}
 ここまでの結果でわかるのは, 固有値に対する固有ベクトルは1つ求まるというより, $\symbfit{x}=t\symbfit{v}$のように
 パラメータ付きで求まるということである. これは$\symbfit{v}$が張る直線と言える. このように固有ベクトルが張る空間のことを「\textbf{固有空間$_{\text{eigenspace}}$}」という. 固有空間は直線に限らず平面になることも当然ありえる. 階段化(簡約化)したときにパラメータが2個になれば平面となる. 
 
-固有値と固有ベクトルに関する知識は一通りマスターした. ここで演習問題を解いてみるとよいだろう. 
+固有値と固有ベクトルに関する知識は一通りマスターした. ここで演習12.1と12.2(Section.\ref{subsec:exercise12})を解いてみるとよいだろう. 
 \subsubsection{(発展)豆知識}\label{subsub:eig_trace}
 ここでは補助的な内容を扱う. 1つ目は2次正方行列の固有値を素早く求める技と, 検算に使える関係である. 2つ目は固有値を式で書き下せる限界と, 実際の数値計算でどう求めているかの話である. 
 \paragraph{2次正方行列に対する固有方程式の解き方のコツ}
@@ -351,7 +353,7 @@ A = \begin{bmatrix}
     2 & -1 \\ -1 & 2
 \end{bmatrix}\]
 の固有値は足して4で掛けて3より, 1と3と求められる. 
-2次正方行列なら, 式\eqref{eq:det_tr}の2式を$\alpha,\beta$の連立方程式として解くこともできる. 演習13.1で扱う.
+2次正方行列なら, 式\eqref{eq:det_tr}の2式を$\alpha,\beta$の連立方程式として解くこともできる. 演習12.1で扱う.
 
 \paragraph{$n$次正方行列への拡張}
 式\eqref{eq:det_tr}は2次に限った話ではない. $n$次正方行列$A=[a_{ij}]$でも同じ形の関係が成り立つ.
@@ -387,7 +389,7 @@ $n\geq3$では未知数$n$個に対して式が2本しかないため, \uline{�
     \item \textbf{検算}：特性方程式を解いて得た固有値の和と積が, トレースと行列式に一致するか確かめる. どちらかが合わなければ計算ミスがある.
     \item \textbf{最後の1個を求める}：$n-1$個の固有値がわかっていれば, 残りの1個はトレースから引き算で求まる(行列式から割り算でもよい).
 \end{enumerate}
-例えば演習13.5の$A=\begin{bmatrix}2&2&2\\2&5&4\\2&4&5\end{bmatrix}$では, $\operatorname{tr}(A)=12$である.
+例えば演習12.5の$A=\begin{bmatrix}2&2&2\\2&5&4\\2&4&5\end{bmatrix}$では, $\operatorname{tr}(A)=12$である.
 行操作で$g_A(\lambda)$から$(1-\lambda)^2$がくくり出せたとすると, 固有値$1,1$が判明しているので, 残りは$12-1-1=10$とすぐにわかる.
 さらに$1\cdot1\cdot10=10=\det(A)$であることで検算もできる.
 また, 式\eqref{eq:det_tr_n}の積の式から, \uline{$\det(A)=0$であることと, 固有値に0が含まれることは同値}である. つまり, $A$が正則であることと0を固有値に持たないことは同値である.
@@ -402,16 +404,15 @@ g_A(\lambda) = -\lambda^3 + \operatorname{tr}(A)\lambda^2 - (M_{11}+M_{22}+M_{33
 固有値は特性方程式$g_A(\lambda)=0$の根であり, $g_A(\lambda)$は$\lambda$の$n$次多項式である.
 したがって\uline{固有値を求めることは$n$次方程式を解くことに他ならない}.
 逆に, どんな$n$次多項式に対しても, それを特性多項式に持つ行列を作ることができる(コンパニオン行列と呼ばれる). 
-例えば、特性多項式が$g_{A}(\lambda) = \lambda^3+a_{2}\lambda^2+a_{1}\lambda+a_{0}$であるとき, コンパニオン行列は、
+例えば, $p(\lambda) = \lambda^3+a_{2}\lambda^2+a_{1}\lambda+a_{0}$の根を固有値に持つ行列は,
 \[C = \begin{bmatrix}
     0 & 0 & -a_0 \\ 1 & 0 & -a_1 \\ 0 & 1 & -a_2
 \end{bmatrix}\]
-となる。実際に計算すると、$\det(C-\lambda I) = g_{A}(\lambda)$が成り立つ.
+である. 実際に第1列で展開すると$\det(\lambda I - C) = p(\lambda)$となり, 本書の向き($A-\lambda I$)では$g_C(\lambda) = \det(C-\lambda I) = -p(\lambda)$である. 符号は違うが根は同じなので, $C$の固有値は$p(\lambda)=0$の解に他ならない.
 つまり2つは同じ難しさの問題であると言える.
 
 ところが$n$次方程式は, 5次以上になるとアーベル--ルフィニの定理より, 解の公式(四則演算と冪根で解を表す式)が存在しないことが証明されている.
-2次方程式なら「解の公式」を習った。3次以上の公式はとても長い(ネットで検索してみると面白い)が存在する。このような$n$次方程式に対して万能に使える解の公式が5次以上では
-存在しないことを意味している。
+2次方程式の「解の公式」は習ったと思う. 3次と4次にも解の公式はあり, とても長い(検索してみると面白い)が四則演算と冪根で書ける. 5次以上になると, そのような公式が作れなくなるということである.
 高校数学で解いた$x^5-1=0$のような特例はあるが, 一般には書き下せない.
 ここで注意したいのは, \uline{「解が存在する」ことと「解を式で書き下せる」ことは別}だという点である.
 前者は代数学の基本定理で保証される(Section.\ref{subsub:howToEig}の※を参照)が, 後者は5次以上では成り立たない.
@@ -419,7 +420,7 @@ g_A(\lambda) = -\lambda^3 + \operatorname{tr}(A)\lambda^2 - (M_{11}+M_{22}+M_{33
 そのため実際の数値計算では, 特性方程式を解いて固有値を求めることはしない. 行列式の計算自体も避けられ, 多数の固有値を求める場合は反復法が用いられている.
 Section.\ref{subsec:qr_eigen}では, QR分解を用いた反復法を紹介する. これは固有値を求めるための代表的な方法である.
 \subsection{対角化できる条件と実対称行列}
-\subsubsection{対角可能条件}\label{subsub:diag_cond}
+\subsubsection{(発展)対角可能条件}\label{subsub:diag_cond}
 テストにおいては対角化を問われるので,もちろん対角化可能な行列が出題される.対角化できないことは考える必要はない.しかし,自分が用意した行列を対角化したいときは必要な知識である.
 ここでは, 満たせば対角化可能であることが保証される「十分条件」と, 
 対角化可能であることと同値な「必要十分条件」の2種類を述べる. 注意としては十分条件の逆(必要条件)は成り立たない. つまり, 「対角化可能な行列なら十分条件の性質を満たす」とは限らないということである. 
@@ -581,7 +582,7 @@ $S\Lambda S^{-1}$には逆行列が存在していた.「うっ逆行列を求�
 しかし, $S$が直交行列$Q$になればガウス-ジョルダン法は一切不要である.転置するだけで良い.
 
 \paragraph{固有値と固有ベクトルの性質}
-ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の証明となる.
+ここでは実対称行列$A\;(A^T=A)$にフォーカスして, $A\symbfit{x}=\lambda\symbfit{x}$が持つ特別な性質を3つ示す.3つ目が十分条件(b)の証明であり, のちに述べるスペクトル定理そのものである.
 なお, 性質1だけは複素数の範囲から出発する. 「固有値が実数である」ことをこれから示すので, 実数だと仮定して始めることができないためである. 示したあとは実数の範囲に戻る.
 \subparagraph{性質1：固有値はすべて実数}
 $Q$や$\Lambda$を実数の行列にするには, まず固有値が実数でなければならない(回転行列のように複素数の固有値が出てくると困る).実対称行列ではこれが保証される.
@@ -617,7 +618,7 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
 したがって $\lambda_i\neq\lambda_j$ なら $\symbfit{x}_i^T\symbfit{x}_j=0$（直交）.つまり,実対称行列においては異なる固有値に対する固有ベクトルは\textbf{互いに直交している}ことがわかる.
 すでに直交しているので, あとは各固有ベクトルを正規化(式\eqref{eq:q_1})するだけで正規直交ベクトルになる.
 
-\subparagraph{性質3：重根があっても$n$本の正規直交な固有ベクトルがとれる}
+\subparagraph{性質3：重根があっても直交行列$Q$で対角化できる($n$本の正規直交な固有ベクトルがとれる)}
 性質2は\uline{異なる}固有値どうしの話であり, 重根があるときに固有ベクトルが$n$本そろうかまでは保証しない(行列$J$の例を思い出してほしい).実対称行列ではそれが必ずそろう.
 すなわち次を$n$についての数学的帰納法で示す.
 \begin{center}
@@ -660,10 +661,15 @@ A\symbfit{x}_j=\lambda_j\symbfit{x}_j
     \end{enumerate}
     以上より, すべての$n$で成り立つ.
 \end{framed}
-$Q^TAQ=\Lambda$の両辺に左から$Q$, 右から$Q^T$をかければ$A=Q\Lambda Q^T$である.$Q$の列は正規直交なので線形独立であり, 必要十分条件(c)も満たしている.
+$Q^TAQ=\Lambda$の両辺に左から$Q$, 右から$Q^T$をかければ$A=Q\Lambda Q^T$である.
+$Q$は直交行列なので$Q^T=Q^{-1}$(式\eqref{eq:Q-1T})であり, $Q^TAQ=\Lambda$は$Q^{-1}AQ=\Lambda$である. よって必要十分条件(c)の証明と同じ読み方で$AQ=Q\Lambda$を列ごとに見れば(式\eqref{eq:AB_col}),
+\[
+    A\symbfit{q}_i=\lambda_i\symbfit{q}_i\qquad(i=1,\dots,n)
+\]
+つまり$Q$の$n$本の列はすべて固有ベクトルである. 正規直交なので線形独立であり, 必要十分条件(c)も満たしている.
 これで十分条件(b)を証明できた.
 
-これらをまとめたのが以下の定理である.
+以上の性質1〜3をまとめたのが以下の定理である.
 \begin{tcolorbox}[colframe=black!75,colback=white,title=スペクトル定理$_{\text{spectral theorem}}$(主軸定理)]
     すべての実対称行列$_{\text{real symmetric matrix}}$は,実数固有値からなる$\Lambda$と正規直交する固有ベクトルからなる行列$Q$を用いて,$A=Q\Lambda Q^T$と分解される.：
     \begin{center}
@@ -801,7 +807,7 @@ $    \begin{bmatrix}
 \subsubsection{実際に過去問を用いて整理}
 ここでは2024年(2b)の過去問を用いて実際にこれまでの内容を復習しつつ,丁寧に進めて理解を深めていこうと思う.
 \begin{enumerate}[label=※]
-    \item 「グラム--シュミットの正規直交化法」が絡む, 固有値が重複する場合は演習問題(演習13.5)で扱う.
+    \item 「グラム--シュミットの正規直交化法」が絡む, 固有値が重複する場合は演習問題(演習12.5)で扱う.
 \end{enumerate}
 \noindent
 注意点
@@ -947,6 +953,16 @@ $A\symbfit{x}$は列ベクトルとなるので,
 $A\symbfit{x}=\lambda\symbfit{x}$に対して,$\symbfit{x}^T$をかけると, 4.より
 $\lambda\|\symbfit{x}\|^2=\lambda\symbfit{x}^T\symbfit{x}=\symbfit{x}^TA\symbfit{x}>0$. $\|\symbfit{x}\|^2>0$なので$\lambda>0$である.
 
+逆向きも言える. $A$は実対称行列なので, 性質3よりある直交行列$Q$で$A=Q\Lambda Q^T$と書ける. $\symbfit{y}=Q^T\symbfit{x}$とおくと, $Q^T$は正則なので$\symbfit{x}\neq\mathbf{0}$なら$\symbfit{y}\neq\mathbf{0}$であり,
+\[
+    \symbfit{x}^TA\symbfit{x} = \symbfit{x}^TQ\Lambda Q^T\symbfit{x} = \symbfit{y}^T\Lambda\symbfit{y} = \lambda_1y_1^2+\cdots+\lambda_ny_n^2
+\]
+固有値がすべて正なら, この和は$\symbfit{y}\neq\mathbf{0}$のとき必ず正である. つまり\uline{1. と 4. は同値}である. 後の楕円の例(式\eqref{eq:elipse_sum})は, この計算を2次で実演したものである.
+
+\noindent
+\textbf{2.}\\
+Section.\ref{subsub:LU_and_P}の$LDL^T$分解で現れる$D$の対角成分がピボットである. $\symbfit{x}^TA\symbfit{x}=\symbfit{x}^TLDL^T\symbfit{x}=(L^T\symbfit{x})^TD(L^T\symbfit{x})$であり, $L^T$は正則なので$\symbfit{y}=L^T\symbfit{x}$は$\symbfit{x}\neq\mathbf{0}$のとき$\mathbf{0}$でない. よって$\symbfit{y}^TD\symbfit{y}=d_1y_1^2+\cdots+d_ny_n^2$が常に正であることと, ピボット$d_i$がすべて正であることは同じである(つまり2. と 4. は同値).
+
 \noindent
 \textbf{3.}\\
 「首座小行列式」とは行列式を求めるサイズを左上から$1\times1,2\times2,\cdots,n\times n$とする. 
@@ -1026,6 +1042,7 @@ chol(S)=
     \symbfit{x}^T(S_1+S_2)\symbfit{x} =  \symbfit{x}^TS_1\symbfit{x} +  \symbfit{x}^TS_2\symbfit{x} > 0
 \]
 つまり,$S_1,S_2$が正定値行列であるとき,$S_1+S_2$も正定値行列である.固有値や固有ベクトルから示すのは大変だが,二次形式なら足すだけで示せてしまうと有用である.
+正定値性は, 多変数関数の停留点が極小点かどうかの判定(ヘッセ行列が正定値なら極小)に使われる. 微積の授業でヘッセ行列の行列式を計算したのは, まさにこの判定である.
 \subsubsection{主軸定理(スペクトル定理)とも呼ばれる理由}
 \begin{minipage}[t]{0.49\linewidth}
     \vspace{6.5mm}
@@ -1057,7 +1074,7 @@ chol(S)=
     \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}
     \begin{bmatrix} x \\ y \end{bmatrix} =5x^2+8xy+5y^2  \label{eq:ex2_elipse}
 \end{equation}
-式\eqref{eq:ex2_elipse}のグラフは図\ref{fig:elipse}となる. $E=\symbfit{x}^TS\symbfit{x}$がz座標となる.その椀型を$\symbfit{x}^TS\symbfit{x}=1$で切断すると, 図\ref{fig:elipse_z1}が示すように\textbf{楕円}となる.
+式\eqref{eq:ex2_elipse}のグラフは図\ref{fig:elipse}となる. $f(\symbfit{x})=\symbfit{x}^TS\symbfit{x}$がz座標となる.その椀型を$\symbfit{x}^TS\symbfit{x}=1$で切断すると, 図\ref{fig:elipse_z1}が示すように\textbf{楕円}となる.
 
 この行列の固有ベクトルは$\symbfit{q}_1=(1,1),\symbfit{q}_2=(1,-1)$となる.$\sqrt{2}$で割って単位ベクトルとすると,$S=Q\Lambda Q^T$とすることができる.
 つまり,
@@ -1106,45 +1123,45 @@ $\symbfit{q}_1=(1,1)/\sqrt{2}$と$\symbfit{q}_2=(1,-1)/\sqrt{2}$が出現する.
 $Y=0$のとき,$X^2$は最大値$\dfrac{1}{9}$となり,$X=0$のとき,$Y^2$は最大値$1$となる.これは図\ref{fig:elipse_2dim}(右)が示す楕円の$X,Y$軸上の座標と原点の距離を示していることに等しい.すなわち,固有値の内大きい方の$\lambda_1=9$が\textbf{短軸}を表し,短半径は$1/\sqrt{\lambda_1}=\dfrac{1}{3}$となり,
 小さい方の固有値$\lambda_2=1$から長半径は$1/\sqrt{\lambda_2}=1$となる.
 \subsection{(発展)QR分解と反復法で固有値を求める}\label{subsec:qr_eigen}
-前述したように5次以上の高次方程式を代数的に解かずに、反復法で固有値を求める方法を紹介する。まずは重要な分解であるQR分解を紹介する。QR分解は、正方行列$A$を直交行列$Q$と上三角行列$R$の積に分解するものである。
-それを用いた
+前述したように5次以上の高次方程式を代数的に解かずに, 反復法で固有値を求める方法を紹介する. まずは重要な分解であるQR分解を紹介する. QR分解は, 正方行列$A$を直交行列$Q$と上三角行列$R$の積に分解するものである.
+それを用いた反復法(QR法)で固有値を求める.
 \subsubsection{QR分解}
 \paragraph{QR分解とは}
-直交行列$Q$は実は2aの段階で作ることができることを演習13.4で確認できた. Section.\ref{subsec:gram}で紹介した手順では, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた. この正規化前のベクトルを用いて,
+2aで学んだグラム--シュミットの正規直交化法は, 実は直交行列$Q$を作る手順でもある. Section.\ref{subsec:gram}で紹介した手順では, 入力を$\symbfit{a}_1,\symbfit{a}_2,\symbfit{a}_3$, 正規化前のベクトルを$\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$と書いていた. この正規化前のベクトルを用いて,
 $
     \symbfit{q}_j = \dfrac{\symbfit{a}_j'}{\|\symbfit{a}_j'\|}
 $とすれば直交行列$Q$が得られる.
-演習13.4より, 
+各ステップの式を$\symbfit{a}_j$について解くと, $\symbfit{a}_j$は$\symbfit{q}_1,\dots,\symbfit{q}_j$の線形結合で書けるので, 行列$A=\begin{bmatrix}\symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3\end{bmatrix}$は
 \begin{align*}
-        P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
+        A &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}
                 \|\symbfit{a}_1'\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
                 & \|\symbfit{a}_2'\| & \symbfit{q}_2^T\symbfit{a}_3 \\
                 && \|\symbfit{a}_3'\|
             \end{bmatrix}
 \end{align*}
-ここで, 
+ここで,
 \[\|\symbfit{a}_1'\|=\frac{\|\symbfit{a}_1'\|^2}{\|\symbfit{a}_1'\|}=\frac{(\symbfit{a}_1')^T\symbfit{a}_1'}{\|\symbfit{a}_1'\|}=
 \left(\frac{\symbfit{a}_1'}{\|\symbfit{a}_1'\|}\right)^T\symbfit{a}_1'
 =\symbfit{q}_1^T\symbfit{a}_1
 \]
-となる. 
+となる.
 同様に
 \[\|\symbfit{a}_2'\| = \symbfit{q}_2^T\symbfit{a}_2' = \symbfit{q}_2^T(\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_1) = \symbfit{q}_2^T\symbfit{a}_2-(\symbfit{q}_1^T\symbfit{a}_2)\symbfit{q}_2^T\symbfit{q}_1 = \symbfit{q}_2^T\symbfit{a}_2\qquad(\symbfit{q}_2^T\symbfit{q}_1=0)\]
-これを繰り返していくと, 
+これを繰り返していくと,
 \begin{tcolorbox}[colframe=black!75,colback=white,title=グラム--シュミットの過程からQR分解を導く]
-正則な正方行列$A$において、
+正則な正方行列$A$において,
 \[
 A=QR \qquad \Leftrightarrow \qquad
 \begin{bmatrix}
     && \\
     \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
-    && 
+    &&
 \end{bmatrix}=
 \begin{bmatrix}
     && \\
     \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3 \\
-    && 
+    &&
 \end{bmatrix}
 \begin{bmatrix}
     \symbfit{q}_1^T\symbfit{a}_1 & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
@@ -1153,106 +1170,110 @@ A=QR \qquad \Leftrightarrow \qquad
 \end{bmatrix}
 \]
 \begin{enumerate}[label=※]
-    \item グラム--シュミットの過程が線形従属の判定に使えるように、線形従属だとグラム--シュミットが止まるため、QR分解ができないことがわかる。
+    \item グラム--シュミットの過程は線形従属の判定に使える. 列ベクトルが線形従属だと途中で$\symbfit{a}_j'=\mathbf{0}$となり正規化できず止まるため, \uline{グラム--シュミットによる}QR分解はできない. ただし, QR分解そのものはハウスホルダー変換などを用いれば任意の行列に対して存在する.
 \end{enumerate}
 \end{tcolorbox}
-例では3次元の行列を扱ったが, $n$次元でも同様にQR分解ができる.
+例では3次元の行列を扱ったが, $n$次元でも同様にQR分解ができる. この形を自分の手で組む作業は演習12.4に置いた.
 \paragraph{QR分解の活用例}
-Section.\ref{subsub:power}の※で少し触れたが、直交行列$Q$は線形系$A\symbfit{x}=\symbfit{b}$の解を求める際に精度よく計算することができる。
-$A=QR$に分解をまずする。すると、
+Section.\ref{subsub:power}の※で少し触れたが, 直交行列$Q$は線形系$A\symbfit{x}=\symbfit{b}$の解を求める際に精度よく計算することができる.
+$A=QR$に分解をまずする. すると,
 \[A\symbfit{x} = \symbfit{b} \iff QR\symbfit{x} = \symbfit{b}\]
-となる。ここで、$Q$は直交行列なので、両辺に$Q^T$をかけると、
+となる. ここで, $Q$は直交行列なので, 両辺に$Q^T$をかけると,
 \[R\symbfit{x} = Q^T\symbfit{b}\]
-となる。ポイントは$R$が上三角行列であり、前進消去が完了した形と同じである。あとは後退代入のステップを踏むだけで解に辿り着くことができる。
+となる. ポイントは$R$が上三角行列であり, 前進消去が完了した形と同じである. あとは後退代入のステップを踏むだけで解に辿り着くことができる.
 
-正規方程式に対しても同様にQR分解を用いることができる。正規方程式は
+正規方程式に対しても同様にQR分解を用いることができる. 正規方程式は
 \[A^TA\symbfit{x} = A^T\symbfit{b}\]
-である。ただし、$A$は正則な正方行列である。ここで、$A=QR$と分解すると、
-$A$ が列フルランクのとき，薄いQR分解 $A = QR$（$Q^TQ = I$，$R$ は正則な上三角行列）を正規方程式に代入すると
+である. 正規方程式は縦長の行列$A\in\mathbb{R}^{m\times n}\;(m\geq n)$に対する最小二乗問題で現れる.
+$A$ が列フルランクのとき, 後述するreduced QR分解 $A = QR$（$Q^TQ = I$, $R$ は正則な上三角行列）を正規方程式に代入すると
 \[
   (QR)^TQR\symbfit{x} = (QR)^T\symbfit{b}
   \iff R^TQ^TQR\symbfit{x} = R^TQ^T\symbfit{b}
   \iff R^TR\symbfit{x} = R^TQ^T\symbfit{b}
   \iff R\symbfit{x} = Q^T\symbfit{b}
 \]
-となる．最後の同値は $R^T$ が正則であることによる．$R$ は上三角行列なので，これは後退代入のみで解ける．
+となる. 最後の同値は $R^T$ が正則であることによる. $R$ は上三角行列なので, これは後退代入のみで解ける.
 
-一見すると正規方程式を変形しただけに見えるが，$A^TA$ を陽に形成せずに済む点が本質的である．
-$A^TA$ を計算機上で形成すると，丸め誤差によって $A$ の持つ情報が失われることがある．例えば
+一見すると正規方程式を変形しただけに見えるが, $A^TA$ を陽に形成せずに済む点が本質的である.
+$A^TA$ を計算機上で形成すると, 丸め誤差によって $A$ の持つ情報が失われることがある. 例えば
 \[
   A = \begin{pmatrix} 1 & 1 \\ \varepsilon & 0 \\ 0 & \varepsilon \end{pmatrix}, \qquad
   A^TA = \begin{pmatrix} 1+\varepsilon^2 & 1 \\ 1 & 1+\varepsilon^2 \end{pmatrix}
 \]
-において $\varepsilon = 10^{-9}$ とする．$A$ の2本の列ベクトルは明らかに線形独立であるが，
-$\varepsilon^2 = 10^{-18}$ は倍精度浮動小数点数で $1$ に加えても区別できないほど小さいため，
-計算機上では $1+\varepsilon^2 = 1$ となり，$A^TA$ は特異行列になってしまう．
-すなわち，係数行列を形成した時点で問題が解けなくなっている．
+において $\varepsilon = 10^{-9}$ とする. $A$ の2本の列ベクトルは明らかに線形独立であるが,
+$\varepsilon^2 = 10^{-18}$ は倍精度浮動小数点数で $1$ に加えても区別できないほど小さいため,
+計算機上では $1+\varepsilon^2 = 1$ となり, $A^TA$ は特異行列になってしまう.
+すなわち, 係数行列を形成した時点で問題が解けなくなっている.
 
-一方，QR分解は $A$ に直交行列より$R$が得られる．これは直交行列$Q$を用いて$A$を$R$に変換したとみなせ、直交変換という. 直交変換はベクトルの長さを変えないため，
-計算の過程で丸め誤差が拡大されにくい．こうして得られる $R$ は $R^TR = A^TA$ を満たすが，
-$A^TA$ を経由せずに求められるので，上のような情報の損失は起こらない．
+一方, QR分解は $A$ に直交行列$Q^T$を掛けて$R$を得るものとみなせる. このような直交行列による変換を直交変換という. 直交変換はベクトルの長さを変えないため,
+計算の過程で丸め誤差が拡大されにくい. こうして得られる $R$ は $R^TR = A^TA$ を満たすが,
+$A^TA$ を経由せずに求められるので, 上のような情報の損失は起こらない.
+ただし, この安定性は実際の数値計算で用いられる\textbf{ハウスホルダー変換}による QR 分解の性質である. 本節で導出したグラム--シュミット法(特に古典的なもの)は, 丸め誤差により$Q$の直交性が崩れやすいことが知られている.
 \paragraph{reduced QR分解とfull QR分解}
-例えば、5次元ベクトルから4本選んで、線形従属か確認しても問題ない。グラムシュミットとその結果から得られるQR分解を考える。例えば、$m$次元ベクトルの$n$本を選んで、
-グラムシュミットを行うことを考える。このとき、$m\geq n$である。$A \in \mathbb{R}^{m \times n}$におけるQR分解は、
+これまでは正方行列を扱ったが, 例えば5次元ベクトルを4本だけ並べた$5\times 4$行列のように, 正方でない行列にもグラム--シュミットは適用できる. そこで, $m$次元ベクトルの$n$本を選んで,
+グラムシュミットを行うことを考える. このとき, $m\geq n$である. $A \in \mathbb{R}^{m \times n}$におけるQR分解は,
 \[ A = \tilde{Q}\tilde{R},\quad \tilde{Q} \in \mathbb{R}^{m \times n},\quad \tilde{R} \in \mathbb{R}^{n \times n} \]
-となる。この時、気になるのは行列$Q$である。この行列は\underline{直交行列ではない}。行列を構成する列ベクトルは正規直交ベクトルであるが、正方行列ではない。
-これは行列$A$が正方でないことから起因される。このような行列はを特に、「\textbf{reduced QR分解}$_{\text{reduced QR factorization}}$」と呼ばれる。
+となる. この時, 気になるのは行列$\tilde{Q}$である. この行列は\uline{直交行列ではない}. 行列を構成する列ベクトルは正規直交ベクトルであるが, 正方行列ではない.
+これは行列$A$が正方でないことから起因される. このような分解を特に「\textbf{reduced QR分解}$_{\text{reduced QR factorization}}$」と呼ぶ.
 
-行列$A$は$m$次元ベクトルから構成され、$\mathbb{R}^m$空間では$m$本の基底ベクトルを選べることができ、reduced QR分解では$n$本が基底ベクトルとして使えそうだが、$m-n$本足りない。
-言い換えれば、$\tilde{Q}$を構成する列ベクトルと線形従属にならないベクトルが存在するということである。そこで、$\tilde{Q}$に$m-n$本の正規直交ベクトルを追加して、$m$本の正規直交ベクトルを構成することができる。これを行列$Q$として、$Q \in \mathbb{R}^{m \times m}$とする。この時、行列$R$は$m \times n$の形にしなければならない。
-つまり、縦長になるが、増やさなければ行けない分は0で埋めてあげれば良い。これを「\textbf{full QR分解}$_{\text{full QR factorization}}$」と呼ぶ。
-\[Q_1 = \begin{bmatrix}
+行列$A$は$m$次元ベクトルから構成され, $\mathbb{R}^m$空間では$m$本の基底ベクトルを選ぶことができ, reduced QR分解では$n$本が基底ベクトルとして使えそうだが, $m-n$本足りない.
+言い換えれば, $\tilde{Q}$を構成する列ベクトルと直交するベクトルが存在するということである. そこで, $\tilde{Q}$に$m-n$本の正規直交ベクトルを追加して, $m$本の正規直交ベクトルを構成することができる. これを行列$Q$として, $Q \in \mathbb{R}^{m \times m}$とする. この時, 行列$R$は$m \times n$の形にしなければならない.
+つまり, 縦長になるが, 増やさなければ行けない分は0で埋めてあげれば良い. これを「\textbf{full QR分解}$_{\text{full QR factorization}}$」と呼ぶ.
+\[Q_1 = \tilde{Q} = \begin{bmatrix}
     | & | && | \\
     \symbfit{q}_1 & \symbfit{q}_2 & \cdots & \symbfit{q}_n \\
-    | & | && | 
+    | & | && |
 \end{bmatrix},\; Q_2 = \begin{bmatrix}
     | & | && | \\
     \symbfit{q}_{n+1} & \symbfit{q}_{n+2} & \cdots & \symbfit{q}_m \\
     | & | && |
 \end{bmatrix}\]
-として、零行列$O$を用いて、
+として, 零行列$O$を用いて,
 \[ A = QR = \begin{bmatrix}
     Q_1 & Q_2
 \end{bmatrix}\begin{bmatrix}
-    R \\ O
-\end{bmatrix}\]
-行列$A$が正方行列であれば、0で補わなくても勝手にfull QR分解になるし、$Q_2$は存在しないので、reduced QR分解とfull QR分解は同じになる。
+    \tilde{R} \\ O
+\end{bmatrix} = Q_1\tilde{R}\]
+行列$A$が正方行列であれば, 0で補わなくても勝手にfull QR分解になるし, $Q_2$は存在しないので, reduced QR分解とfull QR分解は同じになる.
 \subsubsection{反復法で固有値を求める}
-ここでは「\textbf{QR法}$_{\text{QR method}}$」を紹介する。証明は割愛するが、複素の範囲まで考慮すると、全ての行列は直交行列$Q$と上三角行列$U$を用いて$A=Q^TUQ$と分解できることが知られている。これは「\textbf{シューア分解}$_{\text{Schur decomposition}}$」と呼ばれる。
-また、ここでの上三角行列は、「\textbf{シューア標準形}$_{\text{Schur form}}$」と呼ばれる。QR法はこの分解を有効活用した手法である。
+ここでは「\textbf{QR法}$_{\text{QR method}}$」を紹介する. 証明は割愛するが, 複素の範囲まで考慮すると, 全ての正方行列はユニタリ行列$Q$(直交行列の複素版で, $Q^*Q=I$を満たす. $Q^*$は共役転置)と上三角行列$U$を用いて$A=Q^*UQ$と分解できることが知られている. これは「\textbf{シューア分解}$_{\text{Schur decomposition}}$」と呼ばれる.
+また, ここでの上三角行列は, 「\textbf{シューア標準形}$_{\text{Schur form}}$」と呼ばれる. QR法はこの分解を有効活用した手法である. 以下では簡単のため, 固有値がすべて実数の実行列を考え, $Q$を直交行列, $Q^*=Q^T$として扱う. なお, 実行列が複素固有値を持つ場合, 実数の範囲では完全な上三角にはならず, 対角に$2\times 2$ブロックが残る(実シューア形).
 
-QR法はQR分解し、求めた$Q$と$R$を用いて$RQ$を計算し、その結果を再びQR分解する操作を繰り返す。これは反復法なので、どこで終了させるかはユーザーが十分な精度を満たしたと判断したら終了する。
-$k$番目と$k+1$番目の計算過程を示すと、
+QR法はQR分解し, 求めた$Q$と$R$を用いて$RQ$を計算し, その結果を再びQR分解する操作を繰り返す. これは反復法なので, どこで終了させるかはユーザーが十分な精度を満たしたと判断したら終了する.
+$k$番目と$k+1$番目の計算過程を示すと,
 \begin{align*}
     A^{(k)} &= Q^{(k)}R^{(k)} \\
     A^{(k+1)} &= R^{(k)}Q^{(k)}
 \end{align*}
-となる。$k$番目で求められた行列を次のステップで用いており、$Q^{(k)}$は直交行列なので、$R^{(k)}= (Q^{(k)})^T A^{(k)}$とすれば、
-トータルでどのような計算をしているかわかる。まとめると、
+となる. $k$番目で求められた行列を次のステップで用いており, $Q^{(k)}$は直交行列なので, $R^{(k)}= (Q^{(k)})^T A^{(k)}$とすれば,
+トータルでどのような計算をしているかわかる. まとめると,
 \[A^{(k+1)} = (Q^{(k)})^T A^{(k)}Q^{(k)}\]
-である。Schur分解より、この反復を繰り返すと、徐々に$A$が上三角行列に近づいていく。
+である. 各ステップは直交行列による相似変換になっているので, \uline{$A^{(k)}$はすべて$A$と同じ固有値を持つ}. そして, 固有値の絶対値がすべて異なるなどの条件のもとで, この反復を繰り返すと$A^{(k)}$は徐々に上三角行列(シューア標準形)$U$に近づいていくことが知られている. 収束の速さは隣り合う固有値の比$|\lambda_{i+1}/\lambda_i|$で決まり, この比が1に近いと収束が遅い.
 
-ここで特性多項式に着目する。
+ここで特性多項式に着目する.
+$A=Q^TUQ$とすると,
 \[g_A(\lambda) = \det(A-\lambda I) = \det(Q^TUQ -\lambda I) = \det(Q^TUQ -\lambda Q^TIQ) =\det(Q^T)\det(U-\lambda I)\det(Q)\]
-$\det(Q^T) = \det(Q) = 1$であるから、
+$\det(Q^T)\det(Q) = \det(Q^TQ) = \det(I) = 1$であるから(なお$\det(Q)=\pm1$であり, 1とは限らない),
 \[g_A(\lambda) = \det(U-\lambda I) = g_U(\lambda)\]
-つまり、行列$A$の固有値と行列$U$の固有値は同じである。QR法は、反復を繰り返すことで、最終的に上三角行列$U$に近づくので、求まった上三角行列の固有値を求めれば、元の行列$A$の固有値を求めることができる。
+つまり, 行列$A$の固有値と行列$U$の固有値は同じである. QR法は, 反復を繰り返すことで, 最終的に上三角行列$U$に近づくので, 求まった上三角行列の固有値を求めれば, 元の行列$A$の固有値を求めることができる.
 
-上三角行列の行列式は対角成分の積となることは学んだ。トレースが固有値の和になることも学んだ。よって、\underline{上三角行列$U$の対角成分に固有値が並ぶ}こを意味する。これは面白いアルゴリズムだと考えている。
+$U-\lambda I$も上三角行列であり, 上三角行列の行列式は対角成分の積となることは学んだ. よって,
+\[g_U(\lambda) = \det(U-\lambda I) = (u_{11}-\lambda)(u_{22}-\lambda)\cdots(u_{nn}-\lambda)\]
+となり, \uline{上三角行列$U$の対角成分に固有値が並ぶ}ことを意味する. これは面白いアルゴリズムだと考えている.
 \begin{enumerate}[label=※]
-    \item QR法は、QR分解をしてまた掛けてを繰り返すので計算量が多すぎる。結果からわかるように、どれだけ早く上三角行列に変形させることができるかが早さを決める。改良版としてシフト付きQR法がある。
-  \item 他のアプローチとして、QR法を適用する前に、行列を\textbf{上ヘッセンベルグ行列}へ変形しておく手法がある。上ヘッセンベルグ行列とは、$i > j+1$ のとき $h_{ij} = 0$ となる行列、すなわち上三角行列に対して対角要素の1段下（副対角）にも非零を許した行列である。
+    \item QR法は, QR分解をしてまた掛けてを繰り返すので計算量が多すぎる. 結果からわかるように, どれだけ早く上三角行列に変形させることができるかが早さを決める. 収束を速める改良版としてシフト付きQR法がある.
+  \item 他のアプローチとして, QR法を適用する前に, 行列を\textbf{上ヘッセンベルグ行列}へ変形しておく手法がある. 上ヘッセンベルグ行列とは, $i > j+1$ のとき $h_{ij} = 0$ となる行列, すなわち上三角行列に対して対角要素の1段下（副対角）にも非零を許した行列である.
 
-    まず、任意の正方行列 $A$ は、ハウスホルダー変換による相似変換
+    まず, 任意の正方行列 $A$ は, ハウスホルダー変換による相似変換
     \[
       H = Q^T A Q
     \]
-    によって、$n-2$ ステップという\textbf{有限回}の操作で上ヘッセンベルグ行列 $H$ に変形できる。この時、$H$ は $A$ の固有値は同じである。副対角はギブンズ回転を用いて0にすることができる。ギブンズ回転は1要素ごとに0にするため、一見遅い。
-    しかし、0にすべきは副対角の要素だけなので、$n-1$回ですむ。これにより、$H^{(k)}=Q^{(k)}R^{(k)}$となる。$R^{(k)}Q^{(k)}$も上ヘッセンベルグ行列なので、先に紹介したQR法より早くシューア標準形に近づくことができる。
+    によって, $n-2$ ステップという\textbf{有限回}の操作で上ヘッセンベルグ行列 $H$ に変形できる. この時, $H$ は $A$ と固有値が同じである. $H^{(k)}$のQR分解では, 副対角の要素をギブンズ回転を用いて0にすればよい. ギブンズ回転は1要素ごとに0にするため, 一見遅い.
+    しかし, 0にすべきは副対角の要素だけなので, $n-1$回の回転で$H^{(k)}=Q^{(k)}R^{(k)}$が得られる. さらに$R^{(k)}Q^{(k)}$も上ヘッセンベルグ行列になるので, この形は反復の間ずっと保たれる. これにより, \uline{1回の反復の計算量が$O(n^3)$から$O(n^2)$に減る}. 収束までの反復回数そのものが減るわけではない点に注意.
 \end{enumerate}
-\subsection{演習問題}
+\subsection{演習問題}\label{subsec:exercise12}
 固有値と固有ベクトルが全てなので, そんなに問題を作れない. 
-\paragraph{演習13.1}
+\paragraph{演習12.1}
 次の固有値を求めよ. 
 \begin{table}[H]
 \begin{tabular}{lll}
@@ -1264,14 +1285,14 @@ $\det(Q^T) = \det(Q) = 1$であるから、
     (6)$\begin{bmatrix}2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{bmatrix}$
 \end{tabular}
 \end{table}
-\paragraph{演習13.2}
+\paragraph{演習12.2}
 以下の$A$と$A^{-1}$の固有値と固有ベクトルを計算せよ.さらに,発展を読んだ人はトレースを確かめよ.
 \[
 A=\begin{bmatrix}1 & 2 \\ -1 & 4\end{bmatrix}
 \quad\text{と}\quad
 A^{-1}=\begin{bmatrix}\frac{2}{3} & -\frac{1}{3} \\ \frac{1}{6} & \frac{1}{6}\end{bmatrix}
 \]
-\paragraph{演習13.3}
+\paragraph{演習12.3}
 (自認)爆速フィボナッチ数列を作ろう. ふと思った. 
 \[y_1 = 1, y_2 = 1, y_{t+2}=y_{t+1} + y_t\]
 がフィボナッチ数列である. では
@@ -1303,7 +1324,7 @@ A^{-1}=\begin{bmatrix}\frac{2}{3} & -\frac{1}{3} \\ \frac{1}{6} & \frac{1}{6}\en
     \[\begin{bmatrix}a & b \\ c & d \end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d & -b \\ -c & a\end{bmatrix}\]
     を用いると, 逆行列は早く求められる. 
 \end{enumerate}
-\paragraph{演習13.4}
+\paragraph{演習12.4}
 グラム--シュミットの正規直交化法は実は直交行列$Q$を作成するアルゴリズムでもある. 
 再掲すると, 
 \[\symbfit{a}_1' = \symbfit{a}_1\quad \rightarrow \quad \symbfit{q}_1=\displaystyle\frac{\symbfit{a}_1'}{\|\symbfit{a}_1'\|}\]
@@ -1313,7 +1334,7 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
 この時, \uline{$\|\symbfit{q}_i\|=1$を満たす}. 
 とある行列
 \[
-    P = \begin{bmatrix}
+    A = \begin{bmatrix}
         |&|&| \\
         \symbfit{a}_1 & \symbfit{a}_2 & \symbfit{a}_3 \\
         |&|&| 
@@ -1323,9 +1344,9 @@ $\symbfit{a}_1',\symbfit{a}_2',\symbfit{a}_3'$は列ベクトルである.
 \begin{enumerate}[label=(\arabic*)]
     \item $\rightarrow$の左右の式を代入により, 1つの式にまとめる作業を3つの列ベクトル全てで行いましょう. 
     \item $\symbfit{a}_2$を$\symbfit{q}_i$からなる列ベクトルとそれ以外からなる要素からなる行ベクトルの積で表現しましょう. これを$\symbfit{a}_3$でも行う. 
-    \item $P=QR$を作れ. 
+    \item $A=QR$を作れ. 
 \end{enumerate}
-\paragraph{演習13.5$_{難}$}
+\paragraph{演習12.5$_{難}$}
 次の実対称行列$A$を直交行列で対角化し, $A^n$を求めよ.
 \[
 A=\begin{bmatrix}
@@ -1341,9 +1362,9 @@ A=\begin{bmatrix}
     \item 直交行列$Q$を作り, $A=Q\Lambda Q^T$の形で対角化せよ.
     \item $A^n$を求めよ.
 \end{enumerate}
-\paragraph{演習13.6$_{難}$}
+\paragraph{演習12.6$_{難}$}
 「正定値な行列なら正則」を示せ. 対偶を用いると良いだろう. 
-\paragraph{解答13.1}
+\paragraph{解答12.1}
 \begin{enumerate}[label=(\arabic*)]
     \item $\lambda=1,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ -1 \end{bmatrix},\begin{bmatrix}1 \\ 1\end{bmatrix}$
     \item $\lambda=2,3,\qquad\symbfit{x} = \begin{bmatrix}1 \\ 1 \end{bmatrix},\begin{bmatrix}2 \\ 1\end{bmatrix}$
@@ -1386,7 +1407,7 @@ A=\begin{bmatrix}
     \]
     このように行列$J$が2つのジョルダン細胞から作られていることがわかる. 
 \end{enumerate}
-\paragraph{解答13.2}
+\paragraph{解答12.2}
 \[
 g_A(\lambda)=\begin{vmatrix}
     1-\lambda & 2 \\ -1 & 4-\lambda
@@ -1439,7 +1460,7 @@ $\lambda=\frac{1}{3}$のとき
     対角化で逆行列を素早く計算できる話が出た.これを見ると逆行列の固有値は元の行列の固有値の逆数になることや,
     固有ベクトルが変わらないことはすぐわかる.なので,テキスト範囲では答えが「予想通り」という問題ではある.
     一般化も難しくない. $A$は正則なので固有値は0ではない($\lambda=0$なら$A\symbfit{x}=\mathbf{0}$が非零解を持ち特異になる). $A\symbfit{x}=\lambda\symbfit{x}$の両辺に左から$A^{-1}$をかけると$\symbfit{x}=\lambda A^{-1}\symbfit{x}$, 両辺を$\lambda$で割って$A^{-1}\symbfit{x}=\frac{1}{\lambda}\symbfit{x}$となる.
-\paragraph{解答13.3}
+\paragraph{解答12.3}
 \begin{enumerate}[label=(\arabic*)]
     \item 
     \[A = \begin{bmatrix}1 & 1 \\ 1 & 0\end{bmatrix}\]
@@ -1478,7 +1499,7 @@ $\lambda=\frac{1}{3}$のとき
     となった. $k$に代入するだけで求められるようになり, 実質for文が不要となった. 
 \end{enumerate}
 
-\paragraph{解答13.4}
+\paragraph{解答12.4}
 \begin{enumerate}[label=(\arabic*)]
     \item 
     \begin{align*}
@@ -1501,7 +1522,7 @@ $\lambda=\frac{1}{3}$のとき
     \end{align*}
     \item (2)より, 
     \begin{align*}
-        P &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
+        A &= \begin{bmatrix}|&|&| \\ \symbfit{q}_1 & \symbfit{q}_2 & \symbfit{q}_3\\ |&|&| \\\end{bmatrix}
             \begin{bmatrix}
                 \|\symbfit{a}_1'\| & \symbfit{q}_1^T\symbfit{a}_2 & \symbfit{q}_1^T\symbfit{a}_3 \\
                 & \|\symbfit{a}_2'\| & \symbfit{q}_2^T\symbfit{a}_3 \\
@@ -1510,7 +1531,7 @@ $\lambda=\frac{1}{3}$のとき
     \end{align*}
     これがいわゆる「\textbf{QR分解}$_{\textbf{QR factorization}}$」である. 
 \end{enumerate}
-\paragraph{解答13.5}
+\paragraph{解答12.5}
 \begin{enumerate}[label=(\arabic*)]
     \item 3行目を2行目から引くと, 2行目から$(1-\lambda)$がくくり出せる. 
     \begin{align*}
@@ -1610,7 +1631,7 @@ $\lambda=\frac{1}{3}$のとき
     \]
     と対角化できる($Q$の列の順番と$\Lambda$の対角要素の順番をそろえること). 
     \item $A^n = Q\Lambda^nQ^T$であり, $\Lambda^n$は対角要素を$n$乗するだけである. 
-    よって、
+    よって,
     \[A^n = \frac{1}{45}
   \begin{bmatrix}
     \sqrt{5}  &  6 &  2 \\
@@ -1625,7 +1646,7 @@ $\lambda=\frac{1}{3}$のとき
     2\sqrt{5} & -3 &  4 \\
     2\sqrt{5} &  0 & -5
   \end{bmatrix}^T\]
-  となる。
+  となる.
   
     ここで$Q\Lambda^nQ^T$を列と行に分けて展開すると, 
     \[
@@ -1642,7 +1663,7 @@ $\lambda=\frac{1}{3}$のとき
     $n=1$を代入すると$I+\begin{bmatrix}1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4\end{bmatrix}=A$に戻ることが確かめられる. 
     もちろん$Q\Lambda^nQ^T$を素直に掛け算しても同じ結果になる. 
 \end{enumerate}
-\paragraph{解答13.6}
+\paragraph{解答12.6}
 対偶の「正則でない(特異)な行列なら正定値な行列ではない」を示す. 
 特異な行列は$A\symbfit{x}=\mathbf{0}$を満たす$\symbfit{x}\neq \mathbf{0}$が存在することである. 
 この式に対して左から$\symbfit{x}^T$をかけると, 

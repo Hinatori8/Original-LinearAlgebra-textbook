@@ -68,7 +68,7 @@ AA^{-1}=A\begin{bmatrix}\symbfit{x}_1 & \symbfit{x}_2 & \symbfit{x}_3\end{bmatri
 
 これより拡大係数行列$\begin{bmatrix} A & I\end{bmatrix}$を用意する,この行列に$A^{-1}$をかけたとしたら,
 $\begin{bmatrix} I & A^{-1}\end{bmatrix}$になることは何となく上の性質からわかるだろう.
-    つまり3次正方行列の逆行列を求めたい場合は,\underLine{$A$と$I$を横並びにした$3\times 6$の拡大係数行列を用意して,左半分が単位行列になるように,
+    つまり3次正方行列の逆行列を求めたい場合は,\uline{$A$と$I$を横並びにした$3\times 6$の拡大係数行列を用意して,左半分が単位行列になるように,
 簡約化と同じ手法を取れば右半分は$A$の逆行列となる}.\\
 試しに,$A=\begin{bmatrix}
     2 & -1 & 0 \\
@@ -181,7 +181,6 @@ A^{-1} = \begin{bmatrix}
 他にも回転行列や置換行列でもガウス-ジョルダンの消去法を用いずに求めることができる.演習問題で確認せよ.
 
 \subsection{演習問題}
-\subsubsection*{問題}
 \paragraph{演習4.1}
 次の逆行列を求めよ.\\
 \begin{tabular}{llll}
@@ -382,6 +381,7 @@ $n$次単位行列の行列式は必ず1である.
     a' & b' \\ c & d
 \end{vmatrix}\label{eq:row_addition}
 \end{equation}
+行列式は転置しても変わらないので, 列についても同じことが成り立つ. また次数が上がっても同様である(余因子展開を1つの行・列で考えれば, その行・列の成分が和に分かれるだけである).
 \paragraph{基本変形的な動き}
 \uline{ある行の倍数を別の行から引いても, $\det(A)$は変わらない}. 
 例えば, 第1行の$l$倍を第2行から引く. 
@@ -972,7 +972,7 @@ A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}
     a_{31} & a_{32}
 \end{vmatrix} = \dfrac{C_{23}}{\det(A)}
 \]
-法則が見えてきた. $\symbfit{e}_2$を使っている間, つまり\uline{$A^{-1}$の第2列を求めている間は,}\\\uline{1は必ず第2行に立ち続ける}. そのため$A^{-1}$の$i$行$2$列を計算すると, 出てくる余因子は$C_{i2}$ではなく$C_{2i}$と添え字が\textbf{ひっくり返る}. これは他の列でも同じである. 全ての要素で実行して並べると,
+法則が見えてきた. $\symbfit{e}_2$を使っている間, つまり\uline{$A^{-1}$の第2列を求めている間は, 1は必ず第2行に立ち続ける}. そのため$A^{-1}$の$i$行$2$列を計算すると, 出てくる余因子は$C_{i2}$ではなく$C_{2i}$と添え字が\textbf{ひっくり返る}. これは他の列でも同じである. 全ての要素で実行して並べると,
 \[
 A^{-1} = \dfrac{1}{\det(A)}
 \begin{bmatrix}
@@ -1345,7 +1345,6 @@ A^{-1} = \dfrac{1}{ad-bc}
     
 \subsection{演習問題}
 ここで私の結論を述べておきたい. 全ての行列式は特徴的な行列式を除けば「行変換と余因子展開」で全て解決する. 特徴的な行列式とは上三角行列に対する行列式など, 余因子展開を使うまでもなく答えがすぐわかるような行列式をさす. 極論余因子展開ですべての行列式が解けてしまうが, 例で示したように0が多い行・列を選びたい. 余因子展開をする前に, 行変換をして0を増やすことができるか検討することも時に早いことがある. 
-\subsubsection*{問題}
 \paragraph{演習5.1}
 行列式をサラスの公式で計算せよ.
 \begin{table}[H]\centering
@@ -1850,7 +1849,7 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \end{align}
 同様の計算で$(\symbfit{a} \times \symbfit{b})^T\symbfit{b}= 0$も示すことができる. 
 
-次は幾何学的に見てみよう. 外積の向きは「右手系」で定められる. 右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である. 
+次は幾何学的に見てみよう. 外積の向きは「右手系」で定められる. 右手系とは物理で登場する右ねじの法則でおなじみの右手における親指とその他4本が示す回転方向によって与える方法である. 以下, $\symbfit{a}$と$\symbfit{b}$のなす角を$\theta\;(0\leq\theta\leq\pi)$と書く.
 \begin{figure}[H]\centering
 \begin{subfigure}[b]{0.48\textwidth}\centering
 \begin{tikzpicture}[>=stealth,x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)},scale=1.1,baseline={(0,0)}]
@@ -1886,7 +1885,7 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
     \node at ({1.35*cos(24)},{1.35*sin(24)},0) {$\theta$};
     % b×a(親指の向き)と右ねじの回転. 平面の裏に隠れる部分は破線
     \draw[line width=1.6pt,dashed] (0,0,0) -- (0,0,-0.7);
-    \draw[line width=1.6pt,->] (0,0,-0.7) -- (0,0,-2.6) node[below]{$\symbfit{b}\times\symbfit{a}=-\symbfit{a}\times\symbfit{b}$};
+    \draw[line width=1.6pt,->] (0,0,-0.7) -- (0,0,-2.6) node[below]{$\symbfit{b}\times\symbfit{a}$};
     \draw[thick,->] plot[domain=440:240,samples=40] ({0.55*cos(\x)},{0.55*sin(\x)},-1.7);
     \node[left] at (0,0,0) {$O$};
     % 原点が図の上下中央に来るよう, 上下対称な見えない範囲を確保
@@ -1897,11 +1896,9 @@ $\symbfit{i}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^T,\;\symbfit{j}=\begin{bmatri
 \caption{外積の向きと右手系. 灰色の面は$\symbfit{a},\symbfit{b}$が張る平面. 回転方向に右手の4本の指を沿わせると, 親指が外積の向きを指す. 回転方向を逆にすると外積の向きも反転する}
 \label{fig:right_hand}
 \end{figure}
-図\ref{fig:right_hand_ab}のように$\symbfit{a}$から$\symbfit{b}$へ角$\theta$だけ回す向きに4本の指を沿わせると, 親指の向きが$\symbfit{a}\times\symbfit{b}$である. 一方, 図\ref{fig:right_hand_ba}のように$\symbfit{b}$から$\symbfit{a}$へ回すと回転方向が逆になるので, 親指は反対を向く. 後で述べる外積の性質の1つ目を幾何学的に示した.
-\begin{tcolorbox}[colframe=black!75,colback=white,title={$\symbfit{a} \times \symbfit{b}$がなす角$\theta$}]
-$\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定める. このときその回転方向が右手の親指を除く他4本の方向のとき, $\symbfit{a} \times \symbfit{b}$は親指の方向となる. 
-
-さらに, $\symbfit{a}$と$\symbfit{b}$のなす角$\theta\;(0\leq \theta \leq \pi)$は, 
+図\ref{fig:right_hand_ab}のように$\symbfit{a}$から$\symbfit{b}$へ角$\theta$だけ回す向きに4本の指を沿わせると, 親指の向きが$\symbfit{a}\times\symbfit{b}$である. 一方, 図\ref{fig:right_hand_ba}のように$\symbfit{b}$から$\symbfit{a}$へ回すと回転方向が逆になるので, 親指は反対を向く. つまり$\symbfit{b}\times\symbfit{a}$は$\symbfit{a}\times\symbfit{b}$と\textbf{逆向き}である.
+\begin{tcolorbox}[colframe=black!75,colback=white,title={$\symbfit{a} \times \symbfit{b}$の長さ}]
+$\symbfit{a}$と$\symbfit{b}$のなす角$\theta$について, 
 \begin{equation}
     |\symbfit{a} \times \symbfit{b}| = |\symbfit{a}||\symbfit{b}|\sin\theta \label{eq:outer_theta}
 \end{equation}
@@ -1920,6 +1917,7 @@ $\symbfit{a}$から$\theta$だけ回転させた方向に$\symbfit{b}$を定め�
 また, $0\leq \theta \leq \pi$とすることで平方根をとったときに$\sin\theta\geq0$より正のみとなる. 
 \end{framed}
 \end{tcolorbox}
+式\eqref{eq:outer_theta}の右辺は$\symbfit{a},\symbfit{b}$を入れ替えても変わらないので, $\symbfit{b}\times\symbfit{a}$と$\symbfit{a}\times\symbfit{b}$の長さは等しい. 向きが逆で長さが等しいので, $\symbfit{b}\times\symbfit{a}=-\symbfit{a}\times\symbfit{b}$である. これがSection.\ref{sub:outer_prop}で述べる性質の1つ目にあたる.
 
 ここまでの外積をまとめる. 
 ベクトルはその長さと方向によって特徴づけられるので, 
@@ -2003,7 +2001,17 @@ $\symbfit{b}\times\symbfit{c} = \symbfit{d}$とすると見やすい.
 \end{align*}
 このベクトルと外積の内積は「\textbf{スカラー三重積}」と呼ばれる. 
 これはSection.\ref{subsec:area_volume}の※で予告していた「底面積$\times$高さ」ルートの回収である. あちらでは\textbf{せん断}を使って$V=|\det|$を示したが, 外積から出発しても\uline{同じ結論に合流した}. 新しい公式が増えたわけではないので安心してほしい. 実際
-転置すれば式\eqref{eq:det_volume}と一致する(転置しても行列式は一致). 
+転置すれば式\eqref{eq:det_volume}の絶対値の中身と一致する(転置しても行列式は一致). つまりスカラー三重積は\textbf{符号付きの}体積であり, 絶対値をとると体積になる. 符号は$\symbfit{a},\symbfit{b},\symbfit{c}$が右手系の並びかどうかで決まる.
+
+行列式は転置しても変わらないので, 列に並べた形でも同じである. さらに3つの列を巡回させるのは列の入れ替え2回なので符号は戻る.
+\begin{equation}
+\symbfit{a}^T(\symbfit{b}\times\symbfit{c})
+= \det\begin{bmatrix}\symbfit{a} & \symbfit{b} & \symbfit{c}\end{bmatrix}
+= \det\begin{bmatrix}\symbfit{c} & \symbfit{a} & \symbfit{b}\end{bmatrix}
+= \symbfit{c}^T(\symbfit{a}\times\symbfit{b})
+\label{eq:triple_det}
+\end{equation}
+最右辺は$(\symbfit{a}\times\symbfit{b})^T\symbfit{c}$とも等しく, 後で述べる外積の性質の5つ目にあたる.
 \paragraph{三角形の面積への応用}
 もう1つ, Section.\ref{subsec:area_volume}の※で登場した「1を並べた3次の行列式」の種明かしをしよう. なぜ第3列に1を並べると三角形の面積になるのか. 答えは「\uline{三角形を高さ1の平面へ持ち上げて, 四面体を作っていた}」である. 
 
@@ -2054,11 +2062,11 @@ S = \dfrac{1}{2}\left|\det\begin{bmatrix}
     \item 行列式は転置しても変わらないので, $\tilde{\symbfit{a}},\tilde{\symbfit{b}},\tilde{\symbfit{c}}$は行として並べた.
 \end{enumerate}
 Section.\ref{subsec:area_volume}の※の公式と全く同じものが出てきた. 新しい公式が増えたのではなく, 「1を並べる」という一見不思議な操作の\uline{幾何学的な意味が1つ深まった}と捉えてほしい. 
-\paragraph{外積の性質}
+\paragraph{外積の性質}\label{sub:outer_prop}
 $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外積の性質を示す. 
 \begin{enumerate}
     \item $\symbfit{a}\times \symbfit{b} = - \symbfit{b} \times \symbfit{a}$
-    \item $(t\symbfit{a}) \times \symbfit{b} =  \symbfit{a} \times (t\symbfit{b})$
+    \item $(t\symbfit{a}) \times \symbfit{b} =  \symbfit{a} \times (t\symbfit{b}) = t(\symbfit{a}\times\symbfit{b})$
     \item $\symbfit{a}\times (\symbfit{b}+\symbfit{c}) = \symbfit{a} \times \symbfit{b} + \symbfit{a} \times \symbfit{c}$
     \item $(\symbfit{a}+\symbfit{b})\times \symbfit{c}= \symbfit{a} \times \symbfit{c} + \symbfit{b} \times \symbfit{c}$
     \item $\symbfit{a}^T(\symbfit{b}\times\symbfit{c}) = (\symbfit{a}\times\symbfit{b})^T\symbfit{c}$
@@ -2207,11 +2215,13 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
 外積を計算したら内積で検算. セットで覚えておくと事故が減る. 
 \paragraph{演習6.4}
 \begin{enumerate}
-    \item $\symbfit{a}\times \symbfit{b} = \|\symbfit{a}\|\|\symbfit{b}\|\sin\theta$より, 
-    \[\symbfit{b}\times \symbfit{a} = \|\symbfit{a}\|\|\symbfit{b}\|\sin(-\theta) = -\|\symbfit{a}\|\|\symbfit{b}\|\sin\theta = -(\symbfit{a}\times \symbfit{b})\]
-    \item 同様の発想で, 
-    \[\|t\symbfit{a}\|\|\symbfit{b}\|\sin\theta = \|\symbfit{a}\|\|t\symbfit{b}\|\sin\theta\]
-    \item これは悩ましい. スカラー三重積をうまく使えば証明できそうだ. 式\eqref{eq:row_addition}の性質を用いて, 
+    \item 定義(式\eqref{eq:outer_3})より, $\symbfit{a}$と$\symbfit{b}$を入れ替えると3成分すべてで引く順序が逆になる.
+    \[\symbfit{b}\times \symbfit{a}=\begin{bmatrix}b_2a_3-b_3a_2 & b_3a_1-b_1a_3 & b_1a_2-b_2a_1\end{bmatrix}^T
+    = -\begin{bmatrix}a_2b_3-a_3b_2 & a_3b_1-a_1b_3 & a_1b_2-a_2b_1\end{bmatrix}^T
+    = -(\symbfit{a}\times \symbfit{b})\]
+    幾何的には, 長さは式\eqref{eq:outer_theta}が$\symbfit{a},\symbfit{b}$の入れ替えで変わらないので等しく, 向きは図\ref{fig:right_hand}の通り逆である. 長さが等しく向きが逆だから等しい, と見てもよい.
+    \item 第1成分だけ見ると$(t\symbfit{a})\times\symbfit{b}$は$ta_2b_3-ta_3b_2=t(a_2b_3-a_3b_2)$, $\symbfit{a}\times(t\symbfit{b})$も$a_2tb_3-a_3tb_2=t(a_2b_3-a_3b_2)$である. 残りの2成分も同じなので, どちらも$t(\symbfit{a}\times\symbfit{b})$に等しい.
+    \item 成分で押しても出るが, スカラー三重積を使うと行列式の性質に乗れて短い. 任意のベクトル$\symbfit{x}$をとる. 式\eqref{eq:triple_det}と, 行列式が列ごとに和へ分解できること(式\eqref{eq:row_addition}の直後)を用いて, 
     \begin{align*}
     (\symbfit{a}\times(\symbfit{b}+\symbfit{c}))^T\symbfit{x} &= \det\begin{bmatrix}
         | & | & | \\
@@ -2228,11 +2238,13 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
     \end{bmatrix} \\
     &= (\symbfit{a}\times\symbfit{b})^T\symbfit{x} + (\symbfit{a}\times\symbfit{c})^T\symbfit{x} = (\symbfit{a}\times\symbfit{b} + \symbfit{a}\times\symbfit{c})^T\symbfit{x}
     \end{align*}
+    これが任意の$\symbfit{x}$について成り立つ. 2つのベクトル$\symbfit{a}\times(\symbfit{b}+\symbfit{c})$と$\symbfit{a}\times\symbfit{b}+\symbfit{a}\times\symbfit{c}$の差を$\symbfit{d}$とすると, $\symbfit{d}^T\symbfit{x}=0$が任意の$\symbfit{x}$で成り立つので, $\symbfit{x}=\symbfit{d}$とおけば$\|\symbfit{d}\|^2=0$, すなわち$\symbfit{d}=\mathbf{0}$である. よって
+    \[\symbfit{a}\times (\symbfit{b}+\symbfit{c}) = \symbfit{a} \times \symbfit{b} + \symbfit{a} \times \symbfit{c}\]
     \item 証明した1,3を組み合わせれば良い. 
     \begin{align*}
         (\symbfit{a}+\symbfit{b})\times \symbfit{c} = -\symbfit{c}\times(\symbfit{a}+\symbfit{b}) &= -(\symbfit{c}\times\symbfit{a} + \symbfit{c}\times\symbfit{b})=\symbfit{a}\times\symbfit{c} + \symbfit{b}\times\symbfit{c}
     \end{align*}
-    \item スカラー三重積から始め, 列交換による2回符号反転で元に戻るため等しい.
+    \item 式\eqref{eq:triple_det}そのものである. 列交換による2回の符号反転で元に戻るため等しい.
     \[\symbfit{a}^T(\symbfit{b}\times\symbfit{c}) = \det\begin{bmatrix}
         | & | & | \\
         \symbfit{a} & \symbfit{b} & \symbfit{c} \\
@@ -2241,7 +2253,6 @@ $\symbfit{a},\symbfit{b},\symbfit{c}$とスカラー$t$として成り立つ外�
         | & | & | \\
         \symbfit{c} & \symbfit{a} & \symbfit{b} \\
         | & | & |
-    \end{bmatrix} = \symbfit{c}^T(\symbfit{a}\times\symbfit{b})\]
-    \item レヴィ=チヴィタ記号を使うと証明できるらしい.
+    \end{bmatrix} = \symbfit{c}^T(\symbfit{a}\times\symbfit{b}) = (\symbfit{a}\times\symbfit{b})^T\symbfit{c}\]
 \end{enumerate}
-証明方法はあくまで私がパッと思いついた方法であり, もっと良い方法もあるだろう. 6つ目の性質は思いつかず, 調べたらレヴィ=チヴィタ記号ってなんだ. となりました. 
+証明方法はあくまで私がパッと思いついた方法であり, もっと良い方法もあるだろう. 6つ目の性質も成分で確かめられるが, 項数が多いので省略する(興味があればレヴィ=チヴィタ記号という書き方で短く書ける). 

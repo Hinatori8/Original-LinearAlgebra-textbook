@@ -10,11 +10,9 @@ Strang本\textsuperscript{\cite{strang},\cite{physics}}ではMGS法を「修正�
 
 \subsection{MGS法とCGS法}
 \subsubsection{CGS法の実装}\label{subsub:mount_CGS}
+Section.\ref{subsec:qr_eigen}で, グラム--シュミットの正規直交化法が$A=QR$という分解を作ることを見た. ここでは本数を$n$本に増やして, これをアルゴリズムの形にする. 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す. つまり$\symbfit{q}_j = \symbfit{v}_j/\|\symbfit{v}_j\|$である.
 
-演習問題の解答で行ったようにこれは「QR分解」と言われる. 
-QR分解について, 後に触れる. ここでは引き続き, 安定したグラム--シュミットのアルゴリズムを見ていこう. 
-
-帰納的に拡張していくと, $j$番目のベクトルである$\symbfit{v}_j$は
+3本のときの式を$j$番目まで帰納的に拡張すると, $j$番目のベクトルである$\symbfit{v}_j$は
 \begin{equation}
     \symbfit{v}_j = \symbfit{a}_j - \sum_{i=1}^{j-1}(\symbfit{q}_i^T\symbfit{a}_j)\symbfit{q}_i \label{eq:CGS_loop}
 \end{equation}
@@ -317,12 +315,9 @@ $j$行目から$k$行目と$l_{jk}$の積を引くことを考えると,
 \subsubsection{なぜQR分解を行うのか}
 QR分解は直交行列$Q$と上三角行列(right triangular)$R$からなる行列の積に分解することを意味している.この2つの行列を出現することで,行列を単純に計算するより,数値誤差を小さく,かつ安定して速い演算が可能となる.QR分解をすることで,どのように変わっていくのかについて見ていこうと思う.
 \subsubsection{行列Qと行列Rを作る}
-行列$A$に対し直交化した結果を格納した2つの行列をQとRで表す.既出の公式を行列化している.
-
-\noindent
-行列を展開して比較した方がわかりやすいと思う.前セクションで説明したように,直交行列と上三角行列となっていることが確認できる.
+$A=QR$の形そのものはSection.\ref{subsec:qr_eigen}の枠で示した. ここでは$Q$の作り方の違い(グラム--シュミットかハウスホルダーか)に話を絞る.
 \subsection{Gram--SchmidtとHouseholder}
-Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法を説明した.実はこれはQR分解を行うために使用されるアルゴリズムである.そのため,前セクションで示した.
+Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法を説明した.Section.\ref{subsec:qr_eigen}で見たように, これはQR分解を行うアルゴリズムでもある.
 しかし,実際は使われていない.浮動小数点演算では不安定になりやすい.最初に考えられたCGS法では\uline{減算}が多用される.この減算が行われる度に,\textbf{桁落ち}をさせる可能性がある.桁落ちは大きさがほぼ等しい数同士での減算で起きやすい.
 たとえば,
 \[
@@ -364,25 +359,7 @@ QR分解の理論背景の解説は除き,その違いを軽く説明する.
 \end{figure}
 
 \subsection{計算へA=QRを活用する}
-QR分解の良さは\uline{安定してガウスの消去を行える}ことである. 
-\paragraph{最小二乗近似解に対して}
-最小二乗近似解は$A^TA\symbfit{\hat{x}}=A^T\symbfit{b}$を解くことで求めることが可能であった.これは$A\symbfit{x}=\symbfit{b}$を解くより,
-解の誤差の拡大が大きくなる.(※「条件数」で示せるため割愛)そこで$A=QR$を使うと,非常に安定して計算することができる.
-\begin{align*}
-A^TA\symbfit{\hat{x}}=A^T\symbfit{b} \quad \Rightarrow \quad(QR)^TQR\symbfit{\hat{x}} & =(QR)^T\symbfit{b}\\
-                                                         R^T Q^T QR\symbfit{\hat{x}} & = R^T Q^T \symbfit{b}\\ 
-                                                            R^T I R\symbfit{\hat{x}} & = R^TQ^T\symbfit{b} \\
-                                                                  R\symbfit{\hat{x}} & = Q^T\symbfit{b}
-\end{align*}
-感覚的に$A^TA$を用いるより,列ベクトルが互いが直交して干渉し合わない$R$を用いた方が,良いとわかるのではないだろうか.
-\paragraph{一般的な$Ax=b$に対して}
-\begin{align*}
-    A\symbfit{x}=b \quad \Rightarrow \quad QR\symbfit{x} & =\symbfit{b} \\
-                                                        R\symbfit{x} & = Q^T\symbfit{b} \qquad(\text{直交行列より}\;Q^{-1}=Q^T)
-\end{align*}
-いずれにおいても
-\[R\symbfit{x} = Q^T\symbfit{b}\]
-となった. 行列$R$は上三角行列であるため, この形はまさしく\uline{前進消去済みの形}である. 
+$A\symbfit{x}=\symbfit{b}$や正規方程式$A^TA\symbfit{\hat{x}}=A^T\symbfit{b}$を, $A=QR$を使って$R\symbfit{x}=Q^T\symbfit{b}$という\uline{前進消去済みの形}に直す方法と, $A^TA$を作ると情報が失われる具体例は, Section.\ref{subsec:qr_eigen}の「QR分解の活用例」で示した. 正規方程式を直接解くより誤差の拡大が小さいことは「条件数」で示せるが, ここでは割愛する. Section.\ref{subsec:qr_eigen}との違いは, 実用上はこの$Q$を前節のハウスホルダー変換で作る点にある.
 \section{(独学)特異値分解$_{\text{Singular Value Decomposition}}$}
 Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue decomposition}}$}だと紹介した.しかし,固有値分解は全ての行列に対して可能ではない.ここでは\textbf{特異値分解$_{\text{Singular Value Decomposition}}$}を紹介する.
 この対角化は全ての行列に対して成り立つため,学んでおいて損はないと考えている.
@@ -643,10 +620,10 @@ A =
     \begin{bmatrix}
         \renewcommand{\arraystretch}{1.5}
         \begin{tabular}{*{3}{c}|c}
-            $\sigma_1$ &   & &\multirow{3}{*}{$\symbfit{0}$}\\ 
+            $\sigma_1$ &   & &\multirow{3}{*}{$\mathbf{0}$}\\ 
              & $\ddots$  & & \\
              &  & $\sigma_r$ & \\ \hline
-             \multicolumn{3}{c|}{$\symbfit{0}$} & $\symbfit{0}$
+             \multicolumn{3}{c|}{$\mathbf{0}$} & $\mathbf{0}$
         \end{tabular}
     \end{bmatrix}
 \end{equation}
