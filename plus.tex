@@ -6,8 +6,21 @@
     \item Modified Gram--Schmidt Algorithm(MGS法)
 \end{itemize}
 Strang本\textsuperscript{\cite{strang},\cite{physics}}ではMGS法を「修正グラム--シュミット法」と紹介されていたが,この本だけかもしれないので,英語名で紹介する.
-最初にCGS法が開発された.これは丸め誤差の影響を受ける不安定なアルゴリズムである.そこで,後に改良版のMGS法が作られた.MGS法とCGS法では理論的な計算は完全に一致するが,計算する順番を変えることで安定性を得る.CGS法から説明した方が理解しやすいため順番に紹介していく.
+最初にCGS法が開発された.これは丸め誤差の影響を受ける不安定なアルゴリズムである.そこで,後に改良版のMGS法が作られた.MGS法とCGS法では理論的な計算は完全に一致するが,計算する順番を変えることで安定性を得ている. 実際に実験してみた結果が図\ref{fig:gs_rjj}である.
+\begin{figure}[H]\centering
+    \includegraphics[width=0.8\linewidth]{gs_rjj.eps}
+    \caption{CGSとMGSの数値安定性の比較}
+    \label{fig:gs_rjj}
+\end{figure}
+縦軸はQR分解で得られる上三角行列$R$の対角成分$r_{jj}$(対数目盛),横軸は列番号$j$である.アルゴリズムは$j=1,2,\dots$と1列ずつ処理していくので,グラフを左から右へ読めば,計算が進むにつれて結果がどう変わるかがわかる.この実験では$80\times 80$の行列$A$を使っている.$A$は,$j$列目$\symbfit{a}_j$のうち「それまでの列では表せない新しい成分」の大きさが,おおよそ$2^{-j}$になるように作ってある(実験の設定はTrefethen \& Bau\textsuperscript{\cite{Trefethen-Bau}}を参考にした).この新しい成分の大きさこそが$r_{jj}$なので,正しく計算できていれば$r_{jj}\approx 2^{-j}$となる.それを表すのがオレンジ色の直線である.丸め誤差がなければ,点はこの直線に沿って右下へ下がり続ける.
 
+\textbf{なぜ直線からそれるのか}\quad
+$r_{jj}=\|\symbfit{v}_j\|_2$は,$\symbfit{a}_j$から$\symbfit{q}_1,\dots,\symbfit{q}_{j-1}$方向の成分を引き去った「残り」の長さである.$j$が大きくなると,この残りは$2^{-j}$と非常に小さくなる.一方で,減算のたびに生じる丸め誤差は$\symbfit{a}_j$自身の大きさに比例するため,$j$が進んでも小さくならない.したがって,本来の値$2^{-j}$が誤差の大きさを下回った時点で,$\symbfit{v}_j$は本来の成分ではなく誤差そのものになってしまい,$r_{jj}$は誤差の大きさを表すほぼ一定の高さで横ばいになる.点が直線からそれて水平になるのはこのためであり,その高さがアルゴリズムの「精度の限界」を表している.
+
+\textbf{各アルゴリズムはどこでずれたか}\quad
+CGS法は$j\approx 26$,すなわち$r_{jj}\approx 10^{-8}$付近で直線から離れ,以降は$10^{-8}$〜$10^{-6}$あたりで横ばいになる.これは倍精度の機械イプシロン$\varepsilon_{\text{machine}}\approx 1.1\times 10^{-16}$の平方根$\sqrt{\varepsilon_{\text{machine}}}\approx 10^{-8}$に相当する.一方,MGS法は$j\approx 52$まで直線に沿い続け,$10^{-16}$〜$10^{-17}$付近,つまり$\varepsilon_{\text{machine}}$程度で横ばいになる.MGS法はCGS法のおよそ2倍の桁数まで正しく計算できているわけである.
+
+CGS法から説明した方が理解しやすいため順番に紹介していく.
 \subsection{MGS法とCGS法}
 \subsubsection{CGS法の実装}\label{subsub:mount_CGS}
 Section.\ref{subsec:qr_eigen}で, グラム--シュミットの正規直交化法が$A=QR$という分解を作ることを見た. ここでは本数を$n$本に増やして, これをアルゴリズムの形にする. 正規化前のベクトル$\symbfit{a}_j'$を$\symbfit{v}_j$と書き直す. つまり$\symbfit{q}_j = \symbfit{v}_j/\|\symbfit{v}_j\|$である.
@@ -48,6 +61,7 @@ Section.\ref{subsec:qr_eigen}で, グラム--シュミットの正規直交化�
 \end{tcolorbox}
 これによってCGS法によって正規直交化は実現する.このアルゴリムはこれまでによって導出された式を素直にプログラムに落とし込んだ形をしているため,コードの理解がしやすい.
 しかし,先ほど説明したように,不安定であるため,MGS法で実装する方が好ましい.
+
 \subsubsection{MGS法の実装}\label{subsub:MGS}
 MGS法までには,式(\ref{eq:CGS_loop})の式変形から実現できる.サイズに注意しながら$\Sigma$の中のベクトルは入れ替えることで,
 \begin{align}
@@ -136,55 +150,8 @@ $ \symbfit{v}_j $ & $=$ & $ \symbfit{v}_j^{(j)} $ &$=$ & $P_{\perp \symbfit{q}_{
     \bigskip
 \end{minipage}
 \end{tcolorbox}
-\subsection{QR分解$_{\text{QR Factorization}}$}
-\subsubsection{なぜQR分解を行うのか}
-QR分解は直交行列$Q$と上三角行列(right triangular)$R$からなる行列の積に分解することを意味している.この2つの行列を出現することで,行列を単純に計算するより,数値誤差を小さく,かつ安定して速い演算が可能となる.QR分解をすることで,どのように変わっていくのかについて見ていこうと思う.
-\subsubsection{行列Qと行列Rを作る}
-$A=QR$の形そのものはSection.\ref{subsec:qr_eigen}の枠で示した. ここでは$Q$の作り方の違い(グラム--シュミットかハウスホルダーか)に話を絞る.
-\subsection{Gram--SchmidtとHouseholder}
-Section.\ref{sec:GS_ALG}ではGram--Schmidtに関する実践的な実装方法を説明した.Section.\ref{subsec:qr_eigen}で見たように, これはQR分解を行うアルゴリズムでもある.
-しかし,実際は使われていない.浮動小数点演算では不安定になりやすい.最初に考えられたCGS法では\uline{減算}が多用される.この減算が行われる度に,\textbf{桁落ち}をさせる可能性がある.桁落ちは大きさがほぼ等しい数同士での減算で起きやすい.
-たとえば,
-\[
-    1.234568 - 1.234567 = 0.000001 
-\]
-を行うと,有効桁の上位6桁が吹き飛んでしまう.Gram--Schmidtは正規化を始めとして,浮動小数点計算が多発しやすい.減算は避けたい.そこでMGS法である.これでもマシになっただけでまだ問題がある.
-それは減算する回数は減ったが減算行為自体はし続けている.
-\begin{table}[H]\centering
-    \renewcommand{\arraystretch}{1.4}
-\begin{tabular}{c|cc}
-    & 反復式 & 問題点 \\ \hline
-    CGS法 & $\symbfit{v} \leftarrow \symbfit{v} - \sum_{}^{}(\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & まとめて減算するため,桁落ちが一気に起こる \\
-    MGS法 & $\symbfit{v}  \leftarrow \symbfit{v} - (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i $ & $\symbfit{v} \approx (\symbfit{q}_i^T\symbfit{v})\symbfit{q}_i$時点で桁落ち発生
-\end{tabular}
-\end{table}
-そこで次なる手は\textbf{Householderを用いたQR分解}である.これはHouseholder reflectionを用いるのだが,これまで使わずに説明してきた\uline{直交射影}を説明しなければいけなくなる.これは数学すぎて難易度がグンとあがる.
-筆者としてはHouseholderを用いたQR分解は是非学んでほしいと思っている.Trefethen-Bau\textsuperscript{\cite{Trefethen-Bau}}では\textbf{LU分解}と比較されていた.
-QR分解の理論背景の解説は除き,その違いを軽く説明する.
-\begin{enumerate}[label=※]
-    \item 画像は\cite{Trefethen-Bau}から引用.
-\end{enumerate}
-\begin{minipage}[m]{0.49\linewidth}
-\begin{figure}[H]\centering
-    \includegraphics[width=\linewidth]{householder.png}
-    \caption{A Householder reflection}
-\end{figure}    
-\end{minipage}\hfill
-\begin{minipage}[m]{0.49\linewidth}
-\[
-    Q_k = \begin{bmatrix}
-        I & 0 \\ 0 & F
-    \end{bmatrix},\qquad
-    F = \left(I - 2\dfrac{vv^T}{v^Tv}\right)
-\]
-\end{minipage}\hfill
-\begin{figure}[H]\centering
-    \includegraphics[width=0.8\hsize]{QQQ.png}
-    \caption{アルゴリズムによる行列の変形過程}
-\end{figure}
-
-\subsection{計算へA=QRを活用する}
-$A\symbfit{x}=\symbfit{b}$や正規方程式$A^TA\symbfit{\hat{x}}=A^T\symbfit{b}$を, $A=QR$を使って$R\symbfit{x}=Q^T\symbfit{b}$という\uline{前進消去済みの形}に直す方法と, $A^TA$を作ると情報が失われる具体例は, Section.\ref{subsec:qr_eigen}の「QR分解の活用例」で示した. 正規方程式を直接解くより誤差の拡大が小さいことは「条件数」で示せるが, ここでは割愛する. Section.\ref{subsec:qr_eigen}との違いは, 実用上はこの$Q$を前節のハウスホルダー変換で作る点にある.
+2つのアルゴリズムの差は$r_{ij}$の計算方法の違いから生まれる.CGS法では$r_{ij}=\symbfit{q}_i^T\symbfit{a}_j$と\uline{元の}$\symbfit{a}_j$との内積を取るため,丸め誤差で$\symbfit{q}_i$同士の直交性が崩れていると,その崩れがそのまま$\symbfit{v}_j$に持ち込まれる.MGS法では$r_{ij}=\symbfit{q}_i^T\symbfit{v}_j$と\uline{途中まで更新した}$\symbfit{v}_j$を使うので,前の段で混入した誤差成分も次の射影で一緒に取り除かれる.
+\begin{comment}
 \section{(独学)特異値分解$_{\text{Singular Value Decomposition}}$}
 Section.\ref{sec:diagonalization},\textbf{固有値分解$_{\text{eigenvalue decomposition}}$}だと紹介した.しかし,固有値分解は全ての行列に対して可能ではない.ここでは\textbf{特異値分解$_{\text{Singular Value Decomposition}}$}を紹介する.
 この対角化は全ての行列に対して成り立つため,学んでおいて損はないと考えている.
@@ -762,3 +729,4 @@ $sign(\lambda_i)$は$\lambda_i$の符号である.プラスなら変わらない
     rank(A) = rank(\Sigma) = r
 \]
 ということも知っていると有益かもしれない.
+\end{comment}
